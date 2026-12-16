@@ -1,0 +1,62 @@
+import { webSearch, type SearchProvider } from '@/server/search/providers';
+import type { SearchJobResult } from '@/server/services/ports';
+import type { Job, Queue } from './jobs';
+import { createEdgeNet, type EdgeNet, type EdgeOptions } from './net';
+import { readPage } from './read';
+import { search } from './search';
+
+const BEAT_MS = 20_000;
+/** Real pages of 1 to 2 MB took 0.3 to 0.7 s of processor time and up to 225 MB of memory. A function has 2 s and 256 MB. See docs/operations/limits.md. */
+const PAGE_BYTES = 3_000_000;
+const SEARCH_BYTES = 4_000_000;
+
+export interface RunOptions { makeNet?: (o: EdgeOptions) => EdgeNet; beatMs?: number; tavilyKey?: string; running?: Running; request?: typeof fetch }
+/** The jobs in hand, with what each search has found so far. */
+export type Running = Map<Job, SearchJobResult>;
+const NOTHING: SearchJobResult = { products: [], unverified: [], messages: [] };
+
+/** Takes one job from the queue to its end. Returns a word for the log, never an address. */
+export async function run(id: string, queue: Queue, o: RunOptions = {}): Promise<string> {
+  const job = await queue.claim(id);
+  if (!job) return 'nothing to do';
+  const stop = new AbortController();
+  o.running?.set(job, NOTHING);
+  // A heartbeat that cannot be sent says nothing. Only a clear no stops the work.
+  const beat = setInterval(() => void queue.beat(job).then((ours) => ours || stop.abort(), () => undefined), o.beatMs ?? BEAT_MS);
+  const net = (o.makeNet ?? createEdgeNet)({ signal: stop.signal, budgetBytes: job.kind === 'search' ? SEARCH_BYTES : PAGE_BYTES });
+  try {
+    if (job.kind === 'search') {
+      const { query, plan } = job.payload;
+      const { providers } = o.tavilyKey ? await webSearch({ tavilyKey: o.tavilyKey }, o.request ?? fetch) : { providers: [] as SearchProvider[] };
+      const result = await search(query, plan ?? { ask: job.payload.stores ?? [], openAtStore: [], domains: [], messages: [] }, {
+        net, providers, signal: stop.signal,
+        found: async (soFar, message) => {
+          o.running?.set(job, soFar);
+          if (!(await queue.progress(job, soFar, message).catch(() => true))) stop.abort();
+        },
+      });
+      if (stop.signal.aborted) return 'stopped';
+      return (await queue.complete(job, result)) ? 'done' : 'stopped';
+    }
+    if (!job.url) return `failed: ${await queue.fail(job, 'not_a_product', 'That job has no address to read.')}`;
+    const outcome = await readPage(net, job.url, job.payload);
+    if (stop.signal.aborted) return 'stopped';
+    if (outcome.ok) return (await queue.complete(job, outcome.result)) ? 'done' : 'stopped';
+    await queue.fail(job, outcome.code, outcome.message, outcome.code === 'rate_limited' ? net.waitSeconds : null);
+    return `ended: ${outcome.code}`;
+  } catch {
+    // A mistake in a reader. The reason could hold page text, so it is not kept.
+    await queue.fail(job, 'failed', 'Something went wrong while reading the page. You can open the page yourself and share it.').catch(() => null);
+    return 'ended: failed';
+  } finally {
+    clearInterval(beat);
+    o.running?.delete(job);
+  }
+}
+
+/** The platform warns before it ends a function that used up its time. Trying again would end the same way, so each job ends here with what there is. */
+export async function leave(queue: Queue, running: Running): Promise<void> {
+  await Promise.allSettled([...running].map(([job, soFar]) => (job.kind === 'search'
+    ? queue.complete(job, { ...soFar, messages: [...soFar.messages, 'The search ran out of time, so some pages were not read.'] })
+    : queue.fail(job, 'needs_page', 'This page is too heavy to read automatically. Open the page yourself and share it.'))));
+}

@@ -26,9 +26,9 @@ Updated by the lead. A line is done only when its test ran. Times are UTC.
 | Website | In progress, against a stand-in API |
 | iPhone app | In progress, on branch `ios-build` |
 | Platform | In progress |
-| Research | In progress |
-| Stores W01, W02, W03, W05 to W10 | Reviewed, 49 of 55 stores. 24 read live, 2 read in a real browser, 22 refuse tools, 1 rate limited |
-| Stores W04 | In progress, 6 stores |
+| Search, matching and chat handoff | Done, 397 tests. Not connected to the API yet |
+| All 55 stores | Reviewed, 2026-12-16. 28 read live, 2 read in a real browser, 25 refuse or limit tools. `RETAILER-COVERAGE.md` has each one |
+| Page reading in the cloud (`retrieve`) | Online. Read 27 of 28 stores by itself, 2026-12-16 |
 
 ## To resume
 

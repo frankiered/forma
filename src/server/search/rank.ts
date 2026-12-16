@@ -1,0 +1,56 @@
+import type { SearchHit } from '@/contract/v1';
+import type { Verdict } from '@/engine/types';
+import { storeById } from '@/retailers';
+import type { ParsedProduct } from '../import/types';
+import { matchFilters, type Match, type ProductFacts } from './filters';
+import type { ShoppingQuery } from './query';
+
+const FIT: Record<string, number> = { strong: 0, try_first: 1, insufficient: 2, skip: 3 };
+
+/** A page nobody read says nothing about price or stock. */
+const honest = (h: SearchHit): SearchHit => (h.checkedAt || h.productId ? h : { ...h, priceFrom: null, availability: 'unknown', sizesInStock: [], match: 'possible', notConfirmed: [...new Set([...h.notConfirmed, 'price', 'stock'])] });
+
+/** Best match first, then the local fit verdict, then liked brands. A liked brand never passes a better match or a better fit. */
+export function rankHits(hits: SearchHit[], { likedBrands = [] }: { likedBrands?: string[] } = {}): SearchHit[] {
+  const liked = new Set(likedBrands.map((b) => b.toLowerCase()));
+  const order = (h: SearchHit) => [h.match === 'confirmed' ? 0 : 1 + h.notConfirmed.length, FIT[h.verdict ?? 'insufficient']!, liked.has(h.brand.toLowerCase()) ? 0 : 1];
+  const sorted = hits.map(honest).map((h) => ({ h, by: order(h) })).sort((a, b) => a.by[0]! - b.by[0]! || a.by[1]! - b.by[1]! || a.by[2]! - b.by[2]! || a.h.title.localeCompare(b.h.title)).map((x) => x.h);
+  const seen = new Set<string>();
+  return sorted.filter((h) => !seen.has(h.url) && seen.add(h.url));
+}
+
+/** What the page says, or else what the store sells. A store that sells both leaves it unknown. */
+const conditionOf = (p: ParsedProduct): 'new' | 'used' | 'unknown' => {
+  const store = storeById(p.retailer);
+  return p.condition ?? (store && store.condition !== 'mixed' ? store.condition : 'unknown');
+};
+export const factsOf = (p: ParsedProduct): ProductFacts => ({ ...p, store: storeById(p.retailer)?.id ?? null, condition: conditionOf(p) });
+export const notMatched = (n: number): string => `${n} ${n === 1 ? 'page was' : 'pages were'} read and did not match your filters.`;
+
+/** A hit from a page that was read. The fit is added later, because it is worked out where the measurements are. */
+export function hitFrom(p: ParsedProduct, match: Match): SearchHit {
+  const store = storeById(p.retailer);
+  const inStock = p.variants.filter((v) => v.availability === 'in_stock');
+  const currency = p.variants.find((v) => v.price !== null)?.currency ?? p.currency;
+  const prices = p.variants.filter((v) => v.price !== null && v.currency === currency).map((v) => v.price!);
+  return {
+    productId: null, url: p.url, title: p.title, brand: p.brand, store: store ? { id: store.id, name: store.name } : null, imageUrl: p.imageUrl, composition: p.composition, hemType: p.hemType,
+    condition: conditionOf(p), priceFrom: prices.length ? Math.min(...prices) : null, currency,
+    colours: [...new Set(p.variants.map((v) => v.colour).filter(Boolean))], sizesInStock: [...new Set(inStock.map((v) => [v.size, v.length].filter(Boolean).join(' ')).filter(Boolean))],
+    availability: p.sold ? 'out_of_stock' : inStock.length ? 'in_stock' : p.variants.length && p.variants.every((v) => v.availability === 'out_of_stock') ? 'out_of_stock' : 'unknown',
+    checkedAt: p.fetchedAt, match: match.status === 'confirmed' ? 'confirmed' : 'possible', notConfirmed: match.unknown, verdict: null, closestSize: null,
+  };
+}
+
+/** A page that was read and scored against the owner's garments. `productId` is set once the product was saved. */
+export interface ScoredProduct { product: ParsedProduct; verdict: Verdict | null; closestSize: string | null; productId?: string | null }
+
+/** Turns scored pages into the answer. The full request is checked here, with the size, because the job never had it. */
+export function searchHits(scored: ScoredProduct[], query: ShoppingQuery, { likedBrands = [] }: { likedBrands?: string[] } = {}): { hits: SearchHit[]; messages: string[] } {
+  const checked = scored.map((s) => ({ ...s, match: matchFilters(factsOf(s.product), query) }));
+  const fits = checked.filter((s) => s.match.status !== 'excluded');
+  return {
+    hits: rankHits(fits.map((s) => ({ ...hitFrom(s.product, s.match), productId: s.productId ?? null, verdict: s.verdict, closestSize: s.closestSize })), { likedBrands }),
+    messages: fits.length < checked.length ? [notMatched(checked.length - fits.length)] : [],
+  };
+}

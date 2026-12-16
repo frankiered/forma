@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.ralphlauren.com/men-clothing-t-shirts/classic-fit-cotton-jersey-t-shirt/0000000000.html",
+   "at": "2026-12-16T20:24:10.000Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

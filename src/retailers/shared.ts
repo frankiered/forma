@@ -41,11 +41,20 @@ export function assemble(base: Pick<ParsedProduct, 'retailer' | 'url' | 'title' 
 export const rowsOf = ($: CheerioAPI, table: Parameters<CheerioAPI>[0]): string[][] =>
   $(table as never).find('tr').toArray().map((tr) => $(tr).find('th,td').toArray().map((c) => $(c).text().replace(/\s+/g, ' ').trim()));
 
-/** Visible words, one text node per line. */
+type PageNode = ReturnType<ReturnType<CheerioAPI['root']>['contents']>[number];
+const UNSEEN = new Set(['script', 'style', 'noscript', 'svg', 'template']);
+/** Visible words in reading order, one text node per line. It walks the page that is already in memory, because some are several megabytes. */
 export function visibleText($: CheerioAPI): string {
-  const copy = cheerio.load($.html());
-  copy('script,style,noscript,svg,template').remove();
-  return copy('body').find('*').addBack().contents().toArray().flatMap((n) => (n.type === 'text' ? [n.data.trim()] : [])).filter(Boolean).join('\n');
+  const lines: string[] = [];
+  const open = $('body').toArray() as PageNode[];
+  while (open.length) {
+    const node = open.pop()!;
+    if (node.type === 'text') {
+      const words = node.data.trim();
+      if (words) lines.push(words);
+    } else if ('children' in node && !('name' in node && UNSEEN.has(node.name))) for (let i = node.children.length - 1; i >= 0; i--) open.push(node.children[i]!);
+  }
+  return lines.join('\n');
 }
 
 /** Reads every size table on a page. A chart that says it covers a whole range never counts as this product's own. */

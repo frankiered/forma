@@ -2,6 +2,74 @@
  "checks": [
   {
    "url": "https://www.jamesperse.com/products/luxe-lotus-jersey-tee-white",
+   "at": "2026-12-16T20:41:23.845Z",
+   "method": "http",
+   "ok": true,
+   "title": "Luxe Lotus Jersey Tee - White",
+   "brand": "James Perse",
+   "category": "tshirt",
+   "composition": "100% cotton",
+   "hemType": "unknown",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    165
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "images": 8,
+   "notes": [],
+   "rejected": []
+  },
+  {
+   "url": "https://www.jamesperse.com/",
+   "at": "2026-12-16T20:41:00.930Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.jamesperse.com/products/short-sleeve-v-neck-white",
+    "https://www.jamesperse.com/products/3-pack-short-sleeve-v-neck-white-ppack3-m",
+    "https://www.jamesperse.com/products/luxe-lotus-jersey-v-neck-white",
+    "https://www.jamesperse.com/products/lightweight-jersey-pocket-tee-white",
+    "https://www.jamesperse.com/products/luxe-lotus-jersey-tee-white",
+    "https://www.jamesperse.com/products/cotton-cashmere-short-sleeve-v-neck-blue-noir-mcch3912",
+    "https://www.jamesperse.com/products/cotton-cashmere-short-sleeve-tee-blue-noir-mcch3825",
+    "https://www.jamesperse.com/products/mens-brushed-lotus-crew-gift-set-black-deep-white-giftbx66-m",
+    "https://www.jamesperse.com/products/mens-luxe-lotus-jersey-gift-set-assorted",
+    "https://www.jamesperse.com/products/mens-classic-t-shirt-gift-set-assorted",
+    "https://www.jamesperse.com/products/brushed-lotus-long-sleeve-crew-deep-mbel3629",
+    "https://www.jamesperse.com/products/luxe-lotus-jersey-long-sleeve-caribou-melj3246",
+    "https://www.jamesperse.com/products/heavy-luxe-jersey-long-sleeve-camel-mloj3604",
+    "https://www.jamesperse.com/products/brushed-lotus-long-sleeve-crew-black-mbel3629",
+    "https://www.jamesperse.com/products/luxe-lotus-jersey-v-neck-tee-3-pack-black-white-french-navy",
+    "https://www.jamesperse.com/products/luxe-lotus-jersey-long-sleeve-black-melj3246",
+    "https://www.jamesperse.com/products/shirttail-hem-crew-black",
+    "https://www.jamesperse.com/products/shirttail-hem-crew-white",
+    "https://www.jamesperse.com/products/elevated-lotus-jersey-lounge-tee-white",
+    "https://www.jamesperse.com/products/clear-jersey-crew-black"
+   ]
+  },
+  {
+   "url": "https://www.jamesperse.com/products/luxe-lotus-jersey-tee-white",
    "at": "2026-12-16T20:27:26.079Z",
    "method": "http",
    "ok": true,

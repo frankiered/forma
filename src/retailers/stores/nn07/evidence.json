@@ -1,6 +1,35 @@
 {
  "checks": [
   {
+   "url": "https://www.nn07.com/",
+   "at": "2026-12-16T20:41:13.248Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.nn07.com/en/us/clive-3323-tee-black",
+    "https://www.nn07.com/en/us/clive-3323-tee-navy-blue",
+    "https://www.nn07.com/en/us/adam-3209-tee-navy-blue",
+    "https://www.nn07.com/en/us/adam-3209-t-shirt-emb-navy-blue",
+    "https://www.nn07.com/en/us/adam-3209-t-shirt-emb-black",
+    "https://www.nn07.com/en/us/adam-3209-t-shirt-emb-white",
+    "https://www.nn07.com/en/us/adam-3209-tee-black",
+    "https://www.nn07.com/en/us/adam-3209-tee-white",
+    "https://www.nn07.com/en/us/adam-3209-tee-capers",
+    "https://www.nn07.com/en/us/adam-emb-3209-tee-capers",
+    "https://www.nn07.com/en/us/benja-3498-tee-grey-melange",
+    "https://www.nn07.com/en/us/benja-3498-tee-antracite-grey-melange",
+    "https://www.nn07.com/en/us/adam-3209-emb-tee-cedar-green",
+    "https://www.nn07.com/en/us/clive-3323-t-shirt-navy-blue",
+    "https://www.nn07.com/en/us/clive-3323-t-shirt-white",
+    "https://www.nn07.com/en/us/clive-3323-t-shirt-black",
+    "https://www.nn07.com/en/us/pedro-3525-ss-tee-camel",
+    "https://www.nn07.com/en/us/adam-3209-tee-blue-quartz",
+    "https://www.nn07.com/en/us/freddy-5025-tee-navy-blue",
+    "https://www.nn07.com/en/us/nat-3457-logo-tee-white"
+   ]
+  },
+  {
    "url": "https://www.nn07.com/en/us/clive-3323-tee-black",
    "at": "2026-12-16T20:29:42.881Z",
    "method": "http",

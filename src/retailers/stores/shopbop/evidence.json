@@ -1,6 +1,57 @@
 {
  "checks": [
   {
+   "url": "https://www.shopbop.com/crew-neck-pima-cotton-jersey/vp/v=1/1559335016.htm",
+   "at": "2026-12-16T20:49:08.758Z",
+   "method": "http",
+   "ok": true,
+   "title": "Crew Neck Pima Cotton Jersey T-Shirt",
+   "brand": "Lacoste",
+   "category": "tshirt",
+   "composition": "100% pima cotton",
+   "hemType": "unknown",
+   "styleCode": "LCOST30187",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "prices": [
+    60
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "images": 1,
+   "notes": [],
+   "rejected": [
+    {
+     "what": "4XL, Chest (in): 53",
+     "why": "Size 4XL is not sold for this product."
+    },
+    {
+     "what": "4XL, Waist (in): 50",
+     "why": "Size 4XL is not sold for this product."
+    }
+   ]
+  },
+  {
    "url": "https://www.shopbop.com/davies-charm-funnel-cardigan-madewell/vp/v=1/1563784245.htm",
    "at": "2026-12-16T20:23:00.342Z",
    "method": "http",

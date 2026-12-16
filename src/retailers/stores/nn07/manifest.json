@@ -16,8 +16,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "partial",
-      "note": "Tee addresses taken from the regional sitemap (/en/us/sitemap.xml) by their slug (tee or t-shirt); one request, titles are made from the slug. Not a men's-only listing, the shop sells menswear. Checked 2026-12-16.",
+      "status": "verified",
+      "note": "Tee addresses from the regional sitemap (/en/us/sitemap.xml) by slug; one request; titles come from the slug. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

@@ -5,6 +5,8 @@ export interface EvidenceCheck {
   url: string; at: string; method: string; ok: boolean; code?: string; message?: string; title?: string; composition?: string; sizes?: string[]; prices?: (number | null)[]; stockKnown?: boolean;
   measurements?: string[]; bodyChartSizes?: string[]; notes?: string[]; discovered?: string[];
 }
+/** One page that the deployed service read by itself, as `scripts/check-live-retrieve.mts` saved it. A shop may answer a data center differently. */
+export interface CloudRead { store: string; url: string; at: string; status?: string; code?: string; seconds: number; title?: string; composition?: string; sizes?: number; priced?: boolean; stock?: boolean; measurements?: number }
 export interface StoreEvidence { manifest: StoreManifest; checks: EvidenceCheck[] }
 
 const SHOWN: Record<Capability, (c: EvidenceCheck) => boolean> = {
@@ -30,7 +32,12 @@ function recovered(c: EvidenceCheck): string {
   return parts.filter(Boolean).join(', ') || 'nothing useful';
 }
 
-export function coverageReport(stores: StoreEvidence[], today: string): string {
+function readOnline(c: CloudRead): string {
+  const parts = c.status === 'done' && c.title ? ['title', c.composition && 'fabric', c.sizes && count(c.sizes, 'size'), c.priced && 'price', c.stock && 'stock', c.measurements && count(c.measurements, 'measurement'), `in ${c.seconds} s`] : [`nothing (${c.code ?? c.status ?? 'no answer'})`];
+  return `- Online service, ${c.at.slice(0, 10)}: ${parts.filter(Boolean).join(', ')}`;
+}
+
+export function coverageReport(stores: StoreEvidence[], today: string, cloud: CloudRead[] = []): string {
   const total = (c: Capability, s: CapabilityStatus) => stores.filter((x) => x.manifest.capabilities[c].status === s).length;
   const rows = [...stores].sort((a, b) => a.manifest.name.localeCompare(b.manifest.name, 'en'));
   return `# Store coverage
@@ -47,6 +54,8 @@ Generated on ${today} by \`npm run coverage\` from each store's record and saved
 |---|---|---|---|---|---|
 ${CAPABILITIES.map((c) => `| ${WORDS[c]} | ${STATUSES.map((s) => total(c, s)).join(' | ')} |`).join('\n')}
 
+${cloud.length ? `The online service itself read a product page at ${cloud.filter((c) => c.status === 'done').length} of the ${cloud.length} stores where it was tried. The other checks were made from a computer at home.
+` : ''}
 ## By store
 
 | Store | ${CAPABILITIES.map((c) => WORDS[c]).join(' | ')} |
@@ -60,6 +69,7 @@ ${rows.map(({ manifest: m, checks }) => [
     ...CAPABILITIES.filter((c) => m.capabilities[c].note).map((c) => `- ${WORDS[c]}, ${m.capabilities[c].status}${m.capabilities[c].checkedAt ? ` ${m.capabilities[c].checkedAt!.slice(0, 10)}` : ''}: ${cell(m.capabilities[c].note)}`),
     ...m.notes.map((n) => `- ${cell(n)}`),
     ...checks.map((c) => `- Checked ${c.at.slice(0, 10)} by ${c.method === 'http' ? 'ordinary request' : c.method}: <${c.url}> gave ${recovered(c)}.`),
+    ...cloud.filter((c) => c.store === m.id).map(readOnline),
     ...(checks.length ? [] : ['- No live check is saved.']),
   ].join('\n')).join('\n\n')}
 `;

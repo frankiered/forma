@@ -2,6 +2,76 @@
  "checks": [
   {
    "url": "https://www.orlebarbrown.com/products/ob-t-white-t-shirts-259516",
+   "at": "2026-12-16T20:41:21.774Z",
+   "method": "http",
+   "ok": true,
+   "title": "Ob-T",
+   "brand": "Orlebar Brown",
+   "category": "tshirt",
+   "composition": "100% cotton",
+   "hemType": "curved",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "prices": [
+    95
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "images": 4,
+   "notes": [],
+   "rejected": []
+  },
+  {
+   "url": "https://www.orlebarbrown.com/",
+   "at": "2026-12-16T20:41:06.153Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.orlebarbrown.com/products/ob-t-white-t-shirts-259516",
+    "https://www.orlebarbrown.com/products/ob-t-navy-t-shirts-259555",
+    "https://www.orlebarbrown.com/products/ob-v-white-t-shirts-259687",
+    "https://www.orlebarbrown.com/products/ob-t-grey-t-shirts-259494",
+    "https://www.orlebarbrown.com/products/ob-t-black-t-shirts-259492",
+    "https://www.orlebarbrown.com/products/ob-v-navy-t-shirts-259648",
+    "https://www.orlebarbrown.com/products/ob-v-black-t-shirts-259627",
+    "https://www.orlebarbrown.com/products/ob-v-grey-t-shirts-259645",
+    "https://www.orlebarbrown.com/products/ob-t-mercerised-white-t-shirts-274210",
+    "https://www.orlebarbrown.com/products/ob-t-mercerised-navy-t-shirts-274208",
+    "https://www.orlebarbrown.com/products/ob-t-linen-grey-t-shirts-277273",
+    "https://www.orlebarbrown.com/products/ob-standard-white-t-shirts-279056",
+    "https://www.orlebarbrown.com/products/ob-standard-dark-blue-t-shirts-279055",
+    "https://www.orlebarbrown.com/products/ob-t-linen-sand-t-shirts-280375",
+    "https://www.orlebarbrown.com/products/ob-t-linen-dark-blue-t-shirts-280773",
+    "https://www.orlebarbrown.com/products/ob-t-linen-black-t-shirts-266691",
+    "https://www.orlebarbrown.com/products/ob-t-merino-dark-blue-t-shirts-278804",
+    "https://www.orlebarbrown.com/products/ob-t-merino-dark-blue-t-shirts-278805",
+    "https://www.orlebarbrown.com/products/ob-t-linen-green-t-shirts-279358",
+    "https://www.orlebarbrown.com/products/ob-t-linen-t-shirts-280111"
+   ]
+  },
+  {
+   "url": "https://www.orlebarbrown.com/products/ob-t-white-t-shirts-259516",
    "at": "2026-12-16T20:26:27.503Z",
    "method": "http",
    "ok": true,

@@ -7,12 +7,12 @@ import { build } from 'esbuild';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const from = path.join(root, 'supabase/functions/retrieve');
-// A project folder of its own, so the CLI finds one function, its settings, and nothing else to upload.
-const project = path.join(from, 'dist/supabase');
-const outfile = path.join(project, 'functions/retrieve/index.ts');
 
-export async function bundle() {
-  rmSync(path.join(from, 'dist'), { recursive: true, force: true });
+/** Writes a project folder of its own, so the CLI finds one function, its settings, and nothing else to upload. */
+export async function bundle(out = path.join(from, 'dist')) {
+  const project = path.join(out, 'supabase');
+  const outfile = path.join(project, 'functions/retrieve/index.ts');
+  rmSync(project, { recursive: true, force: true });
   mkdirSync(path.dirname(outfile), { recursive: true });
   const r = await build({
     entryPoints: [path.join(from, 'index.ts')], outfile, bundle: true, format: 'esm', platform: 'neutral', target: 'es2022', charset: 'utf8', legalComments: 'none', minifySyntax: true, minifyWhitespace: true,

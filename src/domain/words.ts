@@ -16,7 +16,7 @@ export const RELIABILITY: Record<Reliability, string> = { owner_measured: 'Your 
 export const RISK: Record<string, string> = {
   chest_tight: 'Chest tight', shoulder_narrow: 'Shoulder narrow', waist_untested: 'Midsection narrower than tested', ride_up: 'May ride up', opening_untested: 'Sleeve opening narrow',
 };
-export const FILTER: Record<string, string> = { brand: 'brand', fabric: 'fabric', hem: 'hem', colour: 'color', size: 'size', price: 'price', stock: 'stock' };
+export const FILTER: Record<string, string> = { brand: 'brand', fabric: 'fabric', hem: 'hem', colour: 'color', size: 'size', price: 'price', stock: 'stock', condition: 'new or used', store: 'store', garment: 'type of garment' };
 
 const LONG: Region[] = ['sleeveLength', 'bodyLength'];
 const DEGREE = ['', 'slightly', 'clearly', 'far too'];

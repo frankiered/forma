@@ -1,0 +1,28 @@
+{
+ "checks": [
+  {
+   "url": "https://www.johnsmedley.com/robots.txt",
+   "at": "2026-12-16T20:51:24.641Z",
+   "method": "http",
+   "ok": false,
+   "code": "rate_limited",
+   "message": "This shop asked for fewer requests."
+  },
+  {
+   "url": "https://www.johnsmedley.com/robots.txt",
+   "at": "2026-12-16T20:36:15.000Z",
+   "method": "http",
+   "ok": false,
+   "code": "rate_limited",
+   "message": "This shop asked for fewer requests."
+  },
+  {
+   "url": "https://www.johnsmedley.com/robots.txt",
+   "at": "2026-12-16T20:19:40.797Z",
+   "method": "http",
+   "ok": false,
+   "code": "rate_limited",
+   "message": "This shop asked for fewer requests."
+  }
+ ]
+}

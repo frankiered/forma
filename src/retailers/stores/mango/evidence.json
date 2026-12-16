@@ -1,6 +1,14 @@
 {
  "checks": [
   {
+   "url": "https://shop.mango.com/us/en/p/men/t-shirts/slim-fit/100-cotton-slim-fit-t-shirt_87040598",
+   "at": "2026-12-16T20:49:06.795Z",
+   "method": "http",
+   "ok": false,
+   "code": "rate_limited",
+   "message": "This shop asked for fewer requests."
+  },
+  {
    "url": "https://shop.mango.com/sitemap.xml",
    "at": "2026-12-16T20:27:12.724Z",
    "method": "http",

@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "Men's T-shirts collection file (/collections/mens-t-shirts/products.json), one request, links only. Checked 2026-12-16.",
+      "note": "Men's T-shirts collection file (mens-t-shirts/products.json), one request, links only. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

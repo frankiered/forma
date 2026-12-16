@@ -16,32 +16,32 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "robots.txt disallows /*/search*. Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. robots.txt also closes the search.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Mango page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Mango page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Mango page.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Mango page.",
+      "checkedAt": "2026-12-16"
     }
   },
   "notes": [
-    "No Mango-specific adapter: the generic schema.org reader is used until a real product page is checked."
+    "robots.txt allows ordinary product pages, so this may be a limit and not a refusal. Until a page loads, the server does not contact the shop."
   ]
 }

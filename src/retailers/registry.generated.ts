@@ -19,9 +19,11 @@ import fwrd from './stores/fwrd/adapter';
 import grailed from './stores/grailed/adapter';
 import jamesperse from './stores/jamesperse/adapter';
 import jcrew from './stores/jcrew/adapter';
+import johnsmedley from './stores/johnsmedley/adapter';
 import loropiana from './stores/loropiana/adapter';
 import lucafaloni from './stores/lucafaloni/adapter';
 import lululemon from './stores/lululemon/adapter';
+import mango from './stores/mango/adapter';
 import massimodutti from './stores/massimodutti/adapter';
 import mrporter from './stores/mrporter/adapter';
 import mytheresa from './stores/mytheresa/adapter';
@@ -74,9 +76,11 @@ export const STORE_ADAPTERS: StoreAdapter[] = [
   grailed,
   jamesperse,
   jcrew,
+  johnsmedley,
   loropiana,
   lucafaloni,
   lululemon,
+  mango,
   massimodutti,
   mrporter,
   mytheresa,
@@ -955,7 +959,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "verified",
-        "note": "Men's T-shirts collection file (/collections/mens-t-shirts/products.json), one request, links only. Checked 2026-12-16.",
+        "note": "Men's T-shirts collection file (mens-t-shirts/products.json), one request, links only. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -1051,32 +1055,35 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "untested",
-        "note": "",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "The shop answered \"too many requests\" to robots.txt three times on 2026-12-16, the first request included, so nothing else was asked.",
+        "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "untested",
-        "note": "",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "The shop answered \"too many requests\" to robots.txt three times on 2026-12-16, the first request included, so nothing else was asked. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real John Smedley page.",
+        "checkedAt": "2026-12-16"
       },
       "sizes": {
-        "status": "untested",
-        "note": "",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "The shop answered \"too many requests\" to robots.txt three times on 2026-12-16, the first request included, so nothing else was asked. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real John Smedley page.",
+        "checkedAt": "2026-12-16"
       },
       "availability": {
-        "status": "untested",
-        "note": "",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "The shop answered \"too many requests\" to robots.txt three times on 2026-12-16, the first request included, so nothing else was asked. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real John Smedley page.",
+        "checkedAt": "2026-12-16"
       },
       "measurements": {
-        "status": "untested",
-        "note": "",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "The shop answered \"too many requests\" to robots.txt three times on 2026-12-16, the first request included, so nothing else was asked. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real John Smedley page.",
+        "checkedAt": "2026-12-16"
       }
     },
-    "notes": []
+    "notes": [
+      "This may be a limit and not a refusal. Until a page loads, the server does not contact the shop.",
+      "Region and currency were not seen."
+    ]
   },
   {
     "id": "loropiana",
@@ -1243,33 +1250,33 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "untested",
-        "note": "robots.txt disallows /*/search*. Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. robots.txt also closes the search.",
+        "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "untested",
-        "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Mango page.",
+        "checkedAt": "2026-12-16"
       },
       "sizes": {
-        "status": "untested",
-        "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Mango page.",
+        "checkedAt": "2026-12-16"
       },
       "availability": {
-        "status": "untested",
-        "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Mango page.",
+        "checkedAt": "2026-12-16"
       },
       "measurements": {
-        "status": "untested",
-        "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
-        "checkedAt": null
+        "status": "blocked",
+        "note": "shop.mango.com answered \"too many requests\" to every request on 2026-12-16: at 20:20, 20:27 and 20:49 UTC, the last one for a single product page. No product page was read. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Mango page.",
+        "checkedAt": "2026-12-16"
       }
     },
     "notes": [
-      "No Mango-specific adapter: the generic schema.org reader is used until a real product page is checked."
+      "robots.txt allows ordinary product pages, so this may be a limit and not a refusal. Until a page loads, the server does not contact the shop."
     ]
   },
   {
@@ -1481,8 +1488,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "partial",
-        "note": "Tee addresses taken from the regional sitemap (/en/us/sitemap.xml) by their slug (tee or t-shirt); one request, titles are made from the slug. Not a men's-only listing, the shop sells menswear. Checked 2026-12-16.",
+        "status": "verified",
+        "note": "Tee addresses from the regional sitemap (/en/us/sitemap.xml) by slug; one request; titles come from the slug. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -1580,7 +1587,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "verified",
-        "note": "T-shirts collection file (/collections/t-shirts/products.json), one request, links only. Checked 2026-12-16.",
+        "note": "T-shirts collection file (t-shirts/products.json), one request, links only. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -1824,32 +1831,32 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "blocked",
-        "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page.",
+        "note": "The shop answered 403 on 2026-12-16 to one product address, which did not exist. No real page was requested after that.",
         "checkedAt": "2026-12-16"
       },
       "import": {
         "status": "blocked",
-        "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page.",
+        "note": "The shop answered 403 on 2026-12-16 to one product address, which did not exist. No real page was requested after that. Reading a page the person has open uses its schema.org data, tested on an invented page only.",
         "checkedAt": "2026-12-16"
       },
       "sizes": {
         "status": "blocked",
-        "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page.",
+        "note": "The shop answered 403 on 2026-12-16 to one product address, which did not exist. No real page was requested after that. Reading a page the person has open uses its schema.org data, tested on an invented page only.",
         "checkedAt": "2026-12-16"
       },
       "availability": {
         "status": "blocked",
-        "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page.",
+        "note": "The shop answered 403 on 2026-12-16 to one product address, which did not exist. No real page was requested after that. Reading a page the person has open uses its schema.org data, tested on an invented page only.",
         "checkedAt": "2026-12-16"
       },
       "measurements": {
         "status": "blocked",
-        "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page. Size charts were never seen.",
+        "note": "The shop answered 403 on 2026-12-16 to one product address, which did not exist. No real page was requested after that. Reading a page the person has open uses its schema.org data, tested on an invented page only.",
         "checkedAt": "2026-12-16"
       }
     },
     "notes": [
-      "Refuses automated reading (blocked, 403). No read or discover is written.",
+      "robots.txt allows product pages, so a real page deserves one more try on another day. Until one loads, the server does not contact the shop.",
       "robots.txt also disallows */search* and several product-variation endpoints.",
       "Fits are named (Classic, Custom Slim); that is kept as fit text, not as a measurement. Size charts open in a separate panel and were not seen.",
       "Color is not kept in the canonical address: how the shop encodes color in the link was not seen."
@@ -1969,17 +1976,17 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "untested",
-        "note": "No search address with a documented SearchAction was found, and robots.txt disallows filter and sort addresses. discover is not implemented.",
+        "note": "No listing with product links was found. The men's T-shirt listing that search engines know now leads to a page of designers. No search address is documented, and robots.txt closes filter and sort addresses.",
         "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "partial",
-        "note": "Read one real product page (a women's cardigan, not a men's tee): title, maker, colour, price, image, composition and style number came out right. A men's page was not checked.",
+        "status": "verified",
+        "note": "A men's T-shirt (Lacoste) and a women's cardigan were both read correctly: title, maker, color, price, image, fabric and style number.",
         "checkedAt": "2026-12-16"
       },
       "sizes": {
-        "status": "partial",
-        "note": "Sizes per colour come from the page's own hydration data on one real page. Length options are split into length by the shared rule, not seen on a real page.",
+        "status": "verified",
+        "note": "Sizes for each color come from the page's own data, XS to 3XL on the men's T-shirt. Length options were not seen on a real page.",
         "checkedAt": "2026-12-16"
       },
       "availability": {
@@ -1989,7 +1996,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       },
       "measurements": {
         "status": "partial",
-        "note": "The brand-wide size table became body ranges (retailer_generic). The one garment length shown for a single model size was not used. No flat garment chart was seen.",
+        "note": "The maker's size table became body ranges, on both pages. No flat garment chart was seen.",
         "checkedAt": "2026-12-16"
       }
     },
@@ -2116,7 +2123,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "verified",
-        "note": "Men's T-shirts collection file (/collections/mens-tshirts/products.json), one request, links only. Checked 2026-12-16.",
+        "note": "Men's T-shirts collection file (mens-tshirts/products.json), one request, links only. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
