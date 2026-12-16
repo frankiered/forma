@@ -11,35 +11,40 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
+    "http",
     "page"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
       "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "note": "The shop's /search is disallowed in robots.txt, and no men's T-shirt listing or search file was confirmed. discover is not implemented.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Strato Tech Tee read over http from schema.org data (ProductGroup with variants) on vuoriclothing.com. The shop is a script-built storefront; the Shopify .js file returned not found, so it is not used.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Colour and size pairs from the schema.org variants: XXS to 3XL across 12 colours.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock per colour and size from each variant's schema.org availability.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Only a men's body chart (chest, inches and cm) for the whole range, stored in bodyRanges as retailer_generic. No garment measurements are published. The '29 in body length' fit note is not used as a measurement.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Real host is vuoriclothing.com; vuori.com redirects there.",
+    "Each colour has its own page; the page shows the colours of the group.",
+    "Size guide is the page's productSizeChart data, not a table."
+  ]
 }

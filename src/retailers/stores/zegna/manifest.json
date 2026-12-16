@@ -11,35 +11,39 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Reads the public US product sitemap (one 6 MB request) and filters links by T-shirt slug and colour. The sitemap lists all categories, no stock. Shop search page not confirmed, so searchUrl is null. Not run live through discover, only against a fixture shaped like the real file.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Title, brand, price, image and reference (productCode meta) from schema.org and meta tags on one real T-shirt page. No composition on that page; no style code named as such.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "The page draws its size list with a script after it loads, so an ordinary request does not contain it. The page the person has open may show it, which nobody has checked.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "The page draws its size list with a script after it loads, so an ordinary request does not contain it. The page the person has open may show it, which nobody has checked.",
       "checkedAt": null
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "The size guide is one general body chart for the whole range (IT sizes 44-64 against chest, waist, hip, in and cm, marked as an approximate conversion). Read as retailer_generic body ranges in cm. No garment measurements published.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Sizes are Italian (44, 46, 50 ...) and are kept as the shop writes them. The page lists INT, US and UK equivalents but they are not used to rename sizes.",
+    "Table rows sit inside template tags; the adapter removes the tags before reading them.",
+    "Evidence: one US T-shirt page checked 2026-12-16."
+  ]
 }

@@ -5,6 +5,7 @@ import { parseChart, type ChartResult } from '@/server/import/chart';
 import { plain, titleCase } from '@/server/import/facts';
 import type { ParsedVariant } from '@/server/import/types';
 import { FetchProblem } from '@/server/net/problem';
+import { colourMatches } from '@/server/search/query';
 
 /** Uses the Markdown copy the shop publishes for tools, and its public page data for the garment sheet. */
 const buckMason: StoreAdapter = {
@@ -67,6 +68,28 @@ const buckMason: StoreAdapter = {
       retailer: 'buckmason', url, title, brand: 'Buck Mason', country: 'US', currency: 'USD', variants, fetchedAt, notes, composition: fact('Fabric'), fitText: fit,
       imageUrl: /^https:\/\/cdn\.shopify\.com\//.test(front('image')) ? front('image') : null,
     }, `${fact('Fit')}. ${fit}. ${fact('Fabric')}`, charts);
+  },
+  /** Three requests at most: the tee listing, then the colour pages of the two best product lines. Other lines are offered as links. */
+  async discover(net, q) {
+    const listing = await net.get('https://www.buckmason.com/mens/tops/tees.md');
+    const lines = [...listing.text.matchAll(/^- \[([^\]]+)\]\((https:\/\/www\.buckmason\.com\/products\/[\w-]+)\) — (.*)$/gm)].map((m) => ({ name: plain(m[1]), url: m[2]!, about: plain(m[3], 400) }));
+    const trim = q.fitWords.some((f) => /fitted|slim|athletic|tailored|muscle/.test(f));
+    const wanted = lines
+      .filter((l) => !(q.hem === 'straight' && /curved hem/i.test(l.name)) && !(q.hem === 'curved' && !/curved/i.test(l.name)) && !(trim && /boxy|relaxed|oversized/i.test(`${l.name} ${l.about}`)))
+      .map((l, i) => ({ ...l, i, score: [...q.terms, ...q.composition].filter((t) => `${l.name} ${l.about}`.toLowerCase().includes(t.toLowerCase())).length }))
+      .sort((a, b) => b.score - a.score || a.i - b.i).slice(0, 6);
+    const out: { url: string; title: string }[] = [];
+    for (const [i, line] of wanted.entries()) {
+      if (i >= 2) { out.push({ url: line.url, title: line.name }); continue; }
+      try {
+        const colours = colourways((await net.get(`${line.url}.md`)).text).filter((c) => c.available);
+        const pick = q.colours.length ? colours.filter((c) => q.colours.some((w) => colourMatches(w, c.name))) : colours.slice(0, 1);
+        out.push(...pick.slice(0, 2).map((c) => ({ url: c.url, title: c.name })));
+      } catch (error) {
+        if (!(error instanceof FetchProblem) || error.code === 'rate_limited') throw error;
+      }
+    }
+    return out.slice(0, 6);
   },
 };
 /** Colour pages listed on a product line page. */

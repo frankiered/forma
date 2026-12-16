@@ -16,30 +16,33 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The online shop (shop.brunellocucinelli.com) returned 403 to the worker. The main site sitemap lists only editorial pages, no products.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Ordinary request to shop.brunellocucinelli.com refused (403). parse reads schema.org data and meta tags on the open page. Untested on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "parse keeps sizes exactly as written. Untested on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Untested on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Untested on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "The shop lives on the shop. subdomain; the main site is editorial and allows requests (robots.txt: Disallow empty).",
+    "Price on request is stored as no price. Untested on a real page."
+  ]
 }

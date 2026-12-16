@@ -16,30 +16,34 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "A men's category page returned 403 to the worker. robots.txt also disallows any URL with a query containing q, so no search is permitted. Not tried again.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Ordinary request to the site refused (403). parse reads schema.org data and standard meta tags on the page the person has open. Untested on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "parse keeps sizes exactly as written (Italian numbers). Untested on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Stock by size is not claimed unless the page says so. Untested on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Only size tables on the open page are read. Untested on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Reading depends on the person having the page open (retrieval page). Untested on a real page.",
+    "robots.txt fetched 2026-12-16 and allows ordinary pages; the refusal came from the server (403) on a category page.",
+    "A price that is not on the page is left empty, never zero."
+  ]
 }

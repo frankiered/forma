@@ -11,35 +11,37 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt disallows search?q= and filtered lists. The product sitemap lists addresses without names, so it cannot answer a request.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Crew Neck T-Shirt page read through the ordinary request: title, composition, fit words, price, colors. Product data is the page state.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XXS to 3XL read from the page state.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock by color and size from the shop public stock file that the page itself loads (/api/commerce/.../l2s). Checked on one product.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The garment chart is only on /<country>/<lang>/size/<id>_size.html, which robots.txt disallows. No other permitted source was found, so none are claimed.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Colors that share a name carry their color code in the name."
+  ]
 }

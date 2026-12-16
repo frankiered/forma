@@ -16,30 +16,32 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The T-shirts collection page answered 403. Nothing else was asked.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Ordinary requests are refused (403). parse reads schema.org data from the page the person has open; it was tested on an invented fixture only, no real Todd Snyder page was seen.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Refused; sizes would come from schema.org variants of the open page, unseen on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Refused; same note.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Refused; no real page seen, nothing claimed.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Shopify storefront. robots.txt was readable, but the collection page returned 403. No product page was requested or seen."
+  ]
 }

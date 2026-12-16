@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { adapterFor, storeById } from '@/retailers';
+import { readerOf, storeById, storeFor } from '@/retailers';
 import type { PageSource } from '@/retailers/contract';
 import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net, type ProblemCode } from '@/server/net/problem';
@@ -15,8 +15,8 @@ const store = storeById(id ?? '');
 if (!store || !raw) throw new Error('Use: npm run check:store -- <store id> <product url> [--browser] [--fresh] [--save]');
 const discover = flags.includes('--discover');
 const url = new URL(discover ? store.home : raw);
-const adapter = adapterFor(url);
-if (adapter.id !== store.id) throw new Error(`That address belongs to ${adapter.id}, not ${store.id}. Run npm run registry if the adapter is new.`);
+if (storeFor(url)?.id !== store.id) throw new Error(`That address does not belong to ${store.id}. Run npm run registry if its hosts are new.`);
+const adapter = readerOf(store);
 
 function worker(command: 'get' | 'browser', address: string, extra: string[] = []): PageSource[] {
   const r = spawnSync('python', ['-m', 'forma_worker', command, address, ...extra, ...(flags.includes('--fresh') ? ['--fresh'] : [])], { cwd: 'worker', encoding: 'utf8', timeout: 900_000 });

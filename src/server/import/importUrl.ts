@@ -21,7 +21,7 @@ export async function importUrl(net: Net, raw: string, options: { light?: boolea
     const sources = await adapter.read(net, canonical, options);
     // A shop may send an old link to a different product. File the result under the page that was really read.
     const landed = checkAddress(sources.find((s) => s.kind === 'page')?.url ?? canonical, options.allowHosts);
-    const product = adapter.parse(sources, adapterFor(landed) === adapter ? adapter.canonical(landed) : canonical, new Date().toISOString());
+    const product = adapter.parse(sources, adapterFor(landed).id === adapter.id ? adapter.canonical(landed) : canonical, new Date().toISOString());
     if (!product.title || !product.retailer) return { status: 'not_a_product', url: canonical, message: 'No product was found on that page. Open the product itself, or enter it by hand.' };
     return { status: 'ok', product };
   } catch (error) {

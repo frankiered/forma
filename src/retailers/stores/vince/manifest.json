@@ -11,35 +11,38 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "discover reads /men-t-shirts-polos/ (one request, T-shirt links); that listing was fetched live and has product links, but discover itself was not run live. Shop search is disallowed by robots.txt.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "schema.org Product in the page: title, brand, price, color, composition, image correct on Linen Crew Neck T-Shirt.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XXL from schema.org size list.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "The page gives stock for the open color only, not by size, so each size stays unknown. Stock by size sits behind an address that robots.txt does not allow.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Only a brand-wide body guide (chest and waist ranges in inches, retailer_generic). No garment measurements on the product page.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Salesforce Commerce Cloud. Search and refinement query strings are disallowed by robots.txt.",
+    "Evidence: linen-crew-neck-t-shirt-M92259596AOPTICWHITE."
+  ]
 }

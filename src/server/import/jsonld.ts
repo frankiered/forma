@@ -54,7 +54,7 @@ export function linkedProduct($: CheerioAPI, pageUrl: string): LinkedProduct | n
   const nodes: Node[] = [];
   $('script[type="application/ld+json"]').each((_, el) => {
     try {
-      for (const top of asList(JSON.parse($(el).text()))) if (isNode(top)) nodes.push(top, ...asList(top['@graph']).filter(isNode));
+      for (const top of asList(JSON.parse($(el).text()))) if (isNode(top)) nodes.push(top, ...[...asList(top['@graph']), ...asList(top.mainEntity)].filter(isNode));
     } catch { /* not valid JSON, so not evidence */ }
   });
   const product = nodes.find((n) => typed(n, 'ProductGroup')) ?? nodes.find((n) => typed(n, 'Product'));

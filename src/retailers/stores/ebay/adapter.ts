@@ -1,21 +1,3 @@
-import * as cheerio from 'cheerio';
-import type { StoreAdapter } from '@/retailers/contract';
-import { onHost, withoutQuery } from '@/retailers/shared';
-import { resaleLinked } from '../poshmark/resale';
+import { resaleStore } from '@/retailers/resale';
 
-/**
- * eBay refuses ordinary requests, so this reads the page a person has open, from its schema.org product data.
- * It has not been checked against a real eBay page: see manifest.json.
- */
-const ebay: StoreAdapter = {
-  id: 'ebay', label: 'eBay', matches: onHost('ebay.com'),
-  canonical: (url) => withoutQuery(url),
-  parse(sources, url, fetchedAt) {
-    const html = sources[0]?.text ?? '';
-    const product = resaleLinked({ id: 'ebay', label: 'eBay' }, html, url, fetchedAt);
-    const open = cheerio.load(html)('link[rel="canonical"]').attr('href');
-    if (open && new URL(open, url).pathname !== new URL(url).pathname) return { ...product, variants: [], measurements: [], sold: undefined, notes: [...product.notes, 'This page belongs to another listing than the address asked for, so nothing was read from it.'] };
-    return product;
-  },
-};
-export default ebay;
+export default resaleStore({ id: 'ebay', label: 'eBay', host: 'ebay.com' });

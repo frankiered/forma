@@ -16,30 +16,33 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "A men's category page returned a robot-check page (window.isBotPage) with no products. robots.txt also disallows */search/. Not tried again.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Ordinary request answered with a robot-check page. parse reads schema.org data and meta tags on the open page. Untested on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "Untested on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Untested on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "The shop may publish garment measurements in its size notes; parse does not read them because their markup has not been seen. Untested.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Mytheresa sells many brands: brand is the designer from the page data and is left empty when absent; the store is always mytheresa.",
+    "Untested on a real page."
+  ]
 }

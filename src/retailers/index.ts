@@ -9,12 +9,20 @@ export function storeFor(url: URL): StoreManifest | undefined {
 }
 export const storeById = (id: string): StoreManifest | undefined => STORE_MANIFESTS.find((m) => m.id === id);
 
-/** A store without its own adapter is still read as a standard product page, under its own name. */
+/**
+ * A store without its own adapter is still read as a standard product page, under its own name.
+ * The store's record decides whether it may be asked for anything. Without `http` there is nothing to call.
+ */
 export function adapterFor(url: URL): StoreAdapter {
   const store = storeFor(url);
   if (!store) return generic;
-  const own = STORE_ADAPTERS.find((a) => a.id === store.id);
-  if (own) return own;
+  const adapter = readerOf(store);
+  return store.retrieval.includes('http') ? adapter : { ...adapter, read: undefined, discover: undefined };
+}
+/** The reader without that check. Only for the live checker, which is how a new store earns its record. */
+export const readerOf = (store: StoreManifest): StoreAdapter => STORE_ADAPTERS.find((a) => a.id === store.id) ?? standard(store);
+
+function standard(store: StoreManifest): StoreAdapter {
   return {
     ...generic, id: store.id, label: store.name,
     parse: (sources, address, at) => {

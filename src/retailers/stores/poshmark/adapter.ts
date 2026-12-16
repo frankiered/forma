@@ -1,7 +1,7 @@
 import * as cheerio from 'cheerio';
 import type { StoreAdapter } from '@/retailers/contract';
 import { onHost, withoutQuery } from '@/retailers/shared';
-import { resaleLinked } from './resale';
+import { resaleLinked } from '@/retailers/resale';
 
 const ID = /-([0-9a-f]{24})$/;
 

@@ -11,35 +11,40 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
+    "http",
     "page"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
       "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "note": "Shopify shop. Three guessed men's collection handles returned empty product lists, and no real men's T-shirt listing address was found, so discover is not implemented.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Product file (.js) and page read over http on a men's tee. Title, brand Alo Yoga, price, colour and sizes match the page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Colour and size options from the product file: S to 2XL. One colour per page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Per size stock from the product file's available flag.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "The size guide is loaded by a script chunk and is not in the page or product file. Review fit-model text is not used. No garment or body numbers were taken.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Shopify. Each colour has its own page and handle.",
+    "Composition is read from the page's fabrication field, not from reviews.",
+    "Prices can differ by colour (sale colours)."
+  ]
 }

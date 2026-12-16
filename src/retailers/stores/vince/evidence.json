@@ -1,0 +1,43 @@
+{
+ "checks": [
+  {
+   "url": "https://www.vince.com/product/linen-crew-neck-t-shirt-M92259596AOPTICWHITE.html",
+   "at": "2026-12-16T20:24:26.305Z",
+   "method": "http",
+   "ok": true,
+   "title": "Linen Crew Neck T-Shirt",
+   "brand": "Vince",
+   "category": "tshirt",
+   "composition": "100% Linen.",
+   "hemType": "unknown",
+   "colours": [
+    "Optic White"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    148
+   ],
+   "currency": "USD",
+   "stockKnown": false,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "images": 1,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

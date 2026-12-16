@@ -16,30 +16,32 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop refuses ordinary requests, so no search or listing is read.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "read from a page opened in a real browser; ordinary requests are refused. Title, brand, composition and image come from the page schema.org data.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "read from a page opened in a real browser; ordinary requests are refused.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "read from a page opened in a real browser; ordinary requests are refused. Stock is per size and color from the page data.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "read from a page opened in a real browser; ordinary requests are refused. The garment table is read only when the person has opened the size guide on that page; otherwise the result says so.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Retrieval is the open page only. Do not contact the shop again from the server."
+  ]
 }

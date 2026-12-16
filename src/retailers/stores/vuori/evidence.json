@@ -1,0 +1,58 @@
+{
+ "checks": [
+  {
+   "url": "https://vuoriclothing.com/products/strato-tech-tee",
+   "at": "2026-12-16T20:25:27.709Z",
+   "method": "http",
+   "ok": true,
+   "title": "Strato Tech Tee",
+   "brand": "Vuori",
+   "category": "tshirt",
+   "composition": "96% Polyester, 4% Elastane",
+   "hemType": "unknown",
+   "colours": [
+    "Black",
+    "Navy",
+    "Charcoal Heather",
+    "Grey Heather",
+    "Blue Dusk Heather",
+    "Acorn Heather",
+    "French Roast Heather",
+    "White",
+    "Hemlock Heather",
+    "Navy Heather",
+    "Sea Pine Heather",
+    "Pomegranate Heather"
+   ],
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "prices": [
+    58
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "images": 1,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

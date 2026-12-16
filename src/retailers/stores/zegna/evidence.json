@@ -1,0 +1,137 @@
+{
+ "checks": [
+  {
+   "url": "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.dark-brown-premium-cotton-t-shirt.37722869/",
+   "at": "2026-12-16T20:24:54.875Z",
+   "method": "http",
+   "ok": true,
+   "title": "Dark Brown Premium Cotton T-shirt",
+   "brand": "Zegna",
+   "category": "tshirt",
+   "composition": "",
+   "hemType": "unknown",
+   "colours": [],
+   "sizes": [],
+   "prices": [
+    950
+   ],
+   "currency": "USD",
+   "stockKnown": false,
+   "measurements": [],
+   "bodyChartSizes": [
+    "44",
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56",
+    "58",
+    "60",
+    "62",
+    "64"
+   ],
+   "images": 1,
+   "notes": [
+    "The shop fills in its size list and stock with a script, so sizes and stock are not on the page as read. Pick the size at the shop."
+   ],
+   "rejected": [
+    {
+     "what": "44, INT: XS",
+     "why": "Not a readable number."
+    },
+    {
+     "what": "46, INT: XS/S",
+     "why": "Not a readable number."
+    },
+    {
+     "what": "48, INT: S/M",
+     "why": "Not a readable number."
+    },
+    {
+     "what": "50, INT: M",
+     "why": "Not a readable number."
+    },
+    {
+     "what": "52, INT: M/L",
+     "why": "Not a readable number."
+    },
+    {
+     "what": "54, INT: L/XL",
+     "why": "Not a readable number."
+    },
+    {
+     "what": "56, INT: XL",
+     "why": "Not a readable number."
+    },
+    {
+     "what": "58, INT: XXL",
+     "why": "Not a readable number."
+    },
+    {
+     "what": "60, INT: 3XL",
+     "why": "Not a readable number."
+    },
+    {
+     "what": "62, INT: 4XL",
+     "why": "Not a readable number."
+    }
+   ]
+  },
+  {
+   "url": "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.dark-brown-premium-cotton-t-shirt.37722869/",
+   "at": "2026-12-16T20:24:22.501Z",
+   "method": "http",
+   "ok": true,
+   "title": "Dark Brown Premium Cotton T-shirt",
+   "brand": "Zegna",
+   "category": "tshirt",
+   "composition": "",
+   "hemType": "unknown",
+   "colours": [],
+   "sizes": [],
+   "prices": [
+    950
+   ],
+   "currency": "USD",
+   "stockKnown": false,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "The shop fills in its size list and stock with a script, so sizes and stock are not on the page as read. Pick the size at the shop."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.dark-brown-premium-cotton-t-shirt.37722869/",
+   "at": "2026-12-16T20:24:09.977Z",
+   "method": "http",
+   "ok": true,
+   "title": "Dark Brown Premium Cotton T-shirt",
+   "brand": "Zegna",
+   "category": "tshirt",
+   "composition": "",
+   "hemType": "unknown",
+   "colours": [],
+   "sizes": [],
+   "prices": [
+    950
+   ],
+   "currency": "USD",
+   "stockKnown": false,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "The shop fills in its size list and stock with a script, so sizes and stock are not on the page as read. Pick the size at the shop."
+   ],
+   "rejected": [
+    {
+     "what": "IT (Zegna Size) INT chest waist hip us uk",
+     "why": "This row has more numbers than the table has columns, so it does not line up."
+    }
+   ]
+  }
+ ]
+}

@@ -11,35 +11,38 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
       "status": "untested",
-      "note": "",
+      "note": "Shop search is disallowed by robots.txt and no men's T-shirt listing address was checked.",
       "checkedAt": null
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "schema.org Product plus the data-product attribute: title, price, color, composition, fit text correct on Classic Slub Tee.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XXL from the shop's per-size data.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock per size for the open color only (other colors need Product-Variation calls under /on/demandware.store/, which robots.txt disallows).",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Only one size (M) is measured, as a text line: back length, chest, sweep, sleeve in inches. Chest and sweep are read as around-the-garment (42 in flat would be impossible), which is stated in a note. The full size guide sits behind /on/demandware.store/ and was not requested.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Salesforce Commerce Cloud.",
+    "Evidence: classic-slub-tee-M000T046G_100."
+  ]
 }

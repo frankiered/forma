@@ -11,35 +11,40 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
+    "http",
     "page"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "One request to the men's tops collection page; T-shirt links are read from the data inside it. Only the first page of the list, and it gave a single T-shirt on the day. The site's own SearchAction address is malformed, so searchUrl is null.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Off-White cotton-jersey tee read over http from schema.org Product data: title, brand, current price, colour and image.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Size and colour are taken from each offer's address (Shirt Size and Color query values): XS-style letter sizes as listed. Shop also converts sizes by country; only the listed letter size is used.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock per size from each offer's availability.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "No garment or body table on the page. 'Model is 185cm and is wearing a Medium' is not used as a measurement. Composition was not stated for the tee checked.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Sells menswear as well as womenswear: men's collections (clothing, tops, polo shirts, designers) exist as of 2026-12-16.",
+    "Designer goods and past seasons at reduced prices. They are new, not used. Current price only; no compare-at price is read.",
+    "Brand is the designer, kept apart from the store. The sku is not a named style code, so styleCode is not set."
+  ]
 }

@@ -37,6 +37,10 @@ describe('codes in standard product data', () => {
     expect(p).toMatchObject({ sku: 'ST-1', mpn: 'AB123' });
     expect(p.variants[0]!.gtin).toBe('4006381333931');
   });
+  test('a product wrapped in a page record is found', () => {
+    const wrapped = linkedProduct(cheerio.load(`<script type="application/ld+json">${JSON.stringify({ '@type': 'WebPage', mainEntity: { '@type': 'Product', name: 'Wrapped tee' } })}</script>`), 'https://shop.example/tee');
+    expect(wrapped?.name).toBe('Wrapped tee');
+  });
   test('a barcode with a wrong check digit is not a barcode', () => expect(read({ gtin13: '4006381333932', size: 'M' }).variants[0]!.gtin).toBeUndefined());
   test('no code means none', () => expect(read({ size: 'M' })).toMatchObject({ sku: '', mpn: '' }));
   test('each size has its own barcode', () => {

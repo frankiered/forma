@@ -17,29 +17,31 @@
   "capabilities": {
     "discovery": {
       "status": "untested",
-      "note": "",
+      "note": "robots.txt disallows /*/search*. Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
       "checkedAt": null
     },
     "import": {
       "status": "untested",
-      "note": "",
+      "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
       "checkedAt": null
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Not checked: shop.mango.com answered rate_limited (retry after about 15 minutes) to robots.txt and sitemap.xml on 2026-12-16, so no product page was read. www.mango.com/robots.txt was read: it disallows search, filtered lists, checkout and *.html, and allows ordinary product paths.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "No Mango-specific adapter: the generic schema.org reader is used until a real product page is checked."
+  ]
 }

@@ -11,35 +11,40 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Reads the public men's Polos & T-Shirts listing (one request) and returns product links. Checked only against a fixture; the listing page did carry such links when fetched. Search is not offered: robots.txt blocks parameterised listings. Links include polos as well as T-shirts.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Title, brand, price, currency, composition, five images and product reference read from a real T-shirt page. The Product block is nested inside a WebPage block (mainEntity).",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Italian sizes 44 to 60 read one per size exactly as written on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock by size read from the size list (disabled and Out of Stock marking). One real page: 44 out of stock, the rest available.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "The size chart is only an IT/FR to UK/US letter conversion with no body or garment measurements. Not read.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Host is tomfordfashion.com. tomford.com is a different (beauty) site and is not this store.",
+    "Each colour is its own page, so the canonical address keeps the colour in the path. The colour code (WAB) and the SKU are not called style or colour codes on the page and are not recorded as such; the SKU goes in reference.",
+    "The description says Sample size: 48. That is a model note, not fit evidence, and is not used.",
+    "Evidence: one T-shirt page checked 2026-12-16."
+  ]
 }

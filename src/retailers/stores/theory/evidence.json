@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.theory.com/men/t-shirts-and-polos/essential-tee-in-cosmos-slub-cotton/I0194520_100.html",
+   "at": "2026-12-16T20:25:10.834Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

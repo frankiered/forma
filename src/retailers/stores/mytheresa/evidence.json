@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.mytheresa.com/us/en/men/clothing/t-shirts",
+   "at": "2026-12-16T20:20:06.329697Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop showed a bot check instead of the page."
+  }
+ ]
+}

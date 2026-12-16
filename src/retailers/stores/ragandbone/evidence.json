@@ -1,0 +1,43 @@
+{
+ "checks": [
+  {
+   "url": "https://www.rag-bone.com/p/classic-slub-tee-M000T046G_100.html",
+   "at": "2026-12-16T20:26:39.764Z",
+   "method": "http",
+   "ok": true,
+   "title": "Classic Slub Tee",
+   "brand": "rag & bone",
+   "category": "tshirt",
+   "composition": "100% Cotton",
+   "hemType": "unknown",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    98
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "M backLength 69.85 cm (flat_retailer, Back length: 27.5\")",
+    "M chest 53.34 cm (circumference_halved, chest: 42\")",
+    "M hem 53.34 cm (circumference_halved, sweep: 42\")",
+    "M sleeveLength 44.45 cm (flat_retailer, sleeve length: 17.5\")"
+   ],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "The shop measures only size M. Its chest figure is read as measured around the garment, because a flat width of that size would not fit a person."
+   ],
+   "rejected": []
+  }
+ ]
+}

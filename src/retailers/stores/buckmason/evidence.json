@@ -1,0 +1,108 @@
+{
+ "checks": [
+  {
+   "url": "https://www.buckmason.com/",
+   "at": "2026-12-16T20:29:39.650Z",
+   "method": "http",
+   "query": "heavy cotton tee",
+   "ok": true,
+   "discovered": [
+    "https://www.buckmason.com/products/black-field-spec-cotton-vintage-surplus-heavy-tee",
+    "https://www.buckmason.com/products/white-toughknit-thermal-ls-crew",
+    "https://www.buckmason.com/products/field-spec-90s-boxy-heavy-tee",
+    "https://www.buckmason.com/products/slub-curved-hem-tee",
+    "https://www.buckmason.com/products/slub-classic-tee",
+    "https://www.buckmason.com/products/toughknit-tubular-tee-2-pack"
+   ]
+  },
+  {
+   "url": "https://www.buckmason.com/products/black-field-spec-90s-boxy-heavy-tee",
+   "at": "2026-12-16T20:20:14.120Z",
+   "method": "http",
+   "ok": true,
+   "title": "Black Field-Spec 90S Boxy Heavy Tee",
+   "brand": "Buck Mason",
+   "category": "tshirt",
+   "composition": "100% Cotton",
+   "hemType": "unknown",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    62
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "XS chest 52.07 cm (flat_retailer, Chest: 20 1/2 in)",
+    "S chest 54.61 cm (flat_retailer, Chest: 21 1/2 in)",
+    "M chest 57.15 cm (flat_retailer, Chest: 22 1/2 in)",
+    "L chest 59.69 cm (flat_retailer, Chest: 23 1/2 in)",
+    "XL chest 63.5 cm (flat_retailer, Chest: 25 in)",
+    "XXL chest 67.31 cm (flat_retailer, Chest: 26 1/2 in)",
+    "XS sleeveLength 18.415 cm (flat_retailer, Sleeve Length From Shoulder: 7 1/4 in)",
+    "S sleeveLength 19.685 cm (flat_retailer, Sleeve Length From Shoulder: 7 3/4 in)",
+    "M sleeveLength 20.955 cm (flat_retailer, Sleeve Length From Shoulder: 8 1/4 in)",
+    "L sleeveLength 22.225 cm (flat_retailer, Sleeve Length From Shoulder: 8 3/4 in)",
+    "XL sleeveLength 23.495 cm (flat_retailer, Sleeve Length From Shoulder: 9 1/4 in)",
+    "XXL sleeveLength 24.765 cm (flat_retailer, Sleeve Length From Shoulder: 9 3/4 in)",
+    "XS frontLength 60.96 cm (flat_retailer, Garment Length: 24 in)",
+    "S frontLength 62.23 cm (flat_retailer, Garment Length: 24 1/2 in)",
+    "M frontLength 63.5 cm (flat_retailer, Garment Length: 25 in)",
+    "L frontLength 64.77 cm (flat_retailer, Garment Length: 25 1/2 in)",
+    "XL frontLength 66.675 cm (flat_retailer, Garment Length: 26 1/4 in)",
+    "XXL frontLength 68.58 cm (flat_retailer, Garment Length: 27 in)"
+   ],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [],
+   "rejected": []
+  },
+  {
+   "url": "https://www.buckmason.com/products/field-spec-90s-boxy-heavy-tee",
+   "at": "2026-12-16T20:19:52.786Z",
+   "method": "http",
+   "ok": true,
+   "title": "Field-Spec 90s Boxy Heavy Tee",
+   "brand": "Buck Mason",
+   "category": "tshirt",
+   "composition": "100% Cotton",
+   "hemType": "unknown",
+   "colours": [
+    "Heather Oat",
+    "Black",
+    "Collingwood",
+    "Petrol Blue",
+    "White",
+    "Bark",
+    "Black Top"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    62
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

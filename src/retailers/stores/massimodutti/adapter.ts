@@ -33,6 +33,7 @@ const massimoDutti: StoreAdapter = {
       const statement = /[^.\n]*contours?[^.\n]*\.?/i.exec(visibleText($$))?.[0] ?? '';
       return [parseChart([['Measurement', size], ...rows as string[][]], { context: `Garment measurements. ${statement}`, knownSizes: sizesOf(variants), reliability: 'retailer_product' })];
     });
+    if (!charts.length) notes.push('The size guide was not open on this page, so there are no garment measurements. Open the size guide on the page and read it again.');
     const fit = /^this item [^\n]*(fit|length)[^\n]*$/im.exec(text)?.[0] ?? '';
     const described = text.split('\n').find((l) => /^t-?shirt|made (of|from|with)/i.test(l) && l.length > 20) ?? '';
     const reference = /^ref\.?\s*([\d/]+)/im.exec(text)?.[1] ?? '';

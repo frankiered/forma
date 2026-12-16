@@ -1,0 +1,28 @@
+{
+ "checks": [
+  {
+   "url": "https://shop.brunellocucinelli.com/en-us/",
+   "at": "2026-12-16T20:22:52.686Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  },
+  {
+   "url": "https://www.brunellocucinelli.com/en-us/",
+   "at": "2026-12-16T20:22:38.227Z",
+   "method": "http",
+   "ok": false,
+   "code": "not_found",
+   "message": "That page no longer exists."
+  },
+  {
+   "url": "https://www.brunellocucinelli.com/en-us/men/",
+   "at": "2026-12-16T20:21:39.101Z",
+   "method": "http",
+   "ok": false,
+   "code": "not_found",
+   "message": "That page no longer exists."
+  }
+ ]
+}

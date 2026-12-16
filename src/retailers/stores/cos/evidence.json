@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.cos.com/en-us/men/menswear/tshirts/regular-fit/product/brushed-lightweight-t-shirt-navy-0252867126",
+   "at": "2026-12-16T20:23:22.764Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

@@ -12,35 +12,39 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
       "status": "untested",
-      "note": "",
+      "note": "Shopify collection .json came back empty and /collections/men is not found; the sitemap lists every product but not by category, so no men's T-shirt listing was found.",
       "checkedAt": null
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Product .js file read; title, brand, price, colour, code, composition and fit text correct on Kyle T-shirt.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to 3XL from the Size option.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock per color and size from the product file (available flag).",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "No measurement table on the product page; the size guide is not in the page. Nothing was guessed.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Shopify store. robots.txt allows products and the .js file.",
+    "Color option reads like JAA - Khaki green: the code is stored as colourCode, the name as colour.",
+    "Evidence: kyle-t-shirt-coeio-h26929_jaa."
+  ]
 }

@@ -1,9 +1,10 @@
 import * as cheerio from 'cheerio';
-import { assemble } from '@/retailers/shared';
 import { parseChart } from '@/server/import/chart';
 import { plain } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
 import type { ParsedProduct, ParsedVariant } from '@/server/import/types';
+import type { StoreAdapter } from './contract';
+import { assemble, onHost, withoutQuery } from './shared';
 
 /** Names a measurement and gives its number, with a unit when the seller wrote one. */
 const SELLER_LINE = /\b(pit[\s-]*to[\s-]*pit|ptp|armpit to armpit|chest|shoulders?|sleeves?(?: length)?|(?:total |body |shirt )?length|waist|hem)\s*[:=-]?\s*(\d{1,3}(?:\.\d{1,2})?)\s*(inches|inch|in\b(?!\s+[a-z])|"|cm\b)?/gi;
@@ -70,3 +71,20 @@ export function resaleLinked({ id, label }: { id: string; label: string }, html:
   if (condition !== 'unknown') product.evidence.push({ field: 'condition', value: condition, excerpt: extra.condition || offer, reliability: 'retailer_product' });
   return { ...product, measurements: own.measurements, rejected: [...product.rejected, ...own.rejected] };
 }
+
+const listing = (address: string) => {
+  const path = new URL(address).pathname.replace(/\/$/, '');
+  return path.match(/\d{6,}/g)?.at(-1) ?? path.split('/').at(-1);
+};
+
+/** A resale shop that refuses automated requests. Nothing is asked of it: the listing the person has open is read from its schema.org data. */
+export const resaleStore = ({ id, label, host }: { id: string; label: string; host: string }): StoreAdapter => ({
+  id, label, matches: onHost(host), canonical: withoutQuery,
+  parse(sources, url, fetchedAt) {
+    const html = sources[0]?.text ?? '';
+    const product = resaleLinked({ id, label }, html, url, fetchedAt);
+    const shown = cheerio.load(html)('link[rel="canonical"]').attr('href');
+    if (!shown || listing(new URL(shown, url).href) === listing(url)) return product;
+    return { ...product, variants: [], measurements: [], sold: undefined, notes: [...product.notes, 'This page belongs to another listing than the address asked for, so nothing was read from it.'] };
+  },
+});

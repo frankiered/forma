@@ -11,35 +11,38 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "One search for a heavy cotton tee returned six product links, 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Colour page .md plus page-data.json read via worker; title, brand, composition, price, image correct.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XXL on a colour page; line (hub) pages list sizes only.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Stock by size on colour pages; line pages give only available or sold out per colour.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Garment chest, sleeve and length in inches on colour pages (retailer_product). Body chart present only on some products. Hem type not stated on the boxy tee, so unknown.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Shop publishes Markdown copies (.md) and Gatsby page-data for tools. robots.txt disallows only cart, account and query strings; no search address known.",
+    "Evidence: black-field-spec-90s-boxy-heavy-tee (colour page) and field-spec-90s-boxy-heavy-tee (line page)."
+  ]
 }

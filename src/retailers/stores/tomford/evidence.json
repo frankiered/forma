@@ -1,0 +1,76 @@
+{
+ "checks": [
+  {
+   "url": "https://www.tomfordfashion.com/en-us/lyocell-cotton-crew-neck/JCS004-JMT012-WAB.html",
+   "at": "2026-12-16T20:25:51.973Z",
+   "method": "http",
+   "ok": true,
+   "title": "LYOCELL COTTON CREW NECK",
+   "brand": "Tom Ford",
+   "category": "tshirt",
+   "composition": "67% lyocell 33% cotton",
+   "hemType": "unknown",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "44",
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56",
+    "58",
+    "60"
+   ],
+   "prices": [
+    390
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 5,
+   "notes": [],
+   "rejected": []
+  },
+  {
+   "url": "https://www.tomfordfashion.com/en-us/lyocell-cotton-crew-neck/JCS004-JMT012-WAB.html",
+   "at": "2026-12-16T20:25:33.604Z",
+   "method": "http",
+   "ok": true,
+   "title": "LYOCELL COTTON CREW NECK",
+   "brand": "Tom Ford",
+   "category": "tshirt",
+   "composition": "67% lyocell 33% cotton",
+   "hemType": "unknown",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "44",
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56",
+    "58",
+    "60"
+   ],
+   "prices": [
+    390
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 5,
+   "notes": [
+    "The type of garment was not clear, so it was filed as a tee. Change it if that is wrong."
+   ],
+   "rejected": []
+  }
+ ]
+}

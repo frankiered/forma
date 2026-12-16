@@ -1,0 +1,65 @@
+import * as cheerio from 'cheerio';
+import type { StoreAdapter } from '@/retailers/contract';
+import { assemble, onHost } from '@/retailers/shared';
+import { parseChart, type ChartResult } from '@/server/import/chart';
+import { plain, titleCase } from '@/server/import/facts';
+import { linkedProduct } from '@/server/import/jsonld';
+import type { ParsedVariant } from '@/server/import/types';
+import { FetchProblem } from '@/server/net/problem';
+
+const isProductPath = (path: string) => /^\/p\/[^/]+\.html$/i.test(path);
+const WORDS: Record<string, string> = { small: 'S', medium: 'M', large: 'L' };
+
+interface Data {
+  price?: { sales?: { value?: number; currency?: string } };
+  variationAttributes?: { attributeId?: string; values?: { displayValue?: string; selected?: boolean }[] }[];
+  variantsAvailabilityModels?: { size?: string; available?: boolean }[];
+  fitAndSizing?: string; featuresAndDetails?: string;
+}
+
+/** The product page carries schema.org data and a data-product attribute with stock by size for the open color. */
+const ragAndBone: StoreAdapter = {
+  id: 'ragandbone', label: 'rag & bone', matches: onHost('rag-bone.com'),
+  canonical: (url) => `https://${url.host}${url.pathname}`,
+  async read(net, url, { fresh }) {
+    if (!isProductPath(new URL(url).pathname)) throw new FetchProblem('not_found', 'That link is not a product page. Open the product itself.');
+    return [{ url, text: (await net.get(url, { fresh })).text, kind: 'page' }];
+  },
+  parse(sources, url, fetchedAt) {
+    const $ = cheerio.load(sources[0]?.text ?? '');
+    const linked = linkedProduct($, url);
+    let data: Data = {};
+    try {
+      data = JSON.parse($('[data-product]').first().attr('data-product') ?? '{}') as Data;
+    } catch { /* not product data, so nothing from it is claimed */ }
+    const lines = (html?: string) => (html ?? '').split(/<\/?br\s*\/?>/i).map((l) => plain(l.replace(/&bull;|^\s*•/g, ''), 400)).filter(Boolean);
+    const colour = titleCase(plain(data.variationAttributes?.find((a) => a.attributeId === 'color')?.values?.find((v) => v.selected)?.displayValue, 80));
+    const price = data.price?.sales?.value ?? linked?.variants[0]?.price ?? null;
+    const known = (data.variantsAvailabilityModels ?? []).filter((m) => m.size);
+    const variants: ParsedVariant[] = known.length
+      ? known.map((m) => ({ colour, size: plain(m.size, 20), price, currency: 'USD', availability: m.available === true ? 'in_stock' : m.available === false ? 'out_of_stock' : 'unknown', note: '', url }))
+      : (linked?.variants ?? []).map((v) => ({ ...v, currency: v.currency || 'USD' }));
+
+    const notes: string[] = [];
+    const charts: ChartResult[] = [];
+    const sizing = lines(data.fitAndSizing).find((l) => /^size \w+:/i.test(l));
+    const m = /^size (\w+):\s*(.+)$/i.exec(sizing ?? '');
+    if (m) {
+      const size = WORDS[m[1]!.toLowerCase()] ?? m[1]!.toUpperCase();
+      // The line never says flat or around. Below 28 inches only a flat width makes sense, from 34 only a full circumference. In between, the widths are left out.
+      const chest = Number(/\bchest\s*:?\s*(\d+(?:\.\d+)?)/i.exec(m[2]!)?.[1] ?? 0);
+      const kind = chest >= 34 ? 'garment_loop' : 'garment_flat';
+      const unclear = chest >= 28 && chest < 34;
+      const parts = m[2]!.split(/,\s*/).filter((l) => !unclear || !/chest|sweep|waist|hem/i.test(l));
+      charts.push(parseChart(parts.join('\n'), { size, unit: 'in', kind, reliability: 'retailer_product', context: `Garment measurements, size ${size}, in inches` }));
+      notes.push(`The shop measures only size ${size}.${kind === 'garment_loop' ? ' Its chest figure is read as measured around the garment, because a flat width of that size would not fit a person.' : unclear ? ' Its widths could be flat or around the garment, so they were left out.' : ''}`);
+    }
+    const details = lines(data.featuresAndDetails).join('. ');
+    const fit = lines(data.fitAndSizing).filter((l) => !/^model is/i.test(l)).join('. ');
+    return assemble({
+      retailer: 'ragandbone', url, title: linked?.name ?? '', brand: 'rag & bone', country: 'US', currency: 'USD', variants, fetchedAt, notes,
+      imageUrl: linked?.image ?? null, fitText: fit.slice(0, 400),
+    }, `${linked?.description ?? ''}. ${details}. ${fit}`, charts);
+  },
+};
+export default ragAndBone;

@@ -1,0 +1,20 @@
+{
+ "checks": [
+  {
+   "url": "https://shop.mango.com/sitemap.xml",
+   "at": "2026-12-16T20:27:12.724Z",
+   "method": "http",
+   "ok": false,
+   "code": "rate_limited",
+   "message": "This shop asked for fewer requests."
+  },
+  {
+   "url": "https://shop.mango.com/robots.txt",
+   "at": "2026-12-16T20:20:03.164Z",
+   "method": "http",
+   "ok": false,
+   "code": "rate_limited",
+   "message": "This shop asked for fewer requests."
+  }
+ ]
+}

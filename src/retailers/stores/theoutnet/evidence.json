@@ -1,0 +1,54 @@
+{
+ "checks": [
+  {
+   "url": "https://www.theoutnet.com/",
+   "at": "2026-12-16T20:26:46.581Z",
+   "method": "http",
+   "query": "t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.theoutnet.com/en-us/products/off-white-logo-print-cotton-jersey-t-shirt"
+   ]
+  },
+  {
+   "url": "https://www.theoutnet.com/",
+   "at": "2026-12-16T20:26:34.226Z",
+   "method": "http",
+   "query": "t-shirt",
+   "ok": false,
+   "discovered": []
+  },
+  {
+   "url": "https://www.theoutnet.com/en-us/products/off-white-logo-print-cotton-jersey-t-shirt",
+   "at": "2026-12-16T20:26:21.474Z",
+   "method": "http",
+   "ok": true,
+   "title": "Off-White Logo-Print Cotton-Jersey T-Shirt",
+   "brand": "Off-White",
+   "category": "tshirt",
+   "composition": "",
+   "hemType": "unknown",
+   "condition": "new",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "XL",
+    "M",
+    "S",
+    "L",
+    "XXL"
+   ],
+   "prices": [
+    98
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

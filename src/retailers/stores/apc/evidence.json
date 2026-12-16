@@ -1,0 +1,37 @@
+{
+ "checks": [
+  {
+   "url": "https://www.apc-us.com/products/kyle-t-shirt-coeio-h26929_jaa",
+   "at": "2026-12-16T20:22:30.536Z",
+   "method": "http",
+   "ok": true,
+   "title": "Kyle T-shirt",
+   "brand": "A.P.C.",
+   "category": "tshirt",
+   "composition": "100% cotton",
+   "hemType": "unknown",
+   "colours": [
+    "Khaki Green"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "prices": [
+    67.5
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 4,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

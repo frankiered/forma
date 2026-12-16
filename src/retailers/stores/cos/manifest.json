@@ -16,30 +16,32 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt disallows */search*; The shop answered 403 to one ordinary product page request on 2026-12-16. Its sitemaps list product addresses only.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answered 403 to one ordinary product page request on 2026-12-16. The generic schema.org reader may work on a page the person has open, but that was not seen on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answered 403 to one ordinary product page request on 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answered 403 to one ordinary product page request on 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answered 403 to one ordinary product page request on 2026-12-16. robots.txt also disallows the size guide data files under */_sizeguides/.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "No COS-specific adapter: the generic reader is used until a real opened page can be checked."
+  ]
 }

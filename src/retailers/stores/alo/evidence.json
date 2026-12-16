@@ -1,0 +1,37 @@
+{
+ "checks": [
+  {
+   "url": "https://www.aloyoga.com/products/m1205r-conquer-reform-crewneck-short-sleeve-black",
+   "at": "2026-12-16T20:24:37.986Z",
+   "method": "http",
+   "ok": true,
+   "title": "Conquer Reform Crewneck Short Sleeve - Black",
+   "brand": "Alo Yoga",
+   "category": "tshirt",
+   "composition": "94% Polyester, 6% Elastane",
+   "hemType": "unknown",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "prices": [
+    78
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 5,
+   "notes": [
+    "The type of garment was not clear, so it was filed as a tee. Change it if that is wrong."
+   ],
+   "rejected": []
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "checks": [
+  {
+   "url": "https://www.uniqlo.com/us/en/products/E422992-000",
+   "at": "2026-12-16T20:22:54.631Z",
+   "method": "http",
+   "ok": true,
+   "title": "Crew Neck T-Shirt",
+   "brand": "Uniqlo",
+   "category": "tshirt",
+   "composition": "100% Cotton",
+   "hemType": "unknown",
+   "colours": [
+    "White",
+    "Gray 03",
+    "Gray 07",
+    "Black",
+    "Pink",
+    "Red 16",
+    "Red 17",
+    "Beige",
+    "Brown 35",
+    "Brown 36",
+    "Dark Brown",
+    "Cream"
+   ],
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "prices": [
+    24.9
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "Uniqlo publishes its garment size chart only on a size page that its robots.txt asks tools not to read, so there are no garment measurements."
+   ],
+   "rejected": []
+  }
+ ]
+}

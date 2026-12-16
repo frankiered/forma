@@ -16,30 +16,34 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The product page request was refused (403). No listing was requested.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Product page refused (403) through the worker; robots.txt itself was readable and disallows /item?*, */itemDetails* and /itemsizeguide*. parse reads schema.org data and meta tags from the page the person has open; tested only on an invented fixture.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "Real page never seen.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Real page never seen.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "YOOX may publish per-item garment measurements, but the page was refused, so this is unconfirmed. The /itemsizeguide path is disallowed in robots.txt.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Multi-brand outlet with past seasons at reduced prices. Goods are new, not used.",
+    "Brand is read only from the page's schema.org brand; the site name is never used as the brand. The item code in the address is not a style code.",
+    "Blocked for automated requests as of 2026-12-16."
+  ]
 }
