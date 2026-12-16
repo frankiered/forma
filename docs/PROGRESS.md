@@ -19,14 +19,16 @@ Updated by the lead. A line is done only when its test ran. Times are UTC.
 | Engine, chart reader, safe fetcher, search wording | Carried over with their tests |
 | API contract, version 1 | Written, 63 calls |
 | Store contract, 55 records, Shopify reader, live checker | Written |
-| Python worker with one shared queue | Runs, tests to come |
-| Coverage report with proof check | Works, 5 tests. Nothing to report until the stores land |
-| Backend | In progress |
+| Python worker with one shared queue | Runs; its tests are part of Platform |
+| Coverage report with proof check | Works, 5 tests |
+| Database: tables, access rules, job queue, photo rules | Applied to the real project, 2026-12-16. Two invented accounts could not reach each other's rows, photos or live updates (`scripts/check-live-isolation.mts`). The same test through the API is still to come |
+| Backend services and API | In progress |
 | Website | In progress, against a stand-in API |
 | iPhone app | In progress, on branch `ios-build` |
 | Platform | In progress |
 | Research | In progress |
-| Stores W01 to W10 | In progress |
+| Stores W01, W02, W03, W05 to W10 | Reviewed, 49 of 55 stores. 24 read live, 2 read in a real browser, 22 refuse tools, 1 rate limited |
+| Stores W04 | In progress, 6 stores |
 
 ## To resume
 

@@ -40,7 +40,7 @@ for (const file of [...files, ...bundle]) {
   if (runs.length) {
     const found = (content.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
     const places = new Map();
-    found.forEach((n, i) => places.set(n, [...(places.get(n) ?? []), i]));
+    found.forEach((n, i) => (places.has(n) ? places.get(n).push(i) : places.set(n, [i])));
     if (runs.some((r) => (places.get(r[0]) ?? []).some((i) => r.every((n, k) => found[i + k] === n)))) problems.push(`${file}: holds a run of private numbers`);
   }
 }
