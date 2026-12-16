@@ -1,0 +1,44 @@
+:root {
+  --paper: #f7f2e8;
+  --card: #efe7d8;
+  --ink: #1b2438;
+  --soft: #565c6c;
+  --rule: #d8cdb9;
+  --oxblood: #6e1f2b;
+  --olive: #47562f;
+  --ochre: #7d5210;
+
+  --serif: 'Bodoni Moda Variable', 'Bodoni 72', Didot, 'Times New Roman', serif;
+  --sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --t13: 0.8125rem;
+  --t15: 0.9375rem;
+  --t17: 1.0625rem;
+  --t21: 1.3125rem;
+  --t28: 1.75rem;
+  --t40: 2.5rem;
+  --t60: 3.75rem;
+
+  --gutter: 20px;
+  --gap: 12px;
+  --section: 56px;
+  --bar: 56px;
+  --measure: 34rem;
+}
+
+@media (min-width: 700px) {
+  :root {
+    --gutter: 6vw;
+    --gap: 20px;
+    --section: 72px;
+  }
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --gutter: max(7vw, calc((100vw - 1440px) / 2));
+    --gap: 28px;
+    --section: 96px;
+    --bar: 0px;
+  }
+}

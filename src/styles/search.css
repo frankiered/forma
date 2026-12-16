@@ -1,0 +1,196 @@
+/* The question is the headline, and the field sits right under it. */
+.ask {
+  max-width: 880px;
+}
+
+.ask h1 {
+  max-width: 11em;
+  margin-bottom: 24px;
+}
+
+.ask-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.ask-line input:not([type='checkbox']) {
+  min-height: 60px;
+  padding: 12px 16px;
+  border-bottom-color: var(--ink);
+  border-radius: 2px 0 0 2px;
+  font-size: var(--t21);
+}
+
+.ask-line .button {
+  min-height: 60px;
+  border-radius: 0 2px 2px 0;
+}
+
+.ask-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin-top: 8px;
+}
+
+.ask-more .soft {
+  font-size: var(--t15);
+}
+
+.filters {
+  padding: 20px 0 8px;
+}
+
+.filters > * + * {
+  margin-top: 24px;
+}
+
+.store-list {
+  max-height: 300px;
+  margin-top: 8px;
+  padding: 4px 0;
+  overflow-y: auto;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  columns: 2 220px;
+}
+
+.store-list .check {
+  break-inside: avoid;
+}
+
+.home-part {
+  margin-top: var(--section);
+}
+
+.part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 24px;
+}
+
+.lines > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  max-width: none;
+  min-height: 60px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.lines > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.lines .what {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.lines .what > .small {
+  color: var(--soft);
+}
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.inline-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t15);
+}
+
+.stretch {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.stretch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.stretch:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.request {
+  max-width: 14em;
+}
+
+.request::first-letter {
+  text-transform: uppercase;
+}
+
+.reading {
+  max-width: 44rem;
+  padding: 8vh 0;
+}
+
+.reading h1 {
+  max-width: 12em;
+}
+
+.reading > * + * {
+  margin-top: 24px;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  min-height: 40px;
+  padding: 2px 0 20px 48px;
+  counter-increment: step;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -5px;
+  font-family: var(--serif);
+  font-size: var(--t28);
+  line-height: 1.2;
+}
+
+/* A thread that keeps moving while a page is read. */
+.thread {
+  position: relative;
+  height: 1px;
+  max-width: 320px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.thread::after {
+  content: '';
+  position: absolute;
+  inset: 0 70% 0 0;
+  background: var(--ink);
+  animation: thread 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes thread {
+  to {
+    transform: translateX(233%);
+  }
+}

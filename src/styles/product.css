@@ -1,0 +1,377 @@
+/* One large photograph beside one sentence. */
+.page.piece {
+  padding-top: 0;
+}
+
+.piece > .back {
+  min-height: 52px;
+}
+
+.spread {
+  display: grid;
+  gap: 24px;
+}
+
+.plate {
+  margin: 0 calc(var(--gutter) * -1);
+}
+
+.plate .open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 8px var(--gutter) 0;
+}
+
+.thumbs button {
+  width: 64px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.thumbs button[aria-pressed='true'] {
+  box-shadow: 0 5px 0 -3px var(--paper), 0 6px 0 -3px var(--ink);
+}
+
+.verdict {
+  max-width: 13em;
+  font-family: var(--serif);
+  font-size: var(--t40);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.verdict.medium {
+  font-size: 2.125rem;
+}
+
+.verdict.small {
+  max-width: 18em;
+  font-size: var(--t28);
+  line-height: 1.12;
+}
+
+.advice-more {
+  margin-top: 16px;
+  color: var(--soft);
+}
+
+.advice-more p + p {
+  margin-top: 4px;
+}
+
+.name-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 24px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.name-line > .price-age,
+.name-line > .problem {
+  grid-column: 1 / -1;
+}
+
+.name-line h1 {
+  font-family: var(--sans);
+  font-size: var(--t17);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.buy > * + * {
+  margin-top: 22px;
+}
+
+.buy fieldset .small {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.buy .picked {
+  margin-top: 10px;
+  font-size: var(--t15);
+}
+
+.price {
+  font-size: var(--t21);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.save {
+  min-width: 116px;
+}
+
+.save svg {
+  position: static;
+  width: 9px;
+  height: 24px;
+  margin: -11px 0 -2px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  overflow: visible;
+}
+
+.save[aria-pressed='true'] svg {
+  fill: var(--oxblood);
+  stroke: none;
+}
+
+.save .ribbon.fresh {
+  animation: none;
+}
+
+.piece .folds {
+  margin-top: var(--section);
+}
+
+@media (min-width: 700px) {
+  .spread {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: 5vw;
+    align-items: start;
+  }
+
+  .plate {
+    margin: 0;
+  }
+
+  .thumbs {
+    padding-inline: 0;
+  }
+
+  .piece > .back {
+    display: none;
+  }
+
+  .page.piece {
+    padding-top: 40px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .page.piece {
+    padding-top: 8px;
+  }
+
+  .spread {
+    grid-template-columns: min(calc((100dvh - 190px) * 0.8), 50%) minmax(0, 1fr);
+    gap: 6vw;
+  }
+
+  .verdict {
+    margin-top: -0.12em;
+    font-size: var(--t60);
+    line-height: 1.03;
+  }
+
+  .verdict.medium {
+    font-size: 2.75rem;
+    line-height: 1.06;
+  }
+
+  .verdict.small {
+    font-size: 2.125rem;
+  }
+}
+
+/* The whole photograph, uncropped, alone on the page. */
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.viewer img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.viewer .tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 6px var(--gutter) calc(6px + env(safe-area-inset-bottom));
+}
+
+/* Tables are set like a printed size chart: hairlines, figures in line. */
+.scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.chart {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t15);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart caption {
+  padding-bottom: 12px;
+  color: var(--soft);
+  text-align: left;
+}
+
+.chart th,
+.chart td {
+  padding: 12px 16px 12px 0;
+  border-top: 1px solid var(--rule);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.chart thead th {
+  padding-top: 4px;
+  border-top: 0;
+  font-weight: 600;
+}
+
+.chart tbody th {
+  min-width: 7.5rem;
+}
+
+.chart .sub {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t13);
+  line-height: 1.4;
+}
+
+.chart .sub.works {
+  color: var(--olive);
+}
+
+.chart .sub.care {
+  color: var(--ochre);
+}
+
+.chart.sizes td,
+.chart.sizes thead th {
+  min-width: 6.4rem;
+}
+
+.chart.entry td {
+  min-width: 5.4rem;
+  padding: 8px 8px 8px 0;
+}
+
+.chart.entry tbody th {
+  min-width: 9rem;
+}
+
+.chart.entry input {
+  min-height: 44px;
+  padding: 6px 8px;
+}
+
+.chart .head-serif {
+  font-family: var(--serif);
+  font-size: var(--t21);
+}
+
+.part > h3 {
+  margin-bottom: 10px;
+}
+
+.quote {
+  padding-left: 14px;
+  border-left: 1px solid var(--rule);
+  color: var(--soft);
+  font-size: var(--t15);
+}
+
+.letter {
+  max-width: 36rem;
+  padding: 24px;
+  background: var(--card);
+  white-space: pre-line;
+}
+
+.plate .mat {
+  display: block;
+}
+
+.price-age {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+.asked {
+  margin-top: 12px;
+}
+
+.foot {
+  align-items: flex-end;
+}
+
+.foot > .field {
+  flex: 0 1 12rem;
+}
+
+.against {
+  max-width: 24rem;
+  margin-bottom: 28px;
+}
+
+.facts-list > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.facts-list dt {
+  font-size: var(--t15);
+  font-weight: 600;
+}
+
+.facts-list dd {
+  max-width: none;
+}
+
+.facts-list dd > .fine {
+  display: block;
+}
+
+@media (min-width: 700px) {
+  .facts-list > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 24px;
+  }
+}

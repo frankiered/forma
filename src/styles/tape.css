@@ -1,0 +1,123 @@
+/* A strip of measuring tape for each part of the garment. */
+.tapes > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 20px;
+  max-width: none;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.tapes .part-name {
+  font-size: var(--t15);
+  font-weight: 600;
+}
+
+.tapes .cm {
+  font-size: var(--t15);
+  font-variant-numeric: tabular-nums;
+}
+
+.tapes .tape {
+  grid-column: 1 / -1;
+  margin: 6px 0 4px;
+}
+
+.tapes .says {
+  grid-column: 1 / -1;
+  font-size: var(--t13);
+  line-height: 1.5;
+}
+
+.tape {
+  width: 100%;
+  height: 34px;
+  overflow: hidden;
+}
+
+.tape .range {
+  fill: var(--card);
+}
+
+.tape .range-end {
+  stroke: var(--soft);
+  stroke-width: 1;
+}
+
+.tape .tick {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.tape .this {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.tape .own {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+  font-size: var(--t13);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend svg {
+  flex: none;
+}
+
+@media (min-width: 900px) {
+  .tapes > li {
+    grid-template-columns: 8.5rem minmax(0, 1fr) 13rem;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 0 28px;
+    padding: 12px 0;
+  }
+
+  .tapes .part-name {
+    align-self: end;
+  }
+
+  .tapes .cm {
+    grid-area: 2 / 1;
+    align-self: start;
+  }
+
+  .tapes .tape {
+    grid-area: 1 / 2 / 3;
+    margin: 0;
+  }
+
+  .tapes .says {
+    grid-area: 1 / 3 / 3;
+  }
+}
+
+.outline {
+  max-width: 30rem;
+}
+
+.outline svg {
+  width: 100%;
+  height: auto;
+}
+
+.outline text {
+  fill: var(--soft);
+  font-family: var(--sans);
+  font-size: 12px;
+}

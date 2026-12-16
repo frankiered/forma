@@ -24,11 +24,21 @@ function rulesFor(text: string, agent: string): Rule[] {
   return (named.length ? named : groups.filter((g) => g.agents.includes('*'))).flatMap((g) => g.rules);
 }
 
-const matches = (pattern: string, path: string): boolean => {
+/** `*` is any run of characters and a final `$` is the end. Plain searching, so that no pattern a shop writes can take long. */
+function matches(pattern: string, path: string): boolean {
   const anchored = pattern.endsWith('$');
-  const source = (anchored ? pattern.slice(0, -1) : pattern).split('*').map((s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*');
-  return new RegExp(`^${source}${anchored ? '$' : ''}`).test(path);
-};
+  const [first = '', ...rest] = (anchored ? pattern.slice(0, -1) : pattern).split('*');
+  if (!path.startsWith(first)) return false;
+  let at = first.length;
+  if (!rest.length) return !anchored || at === path.length;
+  const last = anchored ? rest.pop()! : '';
+  for (const part of rest) {
+    const found = path.indexOf(part, at);
+    if (found < 0) return false;
+    at = found + part.length;
+  }
+  return !anchored || (path.endsWith(last) && path.length - last.length >= at);
+}
 
 /** The longest matching rule wins, and Allow wins a tie. */
 export function robotsAllow(text: string, path: string, agent = ROBOT_NAME): boolean {

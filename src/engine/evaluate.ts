@@ -17,14 +17,16 @@ const weakest = (a: Level, b: Level): Level => LEVELS[Math.min(LEVELS.indexOf(a)
 const list = (items: string[]): string => (items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
 const named = (fields: readonly (typeof SCORED_FIELDS)[number][]) => list(fields.map((f) => FIELD_LABELS[f].toLowerCase()));
 
+/** Said to someone new. Anything else that stops a score is about the piece, and this one is about the account. */
+export const NO_RANGES = 'Forma has no widths and lengths to hold this against yet. Add them under Profile, Trial ranges.';
 function uncalibratedReason(g: GarmentInput, ctx: EngineContext): string | null {
   const { settings } = ctx;
   if (!settings.calibratedCategories.includes(g.category)) return 'This category is stored for reference. The scoring has only been set up for tees.';
   if (g.cut === 'unusual') return 'This cut, such as raglan, drop shoulder or oversized, needs its own calibration.';
   if (g.stretch === 'high') return 'High stretch fabric needs its own calibration.';
-  if (!settings.bands.low && !settings.bands.medium) return 'No trial bands are set yet. Load your private seed or add bands in Settings.';
+  if (!settings.bands.low && !settings.bands.medium) return NO_RANGES;
   const group = fabricGroup(g.stretch);
-  if (group && !settings.bands[group]) return 'No trial bands are set for this fabric.';
+  if (group && !settings.bands[group]) return 'You have no trial ranges for this kind of fabric yet.';
   return null;
 }
 

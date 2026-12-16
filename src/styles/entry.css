@@ -1,0 +1,106 @@
+/* Signing in is the cover of the catalog. */
+.cover {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: minmax(180px, 34dvh) 1fr;
+}
+
+.cover-cloth {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.cover-words {
+  display: flex;
+  flex-direction: column;
+  padding: 28px var(--gutter) 32px;
+}
+
+.cover-words h1 {
+  font-size: 4.5rem;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.cover-words .line {
+  margin: 12px 0 32px;
+  color: var(--soft);
+}
+
+.cover-words form {
+  max-width: 24rem;
+}
+
+.cover-words > .fine {
+  margin-top: auto;
+  padding-top: 40px;
+}
+
+.digits {
+  font-size: var(--t28) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.42em !important;
+}
+
+@media (min-width: 800px) {
+  .cover {
+    grid-template: 100dvh / 1fr 1fr;
+  }
+
+  .cover-cloth {
+    position: sticky;
+    top: 0;
+  }
+
+  .cover-words {
+    padding: 12dvh 7vw 40px;
+  }
+
+  .cover-words h1 {
+    font-size: clamp(6rem, 11vw, 10rem);
+    margin-left: -0.04em;
+  }
+
+  .cover-words .line {
+    margin: 20px 0 12dvh;
+    font-size: var(--t21);
+  }
+}
+
+/* One question on an otherwise empty page. */
+.asked-for {
+  max-width: 44rem;
+  padding: 4dvh 0 8dvh;
+}
+
+.asked-for h2 {
+  font-size: var(--t40);
+  line-height: 1.06;
+}
+
+.asked-for > * + * {
+  margin-top: 18px;
+}
+
+.asked-for .row {
+  margin-top: 32px;
+}
+
+.address {
+  max-width: none;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t15);
+  overflow-wrap: anywhere;
+}
+
+.grab {
+  cursor: grab;
+}
+
+.offline-list {
+  margin-top: var(--section);
+}

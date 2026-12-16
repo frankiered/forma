@@ -1,0 +1,164 @@
+/* Two pieces, the whole screen, the differences first. */
+.compare {
+  min-height: 100dvh;
+  padding: 0 var(--gutter) 80px;
+}
+
+.compare-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px var(--gap);
+}
+
+.pair .field {
+  margin-top: 10px;
+}
+
+.pair h2 {
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: var(--t15);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.compare .why {
+  margin: 28px 0 var(--section);
+}
+
+.differences {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.differences th,
+.differences td {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.differences tbody th {
+  width: 34%;
+  padding-right: 12px;
+  font-size: var(--t15);
+}
+
+.differences td {
+  width: 33%;
+  padding-right: 12px;
+  font-size: var(--t21);
+}
+
+.differences .sub {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t13);
+}
+
+.differences.same td {
+  font-size: var(--t15);
+}
+
+.differences thead th {
+  border-top: 0;
+  font-size: var(--t13);
+  color: var(--soft);
+}
+
+@media (min-width: 1000px) {
+  .compare-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 5vw;
+    align-items: start;
+  }
+
+  .compare .pair {
+    position: sticky;
+    top: 24px;
+  }
+
+  .compare .why {
+    margin: 0 0 40px;
+  }
+
+  .compare .why .verdict {
+    font-size: var(--t40);
+    line-height: 1.08;
+  }
+}
+
+.fold.narrow > summary {
+  grid-template-columns: 1fr;
+}
+
+.fold.narrow > summary h2 {
+  font-size: var(--t21);
+}
+
+/* Choosing two from the saved pages. */
+.picking .look > a {
+  pointer-events: none;
+}
+
+.pick {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.pick input {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.pick:has(input:checked) {
+  outline: 2px solid var(--ink);
+  outline-offset: 8px;
+}
+
+.pick-bar {
+  position: sticky;
+  bottom: var(--bar);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 40px calc(var(--gutter) * -1) 0;
+  padding: 14px var(--gutter);
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.look .tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.look .note {
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--rule);
+  font-size: var(--t15);
+}

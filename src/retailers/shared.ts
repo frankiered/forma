@@ -1,4 +1,3 @@
-import * as cheerio from 'cheerio';
 import type { CheerioAPI } from 'cheerio';
 import type { Reliability } from '@/engine/types';
 import { parseChart, type ChartResult } from '@/server/import/chart';

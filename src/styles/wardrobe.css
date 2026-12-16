@@ -1,0 +1,41 @@
+/* A name and its value, one hairline apart, in as many columns as fit. */
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0 var(--gap);
+}
+
+.pairs > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t15);
+}
+
+.pairs dt {
+  color: var(--soft);
+}
+
+.pairs dd {
+  text-align: right;
+}
+
+.numbers {
+  grid-template-columns: 1fr 1fr;
+  margin: 20px 0 14px;
+}
+
+.photos > li {
+  max-width: none;
+}
+
+.photos .small {
+  margin-top: 8px;
+}
+
+.preview {
+  width: 180px;
+}

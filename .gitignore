@@ -20,3 +20,4 @@ supabase/.temp/
 supabase/.branches/
 /reference/
 DerivedData/
+.next-*/

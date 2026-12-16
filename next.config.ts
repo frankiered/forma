@@ -4,6 +4,8 @@ const stub = process.env.FORMA_API_STUB;
 
 const config: NextConfig = {
   reactStrictMode: true,
+  // A second folder lets a real build run while `next dev` is open.
+  distDir: process.env.FORMA_DIST ?? '.next',
   poweredByHeader: false,
   serverExternalPackages: ['sharp', 'pg'],
   outputFileTracingRoot: __dirname,

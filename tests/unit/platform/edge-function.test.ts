@@ -26,7 +26,9 @@ let leave: (() => void) | undefined;
 let work: Promise<unknown>[] = [];
 let hits: string[] = [];
 let calls: string[] = [];
-let progress: SearchJobResult[] | null = null;
+let progress: SearchJobResult[] = [];
+let keepsProgress = true;
+let said: string[] = [];
 const pages = new Map<string, Page>();
 const html = (body: string, status = 200, headers = {}): Page => (r) => r.writeHead(status, { 'content-type': 'text/html', ...headers }).end(body);
 const json = (body: unknown) => html(JSON.stringify(body), 200, { 'content-type': 'application/json' });
@@ -38,9 +40,8 @@ async function rpc(name: string, request: RequestInit): Promise<Response> {
   const args = JSON.parse(String(request.body)) as Record<string, unknown>;
   calls.push(name);
   if (name === 'progress_job') {
-    if (!progress) return Response.json({ code: 'PGRST202' }, { status: 404 });
+    if (!keepsProgress) return Response.json({ code: 'PGRST202' }, { status: 404 });
     progress.push(args.p_result as SearchJobResult);
-    return Response.json(true);
   }
   const keys = Object.keys(args);
   const sql = `select to_jsonb(public.${name}(${keys.map((k, i) => `${k} => $${i + 1}::${CASTS[k] ?? 'text'}`).join(', ')})) as out`;
@@ -77,7 +78,7 @@ beforeAll(async () => {
   vi.stubGlobal('addEventListener', (name: string, f: () => void) => {
     if (name === 'beforeunload') leave = f;
   });
-  vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  vi.spyOn(console, 'log').mockImplementation((line: string) => void said.push(line));
 
   const { bundle } = (await import(pathToFileURL(path.resolve('scripts/edge/build.mjs')).href)) as { bundle(out: string): Promise<string> };
   // Beside the copy that gets deployed, which a test must never replace.
@@ -97,7 +98,9 @@ beforeEach(() => {
   work = [];
   hits = [];
   calls = [];
-  progress = null;
+  progress = [];
+  keepsProgress = true;
+  said = [];
   pages.clear();
 });
 afterEach(async () => {
@@ -115,6 +118,7 @@ async function finish(id: string): Promise<Row> {
   await Promise.all(work);
   return look(id);
 }
+const ABOUT = `<title>About us</title><h1>About us</h1><p>${'We have made plain clothes since we began. '.repeat(20)}</p>`;
 const tee = (name: string, more = {}) => genericPage('<h1>Tee</h1>', { name, ...more });
 
 describe('who may call it', () => {
@@ -162,11 +166,38 @@ describe('importing a page', () => {
     pages.set('no.example.com/tee', html('no', 403));
     pages.set('check.example.com/tee', html(BOT_CHECK));
     pages.set('rules.example.com/robots.txt', html('User-agent: *\nDisallow: /'));
-    pages.set('plain.example.com/about', html('<h1>About us</h1>'));
+    pages.set('plain.example.com/about', html(ABOUT));
     pages.set('broken.example.com/tee', html('x', 500));
     const row = await finish(await queue('import', url));
     expect([row.status, row.code, row.result, hits]).toEqual([status, code, null, expected]);
     expect(row.message.length).toBeGreaterThan(20);
+  });
+
+  test.each<[string, string, string, string]>([
+    ['an empty page', `<title>Shop</title><script>${'x'.repeat(90_000)}</script><div id="root"></div>`, 'needs_page', '"Shop"'],
+    ['a security page without a known marker', `<title>Security check</title>${ABOUT}`, 'needs_page', '"Security check"'],
+    ['an ordinary page', ABOUT, 'not_a_product', '"About us"'],
+    ['a page without a title', ABOUT.replace('<title>About us</title>', ''), 'not_a_product', '""'],
+  ])('%s without a product leaves its host, size and title in the log', async (_name, body, code, title) => {
+    pages.set('tees.example.com/tee/jane-doe', html(body));
+    const row = await finish(await queue('import', 'https://tees.example.com/tee/jane-doe', { sharedUrl: 'https://tees.example.com/tee/jane-doe?to=jane@example.com' }));
+    expect([row.status, row.code]).toEqual(['failed', code]);
+    expect(row.message).toMatch(code === 'needs_page' ? /Open the page yourself and share it/ : /Open the product itself/);
+    expect(said).toEqual([expect.stringMatching(new RegExp(`^[0-9a-f]{8} ended: ${code} tees\\.example\\.com ${Math.round(body.length / 1024)} KB ${title}$`))]);
+    expect(said[0]).not.toContain('jane');
+  });
+
+  test.each([[3_300_000, 'done', 'ok'], [4_100_000, 'failed', 'needs_page']])('a page of %i bytes', async (size, status, code) => {
+    pages.set('tees.example.com/tee', html(`${tee('Harbour Tee')}<!--${'x'.repeat(size)}-->`));
+    const row = await finish(await queue('import', 'https://tees.example.com/tee'));
+    expect([row.status, row.code]).toEqual([status, code]);
+  });
+
+  test('a title cannot add lines to the log or fill it', async () => {
+    pages.set('tees.example.com/tee', html(ABOUT.replace('About us</title>', `A\n12345678 done\u001b[2J ${'long '.repeat(50)}</title>`)));
+    await finish(await queue('import', 'https://tees.example.com/tee'));
+    expect(said[0]).not.toMatch(/[\u0000-\u001f]/);
+    expect(said[0]!.length).toBeLessThan(160);
   });
 
   test('a shop that asks for fewer requests makes the job wait for as long as it asked', async () => {
@@ -195,19 +226,22 @@ describe('importing a page', () => {
     expect([row.status, row.result]).toEqual(['cancelled', null]);
   });
 
-  test('a page that uses up the time given by the platform is not tried again', async () => {
-    let answer: (() => void) | undefined;
-    pages.set('tees.example.com/tee', (r) => {
-      answer = () => html('late')(r);
-    });
+  test('a page cut off by the platform gets one more try with a fresh worker, and then goes to the person', async () => {
     const id = await queue('import', 'https://tees.example.com/tee');
-    await ask({ jobId: id });
-    await vi.waitFor(() => expect(answer).toBeDefined());
-    leave!();
-    await vi.waitFor(async () => expect((await look(id)).code).toBe('needs_page'));
-    answer!();
-    await Promise.all(work);
-    expect((await look(id)).status).toBe('failed');
+    for (const [status, code] of [['queued', 'network'], ['failed', 'needs_page']]) {
+      let answer: (() => void) | undefined;
+      pages.set('tees.example.com/tee', (r) => {
+        answer = () => html('late')(r);
+      });
+      await ask({ jobId: id });
+      await vi.waitFor(() => expect(answer).toBeDefined());
+      leave!();
+      await vi.waitFor(async () => expect((await look(id)).status).not.toBe('running'));
+      answer!();
+      await Promise.all(work);
+      const row = await look(id);
+      expect([row.status, row.code]).toEqual([status, code]);
+    }
   });
 });
 
@@ -230,7 +264,6 @@ describe('searching', () => {
   test('reads the pages, hands over what it has after each one, and scores nothing', async () => {
     tees('navy-one', 'red-two', 'navy-three', 'navy-four');
     pages.set(`${shop}/products/navy-three.js`, html('no', 403));
-    progress = [];
     const row = await finish(await queue('search', null, { query, plan }));
     const result = row.result as SearchJobResult;
     expect([row.status, titles(result).sort()]).toEqual(['done', ['navy-four Tee', 'navy-one Tee']]);
@@ -242,6 +275,7 @@ describe('searching', () => {
   }, 15_000);
 
   test('reads no more than eight pages, and works without the function that keeps progress', async () => {
+    keepsProgress = false;
     tees(...Array.from({ length: 11 }, (_, i) => `navy-${i}`));
     const row = await finish(await queue('search', null, { query, plan }));
     expect(hits.filter((h) => h.includes('/products/'))).toHaveLength(8);
@@ -264,13 +298,27 @@ describe('searching', () => {
     expect(hits.filter((h) => h.endsWith('.js')).length).toBeLessThan(6);
   }, 15_000);
 
+  test('a search cut off before it found anything is tried once more', async () => {
+    let answer: (() => void) | undefined;
+    pages.set(`${shop}/collections/mens-t-shirts/products.json?limit=30`, (r) => {
+      answer = () => html('late')(r);
+    });
+    const id = await queue('search', null, { query, plan });
+    await ask({ jobId: id });
+    await vi.waitFor(() => expect(answer).toBeDefined(), 8000);
+    leave!();
+    await vi.waitFor(async () => expect((await look(id)).status).toBe('queued'));
+    answer!();
+    await Promise.all(work);
+    expect((await look(id)).result).toBeNull();
+  }, 15_000);
+
   test('a search that uses up its time keeps what it found', async () => {
     tees('navy-one', 'navy-two');
     let answer: (() => void) | undefined;
     pages.set(`${shop}/products/navy-two.js`, (r) => {
       answer = () => html('late')(r);
     });
-    progress = [];
     const id = await queue('search', null, { query, plan });
     await ask({ jobId: id });
     await vi.waitFor(() => expect(progress).toHaveLength(1), 8000);

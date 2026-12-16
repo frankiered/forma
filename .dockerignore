@@ -1,0 +1,28 @@
+# Nothing goes to Docker unless it is named here.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!src
+!scripts/edge
+!supabase/functions/retrieve
+!worker/requirements.txt
+!worker/forma_worker
+
+# Private, also if the list above ever grows. These lines stay last.
+**/proxies.txt
+**/.env
+**/.env.*
+**/Claude-Code-*.md
+**/data
+**/private
+**/*.sqlite*
+**/*.db
+**/*.pem
+**/*.p8
+**/*.p12
+**/.cache
+**/.queue
+**/__pycache__
+**/dist
+**/node_modules

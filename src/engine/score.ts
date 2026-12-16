@@ -36,7 +36,7 @@ export function scoreGarment(g: GarmentInput, fabric: FabricGroup, settings: Eng
   const present = comparableFields(g).filter((f) => !only || only.includes(f));
   const observedWeight = present.reduce((a, f) => a + settings.weights[f], 0);
   const coverage = coverageOf(present, settings);
-  if (!bands) return { fabric, fields: [], coverage, score: null, torsoScore: null, withheldBecause: ['No trial bands are set for this fabric.'] };
+  if (!bands) return { fabric, fields: [], coverage, score: null, torsoScore: null, withheldBecause: ['You have no trial ranges for this kind of fabric yet.'] };
 
   const fields: FieldScore[] = present.map((field) => {
     const valueCm = g.measurements[field]!.cm;

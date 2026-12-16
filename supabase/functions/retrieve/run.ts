@@ -6,8 +6,8 @@ import { readPage } from './read';
 import { search } from './search';
 
 const BEAT_MS = 20_000;
-/** Real pages of 1 to 2 MB took 0.3 to 0.7 s of processor time and up to 225 MB of memory. A function has 2 s and 256 MB. See docs/operations/limits.md. */
-const PAGE_BYTES = 3_000_000;
+/** Reading takes up to a third of a second and 70 MB of memory for each megabyte, and a function has 2 s and 256 MB. A page of 3 MB fits, one of 6 MB does not. See docs/operations/limits.md. */
+const PAGE_BYTES = 4_000_000;
 const SEARCH_BYTES = 4_000_000;
 
 export interface RunOptions { makeNet?: (o: EdgeOptions) => EdgeNet; beatMs?: number; tavilyKey?: string; running?: Running; request?: typeof fetch }
@@ -15,7 +15,7 @@ export interface RunOptions { makeNet?: (o: EdgeOptions) => EdgeNet; beatMs?: nu
 export type Running = Map<Job, SearchJobResult>;
 const NOTHING: SearchJobResult = { products: [], unverified: [], messages: [] };
 
-/** Takes one job from the queue to its end. Returns a word for the log, never an address. */
+/** Takes one job from the queue to its end. Returns a line for the log: never an address, and the shop's name only when its page had no product. */
 export async function run(id: string, queue: Queue, o: RunOptions = {}): Promise<string> {
   const job = await queue.claim(id);
   if (!job) return 'nothing to do';
@@ -43,7 +43,7 @@ export async function run(id: string, queue: Queue, o: RunOptions = {}): Promise
     if (stop.signal.aborted) return 'stopped';
     if (outcome.ok) return (await queue.complete(job, outcome.result)) ? 'done' : 'stopped';
     await queue.fail(job, outcome.code, outcome.message, outcome.code === 'rate_limited' ? net.waitSeconds : null);
-    return `ended: ${outcome.code}`;
+    return `ended: ${outcome.code}${outcome.about ? ` ${outcome.about}` : ''}`;
   } catch {
     // A mistake in a reader. The reason could hold page text, so it is not kept.
     await queue.fail(job, 'failed', 'Something went wrong while reading the page. You can open the page yourself and share it.').catch(() => null);
@@ -54,9 +54,15 @@ export async function run(id: string, queue: Queue, o: RunOptions = {}): Promise
   }
 }
 
-/** The platform warns before it ends a function that used up its time. Trying again would end the same way, so each job ends here with what there is. */
+/**
+ * The platform warns before it ends a worker that used up its time. One worker does several jobs, so the page in hand need not be the heavy one:
+ * the queue gives it one more try in a fresh worker. A search keeps what it found.
+ */
 export async function leave(queue: Queue, running: Running): Promise<void> {
-  await Promise.allSettled([...running].map(([job, soFar]) => (job.kind === 'search'
-    ? queue.complete(job, { ...soFar, messages: [...soFar.messages, 'The search ran out of time, so some pages were not read.'] })
-    : queue.fail(job, 'needs_page', 'This page is too heavy to read automatically. Open the page yourself and share it.'))));
+  await Promise.allSettled([...running].map(([job, soFar]) => {
+    const found = soFar.products.length + soFar.unverified.length > 0;
+    if (job.kind === 'search' && (found || job.attempt > 1)) return queue.complete(job, { ...soFar, messages: [...soFar.messages, 'The search ran out of time, so some pages were not read.'] });
+    if (job.attempt > 1) return queue.fail(job, 'needs_page', 'This page is too heavy to read automatically. Open the page yourself and share it.');
+    return queue.fail(job, 'network', 'Reading was cut off, so it is tried once more.');
+  }));
 }

@@ -1,0 +1,266 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  font-size: var(--t17);
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset,
+table {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+.serif {
+  font-family: var(--serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--t40);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+}
+
+h2 {
+  font-size: var(--t28);
+  line-height: 1.1;
+  letter-spacing: -0.006em;
+}
+
+h3 {
+  font-size: var(--t21);
+  line-height: 1.2;
+}
+
+/* Bodoni's hairlines nearly vanish when it is set small, so small sizes use the cut that was drawn for them. */
+h3,
+.look .advice,
+.fold > summary h2,
+.group > legend,
+.chart .head-serif {
+  font-variation-settings: 'opsz' 13;
+}
+
+h4 {
+  font-size: var(--t15);
+  font-weight: 600;
+}
+
+@media (min-width: 1000px) {
+  h1 {
+    font-size: var(--t60);
+  }
+}
+
+p,
+li,
+dd {
+  max-width: var(--measure);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+a:hover {
+  text-decoration-color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+:target {
+  scroll-margin-top: 24px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.works {
+  color: var(--olive);
+}
+
+.care {
+  color: var(--ochre);
+}
+
+.small {
+  font-size: var(--t15);
+}
+
+.fine {
+  font-size: var(--t13);
+  line-height: 1.45;
+}
+
+.figures {
+  font-variant-numeric: tabular-nums;
+}
+
+dd.figures {
+  white-space: nowrap;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Space between things that follow each other. */
+.stack > * + * {
+  margin-top: 16px;
+}
+
+.stack.wide > * + * {
+  margin-top: 28px;
+}
+
+.stack.close > * + * {
+  margin-top: 6px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.marks > li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.marks > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  border-top: 1px solid var(--soft);
+}
+
+.marks > li + li {
+  margin-top: 6px;
+}
+
+/* A page: a large name, then its content. */
+.page {
+  padding: 28px var(--gutter) calc(var(--bar) + 72px);
+}
+
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 16px 32px;
+  margin-bottom: 28px;
+}
+
+.page-head h1:not(:has(+ .button)),
+.page-head .lead {
+  grid-column: 1 / -1;
+}
+
+.page-head .lead {
+  color: var(--soft);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t15);
+  color: var(--soft);
+}
+
+@media (min-width: 1000px) {
+  .page {
+    padding-top: 40px;
+    padding-bottom: 120px;
+  }
+
+  .page-head {
+    margin-bottom: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
