@@ -40,4 +40,6 @@ Secrets are on the owner's computer, outside this folder, and in the settings of
 
 ## Needs the owner
 
-Nothing yet.
+Nothing here stops the work. All of it is asked once, at the end.
+
+- **Claude inside Forma, optional.** Claude's Max, Ultra and Team plans include monthly API credits. They need no payment method, and requests stop when the credits run out (read on 2026-12-16 at platform.claude.com/docs/en/about-claude/api-credits-for-subscribers). Using them means linking a Console organization and accepting terms, which only the owner can do. Until then "Open chat and paste" is the way, and the automatic call stays off.
