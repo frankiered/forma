@@ -17,7 +17,8 @@
     "test:store": "vitest run --dir src/retailers/stores",
     "check:store": "tsx scripts/check-store.ts",
     "contract": "tsx scripts/build-contract.ts",
-    "check:privacy": "node scripts/check-privacy.mjs"
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "coverage": "tsx scripts/build-coverage.ts"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "5.3.1",

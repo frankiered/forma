@@ -1,17 +1,20 @@
 // Live check of one product page, through the shared worker queue and nothing else.
 // npm run check:store -- <store id> <product url> [--browser] [--fresh] [--save]
+// npm run check:store -- <store id> "linen t-shirt" --discover [--save]
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { adapterFor, storeById } from '@/retailers';
 import type { PageSource } from '@/retailers/contract';
+import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net, type ProblemCode } from '@/server/net/problem';
 
 const [id, raw, ...flags] = process.argv.slice(2);
 const store = storeById(id ?? '');
 if (!store || !raw) throw new Error('Use: npm run check:store -- <store id> <product url> [--browser] [--fresh] [--save]');
-const url = new URL(raw);
+const discover = flags.includes('--discover');
+const url = new URL(discover ? store.home : raw);
 const adapter = adapterFor(url);
 if (adapter.id !== store.id) throw new Error(`That address belongs to ${adapter.id}, not ${store.id}. Run npm run registry if the adapter is new.`);
 
@@ -29,6 +32,7 @@ const net: Net = {
 };
 
 async function main() {
+  if (discover) return save(await find(raw!));
   const address = adapter.canonical(url);
   const method = flags.includes('--browser') ? 'browser' : 'http';
   const at = new Date().toISOString();
@@ -52,6 +56,22 @@ async function main() {
     if (!(error instanceof FetchProblem)) throw error;
     record = { url: address, at, method, ok: false, code: error.code, message: error.message };
   }
+  save(record);
+}
+
+async function find(words: string): Promise<Record<string, unknown>> {
+  if (!adapter.discover) throw new Error('This adapter has no discover.');
+  const seen = { url: url.href, at: new Date().toISOString(), method: 'http', query: words };
+  try {
+    const links = (await adapter.discover(net, parseRequest(words))).map((c) => c.url).slice(0, 20);
+    return { ...seen, ok: links.length > 0, discovered: links };
+  } catch (error) {
+    if (!(error instanceof FetchProblem)) throw error;
+    return { ...seen, ok: false, code: error.code, message: error.message, discovered: [] };
+  }
+}
+
+function save(record: Record<string, unknown>) {
   console.log(JSON.stringify(record, null, 1));
   if (flags.includes('--save')) {
     const file = `src/retailers/stores/${store!.id}/evidence.json`;

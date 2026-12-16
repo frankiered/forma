@@ -20,12 +20,13 @@ Updated by the lead. A line is done only when its test ran. Times are UTC.
 | API contract, version 1 | Written, 63 calls |
 | Store contract, 55 records, Shopify reader, live checker | Written |
 | Python worker with one shared queue | Runs, tests to come |
-| Backend | Not started |
-| Website | Not started |
-| iPhone app | Not started |
-| Platform | Not started |
-| Research | Not started |
-| Stores W01 to W10 | Not started |
+| Coverage report with proof check | Works, 5 tests. Nothing to report until the stores land |
+| Backend | In progress |
+| Website | In progress, against a stand-in API |
+| iPhone app | In progress, on branch `ios-build` |
+| Platform | In progress |
+| Research | In progress |
+| Stores W01 to W10 | In progress |
 
 ## To resume
 

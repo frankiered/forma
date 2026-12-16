@@ -15,7 +15,8 @@ One folder per store: `src/retailers/stores/<id>/`. The types are in `src/retail
 2. Reuse before writing. `shopifyStore({ id, label, host, brand })` from `src/retailers/shopify.ts` covers Shopify shops. `linkedProduct` reads schema.org data. `assemble`, `tableCharts`, `sizesOf` and `visibleText` are in `src/retailers/shared.ts`. `stores/buckmason`, `stores/zara` and `stores/massimodutti` are worked examples.
 3. Write the failing test, then the adapter. Run `npx vitest run src/retailers/stores/<id>`.
 4. `npm run registry`, then check one or two real men's T-shirt pages with `npm run check:store -- <id> <url> --save`.
-5. Fill in the manifest from what you saw.
+5. If you wrote `discover`, prove it with `npm run check:store -- <id> "cotton t-shirt" --discover --save`.
+6. Fill in the manifest from what you saw. `npm run coverage -- --check` names every `verified` that no saved check supports.
 
 ## Rules
 - **Network:** only through `python -m forma_worker` or `npm run check:store`. They share one queue with every other agent. Never use curl, WebFetch, or your own script on a store. At most about six requests per store.
