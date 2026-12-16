@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+/private/
+/data/
+/proxies.txt
+/Claude-Code-*.md
