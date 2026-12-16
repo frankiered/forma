@@ -1,0 +1,89 @@
+{
+ "checks": [
+  {
+   "url": "https://www.boggi.com/",
+   "at": "2026-12-16T20:29:55.851Z",
+   "method": "http",
+   "query": "white tee",
+   "ok": true,
+   "discovered": [
+    "https://www.boggi.com/en_US/pima-cotton-jersey-t-shirt-BO24C005803.html",
+    "https://www.boggi.com/en_US/t-shirt-in-cotton-silk-jersey-BO27P010201.html"
+   ]
+  },
+  {
+   "url": "https://www.boggi.com/en_US/pima-cotton-jersey-t-shirt-BO24C005801.html",
+   "at": "2026-12-16T20:29:50.624Z",
+   "method": "http",
+   "ok": true,
+   "title": "Pima Cotton Jersey T-shirt",
+   "brand": "Boggi Milano",
+   "category": "tshirt",
+   "composition": "100% cotton",
+   "hemType": "unknown",
+   "colours": [
+    "Navy Blue"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "prices": [
+    88
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [],
+   "rejected": [
+    {
+     "what": "XS, Body length (A): 65-68",
+     "why": "A range cannot be a garment measurement."
+    },
+    {
+     "what": "S, Body length (A): 67-70",
+     "why": "A range cannot be a garment measurement."
+    },
+    {
+     "what": "M, Body length (A): 69-72",
+     "why": "A range cannot be a garment measurement."
+    },
+    {
+     "what": "L, Body length (A): 71-74",
+     "why": "A range cannot be a garment measurement."
+    },
+    {
+     "what": "XL, Body length (A): 75-78",
+     "why": "A range cannot be a garment measurement."
+    },
+    {
+     "what": "XXL, Body length (A): 77-80",
+     "why": "A range cannot be a garment measurement."
+    },
+    {
+     "what": "XXXL, Body length (A): 79-82",
+     "why": "A range cannot be a garment measurement."
+    },
+    {
+     "what": "XS, Half chest (B): 49-51",
+     "why": "A range cannot be a garment measurement."
+    },
+    {
+     "what": "S, Half chest (B): 51-53",
+     "why": "A range cannot be a garment measurement."
+    },
+    {
+     "what": "M, Half chest (B): 53-55",
+     "why": "A range cannot be a garment measurement."
+    }
+   ]
+  }
+ ]
+}

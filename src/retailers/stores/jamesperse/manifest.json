@@ -11,35 +11,39 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Men's T-shirts collection file (/collections/mens-t-shirts/products.json), one request, links only. Checked 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Product file plus page: title, color, price in USD, 100% cotton, images, GTIN from the shop barcode. Checked on Luxe Lotus Jersey Tee White.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XXL (shop sizes 0 to 5) from the product file and the page chart header.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock for each size from the product file.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "The shop publishes only a general body chart (chest, true waist, hip, arm length), no garment measurements. Body figures are kept as retailer_generic.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Shopify shop on the US storefront; USD confirmed from the page product data (priceCurrency).",
+    "The shop sizes tees 0 to 5 and its body chart header says 0 = XS and so on; variants are shown with the letter size and the note keeps the shop number.",
+    "The size chart is a general body chart (retailer_generic), not garment measurements. searchUrl is null: no search address was checked."
+  ]
 }

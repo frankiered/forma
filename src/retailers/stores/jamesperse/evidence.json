@@ -1,0 +1,43 @@
+{
+ "checks": [
+  {
+   "url": "https://www.jamesperse.com/products/luxe-lotus-jersey-tee-white",
+   "at": "2026-12-16T20:27:26.079Z",
+   "method": "http",
+   "ok": true,
+   "title": "Luxe Lotus Jersey Tee - White",
+   "brand": "James Perse",
+   "category": "tshirt",
+   "composition": "100% cotton",
+   "hemType": "unknown",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    165
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "images": 8,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "checks": [
+  {
+   "url": "https://www.nn07.com/en/us/clive-3323-tee-black",
+   "at": "2026-12-16T20:29:42.881Z",
+   "method": "http",
+   "ok": true,
+   "title": "Clive 3323",
+   "brand": "NN.07",
+   "category": "tshirt",
+   "composition": "50% Cotton, 50% TENCEL™ Modal",
+   "hemType": "unknown",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    110
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "S chest 50 cm (flat_retailer, ½ Chest Width: 50.0 cm)",
+    "M chest 52 cm (flat_retailer, ½ Chest Width: 52.0 cm)",
+    "L chest 54 cm (flat_retailer, ½ Chest Width: 54.0 cm)",
+    "XL chest 56 cm (flat_retailer, ½ Chest Width: 56.0 cm)",
+    "XXL chest 59 cm (flat_retailer, ½ Chest Width: 59.0 cm)",
+    "S backLength 69 cm (flat_retailer, Center Back length: 69.0 cm)",
+    "M backLength 70 cm (flat_retailer, Center Back length: 70.0 cm)",
+    "L backLength 71 cm (flat_retailer, Center Back length: 71.0 cm)",
+    "XL backLength 72 cm (flat_retailer, Center Back length: 72.0 cm)",
+    "XXL backLength 73 cm (flat_retailer, Center Back length: 73.0 cm)",
+    "S sleeveLength 66 cm (flat_retailer, Sleeve Length: 66.0 cm)",
+    "M sleeveLength 67 cm (flat_retailer, Sleeve Length: 67.0 cm)",
+    "L sleeveLength 68 cm (flat_retailer, Sleeve Length: 68.0 cm)",
+    "XL sleeveLength 69 cm (flat_retailer, Sleeve Length: 69.0 cm)",
+    "XXL sleeveLength 70 cm (flat_retailer, Sleeve Length: 70.0 cm)"
+   ],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [],
+   "rejected": [
+    {
+     "what": "XS, ½ Chest Width: 48.0 cm",
+     "why": "Size XS is not sold for this product."
+    },
+    {
+     "what": "XS, Center Back length: 68.0 cm",
+     "why": "Size XS is not sold for this product."
+    },
+    {
+     "what": "XS, Sleeve Length: 65.0 cm",
+     "why": "Size XS is not sold for this product."
+    }
+   ]
+  },
+  {
+   "url": "https://www.nn07.com/en/us/clive-3323-tee-black",
+   "at": "2026-12-16T20:28:22.928Z",
+   "method": "http",
+   "ok": true,
+   "title": "Clive 3323",
+   "brand": "NN.07",
+   "category": "tshirt",
+   "composition": "50% Cotton, 50% TENCEL™ Modal",
+   "hemType": "unknown",
+   "colours": [
+    "Black",
+    "Egg White",
+    "Navy Blue",
+    "Deep Truffle",
+    "Shadow Moss"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    110
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "S chest 50 cm (flat_retailer, ½ Chest Width: 50.0 cm)",
+    "M chest 52 cm (flat_retailer, ½ Chest Width: 52.0 cm)",
+    "L chest 54 cm (flat_retailer, ½ Chest Width: 54.0 cm)",
+    "XL chest 56 cm (flat_retailer, ½ Chest Width: 56.0 cm)",
+    "XXL chest 59 cm (flat_retailer, ½ Chest Width: 59.0 cm)",
+    "S backLength 69 cm (flat_retailer, Center Back length: 69.0 cm)",
+    "M backLength 70 cm (flat_retailer, Center Back length: 70.0 cm)",
+    "L backLength 71 cm (flat_retailer, Center Back length: 71.0 cm)",
+    "XL backLength 72 cm (flat_retailer, Center Back length: 72.0 cm)",
+    "XXL backLength 73 cm (flat_retailer, Center Back length: 73.0 cm)",
+    "S sleeveLength 66 cm (flat_retailer, Sleeve Length: 66.0 cm)",
+    "M sleeveLength 67 cm (flat_retailer, Sleeve Length: 67.0 cm)",
+    "L sleeveLength 68 cm (flat_retailer, Sleeve Length: 68.0 cm)",
+    "XL sleeveLength 69 cm (flat_retailer, Sleeve Length: 69.0 cm)",
+    "XXL sleeveLength 70 cm (flat_retailer, Sleeve Length: 70.0 cm)"
+   ],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [],
+   "rejected": [
+    {
+     "what": "XS, ½ Chest Width: 48.0 cm",
+     "why": "Size XS is not sold for this product."
+    },
+    {
+     "what": "XS, Center Back length: 68.0 cm",
+     "why": "Size XS is not sold for this product."
+    },
+    {
+     "what": "XS, Sleeve Length: 65.0 cm",
+     "why": "Size XS is not sold for this product."
+    }
+   ]
+  }
+ ]
+}

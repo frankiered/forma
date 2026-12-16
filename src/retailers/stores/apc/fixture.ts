@@ -9,4 +9,4 @@ export const productJs = JSON.stringify({
   options: [{ name: 'Color', position: 1 }, { name: 'Size', position: 2 }, { name: 'Season', position: 3 }],
   variants: [variant(11, 'S', true), variant(12, 'M', false), variant(13, 'L', true)],
 });
-export const pageHtml = '<html><head><title>Test T-shirt</title></head><body><main>No size table here.</main></body></html>';
+export const pageHtml = '<html><head><script>Shopify.currency = {"active":"USD","rate":"1.0"}; Shopify.country = "US";</script><title>Test T-shirt</title></head><body><main>No size table here.</main></body></html>';

@@ -18,7 +18,7 @@ describe('alo', () => {
     expect(p.variants.map((v) => [v.colour, v.size, v.price, v.availability])).toEqual([
       ['Black', 'S', 78, 'in_stock'], ['Black', 'M', 78, 'out_of_stock'], ['Black', 'L', 78, 'in_stock'],
     ]);
-    expect(p.variants[0]!.gtin).toBe('000000000001');
+    expect(p.variants[0]!.gtin).toBe('000000000017');
     expect(p.variants[2]!.gtin).toBeUndefined();
   });
   it('takes composition from the fabric field of the page, not from review text', () => {

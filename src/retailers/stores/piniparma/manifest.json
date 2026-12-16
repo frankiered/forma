@@ -11,35 +11,39 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
-  "searchUrl": null,
+  "searchUrl": "https://www.piniparma.com/search?q={q}",
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "One request to collections/t-shirts/products.json?limit=30 returned 14 men's t-shirts on 2026-12-16. Links only.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Shopify product file plus the page. Title, brand, composition (50% cotton, 50% modal) and image read from black-jersey-t-shirt-made-in-italy on 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to 3XL read from the product file. The shop writes sizes as 'XS / 42 (IT-EU)/ 32 (US-UK)'; the letter is the size and the numbers are kept in the variant note.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock per size from the product file (XS and 3XL in stock, S to XXL out of stock on 2026-12-16).",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
       "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "note": "The size chart panel (mm_product_slide_panel_size) is empty in the page HTML; a script app (Kiwi sizing) fills it. Not tried in a browser. No measurements are claimed.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "The worker was served the European market (Shopify.country FR, prices in EUR), not the US storefront; the adapter reads the currency from the page and claims no price when the page is missing.",
+    "The shop's barcode field holds the tail of the variant number, so no GTIN is taken from it.",
+    "Color comes from a leading color word in the title only."
+  ]
 }

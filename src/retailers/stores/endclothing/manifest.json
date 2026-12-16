@@ -16,8 +16,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "partial",
-      "note": "One request to the public men's T-shirts collection file (products.json), tees only, links only. Tested on a fixture; the file itself was fetched live and has the expected fields.",
+      "status": "verified",
+      "note": "One request to the public men's T-shirts collection file, tees only. Gave 20 links on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

@@ -1,0 +1,56 @@
+{
+ "checks": [
+  {
+   "url": "https://www.clubmonaco.com/",
+   "at": "2026-12-16T20:32:40.109Z",
+   "method": "http",
+   "query": "grey tee",
+   "ok": true,
+   "discovered": [
+    "https://www.clubmonaco.com/products/williams-short-sleeve-t-shirt-795771384-110",
+    "https://www.clubmonaco.com/products/williams-pocket-tee-795771378-001",
+    "https://www.clubmonaco.com/products/williams-pocket-tee-795771378-100",
+    "https://www.clubmonaco.com/products/williams-pocket-tee-795771407-973",
+    "https://www.clubmonaco.com/products/williams-pocket-tee-795771384-159",
+    "https://www.clubmonaco.com/products/williams-pocket-tee-795771378-419",
+    "https://www.clubmonaco.com/products/williams-long-sleeve-crewneck-tee-795777342-159",
+    "https://www.clubmonaco.com/products/relaxed-fit-t-shirt-795798077-100",
+    "https://www.clubmonaco.com/products/williams-long-sleeve-tee-795770096-001",
+    "https://www.clubmonaco.com/products/brushed-pima-cotton-tee-795100355-100"
+   ]
+  },
+  {
+   "url": "https://www.clubmonaco.com/products/williams-short-sleeve-t-shirt-795771384-110",
+   "at": "2026-12-16T20:25:30.821Z",
+   "method": "http",
+   "ok": true,
+   "title": "Williams Short-Sleeve T-Shirt",
+   "brand": "Club Monaco",
+   "category": "tshirt",
+   "composition": "",
+   "hemType": "unknown",
+   "colours": [
+    "Grey"
+   ],
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    38
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 5,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

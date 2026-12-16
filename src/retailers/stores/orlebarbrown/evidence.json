@@ -1,0 +1,45 @@
+{
+ "checks": [
+  {
+   "url": "https://www.orlebarbrown.com/products/ob-t-white-t-shirts-259516",
+   "at": "2026-12-16T20:26:27.503Z",
+   "method": "http",
+   "ok": true,
+   "title": "Ob-T",
+   "brand": "Orlebar Brown",
+   "category": "tshirt",
+   "composition": "100% cotton",
+   "hemType": "curved",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "prices": [
+    95
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "images": 4,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

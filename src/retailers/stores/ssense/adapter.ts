@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import type { StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost, withoutQuery } from '@/retailers/shared';
 import { parseChart, type ChartResult } from '@/server/import/chart';
-import { plain, titleCase } from '@/server/import/facts';
+import { gtinFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
 import type { ParsedVariant } from '@/server/import/types';
 
@@ -68,7 +68,7 @@ const ssense: StoreAdapter = {
       ? skus.map((s) => ({
         colour, size: plain(s.size!.name, 20), price: listed?.price ?? null, currency: listed?.currency ?? '',
         availability: typeof s.stock === 'number' ? (s.stock > 0 ? 'in_stock' : 'out_of_stock') : 'unknown', note: '', url,
-        ...(s.gtin ? { gtin: plain(s.gtin, 20) } : {}),
+        ...(gtinFrom(s.gtin) ? { gtin: gtinFrom(s.gtin) } : {}),
       }))
       : (linked?.variants ?? []).map((v) => ({ ...v, colour: v.colour || colour }));
 

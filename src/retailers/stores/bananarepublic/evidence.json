@@ -1,0 +1,69 @@
+{
+ "checks": [
+  {
+   "url": "https://bananarepublic.gap.com/",
+   "at": "2026-12-16T20:39:05.045Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://bananarepublic.gap.com/browse/product.do?pid=811426032",
+    "https://bananarepublic.gap.com/browse/product.do?pid=906575082",
+    "https://bananarepublic.gap.com/browse/product.do?pid=873604022",
+    "https://bananarepublic.gap.com/browse/product.do?pid=811427022",
+    "https://bananarepublic.gap.com/browse/product.do?pid=811425032",
+    "https://bananarepublic.gap.com/browse/product.do?pid=865413102",
+    "https://bananarepublic.gap.com/browse/product.do?pid=865479022",
+    "https://bananarepublic.gap.com/browse/product.do?pid=1180477012",
+    "https://bananarepublic.gap.com/browse/product.do?pid=906557012",
+    "https://bananarepublic.gap.com/browse/product.do?pid=869756012",
+    "https://bananarepublic.gap.com/browse/product.do?pid=906556052",
+    "https://bananarepublic.gap.com/browse/product.do?pid=894445022"
+   ]
+  },
+  {
+   "url": "https://bananarepublic.gap.com/browse/product.do?pid=811426032",
+   "at": "2026-12-16T20:33:11.632Z",
+   "method": "http",
+   "ok": true,
+   "title": "Luxury-Touch T-Shirt",
+   "brand": "Banana Republic",
+   "category": "tshirt",
+   "composition": "100% cotton",
+   "hemType": "straight",
+   "colours": [
+    "Navy Blue",
+    "Black",
+    "Dark Charcoal Gray",
+    "Optic White",
+    "Heather Oatmeal",
+    "Heather Olive Green",
+    "Outdoor Green",
+    "Frozen Loch Blue",
+    "Green Stripe",
+    "Light Blue Stripe"
+   ],
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "S",
+    "XS"
+   ],
+   "prices": [
+    50,
+    39.99
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "The shop draws its size chart with a script, so no size chart was read. Paste one here to use it."
+   ],
+   "rejected": []
+  }
+ ]
+}

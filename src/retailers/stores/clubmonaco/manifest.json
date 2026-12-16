@@ -11,35 +11,39 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
-  "searchUrl": null,
+  "searchUrl": "https://www.clubmonaco.com/search?q={q}",
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "One request to the men's tees collection file (collections/mens-tees-shirts-sweaters/products.json?limit=40) gave 12 tees of 40 products on 2026-12-16. Links only. The tee list is filtered by product type and title.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Shopify product file plus the page. Title, brand, price, category and image read from williams-short-sleeve-t-shirt on 2026-12-16. Composition is empty because the page names only 'ultra-soft cotton'.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XXS to XXL read from the product file; each color has its own product page (handle ends in the color code).",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock per size from the product file. The checked product was sold out in every size, so out_of_stock was seen; in_stock was seen only on the invented fixture.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "The product page and the product file carry no size table or garment measurements (no table and no size guide text in the page HTML).",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Color comes from the page's schema.org ProductGroup, not the product file.",
+    "robots.txt disallows */search for crawlers, so the search address is a link for the person only; discovery uses the collection file instead.",
+    "Read from the US storefront (Shopify.country US, USD) on 2026-12-16."
+  ]
 }

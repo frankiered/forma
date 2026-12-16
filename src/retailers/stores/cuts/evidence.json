@@ -1,0 +1,64 @@
+{
+ "checks": [
+  {
+   "url": "https://www.cutsclothing.com/",
+   "at": "2026-12-16T20:39:43.591Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.cutsclothing.com/products/black-crew-curve-hem",
+    "https://www.cutsclothing.com/products/white-crew-curve-hem",
+    "https://www.cutsclothing.com/products/sage-crew-curve-hem",
+    "https://www.cutsclothing.com/products/overtime-tee-obsidian",
+    "https://www.cutsclothing.com/products/overtime-tee-black",
+    "https://www.cutsclothing.com/products/featherweight-pima-tee-ocean-storm",
+    "https://www.cutsclothing.com/products/ao-forever-tee-pacific-blue",
+    "https://www.cutsclothing.com/products/ao-forever-tee-obsidian",
+    "https://www.cutsclothing.com/products/ao-split-hem-tee-diaphonous",
+    "https://www.cutsclothing.com/products/featherweight-pima-tee-obsidian"
+   ]
+  },
+  {
+   "url": "https://www.cutsclothing.com/",
+   "at": "2026-12-16T20:38:57.051Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": false,
+   "discovered": []
+  },
+  {
+   "url": "https://www.cutsclothing.com/products/white-crew-curve-hem",
+   "at": "2026-12-16T20:26:38.876Z",
+   "method": "http",
+   "ok": true,
+   "title": "AO Curve-Hem Tee | White Signature-fit PYCA Pro®",
+   "brand": "Cuts",
+   "category": "tshirt",
+   "composition": "62% polyester, 33% cotton, 5% spandex",
+   "hemType": "unknown",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    38
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "No size chart was read for this product. Paste one here to use it."
+   ],
+   "rejected": []
+  }
+ ]
+}

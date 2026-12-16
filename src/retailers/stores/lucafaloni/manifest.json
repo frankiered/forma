@@ -11,35 +11,40 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
+    "http",
     "page"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "One request to the US t-shirts listing (en/us/shop/t-shirts). 't-shirt' returned three tee links on 2026-12-16; the page shows only the first cards, so the list is short. Links only; polos left out; long sleeves only when asked.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Not Shopify (a Next.js storefront on Centra with Storyblok content). Read from the page's schema.org ProductGroup and Product and the page data on white-cashmere-cotton-t-shirt on 2026-12-16: title, brand, color, USD price, pictures, barcodes, composition (85% cotton, 15% cashmere from the bullet list) and a curved hem.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XXXL per color page, from the page data's size list on 2026-12-16. Each color has its own page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Stock per size is read from the page data's stock word (yes or no). Only 'yes' was seen on the real page on 2026-12-16; 'no' is mapped from the same field but was not seen live, and any other word is unknown.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "The shop's size guide table (centimeters, garment measurements across the flat garment: sleeve, length, half chest, shoulders) read for sizes XS to XXXL on 2026-12-16. The guide is named for the product (T-Shirts + Silk-Cotton Polo) and covers a range of items, so it is recorded as retailer_generic. 2XL and 3XL on the chart are matched to XXL and XXXL.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "lucafaloni.com redirects www to the bare host and writes the path as /en/us/shop/<slug>. Links from other regions are rewritten to the US storefront (en/us, USD).",
+    "robots.txt disallows /search for crawlers, and no SearchAction was found, so the search address is empty.",
+    "The chart's sleeve row is read as the sleeve length from shoulder seam to cuff, as the shop's own note says."
+  ]
 }

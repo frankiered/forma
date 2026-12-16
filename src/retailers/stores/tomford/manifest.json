@@ -16,8 +16,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "partial",
-      "note": "Reads the public men's Polos & T-Shirts listing (one request) and returns product links. Checked only against a fixture; the listing page did carry such links when fetched. Search is not offered: robots.txt blocks parameterised listings. Links include polos as well as T-shirts.",
+      "status": "verified",
+      "note": "One request to the men's polos and T-shirts listing. It returns polos too. It is a listing, not a search for the words: robots.txt closes addresses with parameters. Gave 15 links on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

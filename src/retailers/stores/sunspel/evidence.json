@@ -1,0 +1,138 @@
+{
+ "checks": [
+  {
+   "url": "https://us.sunspel.com/products/mens-short-sleeve-crew-neck-t-shirt-white",
+   "at": "2026-12-16T20:25:30.369Z",
+   "method": "http",
+   "ok": true,
+   "title": "Men's Classic T-shirt in White",
+   "brand": "Sunspel",
+   "category": "tshirt",
+   "composition": "",
+   "hemType": "unknown",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "prices": [
+    98
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "XXS chest 42 cm (flat_retailer, 1/2 Chest: 42 cm)",
+    "XS chest 45 cm (flat_retailer, 1/2 Chest: 45 cm)",
+    "S chest 48 cm (flat_retailer, 1/2 Chest: 48 cm)",
+    "M chest 51 cm (flat_retailer, 1/2 Chest: 51 cm)",
+    "L chest 54 cm (flat_retailer, 1/2 Chest: 54 cm)",
+    "XL chest 57 cm (flat_retailer, 1/2 Chest: 57 cm)",
+    "XXL chest 60 cm (flat_retailer, 1/2 Chest: 60 cm)",
+    "XXXL chest 63 cm (flat_retailer, 1/2 Chest: 63 cm)",
+    "XXS sleeveLength 21 cm (flat_retailer, Sleeve Length: 21 cm)",
+    "XS sleeveLength 21.5 cm (flat_retailer, Sleeve Length: 21.5 cm)",
+    "S sleeveLength 22 cm (flat_retailer, Sleeve Length: 22 cm)",
+    "M sleeveLength 22.5 cm (flat_retailer, Sleeve Length: 22.5 cm)",
+    "L sleeveLength 23 cm (flat_retailer, Sleeve Length: 23 cm)",
+    "XL sleeveLength 23.5 cm (flat_retailer, Sleeve Length: 23.5 cm)",
+    "XXL sleeveLength 24 cm (flat_retailer, Sleeve Length: 24 cm)",
+    "XXXL sleeveLength 24.5 cm (flat_retailer, Sleeve Length: 24.5 cm)",
+    "XXS backLength 66.5 cm (flat_retailer, Back Length: 66.5 cm)",
+    "XS backLength 68.5 cm (flat_retailer, Back Length: 68.5 cm)",
+    "S backLength 70.5 cm (flat_retailer, Back Length: 70.5 cm)",
+    "M backLength 71.5 cm (flat_retailer, Back Length: 71.5 cm)",
+    "L backLength 73.5 cm (flat_retailer, Back Length: 73.5 cm)",
+    "XL backLength 75.5 cm (flat_retailer, Back Length: 75.5 cm)",
+    "XXL backLength 77.5 cm (flat_retailer, Back Length: 77.5 cm)",
+    "XXXL backLength 79.5 cm (flat_retailer, Back Length: 79.5 cm)"
+   ],
+   "bodyChartSizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "images": 6,
+   "notes": [],
+   "rejected": []
+  },
+  {
+   "url": "https://us.sunspel.com/products/mens-short-sleeve-crew-neck-t-shirt-white",
+   "at": "2026-12-16T20:25:16.601Z",
+   "method": "http",
+   "ok": true,
+   "title": "Men's Classic T-shirt in White",
+   "brand": "Sunspel",
+   "category": "tshirt",
+   "composition": "",
+   "hemType": "unknown",
+   "colours": [],
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "prices": [
+    98
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "XXS chest 42 cm (flat_retailer, 1/2 Chest: 42 cm)",
+    "XS chest 45 cm (flat_retailer, 1/2 Chest: 45 cm)",
+    "S chest 48 cm (flat_retailer, 1/2 Chest: 48 cm)",
+    "M chest 51 cm (flat_retailer, 1/2 Chest: 51 cm)",
+    "L chest 54 cm (flat_retailer, 1/2 Chest: 54 cm)",
+    "XL chest 57 cm (flat_retailer, 1/2 Chest: 57 cm)",
+    "XXL chest 60 cm (flat_retailer, 1/2 Chest: 60 cm)",
+    "XXXL chest 63 cm (flat_retailer, 1/2 Chest: 63 cm)",
+    "XXS sleeveLength 21 cm (flat_retailer, Sleeve Length: 21 cm)",
+    "XS sleeveLength 21.5 cm (flat_retailer, Sleeve Length: 21.5 cm)",
+    "S sleeveLength 22 cm (flat_retailer, Sleeve Length: 22 cm)",
+    "M sleeveLength 22.5 cm (flat_retailer, Sleeve Length: 22.5 cm)",
+    "L sleeveLength 23 cm (flat_retailer, Sleeve Length: 23 cm)",
+    "XL sleeveLength 23.5 cm (flat_retailer, Sleeve Length: 23.5 cm)",
+    "XXL sleeveLength 24 cm (flat_retailer, Sleeve Length: 24 cm)",
+    "XXXL sleeveLength 24.5 cm (flat_retailer, Sleeve Length: 24.5 cm)",
+    "XXS backLength 66.5 cm (flat_retailer, Back Length: 66.5 cm)",
+    "XS backLength 68.5 cm (flat_retailer, Back Length: 68.5 cm)",
+    "S backLength 70.5 cm (flat_retailer, Back Length: 70.5 cm)",
+    "M backLength 71.5 cm (flat_retailer, Back Length: 71.5 cm)",
+    "L backLength 73.5 cm (flat_retailer, Back Length: 73.5 cm)",
+    "XL backLength 75.5 cm (flat_retailer, Back Length: 75.5 cm)",
+    "XXL backLength 77.5 cm (flat_retailer, Back Length: 77.5 cm)",
+    "XXXL backLength 79.5 cm (flat_retailer, Back Length: 79.5 cm)"
+   ],
+   "bodyChartSizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "images": 6,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

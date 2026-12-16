@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.reiss.com/shop/gender-men-category-tshirts-0",
+   "at": "2026-12-16T20:22:28.492Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

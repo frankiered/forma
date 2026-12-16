@@ -1,6 +1,30 @@
 {
  "checks": [
   {
+   "url": "https://www.tomfordfashion.com/",
+   "at": "2026-12-16T20:38:55.064Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.tomfordfashion.com/en-us/cotton-silk-stitch-polo/KPL064-YMC060-WAR.html",
+    "https://www.tomfordfashion.com/en-us/cotton-silk-stitch-polo/KPL064-YMC060-GCF.html",
+    "https://www.tomfordfashion.com/en-us/lyocell-cotton-crew-neck/JCS004-JMT012-WAB.html",
+    "https://www.tomfordfashion.com/en-us/lyocell-cotton-crew-neck/JCS004-JMT012-NAA.html",
+    "https://www.tomfordfashion.com/en-us/cotton-silk-crew-neck-t-shirt/JCS022-JMC084-GAL.html",
+    "https://www.tomfordfashion.com/en-us/piquet-polo/JPS011-JMT013-XHS.html",
+    "https://www.tomfordfashion.com/en-us/lyocell-cotton-crew-neck/JCS004-JMT012-UCC.html",
+    "https://www.tomfordfashion.com/en-us/lyocell-cotton-crew-neck/JCS004-JMT012-ECH.html",
+    "https://www.tomfordfashion.com/en-us/cotton-silk-crew-neck-t-shirt/JCS022-JMC084-UAC.html",
+    "https://www.tomfordfashion.com/en-us/cotton-silk-tipping-polo/KPS041-YMC047-ECC.html",
+    "https://www.tomfordfashion.com/en-us/towelling-polo/JPS003-JMC010-XIL.html",
+    "https://www.tomfordfashion.com/en-us/cotton-silk-t-shirt/JCS026-JMC084-PAH.html",
+    "https://www.tomfordfashion.com/en-us/fine-gauge-cashmere-silk-knit-polo/KPS027-YMK073-X5N.html",
+    "https://www.tomfordfashion.com/en-us/piquet-polo/JPS011-JMT013-UBV.html",
+    "https://www.tomfordfashion.com/en-us/contrast-piping-piquet-polo/JPS019-JMT015-GNZ.html"
+   ]
+  },
+  {
    "url": "https://www.tomfordfashion.com/en-us/lyocell-cotton-crew-neck/JCS004-JMT012-WAB.html",
    "at": "2026-12-16T20:25:51.973Z",
    "method": "http",

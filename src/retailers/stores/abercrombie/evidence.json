@@ -1,0 +1,83 @@
+{
+ "checks": [
+  {
+   "url": "https://www.abercrombie.com/",
+   "at": "2026-12-16T20:39:03.200Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.abercrombie.com/shop/us/p/premium-heavyweight-20-tee-58965824",
+    "https://www.abercrombie.com/shop/us/p/essential-slim-rib-henley-63404820",
+    "https://www.abercrombie.com/shop/us/p/classic-essential-tee-61737319",
+    "https://www.abercrombie.com/shop/us/p/long-sleeve-premium-heavyweight-20-tee-63616484",
+    "https://www.abercrombie.com/shop/us/p/long-sleeve-grid-waffle-cropped-tee-57732394",
+    "https://www.abercrombie.com/shop/us/p/premium-heavyweight-20-henley-63846820",
+    "https://www.abercrombie.com/shop/us/p/boxy-tee-62973330",
+    "https://www.abercrombie.com/shop/us/p/long-sleeve-classic-waffle-tee-63846821",
+    "https://www.abercrombie.com/shop/us/p/long-sleeve-essential-slim-ribbed-tee-63616555",
+    "https://www.abercrombie.com/shop/us/p/essential-slim-ribbed-tank-62667823",
+    "https://www.abercrombie.com/shop/us/p/essential-slim-ribbed-tee-63291319",
+    "https://www.abercrombie.com/shop/us/p/heritage-heavyweight-tee-63404821",
+    "https://www.abercrombie.com/shop/us/p/long-sleeve-classic-waffle-tee-61005322",
+    "https://www.abercrombie.com/shop/us/p/premium-heavyweight-cropped-tee-55001821",
+    "https://www.abercrombie.com/shop/us/p/short-sleeve-premium-heavyweight-20-henley-62828482",
+    "https://www.abercrombie.com/shop/us/p/long-sleeve-heritage-heavyweight-tee-63846319",
+    "https://www.abercrombie.com/shop/us/p/ypb-active-cotton-blend-muscle-tank-61892327-1",
+    "https://www.abercrombie.com/shop/us/p/ypb-heavyweight-cotton-pump-cover-tee-61892326-1",
+    "https://www.abercrombie.com/shop/us/p/ypb-performance-cotton-blend-long-sleeve-gym-tee-63915821",
+    "https://www.abercrombie.com/shop/us/p/premium-ribbed-tank-61149838"
+   ]
+  },
+  {
+   "url": "https://www.abercrombie.com/shop/us/p/premium-heavyweight-20-tee-58965824",
+   "at": "2026-12-16T20:30:37.459Z",
+   "method": "http",
+   "ok": true,
+   "title": "Premium Heavyweight 2.0 Tee",
+   "brand": "Abercrombie & Fitch",
+   "category": "tshirt",
+   "composition": "100% COTTON",
+   "hemType": "unknown",
+   "colours": [
+    "White",
+    "Dark Gray",
+    "Black Wash",
+    "Black",
+    "Blue Smoke",
+    "Classic Blue",
+    "Sapphire",
+    "Navy",
+    "Dark Forest",
+    "Forest Green",
+    "Hunter Green Wash",
+    "Olive Green"
+   ],
+   "sizes": [
+    "XL",
+    "L",
+    "XXL",
+    "S",
+    "XS",
+    "M"
+   ],
+   "prices": [
+    35,
+    40,
+    32,
+    24
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "M frontLength 71.755 cm (flat_retailer, Shoulder to hem: 28.25\")"
+   ],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "The shop lists garment measurements for size M only, and its full size chart is not on the page. Paste the chart here to use it."
+   ],
+   "rejected": []
+  }
+ ]
+}

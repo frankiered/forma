@@ -1,6 +1,18 @@
 {
  "checks": [
   {
+   "url": "https://www.vince.com/",
+   "at": "2026-12-16T20:38:51.162Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.vince.com/product/pima-cotton-crew-neck-t-shirt-MS1789034OVERCAST.html",
+    "https://www.vince.com/product/pima-cotton-piqu%C3%A9-long-sleeve-t-shirt-M05699803ATARMAC.html",
+    "https://www.vince.com/product/pima-cotton-piqu%C3%A9-long-sleeve-t-shirt-M05699803AWINDMILL.html"
+   ]
+  },
+  {
    "url": "https://www.vince.com/product/linen-crew-neck-t-shirt-M92259596AOPTICWHITE.html",
    "at": "2026-12-16T20:24:26.305Z",
    "method": "http",

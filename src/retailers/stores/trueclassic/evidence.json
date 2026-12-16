@@ -1,0 +1,126 @@
+{
+ "checks": [
+  {
+   "url": "https://www.trueclassictees.com/",
+   "at": "2026-12-16T20:38:59.111Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.trueclassictees.com/products/every-occasion-pack-4-styles",
+    "https://www.trueclassictees.com/products/navy-short-sleeve-curved-hem-crew",
+    "https://www.trueclassictees.com/products/carbon-tall-straight-hem-crew-neck-t-shirt",
+    "https://www.trueclassictees.com/products/navy-short-sleeve-tall-curved-hem-crew",
+    "https://www.trueclassictees.com/products/black-crew-neck-tee",
+    "https://www.trueclassictees.com/products/white-crew-neck-tee",
+    "https://www.trueclassictees.com/products/black-short-sleeve-performance-shirt",
+    "https://www.trueclassictees.com/products/black-v-neck-tee",
+    "https://www.trueclassictees.com/products/sage-green-classic-crew-neck",
+    "https://www.trueclassictees.com/products/black-pocket-crew-tee",
+    "https://www.trueclassictees.com/products/white-short-sleeve-performance-shirt",
+    "https://www.trueclassictees.com/products/dark-heather-claret-classic-crew-neck"
+   ]
+  },
+  {
+   "url": "https://www.trueclassictees.com/products/the-staple-6-pack",
+   "at": "2026-12-16T20:27:15.084Z",
+   "method": "http",
+   "ok": true,
+   "title": "The Staple Classic Crew Neck 6-Pack",
+   "brand": "True Classic",
+   "category": "tshirt",
+   "composition": "60% cotton, 40% polyester",
+   "hemType": "unknown",
+   "colours": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "prices": [
+    99.99
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 9,
+   "notes": [
+    "This is a multi-pack, not a single tee. The price is for the whole pack as listed.",
+    "The shop's size guide recommends a size from body weight and height, with no chest or garment measurements, so no chart was used."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://www.trueclassictees.com/products/white-crew-neck-tee",
+   "at": "2026-12-16T20:26:59.985Z",
+   "method": "http",
+   "ok": true,
+   "title": "White Classic Crew Neck",
+   "brand": "True Classic",
+   "category": "tshirt",
+   "composition": "60% cotton, 40% polyester",
+   "hemType": "unknown",
+   "colours": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "prices": [
+    29.99
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 9,
+   "notes": [
+    "The shop's size guide recommends a size from body weight and height, with no chest or garment measurements, so no chart was used."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://www.trueclassictees.com/products/white-crew-neck-tee",
+   "at": "2026-12-16T20:26:40.978Z",
+   "method": "http",
+   "ok": true,
+   "title": "White Classic Crew Neck",
+   "brand": "True Classic",
+   "category": "tshirt",
+   "composition": "60% cotton, 40% polyester",
+   "hemType": "unknown",
+   "colours": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "prices": [
+    29.99
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 9,
+   "notes": [
+    "The type of garment was not clear, so it was filed as a tee. Change it if that is wrong.",
+    "The shop's size guide recommends a size from body weight and height, with no chest or garment measurements, so no chart was used."
+   ],
+   "rejected": []
+  }
+ ]
+}

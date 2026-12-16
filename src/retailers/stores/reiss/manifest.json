@@ -16,30 +16,33 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answered 403 to the men's T-shirt listing on 2026-12-16 and asked for a long wait, so no product page was requested.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answered 403 to the men's T-shirt listing on 2026-12-16 and asked for a long wait, so no product page was requested. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Reiss page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answered 403 to the men's T-shirt listing on 2026-12-16 and asked for a long wait, so no product page was requested. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Reiss page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answered 403 to the men's T-shirt listing on 2026-12-16 and asked for a long wait, so no product page was requested. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Reiss page.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answered 403 to the men's T-shirt listing on 2026-12-16 and asked for a long wait, so no product page was requested. Reading a page the person has open uses the shared schema.org reader, which was never tried on a real Reiss page.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "The server does not contact this shop. A page the person has open is read by the shared reader.",
+    "robots.txt closes /search to automated readers."
+  ]
 }

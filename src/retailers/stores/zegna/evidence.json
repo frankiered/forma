@@ -1,6 +1,35 @@
 {
  "checks": [
   {
+   "url": "https://www.zegna.com/",
+   "at": "2026-12-16T20:38:53.184Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.dark-brown-premium-cotton-t-shirt.37722869/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.blue-cotton-t-shirt.30216595/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.white-cotton-t-shirt.22493650/",
+    "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.black-wool-t-shirt.37583978/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.white-cotton-t-shirt.22493623/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.black-cotton-t-shirt.22493622/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.black-cotton-v-neck-t-shirt.22493624/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.white-stretch-cotton-t-shirt.22493626/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.black-cotton-t-shirt.22493629/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.white-stretch-modal-t-shirt.22493628/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.white-stretch-modal-t-shirt.22493621/",
+    "https://www.zegna.com/us-en/ready-to-wear/underwear-socks/product.black-stretch-modal-t-shirt.22493620/",
+    "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.navy-blue-wool-t-shirt.37583959/",
+    "https://www.zegna.com/us-en/shop-vellus-aureum-essentials/product.dark-taupe-vellus-aureum-t-shirt.37126299/",
+    "https://www.zegna.com/us-en/shop-vellus-aureum-essentials/product.olive-green-vellus-aureum-t-shirt.37126493/",
+    "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.light-yellow-vellus-aureum-t-shirt.33733450/",
+    "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.light-sage-green-vellus-aureum-t-shirt.33733451/",
+    "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.ochre-vellus-aureum-t-shirt.33733441/",
+    "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.brick-red-vellus-aureum-t-shirt.33733442/",
+    "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.white-vellus-aureum-t-shirt.33733440/"
+   ]
+  },
+  {
    "url": "https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.dark-brown-premium-cotton-t-shirt.37722869/",
    "at": "2026-12-16T20:24:54.875Z",
    "method": "http",

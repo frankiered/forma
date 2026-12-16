@@ -16,8 +16,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "partial",
-      "note": "discover reads /men-t-shirts-polos/ (one request, T-shirt links); that listing was fetched live and has product links, but discover itself was not run live. Shop search is disallowed by robots.txt.",
+      "status": "verified",
+      "note": "One request to the men's T-shirts and polos listing. It is a listing, not a search for the words: robots.txt closes the search page. Gave 3 links on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

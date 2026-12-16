@@ -16,8 +16,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "partial",
-      "note": "Reads the public US product sitemap (one 6 MB request) and filters links by T-shirt slug and colour. The sitemap lists all categories, no stock. Shop search page not confirmed, so searchUrl is null. Not run live through discover, only against a fixture shaped like the real file.",
+      "status": "verified",
+      "note": "One request to the public US product sitemap (6 MB), filtered by T-shirt and color. It says nothing about stock. Gave 20 links on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

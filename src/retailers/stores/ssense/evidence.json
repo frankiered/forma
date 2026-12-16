@@ -1,6 +1,35 @@
 {
  "checks": [
   {
+   "url": "https://www.ssense.com/",
+   "at": "2026-12-16T20:38:44.087Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.ssense.com/en-us/men/product/rick-owens/black-stone-tommy-t-shirt/793674064",
+    "https://www.ssense.com/en-us/men/product/rick-owens/black-stone-basic-ls-t-shirt/939039135",
+    "https://www.ssense.com/en-us/men/product/rick-owens/black-stone-unstable-cotton-double-ss-t-shirt/382528163",
+    "https://www.ssense.com/en-us/men/product/rick-owens/black-stone-tommy-ls-t-shirt/37256467",
+    "https://www.ssense.com/en-us/men/product/rick-owens/black-stone-tommy-ls-t-shirt/693719655",
+    "https://www.ssense.com/en-us/men/product/rick-owens/black-stone-brad-t-shirt/161424292",
+    "https://www.ssense.com/en-us/men/product/rick-owens/black-stone-rib-ls-t-shirt/361035121",
+    "https://www.ssense.com/en-us/men/product/simone-rocha/black-square-neck-lace-trim-top/653989953",
+    "https://www.ssense.com/en-us/men/product/homme-plisse-issey-miyake/black-monthly-colors-december-t-shirt/19494301",
+    "https://www.ssense.com/en-us/men/product/luu-dan/black-heavy-cotton-jersey-gangstar-t-shirt/292634888",
+    "https://www.ssense.com/en-us/men/product/satisfy/gray-mothtech-long-t-shirt/19505851",
+    "https://www.ssense.com/en-us/men/product/satisfy/taupe-techsilk-drift-coffeethermal-base-layer-top/19505671",
+    "https://www.ssense.com/en-us/men/product/represent/off-white-thermal-long-sleeve-t-shirt/19498721",
+    "https://www.ssense.com/en-us/men/product/luu-dan/black-interlock-mesh-t-shirt/503911853",
+    "https://www.ssense.com/en-us/men/product/luu-dan/black-box-t-shirt/68066971",
+    "https://www.ssense.com/en-us/men/product/luu-dan/black-year-of-the-goat-gangstar-t-shirt/524042833",
+    "https://www.ssense.com/en-us/men/product/luu-dan/burgundy-and-black-double-deck-t-shirt/324219510",
+    "https://www.ssense.com/en-us/men/product/luu-dan/burgundy-box-t-shirt/655291722",
+    "https://www.ssense.com/en-us/men/product/bottega-veneta/off-white-light-cotton-jersey-t-shirt/140483094",
+    "https://www.ssense.com/en-us/men/product/luu-dan/black-year-of-the-goat-box-t-shirt/113054331"
+   ]
+  },
+  {
    "url": "https://www.ssense.com/en-us/men/product/rick-owens/black-stone-basic-ls-t-shirt/939039135",
    "at": "2026-12-16T20:21:33.990Z",
    "method": "http",

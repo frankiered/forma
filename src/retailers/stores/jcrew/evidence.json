@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "url": "https://www.jcrew.com/",
+   "at": "2026-12-16T20:39:01.369Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.jcrew.com/p/mens/categories/clothing/tshirts-and-polos/t-shirts/heavyweight-cotton-pocket-t-shirt/CZ143",
+    "https://www.jcrew.com/p/mens/categories/clothing/tshirts-and-polos/t-shirts/broken-in-t-shirt/CI156",
+    "https://www.jcrew.com/p/mens/categories/clothing/tshirts-and-polos/t-shirts/wallace-amp-barnes-heritage-weight-cotton-long-sleeve-t-shirt/CV430",
+    "https://www.jcrew.com/p/mens/categories/clothing/tshirts-and-polos/t-shirts/broken-in-pocket-t-shirt/CI160"
+   ]
+  },
+  {
+   "url": "https://www.jcrew.com/p/mens/categories/clothing/tshirts-and-polos/t-shirts/broken-in-t-shirt/CI156",
+   "at": "2026-12-16T20:29:03.236Z",
+   "method": "http",
+   "ok": true,
+   "title": "Broken-in T-shirt",
+   "brand": "J.Crew",
+   "category": "tshirt",
+   "composition": "100% cotton",
+   "hemType": "unknown",
+   "colours": [
+    "Hthr Grey",
+    "Black",
+    "Slate Blue",
+    "Shade Blue",
+    "Jcrew Green",
+    "Bedford Coal",
+    "White",
+    "Hthr Riviera",
+    "Natural",
+    "Navy",
+    "Topiary",
+    "Inky Mocha"
+   ],
+   "sizes": [
+    "XS",
+    "M",
+    "XXL",
+    "L",
+    "XL",
+    "S"
+   ],
+   "prices": [
+    36.5
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 0,
+   "notes": [
+    "The shop keeps its size chart in a module that automated reading is not permitted to open, so no size chart was read. Paste one here to use it."
+   ],
+   "rejected": []
+  }
+ ]
+}

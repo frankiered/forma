@@ -11,35 +11,38 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
-  "searchUrl": null,
+  "searchUrl": "https://www.cutsclothing.com/search?q={q}",
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "One request to the shop's own search. The links come from the schema.org list in the page, because a script draws the results. Gave 10 links on 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "The shop runs its own storefront with no public product file. Title, brand, price, colour (from the title), fabric and image read from schema.org data and the visible page on a real tee page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Sizes come from the size at the end of each stock code in the schema.org offers (S to XXL on the page checked). An offer whose code has no size gets a blank size.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Each offer carries its own stock status.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "The page's embedded data holds size charts for every product type, not tied to this product by anything the adapter could rely on, so none is used.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Multi-packs are flagged as not a single tee; the price stays as listed.",
+    "Fabric lists written with \"&\" are read in full by this adapter."
+  ]
 }

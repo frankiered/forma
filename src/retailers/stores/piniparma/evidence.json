@@ -1,0 +1,58 @@
+{
+ "checks": [
+  {
+   "url": "https://www.piniparma.com/",
+   "at": "2026-12-16T20:32:41.862Z",
+   "method": "http",
+   "query": "black tee",
+   "ok": true,
+   "discovered": [
+    "https://www.piniparma.com/products/dark-navy-wool-t-shirt-made-in-italy",
+    "https://www.piniparma.com/products/white-jersey-t-shirt-made-in-italy",
+    "https://www.piniparma.com/products/taupe-jersey-t-shirt-made-in-italy",
+    "https://www.piniparma.com/products/black-jersey-t-shirt-made-in-italy",
+    "https://www.piniparma.com/products/blue-jersey-t-shirt-made-in-italy",
+    "https://www.piniparma.com/products/white-cotton-t-shirt-with-collar-detail-made-in-italy",
+    "https://www.piniparma.com/products/mint-cotton-t-shirt-with-collar-detail-made-in-italy",
+    "https://www.piniparma.com/products/dusty-blue-knitted-cotton-t-shirt-made-in-italy",
+    "https://www.piniparma.com/products/knitted-cotton-t-shirt-made-in-italy",
+    "https://www.piniparma.com/products/taupe-striped-linen-t-shirt-made-in-italy",
+    "https://www.piniparma.com/products/white-high-neck-t-shirt-made-in-italy",
+    "https://www.piniparma.com/products/white-linen-t-shirt-made-in-italy"
+   ]
+  },
+  {
+   "url": "https://www.piniparma.com/products/black-jersey-t-shirt-made-in-italy",
+   "at": "2026-12-16T20:27:08.290Z",
+   "method": "http",
+   "ok": true,
+   "title": "Black jersey t-shirt - Made in Italy",
+   "brand": "Pini Parma",
+   "category": "tshirt",
+   "composition": "50% cotton, 50% modal",
+   "hemType": "unknown",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "prices": [
+    69
+   ],
+   "currency": "EUR",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 3,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

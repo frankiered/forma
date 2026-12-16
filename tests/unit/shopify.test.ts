@@ -12,7 +12,7 @@ const data = {
     { id: 13, option1: 'White', option2: 'M', price: 3999, available: true, barcode: '' },
   ],
 };
-const html = '<html><body><h3>Garment measurements, laid flat, in inches</h3><table><tr><th>Size</th><th>Chest</th></tr><tr><td>S</td><td>19</td></tr><tr><td>M</td><td>20</td></tr></table></body></html>';
+const html = '<html><head><script>Shopify.currency = {"active":"USD","rate":"1.0"};Shopify.country = "US";</script></head><body><h3>Garment measurements, laid flat, in inches</h3><table><tr><th>Size</th><th>Chest</th></tr><tr><td>S</td><td>19</td></tr><tr><td>M</td><td>20</td></tr></table></body></html>';
 const store = shopifyStore({ id: 'nowhere', label: 'Nowhere', host: 'nowhere.example' });
 const net = (pages: Record<string, string>): Net => ({
   get: async (url) => {
@@ -41,6 +41,20 @@ describe('Shopify stores', () => {
   });
   test('still give the product when the page itself cannot be read', async () => {
     expect((await read({ [`${address}.js`]: JSON.stringify(data) })).variants).toHaveLength(3);
+  });
+  test('the currency comes from the page, never from a guess', async () => {
+    const at = (head: string) => read({ [`${address}.js`]: JSON.stringify(data), [address]: `<html><head>${head}</head></html>` });
+    expect(await at('<script>Shopify.currency = {"active":"EUR","rate":"1.0"};\nShopify.country = "FR";</script>')).toMatchObject({ currency: 'EUR', country: 'FR' });
+    expect((await at('<meta property="og:price:currency" content="GBP">')).variants[0]).toMatchObject({ price: 48, currency: 'GBP' });
+    expect((await at('<script type="application/ld+json">{"@type":"Product","name":"x","offers":{"@type":"Offer","price":48,"priceCurrency":"CAD"}}</script>')).currency).toBe('CAD');
+    const silent = await at('');
+    expect(silent.variants.map((v) => [v.price, v.currency])).toEqual([[null, ''], [null, ''], [null, '']]);
+    expect(silent.notes.join(' ')).toContain('currency');
+    expect(silent.evidence.some((e) => e.field === 'price')).toBe(false);
+  });
+  test('a number that is not a barcode is not one', async () => {
+    const odd = { ...data, variants: [{ ...data.variants[0], barcode: '000000000001' }] };
+    expect((await read({ [`${address}.js`]: JSON.stringify(odd), [address]: html })).variants[0]!.gtin).toBeUndefined();
   });
   test('say so when the file is not a product', async () => {
     expect((await read({ [`${address}.js`]: '<html>Maintenance</html>', [address]: '<html></html>' })).title).toBe('');

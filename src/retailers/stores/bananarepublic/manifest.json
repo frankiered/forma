@@ -11,35 +11,38 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "One request to the men's T-shirts listing, one link per style and without names. It is a listing, not a search for the words: robots.txt closes the search page. Gave 12 links on 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Title, brand, colours, price and fabric read from schema.org data and the streamed page data on a real tee page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XXL read for the style on a real tee page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Each size carries a stock status.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "The size chart is drawn by a script from a data file and was not read.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Only bananarepublic.gap.com belongs to this store. Other gap.com shops are different stores.",
+    "The product id in the address is one color; the page lists every color of the style."
+  ]
 }

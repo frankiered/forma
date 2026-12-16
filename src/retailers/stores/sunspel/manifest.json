@@ -11,35 +11,39 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Men's T-shirts collection file (/collections/mens-tshirts/products.json), one request, links only. Checked 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Product file plus page. Title, brand, color from the title, price in USD from og:price:currency. Checked on the Classic T-shirt in White.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XXS to XXXL from the product file.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "In stock or out of stock for each size from the product file.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Product Measurements table (1/2 chest, sleeve length, back length) in centimeters, read as retailer_product flat measurements; the body chart is kept as generic body ranges. Composition percentage is not on the page, so it is left empty.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Reads the US storefront (us.sunspel.com, USD). www.sunspel.com quotes GBP from the same product file, so every address is rewritten to the US host and the currency is read from the page meta tag, never assumed.",
+    "The shop disallows /search in robots.txt, so searchUrl is null.",
+    "Fit is a word in the page (slim, regular); garment sizes are flat half-chest numbers in centimeters."
+  ]
 }

@@ -11,35 +11,40 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
+    "http",
     "page"
   ],
-  "searchUrl": null,
+  "searchUrl": "https://www.boggi.com/en_US/search?q={q}",
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "One request to the US t-shirts listing (en_US/clothing/t-shirts/). 'white tee' returned two white or white-listed tee colour pages on 2026-12-16. Links only; long sleeves left out unless asked for.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Page microdata and attribute list on pima-cotton-jersey-t-shirt-BO24C005801 (en_US, USD): title, color, composition (Cotton 100% read as 100% cotton), price and image on 2026-12-16. The page has no schema.org Product block, so the adapter reads the page markup.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XXXL read from the size list on 2026-12-16. Each color has its own page (code ends in the color number).",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Stock per size is read from each size's availability tag. All seven sizes showed InStock on 2026-12-16; sold-out sizes were not seen on a real page, only on the invented fixture.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "The linked size chart page lists garment measurements (body length, half chest, half waist, shoulder, sleeve) per size, but as ranges such as 49-51. A range is not a garment measurement, so none is used; the cells are listed as rejected. The chart is for the tee type, so it would be retailer_generic.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "robots.txt disallows */search? for crawlers, so the search address is a link for the person only.",
+    "The page also shows the model's body (height, chest, waist). That is not read as a garment or body chart.",
+    "US storefront en_US served in USD on 2026-12-16."
+  ]
 }

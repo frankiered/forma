@@ -16,8 +16,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "partial",
-      "note": "One request to the men's T-shirts listing; links filtered by maker name only. Link pattern checked against a real listing page (120 links), but discover itself was not run live.",
+      "status": "verified",
+      "note": "One request to the men's T-shirts listing, filtered by maker. It is a listing, not a search for the words. Gave 20 links on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

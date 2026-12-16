@@ -5,7 +5,9 @@ import type { Cut, HemType } from '@/engine/types';
 /** Plain text from anything a page supplied. Markup and control characters are dropped. */
 export function plain(value: unknown, max = 200): string {
   if (typeof value !== 'string' && typeof value !== 'number') return '';
-  const text = cheerio.load(`<div>${String(value)}</div>`)('div').first().text();
+  // A line break or a new list item separates words, which the text of the markup alone would join.
+  const spaced = String(value).replace(/<\/?(?:br|p|li|ul|ol|div|tr|td|th|dt|dd|h[1-6]|section)\b/gi, ' $&');
+  const text = cheerio.load(`<main>${spaced}</main>`)('main').first().text();
   return text.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
@@ -33,13 +35,19 @@ export function hemFrom(text: string): HemType {
 export const UNUSUAL_CUT = /\b(raglan|drop(ped)?[ -]shoulders?|oversized|boxy|cropped|long[ -]sleeved?|l\/s|sleeveless|tank|muscle tee)\b/i;
 export const cutFrom = (text: string): Cut => (UNUSUAL_CUT.test(text) ? 'unusual' : 'standard');
 
-const FIBRE = '(?:organic |pima |supima |combed |recycled |mercerised |mercerized |merino |virgin |baby |extrafine |egyptian |regenerated )*(?:cotton|elastane|elastan|spandex|lycra|elastomultiester|polyester|modal|viscose|lyocell|tencel|linen|flax|wool|silk|polyamide|nylon|hemp|cashmere|rayon|alpaca|acrylic|mohair|angora|cupro|acetate|triacetate|ramie|bamboo|camel hair|yak|polyurethane|metallic fib(?:er|re))';
-export const COMPOSITION = new RegExp(`\\d{1,3}(?:\\.\\d)?\\s?%\\s${FIBRE}(?:\\s*(?:,|/|and|&|\\s)\\s*\\d{1,3}(?:\\.\\d)?\\s?%\\s${FIBRE})*`, 'i');
+/** Words that may stand between the percentage and the fiber. A fixed list, because "100% of our cotton is organic" is not a fabric. */
+const KIND = 'organic|pima|supima|combed|carded|recycled|mercerised|mercerized|merino|virgin|baby|extrafine|superfine|fine|egyptian|giza|sea island|peruvian|turkish|american|usa|upland|japanese|italian|european|irish|belgian|french|regenerated|regenerative|regenerativ|ring-?spun|ring spun|compact|long[- ]staple|extra[- ]long[- ]staple|slub|brushed|heavyweight|lightweight|premium|pure|natural|(?:[a-z]{2,6}-)?certified|responsible|mulberry|tencel™?|lenzing™?|ecovero™?|micro|stretch|deadstock';
+const FIBRE = `(?:(?:${KIND})[ ]){0,4}(?:cotton|elastane|elastan|spandex|lycra|elastomultiester|polyester|modal|viscose|lyocell|tencel|linen|flax|wool|silk|polyamide|nylon|hemp|cashmere|rayon|alpaca|acrylic|mohair|angora|cupro|acetate|triacetate|ramie|bamboo|camel hair|yak|polyurethane|metallic fib(?:er|re))`;
+const SHARE = `\\d{1,3}(?:\\.\\d{1,2})?\\s?%\\s?${FIBRE}\\b[®™]?`;
+export const COMPOSITION = new RegExp(`${SHARE}(?:[\\s,/&+;]{1,6}(?:and\\s)?\\s?${SHARE}){0,9}`, 'i');
 /** The first fabric that adds up to 100, give or take rounding. Part of a fabric would pass for all of it, so it is left out. */
 export function compositionFrom(text: string): string {
+  const full = (n: number) => n >= 97 && n <= 103;
   for (const [found] of text.matchAll(new RegExp(COMPOSITION, 'gi'))) {
-    const total = [...found.matchAll(/(\d{1,3}(?:\.\d)?)\s?%/g)].reduce((sum, m) => sum + Number(m[1]), 0);
-    if (total >= 97 && total <= 103) return found.replace(/\s+/g, ' ');
+    const shares = [...found.matchAll(new RegExp(SHARE, 'gi'))];
+    const upTo = shares.map((_, i) => shares.slice(0, i + 1).reduce((sum, m) => sum + Number.parseFloat(m[0]), 0));
+    const end = full(upTo.at(-1)!) ? shares.length - 1 : upTo.findIndex(full);
+    if (end >= 0) return found.slice(0, shares[end]!.index + shares[end]![0].length).replace(/\s+/g, ' ');
   }
   return '';
 }
@@ -58,4 +66,10 @@ const KINDS: [CategoryId, RegExp][] = [
 ];
 export const categoryFrom = (title: string): CategoryId | null => KINDS.find(([, re]) => re.test(title))?.[0] ?? null;
 
-export const countryFrom = (url: string): string => /^\/([a-z]{2})(\/|$)/.exec(new URL(url).pathname)?.[1]?.toUpperCase() ?? '';
+/** The country in an address such as /us/en, /en/us, /en-gb or /it_IT. "en" is a language, never a country. */
+export function countryFrom(url: string): string {
+  const { pathname } = new URL(url);
+  const joined = /^\/[a-z]{2}[-_]([a-z]{2})(?:\/|$)/i.exec(pathname)?.[1];
+  const parts = /^\/([a-z]{2})(?:\/([a-z]{2}))?(?:\/|$)/.exec(pathname);
+  return (joined ?? (parts?.[1] === 'en' ? parts[2] : parts?.[1]) ?? '').toUpperCase();
+}

@@ -1,0 +1,78 @@
+{
+ "checks": [
+  {
+   "url": "https://www.lucafaloni.com/",
+   "at": "2026-12-16T20:32:34.680Z",
+   "method": "http",
+   "query": "t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://lucafaloni.com/en/us/shop/steel-blue-linen-jersey-t-shirt",
+    "https://lucafaloni.com/en/us/shop/marine-green-silk-cotton-t-shirt",
+    "https://lucafaloni.com/en/us/shop/white-cashmere-cotton-t-shirt"
+   ]
+  },
+  {
+   "url": "https://lucafaloni.com/en/us/shop/white-cashmere-cotton-t-shirt",
+   "at": "2026-12-16T20:32:22.652Z",
+   "method": "http",
+   "ok": true,
+   "title": "T-Shirt - White",
+   "brand": "Luca Faloni",
+   "category": "tshirt",
+   "composition": "85% cotton, 15% cashmere",
+   "hemType": "curved",
+   "colours": [
+    "White"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "prices": [
+    165
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "XS sleeveLength 19 cm (flat_retailer, Sleeve: 19 cm)",
+    "S sleeveLength 20 cm (flat_retailer, Sleeve: 20 cm)",
+    "M sleeveLength 21 cm (flat_retailer, Sleeve: 21 cm)",
+    "L sleeveLength 22 cm (flat_retailer, Sleeve: 22 cm)",
+    "XL sleeveLength 23 cm (flat_retailer, Sleeve: 23 cm)",
+    "XXL sleeveLength 24 cm (flat_retailer, Sleeve: 24 cm)",
+    "XXXL sleeveLength 25 cm (flat_retailer, Sleeve: 25 cm)",
+    "XS frontLength 68 cm (flat_retailer, Length: 68 cm)",
+    "S frontLength 70 cm (flat_retailer, Length: 70 cm)",
+    "M frontLength 72 cm (flat_retailer, Length: 72 cm)",
+    "L frontLength 74 cm (flat_retailer, Length: 74 cm)",
+    "XL frontLength 76 cm (flat_retailer, Length: 76 cm)",
+    "XXL frontLength 78 cm (flat_retailer, Length: 78 cm)",
+    "XXXL frontLength 80 cm (flat_retailer, Length: 80 cm)",
+    "XS chest 50 cm (flat_retailer, Half Chest: 50 cm)",
+    "S chest 52 cm (flat_retailer, Half Chest: 52 cm)",
+    "M chest 54 cm (flat_retailer, Half Chest: 54 cm)",
+    "L chest 56 cm (flat_retailer, Half Chest: 56 cm)",
+    "XL chest 58.5 cm (flat_retailer, Half Chest: 58.5 cm)",
+    "XXL chest 61 cm (flat_retailer, Half Chest: 61 cm)",
+    "XXXL chest 63.5 cm (flat_retailer, Half Chest: 63.5 cm)",
+    "XS shoulder 42 cm (flat_retailer, Shoulders: 42 cm)",
+    "S shoulder 43 cm (flat_retailer, Shoulders: 43 cm)",
+    "M shoulder 44 cm (flat_retailer, Shoulders: 44 cm)",
+    "L shoulder 45 cm (flat_retailer, Shoulders: 45 cm)",
+    "XL shoulder 46 cm (flat_retailer, Shoulders: 46 cm)",
+    "XXL shoulder 47 cm (flat_retailer, Shoulders: 47 cm)",
+    "XXXL shoulder 48 cm (flat_retailer, Shoulders: 48 cm)"
+   ],
+   "bodyChartSizes": [],
+   "images": 5,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

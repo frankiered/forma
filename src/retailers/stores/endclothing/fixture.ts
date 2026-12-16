@@ -11,7 +11,7 @@ export const productJs = JSON.stringify({
   ],
 });
 
-export const productPage = `<html><body><h1>Testmaker Heavy T-Shirt</h1>
+export const productPage = `<html><head><script>Shopify.currency = {"active":"USD","rate":"1.27"}; Shopify.country = "US";</script></head><body><h1>Testmaker Heavy T-Shirt</h1>
 <p>Style Code: TM001-BLK</p>
 <p>Model is 185cm and wears a size Medium.</p>
 <h3>Garment measurements</h3>
@@ -22,6 +22,6 @@ export const productPage = `<html><body><h1>Testmaker Heavy T-Shirt</h1>
 const entry = (handle: string, vendor: string, type: string) => ({ handle, vendor, product_type: type, title: handle });
 export const listing = JSON.stringify({ products: [entry('testmaker-heavy-t-shirt-tm001-blk', 'Testmaker', 'T-Shirts'), entry('other-hoodie-oh1', 'Other', 'Hoodies'), entry('other-tee-ot1', 'Other', 'T-Shirts')] });
 
-export const conversionPage = `<html><body><h1>Testmaker Heavy T-Shirt</h1><p>Style Code: TM001-BLK</p>
+export const conversionPage = `<html><head><script>Shopify.currency = {"active":"USD","rate":"1.27"}; Shopify.country = "US";</script></head><body><h1>Testmaker Heavy T-Shirt</h1><p>Style Code: TM001-BLK</p>
 <table><thead><tr><th></th><th>UK/US</th><th>EU/FR/IT</th></tr></thead>
 <tbody><tr><td>Small</td><td>34-36</td><td>46</td></tr><tr><td>Medium</td><td>38-40</td><td>48</td></tr></tbody></table></body></html>`;

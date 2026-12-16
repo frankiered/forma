@@ -11,35 +11,40 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Tee addresses taken from the regional sitemap (/en/us/sitemap.xml) by their slug (tee or t-shirt); one request, titles are made from the slug. Not a men's-only listing, the shop sells menswear. Checked 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Title, color, price in USD, composition, fit name (Regular fit), image. Checked on Clive 3323 tee in Black.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "S to XXL from schema.org variants.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Per size from schema.org availability. Checked on the Clive 3323 tee.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Half chest, center back length and sleeve length per size in cm, retailer_product, read from the page state. Sizes not sold (XS) are rejected by the parser.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Reads the US storefront (/en/us/, USD from the page schema.org data); other region paths are rewritten to it.",
+    "Each color has its own page, so only the color of the opened page is returned.",
+    "Garment measurements come from the page state (page.data.measurementChart), used only when its SKUs match the schema.org product. Values read as centimeters of \"cm / in\" pairs; half chest is flat.",
+    "The website search is client-side (SearchAction ?search=), not checked, so searchUrl is null."
+  ]
 }

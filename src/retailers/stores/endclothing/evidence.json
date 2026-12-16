@@ -1,6 +1,35 @@
 {
  "checks": [
   {
+   "url": "https://www.endclothing.com/",
+   "at": "2026-12-16T20:38:45.864Z",
+   "method": "http",
+   "query": "cotton t-shirt",
+   "ok": true,
+   "discovered": [
+    "https://www.endclothing.com/products/carhartt-wip-x-nike-t-shirt-i037694-89pg",
+    "https://www.endclothing.com/products/satisfy-mothtech-glitter-wave-t-shirt-11006-00a45",
+    "https://www.endclothing.com/products/carhartt-wip-animated-ducks-t-shirt-i037233-02xx",
+    "https://www.endclothing.com/products/carhartt-wip-ss-stacked-grapes-t-shirt-i036902-89xx",
+    "https://www.endclothing.com/products/oakley-lunar-ellipse-t-shirt-foa408679-021",
+    "https://www.endclothing.com/products/the-north-face-gear-up-get-out-relaxed-t-shirt-nf0a8jb4fn41",
+    "https://www.endclothing.com/products/cole-buxton-sportswear-t-shirt-aw23cbst001-000",
+    "https://www.endclothing.com/products/carhartt-wip-ss-deck-t-shirt-i037548-89xx",
+    "https://www.endclothing.com/products/adidas-x-a-bathing-ape-baby-milo-t-shirt-kx0595",
+    "https://www.endclothing.com/products/carhartt-wip-ss-column-t-shirt-i037542-02xx",
+    "https://www.endclothing.com/products/mki-uniform-t-shirt-mki-unitshrt-neutl",
+    "https://www.endclothing.com/products/adidas-liverpool-fc-95-away-jersey-top-ka8093",
+    "https://www.endclothing.com/products/cole-buxton-sport-t-shirt-ss26cbsportugal320-whitalye",
+    "https://www.endclothing.com/products/carhartt-wip-vestige-t-shirt-i036220-0206",
+    "https://www.endclothing.com/products/cole-buxton-sport-t-shirt-ss26cbsportugal320-black",
+    "https://www.endclothing.com/products/carhartt-wip-chase-t-shirt-i026391-00rxx",
+    "https://www.endclothing.com/products/cole-buxton-cole-buxton-state-t-shirt-ss26cbst320-black",
+    "https://www.endclothing.com/products/snow-peak-new-standard-logo-t-shirt-nsd-ts-25au003-019",
+    "https://www.endclothing.com/products/adidas-x-bad-bunny-milan-tour-merch-t-shirt-kw8087",
+    "https://www.endclothing.com/products/satisfy-mothtech-wave-t-shirt-11006-981e8"
+   ]
+  },
+  {
    "url": "https://www.endclothing.com/products/carhartt-wip-ss-deck-t-shirt-i037548-89xx",
    "at": "2026-12-16T20:23:22.869Z",
    "method": "http",

@@ -11,35 +11,38 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
-  "searchUrl": null,
+  "searchUrl": "https://www.trueclassictees.com/search?q={q}",
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "One request to the shop's own search, product links only. Gave 12 links on 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "The shop runs on Shopify. Title, price, fabric and images read from the public product file on a real tee and on a 6-pack. Colour is not an option on single-colour pages, so it is left blank.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "S to 4XL read. Tall and Short lengths are separate products on this shop, so no length option appeared on the pages checked; a Length option would go in the length field.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock by size read from the product file; 4XL was sold out on a pack.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
+      "status": "unavailable",
+      "note": "The size guide recommends a size from body weight and height. It has no chest or garment numbers, so nothing is used as a body or garment chart.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Multi-packs are flagged as not a single tee; the price stays as listed.",
+    "The generic fabric reader keeps only the last fibre of \"60% combed ringspun cotton/40% polyester\"; this adapter reads the full list."
+  ]
 }

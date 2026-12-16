@@ -16,30 +16,35 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop answers the worker with 403 (blocked) on the home page, a category page and a product address on 2026-12-16, so nothing more was requested. A parse() from schema.org product data exists for the page a person has open; it has only been tested on an invented fixture, never on a real Ralph Lauren page. Size charts were never seen.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Refuses automated reading (blocked, 403). No read or discover is written.",
+    "robots.txt also disallows */search* and several product-variation endpoints.",
+    "Fits are named (Classic, Custom Slim); that is kept as fit text, not as a measurement. Size charts open in a separate panel and were not seen.",
+    "Color is not kept in the canonical address: how the shop encodes color in the link was not seen."
+  ]
 }

@@ -11,35 +11,39 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "T-shirts collection file (/collections/t-shirts/products.json), one request, links only. Checked 2026-12-16.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Product file plus page: title, color, price in USD, 100% cotton, curved hem, images. Checked on OB-T White.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XXXL from the product file.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock for each size from the product file.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "The shop publishes only a body size guide in centimeters and inches (chest, neck, sleeve ranges); no garment measurements. Body ranges are kept as retailer_generic.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Shopify shop. The product file has no currency, so it is read from the page (og:price:currency); the request got USD on 2026-12-16 but the shop can quote GBP to other regions and the adapter then reports GBP.",
+    "searchUrl is null: no search address was checked.",
+    "Fit comes from description words (Tailored fit). The size guide is a body chart (chest, neck, sleeve to wrist), kept as generic body ranges."
+  ]
 }

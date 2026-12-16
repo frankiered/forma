@@ -11,35 +11,38 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
       "status": "untested",
-      "note": "",
+      "note": "Collection pages are drawn by script and listed almost no products in the page. No search address was confirmed, so discovery is not implemented.",
       "checkedAt": null
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "The shop runs on Shopify. Title, brand, colour (from the title), price and images read from the public product file on a real tee page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XXL read from the product file on a real tee page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock by size read from the product file; one size was sold out on the page checked.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "The size guide has a body table (chest and neck ranges, kept as body ranges) and a garment table (neck, length, shoulder, chest, bottom opening, sleeve, bicep), both read in inches. Garment chest is halved by the chart reader.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Composition is read from the description when it is a plain percentage list.",
+    "Category comes from the shop's own \"tees and tanks\" tag, since its type is \"Knit Tops\"."
+  ]
 }
