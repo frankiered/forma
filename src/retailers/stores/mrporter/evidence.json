@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.mrporter.com/en-us/mens/clothing/t-shirts",
+   "at": "2026-12-16T20:19:52.415Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

@@ -16,30 +16,33 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "No product listing or search file: robots.txt allows only category pages, and the sitemap lists categories, not products.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt and sitemap.xml loaded; the t-shirts category page answered 202 (a security check), not product data. Not retried. parse reads schema.org data from the open page and is untested on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "Pieces are made to order, so there is no fixed size list.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Never seen on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "parse takes finished measurements only when the page states them; never seen on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Made to order: each configured piece is individual and the maker is the shop.",
+    "Host is propercloth.com; www.propercloth.com is a subdomain of it."
+  ]
 }

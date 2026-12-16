@@ -11,35 +11,38 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
       "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "note": "No search address with a documented SearchAction was found, and robots.txt disallows filter and sort addresses. discover is not implemented.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Read one real product page (a women's cardigan, not a men's tee): title, maker, colour, price, image, composition and style number came out right. A men's page was not checked.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Sizes per colour come from the page's own hydration data on one real page. Length options are split into length by the shared rule, not seen on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Stock is known per colour only; individual sizes stay unknown. A sold-out colour marks all its sizes out of stock.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "The brand-wide size table became body ranges (retailer_generic). The one garment length shown for a single model size was not used. No flat garment chart was seen.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "The maker (brand) is kept apart from the shop. \"Style #\" on the page is stored as styleCode; the number in the address goes in reference.",
+    "Reads the hydration JSON as data only, never runs it."
+  ]
 }

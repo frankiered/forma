@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.neimanmarcus.com/p/alexandre-birman-easy-clarita-85-prod293390188",
+   "at": "2026-12-16T20:21:33.301Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "checks": [
+  {
+   "url": "https://www.endclothing.com/products/carhartt-wip-ss-deck-t-shirt-i037548-89xx",
+   "at": "2026-12-16T20:23:22.869Z",
+   "method": "http",
+   "ok": true,
+   "title": "Carhartt WIP Deck T-Shirt",
+   "brand": "Carhartt WIP",
+   "category": "tshirt",
+   "composition": "100% Cotton",
+   "hemType": "unknown",
+   "styleCode": "I037548-89XX",
+   "colours": [],
+   "sizes": [
+    "X-Small",
+    "Small",
+    "Medium",
+    "Large",
+    "X-Large",
+    "XX-Large"
+   ],
+   "prices": [
+    20
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 5,
+   "notes": [
+    "The size table converts size labels between countries. It has no garment measurements."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://www.endclothing.com/products/carhartt-wip-ss-deck-t-shirt-i037548-89xx",
+   "at": "2026-12-16T20:22:40.405Z",
+   "method": "http",
+   "ok": true,
+   "title": "Carhartt WIP Deck T-Shirt",
+   "brand": "Carhartt WIP",
+   "category": "tshirt",
+   "composition": "100% Cotton",
+   "hemType": "unknown",
+   "colours": [],
+   "sizes": [
+    "X-Small",
+    "Small",
+    "Medium",
+    "Large",
+    "X-Large",
+    "XX-Large"
+   ],
+   "prices": [
+    20
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 5,
+   "notes": [
+    "The page has a size chart that does not say inches or centimeters, so it was not used. Paste it here and pick the unit."
+   ],
+   "rejected": []
+  }
+ ]
+}

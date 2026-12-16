@@ -1,5 +1,5 @@
 import type { CheerioAPI } from 'cheerio';
-import { plain, titleCase } from './facts';
+import { gtinFrom, plain, titleCase } from './facts';
 import type { Availability, ParsedVariant } from './types';
 
 type Node = Record<string, unknown>;
@@ -9,6 +9,8 @@ const typed = (n: Node, type: string) => asList(n['@type']).some((t) => String(t
 
 export interface LinkedProduct {
   name: string; brand: string; description: string; composition: string; image: string | null; url: string; variants: ParsedVariant[];
+  /** `mpn` is the maker's own code. `sku` is only the shop's stock number. */
+  mpn: string; sku: string;
 }
 
 const readAvailability = (v: unknown): Availability => {
@@ -27,8 +29,13 @@ function variantsOf(p: Node, pageUrl: string): ParsedVariant[] {
   const offers = asList(p.offers).filter(isNode).flatMap((o) => (typed(o, 'AggregateOffer') && asList(o.offers).length ? asList(o.offers).filter(isNode) : [o]));
   const sizeOf = (o: Node) => plain(isNode(o.size) ? o.size.name : (o.size ?? (isNode(o.itemOffered) ? o.itemOffered.size : '')), 20);
   const from = (o: Node | undefined, size: string, note = '', stock?: Availability): ParsedVariant => ({
-    colour, size, price: o && !typed(o, 'AggregateOffer') ? readPrice(o.price) : null, currency: plain(o?.priceCurrency, 3).toUpperCase(), availability: stock ?? readAvailability(o?.availability), note, url: pageUrl,
+    colour, size, price: o && !typed(o, 'AggregateOffer') ? readPrice(o.price) : null, currency: plain(o?.priceCurrency, 3).toUpperCase(), availability: stock ?? readAvailability(o?.availability), note, url: pageUrl, ...codeOf(o, sizes.length > 1),
   });
+  function codeOf(o: Node | undefined, manySizes: boolean): { gtin?: string } {
+    // A barcode belongs to one size. On a run of sizes only the offer's own code counts.
+    const own = [o, ...(manySizes ? [] : [p])].filter(isNode).flatMap((n) => [n.gtin, n.gtin13, n.gtin12, n.gtin14, n.gtin8]).map(gtinFrom).find(Boolean);
+    return own ? { gtin: own } : {};
+  }
   // One offer for a whole run of sizes proves the colour is sold, not that a given size is there.
   if (sizes.length > 1) {
     // Several offers belong to a size only when they name it.
@@ -58,7 +65,7 @@ export function linkedProduct($: CheerioAPI, pageUrl: string): LinkedProduct | n
   const imageUrl = plain(isNode(image) ? image.url : image, 1000);
   return {
     name: plain(product.name), brand: plain(isNode(product.brand) ? product.brand.name : product.brand, 80), description: plain(product.description, 2000),
-    composition: plain(composition?.value ?? product.material, 200), image: /^https:\/\//.test(imageUrl) ? imageUrl : null, url: plain(product.url, 1000),
+    composition: plain(composition?.value ?? product.material, 200), image: /^https:\/\//.test(imageUrl) ? imageUrl : null, url: plain(product.url, 1000), mpn: plain(product.mpn, 80), sku: plain(product.sku, 80),
     variants: (children.length ? children : [product]).flatMap((c) => variantsOf(c, pageUrl)).slice(0, 400),
   };
 }

@@ -16,30 +16,33 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Search pages (/sr, /search) are disallowed by robots.txt, so discover is not implemented.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt and sitemaps were readable, but a product page (/s/<name>/<id>) answered with an empty security-check script instead of product data. Not retried or opened in a browser. parse reads schema.org data from the open page and is untested on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "parse splits length options (M Short, 42R) into length; never seen on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Read from schema.org offers on the open page; never seen on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "No product page was ever seen, so it is not known whether the shop publishes garment measurements.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Refuses ordinary requests: use the page the person has open (retrieval page).",
+    "The store item number in the address goes in reference, never in styleCode."
+  ]
 }

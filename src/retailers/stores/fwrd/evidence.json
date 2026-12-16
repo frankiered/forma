@@ -1,0 +1,20 @@
+{
+ "checks": [
+  {
+   "url": "https://www.fwrd.com/product-amiri-staggered-logo-tee-in-black/AMIF-MS422/",
+   "at": "2026-12-16T20:24:03.150Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  },
+  {
+   "url": "https://www.fwrd.com/category-mens-tees-tanks/",
+   "at": "2026-12-16T20:23:34.122Z",
+   "method": "http",
+   "ok": false,
+   "code": "not_found",
+   "message": "That page no longer exists."
+  }
+ ]
+}

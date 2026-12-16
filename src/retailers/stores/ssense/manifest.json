@@ -11,35 +11,41 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "One request to the men's T-shirts listing; links filtered by maker name only. Link pattern checked against a real listing page (120 links), but discover itself was not run live.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Rick Owens basic long-sleeve tee: title, maker, price, composition, image and shop code read correctly.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "XS to XL read from the page data, with per-size barcode where the page gives one.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock count per size read from the page data (in stock when above zero).",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Per-size chest, length, shoulder and sleeve length read in cm (20 values for 5 sizes). The page does not say whether chest is flat or doubled, and gives no landmark for length.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "robots.txt allows product and men's listing pages, but disallows search queries (?q=), so no search address is used.",
+    "Reads schema.org data plus the page's Next.js data chunks, which carry stock, barcode and garment measurements per size.",
+    "Maker (brand) and the shop's own product code are kept apart. The shop code is stored as reference, never as styleCode: the page does not give a maker style code.",
+    "Garment sheet labels chest, length, shoulder and sleeve length in cm without saying flat or doubled. Values are plausible flat widths, so they are read as flat, which is the shop's unstated convention.",
+    "Model size and body measurements on the page are ignored."
+  ]
 }

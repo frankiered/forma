@@ -16,30 +16,34 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Listing page refused with 403. Search pages are also disallowed in robots.txt.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Ordinary requests are refused. Page reading is untested on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "Depends on schema.org offers on the open page. Untested on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Untested on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Reads any size table on the open page. Untested on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "The shop answered 403 to an ordinary request for a men's T-shirt listing, so nothing more was requested. robots.txt itself read fine.",
+    "parse reads the page the person has open (schema.org Product data and visible tables). It is untested on a real page.",
+    "The style code is taken only from a line labelled designer, brand or maker style."
+  ]
 }

@@ -16,30 +16,33 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt on www.vestiairecollective.com returned 403.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop refuses automated reading (403), so no listing was fetched. parse is tested only on an invented schema.org fixture.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "Not seen on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Not seen on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Not seen on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Blocked on 2026-12-16; no other client was tried.",
+    "The lookalike host vestiaire.com serves a bot check page and is not part of this store."
+  ]
 }

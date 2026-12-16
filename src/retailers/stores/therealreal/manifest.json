@@ -16,30 +16,32 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The men's T-shirt category page was refused (403).",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt is readable and allows product pages, but the shop refused the category page (403), so no listing address could be found or read. parse is tested only on an invented schema.org fixture.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "Not seen on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Not seen on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Seller or authenticator text, if any, would be read by the free-text rules. Not seen on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Blocked on 2026-12-16; no other client was tried."
+  ]
 }

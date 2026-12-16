@@ -2,8 +2,10 @@ import { FetchProblem } from './problem';
 
 /** A short page whose only content is a check for robots. A real product page is never short and bare like that. */
 export function looksLikeBotCheck(html: string): boolean {
-  if (html.length > 60_000 || /application\/ld\+json/i.test(html)) return false;
-  return /bm-verify|_Incapsula_|cf-challenge|challenge-platform|captcha-delivery|px-captcha|<title>\s*Access Denied|Pardon Our Interruption|verify (that )?you are (a )?human/i.test(html);
+  if (/application\/ld\+json/i.test(html)) return false;
+  // Ordinary long pages can carry the same scripts, so a long one counts only when it has almost nothing to read.
+  if (html.length > 60_000 && html.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, '').replace(/<[^>]*>/g, '').trim().length > 600) return false;
+  return /bm-verify|_Incapsula_|cf-challenge|challenge-platform|captcha-delivery|px-captcha|<title>\s*(Access Denied|Just a moment)|window\[['"]istlWasHere|Pardon Our Interruption|verify (that )?you are (a )?human/i.test(html);
 }
 
 /** Refuses anything that is not an ordinary public web address. */

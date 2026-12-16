@@ -11,35 +11,40 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
-    "page"
+    "http"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "One request to the public men's T-shirts collection file (products.json), tees only, links only. Tested on a fixture; the file itself was fetched live and has the expected fields.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Carhartt WIP Deck T-Shirt: title, vendor as brand, price, composition, images and style code read.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "X-Small to XX-Large read with the shop's own size names.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Stock per size read from the product file.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "The tee tested had no garment measurements, only a size-conversion table. Other products were not checked.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Shopify storefront; robots.txt allows product and collection pages. Uses the product .js file and the page.",
+    "Vendor is the brand. The maker style code is read only from a \"Style Code:\" line on the page.",
+    "The page's size table converts UK/US, EU and JP size labels. It is not a measurement table and is not used.",
+    "Search address left empty: not confirmed from the site's own search form."
+  ]
 }

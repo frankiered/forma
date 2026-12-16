@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.vestiairecollective.com/robots.txt",
+   "at": "2026-12-16T20:23:18.632Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

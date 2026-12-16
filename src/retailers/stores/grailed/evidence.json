@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.grailed.com/robots.txt",
+   "at": "2026-12-16T20:19:28.659Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

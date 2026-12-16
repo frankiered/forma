@@ -1,0 +1,94 @@
+{
+ "checks": [
+  {
+   "url": "https://poshmark.com/listing/TODD-SNYDER-Pocket-Tee-XL-6b1c9f2b8925d3077896206a",
+   "at": "2026-12-16T20:22:43.639Z",
+   "method": "http",
+   "ok": true,
+   "title": "TODD SNYDER Pocket Tee - XL",
+   "brand": "Todd Snyder",
+   "category": "tshirt",
+   "composition": "",
+   "hemType": "unknown",
+   "condition": "used",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "XL"
+   ],
+   "prices": [
+    24
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "Poshmark listings are single used or one-off items. The measurements below, if any, are the seller's own words for this item."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://poshmark.com/listing/TODD-SNYDER-Pocket-Tee-XL-6b1c9f2b8925d3077896206a",
+   "at": "2026-12-16T20:22:22.559Z",
+   "method": "http",
+   "ok": true,
+   "title": "TODD SNYDER Pocket Tee - XL",
+   "brand": "Todd Snyder",
+   "category": "tshirt",
+   "composition": "",
+   "hemType": "unknown",
+   "condition": "used",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [],
+   "prices": [
+    24
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "Poshmark listings are single used or one-off items. The measurements below, if any, are the seller's own words for this item.",
+    "The listing page did not show a size."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://poshmark.com/listing/Todd-Snyder-Mens-Polo-Shirt-6b170db530724ab69f7db8a7",
+   "at": "2026-12-16T20:22:05.433Z",
+   "method": "http",
+   "ok": true,
+   "title": "Todd Snyder Mens Polo Shirt",
+   "brand": "Todd Snyder",
+   "category": "polo",
+   "composition": "53% cotton, 44% polyester",
+   "hemType": "unknown",
+   "condition": "new",
+   "colours": [
+    "Blue"
+   ],
+   "sizes": [
+    "XL"
+   ],
+   "prices": [
+    100
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "Poshmark listings are single used or one-off items. The measurements below, if any, are the seller's own words for this item.",
+    "The seller lists more than one of this size; availability is for the listing as a whole."
+   ],
+   "rejected": []
+  }
+ ]
+}

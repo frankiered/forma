@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.farfetch.com/shopping/men/t-shirts-1/items.aspx",
+   "at": "2026-12-16T20:23:34.122Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

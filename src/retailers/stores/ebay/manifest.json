@@ -16,30 +16,33 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt disallows /sch/ search pages, so they are not scraped. The proper route is the official eBay Browse API, which needs a developer account that does not exist yet.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt is readable, but the men's T-shirts category page was refused (403), so no listing was requested. parse reads schema.org data from a page the person has open, tested only on an invented fixture.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "eBay sizes are often item specifics, not schema.org. Not read and not seen on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Reads schema.org availability only. Not seen on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Seller free text only. Not seen on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Add discovery later through the Browse API (item_summary/search) once a developer account exists.",
+    "Auctions, quantities above one and variations are not handled."
+  ]
 }

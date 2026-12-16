@@ -16,30 +16,33 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt disallows /search/ and /shop/search; the home page answered 403.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt and the sitemap index loaded, but the home page answered 403. No product page was tried. parse reads schema.org data from the open page and is untested on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "parse splits length options into length; never seen on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Never seen on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Never seen on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Refuses ordinary requests: use the page the person has open (retrieval page).",
+    "The product address needs its ID parameter; other parameters are dropped."
+  ]
 }

@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.propercloth.com/shop/shirts/t-shirts",
+   "at": "2026-12-16T20:20:59.028Z",
+   "method": "http",
+   "ok": false,
+   "code": "bad_status",
+   "message": "The shop answered with an error (202)."
+  }
+ ]
+}

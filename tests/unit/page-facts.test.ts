@@ -1,0 +1,46 @@
+import * as cheerio from 'cheerio';
+import { describe, expect, test } from 'vitest';
+import { compositionFrom } from '@/server/import/facts';
+import { linkedProduct } from '@/server/import/jsonld';
+import { looksLikeBotCheck } from '@/server/net/check';
+
+const script = (size: number) => `<script>var a="${'x7Kq'.repeat(size / 4)}";</script>`;
+describe('security pages that answer 200', () => {
+  test('a very long script with no page behind it', () => {
+    expect(looksLikeBotCheck(`<!doctype html><html><head><title></title></head><body><script>window['istlWasHere'] = true;</script>${script(200_000)}</body></html>`)).toBe(true);
+    expect(looksLikeBotCheck(`<html><head><title>Just a moment...</title></head><body>${script(80_000)}</body></html>`)).toBe(true);
+  });
+  test('a real long page that carries the same script is still a page', () => {
+    const words = '<p>Heavyweight cotton tee with a straight hem and a ribbed collar.</p>'.repeat(60);
+    expect(looksLikeBotCheck(`<html><head><title>Tee</title></head><body><script>/* challenge-platform */</script>${script(200_000)}${words}</body></html>`)).toBe(false);
+  });
+  test('an app shell without a security check is not called one', () => expect(looksLikeBotCheck(`<html><head><title>Shop</title></head><body><div id="root"></div>${script(200_000)}</body></html>`)).toBe(false));
+});
+
+describe('fabric', () => {
+  test.each([
+    ['Shell: 36% wool/26% polyamide/18% alpaca/18% viscose/2% elastane', '36% wool/26% polyamide/18% alpaca/18% viscose/2% elastane'],
+    ['60% Cotton, 30% Acrylic, 10% Mohair. Dry clean.', '60% Cotton, 30% Acrylic, 10% Mohair'],
+    ['70% cupro 30% cotton', '70% cupro 30% cotton'],
+    ['100% baby alpaca', '100% baby alpaca'],
+  ])('%s', (text, whole) => expect(compositionFrom(text)).toBe(whole));
+  // Half a fabric would pass for a whole one.
+  test.each(['50% cotton, 50% unobtainium', '60% cotton, 30% wool'])('a fabric that does not add up to 100 is not given as complete: %s', (text) => expect(compositionFrom(text)).toBe(''));
+  test('two parts of a garment keep the first whole one', () => expect(compositionFrom('Body: 100% cotton. Rib: 95% cotton, 5% elastane')).toBe('100% cotton'));
+  test('a rounded label still counts', () => expect(compositionFrom('33% cotton, 33% modal, 33% polyester')).toBe('33% cotton, 33% modal, 33% polyester'));
+});
+
+describe('codes in standard product data', () => {
+  const read = (node: object) => linkedProduct(cheerio.load(`<script type="application/ld+json">${JSON.stringify({ '@type': 'Product', name: 'Tee', ...node })}</script>`), 'https://shop.example/tee')!;
+  test('a barcode, a maker code and a stock number stay apart', () => {
+    const p = read({ sku: 'ST-1', mpn: 'AB123', gtin13: '4006381333931', offers: { '@type': 'Offer', price: 40, priceCurrency: 'USD' }, size: 'M' });
+    expect(p).toMatchObject({ sku: 'ST-1', mpn: 'AB123' });
+    expect(p.variants[0]!.gtin).toBe('4006381333931');
+  });
+  test('a barcode with a wrong check digit is not a barcode', () => expect(read({ gtin13: '4006381333932', size: 'M' }).variants[0]!.gtin).toBeUndefined());
+  test('no code means none', () => expect(read({ size: 'M' })).toMatchObject({ sku: '', mpn: '' }));
+  test('each size has its own barcode', () => {
+    const p = read({ '@type': 'ProductGroup', hasVariant: [{ '@type': 'Product', size: 'S', gtin: '4006381333931' }, { '@type': 'Product', size: 'M', gtin12: '036000291452' }] });
+    expect(p.variants.map((v) => v.gtin)).toEqual(['4006381333931', '036000291452']);
+  });
+});

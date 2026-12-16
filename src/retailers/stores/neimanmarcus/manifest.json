@@ -13,33 +13,35 @@
   "retrieval": [
     "page"
   ],
-  "searchUrl": null,
+  "searchUrl": "https://www.neimanmarcus.com/s/?from=brSearch&responsive=true&request_type=search&search_type=keyword&q={q}&l={q}&fl=&refpg=SL",
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Search address taken from the home page SearchAction, but product pages are refused, so no candidates are read.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt, the sitemap index and the home page loaded; a product page (/p/<name>-prod<id>) answered 403. Not retried. parse reads schema.org data from the open page and is untested on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "parse splits length options into length; never seen on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Never seen on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Never seen on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Refuses product pages to automated reading: use the page the person has open (retrieval page)."
+  ]
 }

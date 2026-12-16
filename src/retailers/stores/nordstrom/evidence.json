@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.nordstrom.com/s/mens-the-cloud-jersey-quarter-zip/8356652",
+   "at": "2026-12-16T20:20:14.018261Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop showed a bot check instead of the page."
+  }
+ ]
+}

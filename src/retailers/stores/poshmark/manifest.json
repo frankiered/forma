@@ -11,35 +11,40 @@
   "currency": "USD",
   "condition": "mixed",
   "retrieval": [
+    "http",
     "page"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt disallows /search, so search pages are not read. Brand pages (for example /brand/Todd_Snyder) are allowed and list listing links, but no discover function was written or tested.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Two real men's listings read over http through the worker (a polo and a pocket tee): title, brand, price, color, condition, seller shop name. Schema.org data plus the page's embedded state.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "verified",
+      "note": "One variant with the listing's size (XL on both checked listings), read from the embedded size list. Multi-size listings show the first size only, with a note.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "In-stock read from schema.org and the inventory block on two live listings. The sold state is handled from inventory status or zero quantity and from OutOfStock, but no sold listing was seen live, so the exact sold wording is unconfirmed.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Seller free text (pit to pit, length and similar) is read only when each number has a written unit or the text states one unit. Tested on invented text only: neither live listing contained measurements. Marked retailer_product, landmark same only for pit to pit.",
+      "checkedAt": "2026-12-16"
     }
   },
-  "notes": []
+  "notes": [
+    "Listings are one item each, though a seller may list several of one size; the page says so in a note.",
+    "Seller is the public closet name only.",
+    "/listing/ pages are allowed by robots.txt; /search, /api and /listings are not."
+  ]
 }

@@ -16,30 +16,33 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "robots.txt returned 403 through the worker.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "The shop refuses automated reading (403 on robots.txt), so no listing page was fetched. parse reads schema.org data from a page the person has open, but has only been tested on an invented fixture.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "Reads a schema.org size when present. Not seen on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Reads schema.org availability (OutOfStock sets sold). Not seen on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Seller free text only, same rules as Poshmark. Not seen on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "Blocked on 2026-12-16; no other client was tried.",
+    "Condition, seller and sold come from schema.org when the page carries them. Real page structure unknown."
+  ]
 }

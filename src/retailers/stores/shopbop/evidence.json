@@ -1,0 +1,88 @@
+{
+ "checks": [
+  {
+   "url": "https://www.shopbop.com/davies-charm-funnel-cardigan-madewell/vp/v=1/1563784245.htm",
+   "at": "2026-12-16T20:23:00.342Z",
+   "method": "http",
+   "ok": true,
+   "title": "The Davies Cardigan in CloudSoft",
+   "brand": "Madewell",
+   "category": "knitwear",
+   "composition": "36% wool/26% polyamide/18% alpaca/18% viscose/2% elastane",
+   "hemType": "unknown",
+   "styleCode": "MADEW48167",
+   "colours": [
+    "Scholar Gold"
+   ],
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    138
+   ],
+   "currency": "USD",
+   "stockKnown": false,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "images": 1,
+   "notes": [],
+   "rejected": []
+  },
+  {
+   "url": "https://www.shopbop.com/davies-charm-funnel-cardigan-madewell/vp/v=1/1563784245.htm",
+   "at": "2026-12-16T20:22:51.028Z",
+   "method": "http",
+   "ok": true,
+   "title": "The Davies Cardigan in CloudSoft",
+   "brand": "Madewell",
+   "category": "knitwear",
+   "composition": "36% wool/26% polyamide",
+   "hemType": "unknown",
+   "styleCode": "MADEW48167",
+   "colours": [
+    "Scholar Gold"
+   ],
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    138
+   ],
+   "currency": "USD",
+   "stockKnown": false,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "images": 1,
+   "notes": [],
+   "rejected": []
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "checks": [
+  {
+   "url": "https://www.therealreal.com/shop/men/t-shirts",
+   "at": "2026-12-16T20:19:58.076Z",
+   "method": "http",
+   "ok": false,
+   "code": "blocked",
+   "message": "The shop refuses automated reading (403)."
+  }
+ ]
+}

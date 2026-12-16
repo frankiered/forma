@@ -1,0 +1,59 @@
+{
+ "checks": [
+  {
+   "url": "https://www.ssense.com/en-us/men/product/rick-owens/black-stone-basic-ls-t-shirt/939039135",
+   "at": "2026-12-16T20:21:33.990Z",
+   "method": "http",
+   "ok": true,
+   "title": "Black Stone Basic LS T-shirt",
+   "brand": "Rick Owens",
+   "category": "tshirt",
+   "composition": "100% cotton",
+   "hemType": "unknown",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "prices": [
+    405
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "XS chest 45.01 cm (flat_retailer, Chest: 45.01 cm)",
+    "S chest 46 cm (flat_retailer, Chest: 46 cm)",
+    "M chest 48.01 cm (flat_retailer, Chest: 48.01 cm)",
+    "L chest 49 cm (flat_retailer, Chest: 49 cm)",
+    "XL chest 50.01 cm (flat_retailer, Chest: 50.01 cm)",
+    "XS frontLength 76 cm (flat_retailer, Length: 76 cm)",
+    "S frontLength 76.99 cm (flat_retailer, Length: 76.99 cm)",
+    "M frontLength 78 cm (flat_retailer, Length: 78 cm)",
+    "L frontLength 78.99 cm (flat_retailer, Length: 78.99 cm)",
+    "XL frontLength 80.01 cm (flat_retailer, Length: 80.01 cm)",
+    "XS shoulder 35 cm (flat_retailer, Shoulder: 35 cm)",
+    "S shoulder 35.99 cm (flat_retailer, Shoulder: 35.99 cm)",
+    "M shoulder 37.01 cm (flat_retailer, Shoulder: 37.01 cm)",
+    "L shoulder 38 cm (flat_retailer, Shoulder: 38 cm)",
+    "XL shoulder 40.01 cm (flat_retailer, Shoulder: 40.01 cm)",
+    "XS sleeveLength 69.01 cm (flat_retailer, Sleeve length: 69.01 cm)",
+    "S sleeveLength 69.01 cm (flat_retailer, Sleeve length: 69.01 cm)",
+    "M sleeveLength 70 cm (flat_retailer, Sleeve length: 70 cm)",
+    "L sleeveLength 70 cm (flat_retailer, Sleeve length: 70 cm)",
+    "XL sleeveLength 70.99 cm (flat_retailer, Sleeve length: 70.99 cm)"
+   ],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "The page also gives the model's size and body measurements. Those describe the model, not the garment, and were not used.",
+    "Made in Italy."
+   ],
+   "rejected": []
+  }
+ ]
+}

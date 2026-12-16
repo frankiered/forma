@@ -16,30 +16,34 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Product pages found on the men's home page are refused, so links could not be checked. No listing file was found.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
-      "status": "untested",
-      "note": "",
-      "checkedAt": null
+      "status": "blocked",
+      "note": "Product page refused with 403. Page reading is untested on a real page.",
+      "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "untested",
-      "note": "",
+      "note": "Untested on a real page.",
       "checkedAt": null
     },
     "availability": {
       "status": "untested",
-      "note": "",
+      "note": "Untested on a real page.",
       "checkedAt": null
     },
     "measurements": {
       "status": "untested",
-      "note": "",
+      "note": "Untested on a real page.",
       "checkedAt": null
     }
   },
-  "notes": []
+  "notes": [
+    "The home and men's home pages loaded, but a product page was refused with 403, so nothing more was requested.",
+    "FWRD's product code in the address (for example ABCD-MS123) is the shop's own and is never used as a style code.",
+    "parse reads the page the person has open. It is untested on a real page."
+  ]
 }
