@@ -59,23 +59,29 @@ jobs:
           grep -E "warning: " build.log | sed "s|$PWD/||" | sort -u | head -40 || true
 
       - name: Test
+        timeout-minutes: 9
         run: |
           xcrun simctl bootstatus "$SIMULATOR" > /dev/null
+          # Each group writes its own log, and what matters is printed while it runs.
+          run() {
+            NSUnbufferedIO=YES xcodebuild test-without-building -project ios/Forma.xcodeproj -scheme Forma -destination "id=$SIMULATOR" -derivedDataPath build \
+              -only-testing:"$1" -resultBundlePath "$1.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+              -test-timeouts-enabled YES -default-test-execution-time-allowance 60 -maximum-test-execution-time-allowance 120 2>&1 \
+              | tee "$1.log" | { grep --line-buffered -E "^Test Case .*(passed|failed|skipped)|error: |Test skipped|Executed [0-9]+ tests|Restarting|crashed" || true; } | sed -l "s|$PWD/||"
+            return "${PIPESTATUS[0]}"
+          }
           status=0
-          xcodebuild test-without-building -project ios/Forma.xcodeproj -scheme Forma -destination "id=$SIMULATOR" -derivedDataPath build \
-            -resultBundlePath result.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO > test.log 2>&1 || status=$?
-          grep -E "^Test Case .*(passed|failed|skipped)" test.log || true
-          grep -E "error: |Test skipped" test.log | sed "s|$PWD/||" | sort -u | head -40 || true
-          grep -E "Executed [0-9]+ tests" test.log | tail -n 1 || true
-          if [ "$status" -ne 0 ]; then tail -n 15 test.log; fi
+          run FormaTests || status=$?
+          run FormaUITests || status=$?
           exit "$status"
 
       - name: Collect the screenshots
         if: ${{ !cancelled() }}
         run: |
-          [ -d result.xcresult ] || exit 0
-          xcrun xcresulttool export attachments --path result.xcresult --output-path attachments > /dev/null
           mkdir -p screenshots
+          cp ./*.log screenshots/ || true
+          [ -d FormaUITests.xcresult ] || exit 0
+          xcrun xcresulttool export attachments --path FormaUITests.xcresult --output-path attachments > /dev/null
           python3 - <<'END'
           import json, pathlib, re, subprocess
           for test in json.load(open("attachments/manifest.json")):

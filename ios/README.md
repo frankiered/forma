@@ -84,4 +84,5 @@ xcodebuild test -project ios/Forma.xcodeproj -scheme Forma -destination 'platfor
   `-FormaStub signedIn` in the scheme. Any address gets the code `123456`.
 
 `.github/workflows/ios.yml` runs all of this on a push to the branch `ios-build`, or by hand. Private repositories pay ten
-minutes for each Mac minute, so push there only when there is something to test.
+minutes for each Mac minute, so push there only when there is something to test. A test that takes longer than two minutes is
+stopped, and the pictures and logs of a run stay for three days.
