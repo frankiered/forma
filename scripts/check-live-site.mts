@@ -49,6 +49,7 @@ try {
   const troubles: string[] = [];
   page.on('pageerror', (e) => troubles.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/401|favicon/.test(m.text())) troubles.push(`${m.text()} ${m.location().url}`); });
+  page.on('response', async (r) => { if (r.url().startsWith(origin!) && r.status() >= 400) console.log(`      ${r.status()} ${r.request().method()} ${new URL(r.url()).pathname} on ${new URL(page!.url()).pathname}: ${(await r.text().catch(() => '')).slice(0, 160)}`); });
   await page.route('**/api/v1/auth/code', (r) => r.fulfill({ json: { ok: true } }));
 
   await page.goto(`${origin}/`);

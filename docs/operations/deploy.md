@@ -33,6 +33,14 @@ Back: check out the earlier commit in a second folder (`git worktree add ../form
 
 ## Website
 
-Vercel builds every push to `main`. Settings are listed in `.env.example`. A changed setting only counts after a new deployment.
+```
+vercel link --project forma
+npx tsx scripts/set-site-settings.mts <settings file> <path to the Vercel program>
+vercel deploy --prod
+npx tsx scripts/check-live-api.mts <secrets file> https://<site>
+npx tsx scripts/check-live-site.mts <secrets file> https://<site> phone
+```
+
+A push to GitHub does not deploy: the project is not connected to the repository. `.vercelignore` names the few folders that are uploaded. Settings are listed in `.env.example`, and a changed one only counts after the next deployment. Delete the `.env.local` file that `vercel link` leaves behind.
 
 Back: in Vercel, Deployments, choose the one before, Instant Rollback. The Hobby plan goes back one production deployment. After a rollback, new pushes do not go live until you promote one.

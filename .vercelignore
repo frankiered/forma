@@ -1,0 +1,21 @@
+# Nothing goes to Vercel unless it is named here.
+/*
+!/src
+!/public
+!/scripts
+!/package.json
+!/package-lock.json
+!/next.config.ts
+!/tsconfig.json
+!/eslint.config.mjs
+!/vercel.json
+
+# Private, also if the list above ever grows. These lines stay last.
+proxies.txt
+.env
+.env.*
+Claude-Code-*.md
+*.sqlite*
+*.pem
+*.p8
+*.p12
