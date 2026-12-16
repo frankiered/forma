@@ -1,0 +1,45 @@
+{
+  "id": "mrporter",
+  "name": "MR PORTER",
+  "group": "multibrand",
+  "worker": "W06",
+  "hosts": [
+    "mrporter.com"
+  ],
+  "home": "https://www.mrporter.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "new",
+  "retrieval": [
+    "page"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "import": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "theoutnet",
+  "name": "THE OUTNET",
+  "group": "resale",
+  "worker": "W09",
+  "hosts": [
+    "theoutnet.com"
+  ],
+  "home": "https://www.theoutnet.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "new",
+  "retrieval": [
+    "page"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "import": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    }
+  },
+  "notes": []
+}

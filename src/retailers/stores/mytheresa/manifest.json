@@ -1,0 +1,45 @@
+{
+  "id": "mytheresa",
+  "name": "Mytheresa",
+  "group": "multibrand",
+  "worker": "W05",
+  "hosts": [
+    "mytheresa.com"
+  ],
+  "home": "https://www.mytheresa.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "new",
+  "retrieval": [
+    "page"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "import": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    }
+  },
+  "notes": []
+}

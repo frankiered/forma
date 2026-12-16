@@ -1,0 +1,40 @@
+# Progress
+
+Updated by the lead. A line is done only when its test ran. Times are UTC.
+
+## Setup
+
+| Item | State |
+|---|---|
+| GitHub private repository, push | Works, 2026-12-16 |
+| GitHub Mac runner | Works, Xcode 16.4, 2026-12-16 |
+| Vercel project, deployment | Works, 2026-12-16 |
+| Supabase project, US East, public sign-up closed | Works, 2026-12-16 |
+| Sign-in code by email | Arrived, 2026-12-16 |
+
+## Build
+
+| Track | State |
+|---|---|
+| Engine, chart reader, safe fetcher, search wording | Carried over with their tests |
+| API contract, version 1 | Written, 63 calls |
+| Store contract, 55 records, Shopify reader, live checker | Written |
+| Python worker with one shared queue | Runs, tests to come |
+| Backend | Not started |
+| Website | Not started |
+| iPhone app | Not started |
+| Platform | Not started |
+| Research | Not started |
+| Stores W01 to W10 | Not started |
+
+## To resume
+
+1. Read `docs/ARCHITECTURE.md`, this file and `git log`.
+2. `npm ci`, `npx tsc --noEmit`, `npx vitest run`.
+3. Continue with the first track above that is not done.
+
+Secrets are on the owner's computer, outside this folder, and in the settings of Vercel and Supabase. None are needed to build or test.
+
+## Needs the owner
+
+Nothing yet.

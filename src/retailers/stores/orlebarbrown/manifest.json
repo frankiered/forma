@@ -1,0 +1,45 @@
+{
+  "id": "orlebarbrown",
+  "name": "Orlebar Brown",
+  "group": "premium",
+  "worker": "W04",
+  "hosts": [
+    "orlebarbrown.com"
+  ],
+  "home": "https://www.orlebarbrown.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "new",
+  "retrieval": [
+    "page"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "import": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    }
+  },
+  "notes": []
+}

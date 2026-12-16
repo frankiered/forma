@@ -1,0 +1,59 @@
+{
+  "format": "frankiefit-seed",
+  "version": 1,
+  "seedId": "synthetic-example",
+  "profile": {
+    "market": "US",
+    "currency": "USD",
+    "styleGoal": "Synthetic example profile. Clean waist, easy movement.",
+    "usualSizes": { "tops": "M", "jeans": "32x32", "suit": "38R" }
+  },
+  "body": {
+    "seedKey": "BODY-EXAMPLE",
+    "label": "Example body",
+    "measuredOn": "2026-01-01",
+    "context": { "heightCm": 175, "weightLb": 160, "bodyFatPct": 16, "ageAtIntake": 30, "handedness": "left" },
+    "values": {
+      "neck": 38, "upperChest": 99, "fullChest": 96, "underChest": 87, "naturalWaist": 79, "navel": 82,
+      "trouserWaist": 84, "highHip": 92, "seat": 97, "shoulderCircumference": 118,
+      "shoulderWidthAnatomical": 46, "acrossBack": 43, "acrossFront": 40
+    },
+    "pairs": { "wrists": { "left": 17, "right": 17 } },
+    "unknown": ["Example unknown section"],
+    "notes": "Invented numbers for tests and demos."
+  },
+  "garments": [
+    {
+      "seedKey": "EX-A", "name": "Alpha Cotton Tee", "brand": "Fixture Mill", "reference": "FX-100", "labelSize": "M",
+      "category": "tshirt", "colour": "Navy", "composition": "100% cotton", "stretch": "low", "washState": "Washed",
+      "hemType": "unknown", "overall": 8,
+      "measurements": { "shoulder": 42, "chest": 52, "waist": 49.5, "hem": 48.5, "frontLength": 64, "backLength": 64.5, "sleeveLength": 18, "sleeveOpening": 17.5, "upperSleeve": 19, "armhole": 24, "collar": 21 },
+      "feedback": { "shoulders": 0, "upperBack": 0, "chest": 1, "waist": 2, "hemWidth": 1, "biceps": 0, "opening": 0, "sleeveLength": -1, "bodyLength": 0, "collar": 0 },
+      "notes": "Synthetic. Good shoulders, loose sides."
+    },
+    {
+      "seedKey": "EX-B", "name": "Beta Stretch Tee", "brand": "Sample House", "reference": "SH-200", "labelSize": "M",
+      "category": "tshirt", "colour": "Black", "composition": "94% cotton, 6% elastane", "stretch": "medium", "washState": "Washed twice",
+      "hemType": "straight", "overall": 8.5,
+      "measurements": { "shoulder": 43.5, "chest": 45.5, "waist": 45, "hem": 45.5, "frontLength": 68, "backLength": 67.5, "sleeveLength": 21.5, "sleeveOpening": 17.5, "upperSleeve": 17.5, "armhole": 22, "collar": 20 },
+      "feedback": { "shoulders": 0, "upperBack": 0, "chest": -1, "waist": 0, "hemWidth": 0, "biceps": 0, "opening": 0, "sleeveLength": 0, "bodyLength": 1, "collar": -1 },
+      "notes": "Synthetic. Best waist."
+    },
+    {
+      "seedKey": "EX-C", "name": "Gamma Curved Tee", "brand": "Demo Goods", "reference": "DG-300", "labelSize": "M",
+      "category": "tshirt", "colour": "Grey", "composition": "100% cotton", "stretch": "none", "washState": "Washed",
+      "hemType": "curved", "overall": 5,
+      "measurements": { "shoulder": 47, "chest": 49.5, "waist": 50.5, "hem": 52, "frontLength": 68, "backLength": 66, "sleeveLength": 20.5, "sleeveOpening": 18, "upperSleeve": 19, "armhole": 23, "collar": 23.5 },
+      "feedback": { "shoulders": 2, "upperBack": 1, "chest": 1, "waist": 3, "hemWidth": 3, "biceps": 1, "opening": 0, "sleeveLength": 0, "bodyLength": 2, "collar": 1 },
+      "notes": "Synthetic. Good sleeves, flared body."
+    }
+  ],
+  "calibration": {
+    "category": "tshirt",
+    "bands": {
+      "low": { "shoulder": [42, 43.5], "chest": [50, 52], "waist": [44.5, 47], "hem": [45.5, 47], "frontLength": [63, 66], "sleeveLength": [20, 21.5], "sleeveOpening": [17.5, 18.5], "collar": [20.5, 21.5] },
+      "medium": { "shoulder": [43, 45], "chest": [46.5, 48.5], "waist": [43, 45], "hem": [44.5, 45.5], "frontLength": [63, 66], "sleeveLength": [20, 21.5], "sleeveOpening": [17.5, 18.5], "collar": [20.5, 21.5] }
+    },
+    "silhouetteWarning": { "waistAtLeast": 50, "hemAtLeast": 51 }
+  }
+}

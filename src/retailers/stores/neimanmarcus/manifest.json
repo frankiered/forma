@@ -1,0 +1,45 @@
+{
+  "id": "neimanmarcus",
+  "name": "Neiman Marcus",
+  "group": "multibrand",
+  "worker": "W07",
+  "hosts": [
+    "neimanmarcus.com"
+  ],
+  "home": "https://www.neimanmarcus.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "new",
+  "retrieval": [
+    "page"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "import": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    }
+  },
+  "notes": []
+}

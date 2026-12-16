@@ -7,3 +7,16 @@ node_modules/
 /data/
 /proxies.txt
 /Claude-Code-*.md
+
+worker/.cache/
+worker/.queue/
+__pycache__/
+.pytest_cache/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+supabase/.temp/
+supabase/.branches/
+/reference/
+DerivedData/

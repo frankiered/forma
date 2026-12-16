@@ -1,0 +1,45 @@
+{
+  "id": "poshmark",
+  "name": "Poshmark",
+  "group": "resale",
+  "worker": "W10",
+  "hosts": [
+    "poshmark.com"
+  ],
+  "home": "https://www.poshmark.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "mixed",
+  "retrieval": [
+    "page"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "import": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    }
+  },
+  "notes": []
+}

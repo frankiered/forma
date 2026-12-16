@@ -1,0 +1,45 @@
+{
+  "id": "grailed",
+  "name": "Grailed",
+  "group": "resale",
+  "worker": "W10",
+  "hosts": [
+    "grailed.com"
+  ],
+  "home": "https://www.grailed.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "used",
+  "retrieval": [
+    "page"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "import": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "",
+      "checkedAt": null
+    }
+  },
+  "notes": []
+}
