@@ -121,7 +121,8 @@ actor APIClient {
         if !call.query.isEmpty {
             parts?.queryItems = call.query.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }
             // A plus sign would reach the service as a space.
-            parts?.percentEncodedQuery = parts?.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+            let query = parts?.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+            parts?.percentEncodedQuery = query
         }
         guard let url = parts?.url else { throw APIError(code: .failed, message: "The address of the service is not right.") }
         var request = URLRequest(url: url, timeoutInterval: call.timeout)

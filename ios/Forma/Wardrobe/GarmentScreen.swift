@@ -88,10 +88,11 @@ struct GarmentScreen: View {
     }
 
     private var actions: some View {
-        VStack(spacing: 10) {
+        let add = runner.isBusy ? "One moment" : "Add photos"
+        return VStack(spacing: 10) {
             Button("Log a wear") { sheet = .wear }.buttonStyle(.inkButton).accessibilityIdentifier("garment.wear")
             Button("Log a wash") { sheet = .wash }.buttonStyle(.lineButton)
-            PhotosPicker(selection: $chosen, maxSelectionCount: 6, matching: .images) { Text(runner.isBusy ? "One moment" : "Add photos") }
+            PhotosPicker(selection: $chosen, maxSelectionCount: 6, matching: .images) { Text(add) }
                 .buttonStyle(.lineButton)
                 .disabled(runner.isBusy)
             Quiet("Photos are made smaller, and the place and camera are left out, before they leave this phone.")
