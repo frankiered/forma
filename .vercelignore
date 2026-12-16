@@ -3,6 +3,8 @@
 !/src
 !/public
 !/scripts
+/scripts/*
+!/scripts/build-registry.mjs
 !/package.json
 !/package-lock.json
 !/next.config.ts
