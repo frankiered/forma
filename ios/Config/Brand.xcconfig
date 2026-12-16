@@ -1,0 +1,5 @@
+// The name may change. Nothing else in the app spells it.
+FORMA_NAME = Forma
+FORMA_LINE = Clothes that fit the way you like them.
+FORMA_SCHEME = forma
+FORMA_BUNDLE_ID = app.forma.personal

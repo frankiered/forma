@@ -1,0 +1,146 @@
+{
+ "job": {
+  "id": "00000000-0000-4000-8000-000800000002",
+  "kind": "search",
+  "status": "done",
+  "message": "Finished",
+  "code": "ok",
+  "url": null,
+  "store": null,
+  "productId": null,
+  "attempts": 0,
+  "retryAt": null,
+  "createdAt": "2026-12-16T15:04:05.123456Z",
+  "updatedAt": "2026-12-16T15:04:05.123456Z"
+ },
+ "understood": {
+  "brand": "",
+  "colour": "navy",
+  "composition": "cotton",
+  "hem": "straight",
+  "size": "",
+  "maxPrice": "90",
+  "currency": "USD",
+  "inStockOnly": false,
+  "condition": "new",
+  "stores": [],
+  "category": "tshirt",
+  "fitWords": [
+   "clean waist"
+  ]
+ },
+ "saved": [
+  {
+   "productId": "00000000-0000-4000-8000-000100000001",
+   "url": "https://www.samplehouse.example/us/p1001.html?hit=1",
+   "title": "Heavy Cotton Tee",
+   "brand": "Sample House",
+   "store": {
+    "id": "samplehouse",
+    "name": "Sample House"
+   },
+   "imageUrl": "https://pictures.example/tee-1.jpg",
+   "composition": "100% cotton",
+   "hemType": "straight",
+   "condition": "new",
+   "priceFrom": 59,
+   "currency": "USD",
+   "colours": [
+    "Navy"
+   ],
+   "sizesInStock": [
+    "M",
+    "L"
+   ],
+   "availability": "in_stock",
+   "checkedAt": "2026-12-16T15:04:05.123456Z",
+   "match": "confirmed",
+   "notConfirmed": [],
+   "verdict": "strong",
+   "closestSize": "M"
+  }
+ ],
+ "live": [
+  {
+   "productId": null,
+   "url": "https://www.demogoods.example/us/p1004.html?hit=2",
+   "title": "Straight Navy Tee",
+   "brand": "Demo Goods",
+   "store": {
+    "id": "demogoods",
+    "name": "Demo Goods"
+   },
+   "imageUrl": "https://pictures.example/tee-4.jpg",
+   "composition": "100% cotton",
+   "hemType": "straight",
+   "condition": "new",
+   "priceFrom": 48,
+   "currency": "USD",
+   "colours": [
+    "Navy"
+   ],
+   "sizesInStock": [
+    "M",
+    "L"
+   ],
+   "availability": "in_stock",
+   "checkedAt": "2026-12-16T15:04:05.123456Z",
+   "match": "confirmed",
+   "notConfirmed": [],
+   "verdict": null,
+   "closestSize": null
+  },
+  {
+   "productId": "00000000-0000-4000-8000-000100000002",
+   "url": "https://www.fixturemill.example/us/p1002.html?hit=3",
+   "title": "Fine Merino Tee",
+   "brand": "Fixture Mill",
+   "store": {
+    "id": "fixturemill",
+    "name": "Fixture Mill"
+   },
+   "imageUrl": "https://pictures.example/tee-2.jpg",
+   "composition": "100% cotton",
+   "hemType": "straight",
+   "condition": "new",
+   "priceFrom": 95,
+   "currency": "USD",
+   "colours": [
+    "Navy"
+   ],
+   "sizesInStock": [
+    "M",
+    "L"
+   ],
+   "availability": "in_stock",
+   "checkedAt": "2026-12-16T15:04:05.123456Z",
+   "match": "possible",
+   "notConfirmed": [
+    "hem",
+    "colour"
+   ],
+   "verdict": "try_first",
+   "closestSize": "M"
+  }
+ ],
+ "unverified": [
+  {
+   "url": "https://www.elsewhere.example/tee/7",
+   "title": "Navy tee, straight hem",
+   "reason": "The store did not answer.",
+   "store": null
+  }
+ ],
+ "openAtStore": [
+  {
+   "store": {
+    "id": "demogoods",
+    "name": "Demo Goods"
+   },
+   "url": "https://www.demogoods.example/search?q=navy+tee"
+  }
+ ],
+ "messages": [
+  "One store was skipped because it only opens for real browsers."
+ ]
+}

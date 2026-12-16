@@ -1,0 +1,34 @@
+{
+ "handoffId": "00000000-0000-4000-8000-001100000001",
+ "kind": "json",
+ "items": [
+  {
+   "key": "a",
+   "productId": "00000000-0000-4000-8000-000100000001",
+   "label": "Fabric of Heavy Cotton Tee",
+   "value": "100% cotton",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "quote": "Made from 100% cotton",
+   "status": "can_add",
+   "why": "It names the page it came from."
+  },
+  {
+   "key": "b",
+   "productId": "00000000-0000-4000-8000-000100000001",
+   "label": "Chest of size M",
+   "value": "20 in",
+   "sourceUrl": "",
+   "quote": "",
+   "status": "rejected",
+   "why": "No source was given."
+  }
+ ],
+ "suggestions": [
+  {
+   "url": "https://www.demogoods.example/tee/9",
+   "title": "Boxy Tee",
+   "why": "Same fabric, shorter body."
+  }
+ ],
+ "note": ""
+}

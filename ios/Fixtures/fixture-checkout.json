@@ -1,0 +1,12 @@
+{
+ "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=navy&size=m",
+ "selects": "color",
+ "colour": "Navy",
+ "size": "M",
+ "price": 59,
+ "currency": "USD",
+ "availability": "in_stock",
+ "checkedAt": "2026-12-10T09:00:00Z",
+ "stale": true,
+ "message": "The link opens the navy one. Choose the medium there."
+}

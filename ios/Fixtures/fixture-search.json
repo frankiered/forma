@@ -1,0 +1,67 @@
+{
+ "job": {
+  "id": "00000000-0000-4000-8000-000800000002",
+  "kind": "search",
+  "status": "running",
+  "message": "Asking three stores",
+  "code": "ok",
+  "url": null,
+  "store": null,
+  "productId": null,
+  "attempts": 0,
+  "retryAt": null,
+  "createdAt": "2026-12-16T15:04:05.123456Z",
+  "updatedAt": "2026-12-16T15:04:05.123456Z"
+ },
+ "understood": {
+  "brand": "",
+  "colour": "navy",
+  "composition": "cotton",
+  "hem": "straight",
+  "size": "",
+  "maxPrice": "90",
+  "currency": "USD",
+  "inStockOnly": false,
+  "condition": "new",
+  "stores": [],
+  "category": "tshirt",
+  "fitWords": [
+   "clean waist"
+  ]
+ },
+ "saved": [
+  {
+   "productId": "00000000-0000-4000-8000-000100000001",
+   "url": "https://www.samplehouse.example/us/p1001.html?hit=1",
+   "title": "Heavy Cotton Tee",
+   "brand": "Sample House",
+   "store": {
+    "id": "samplehouse",
+    "name": "Sample House"
+   },
+   "imageUrl": "https://pictures.example/tee-1.jpg",
+   "composition": "100% cotton",
+   "hemType": "straight",
+   "condition": "new",
+   "priceFrom": 59,
+   "currency": "USD",
+   "colours": [
+    "Navy"
+   ],
+   "sizesInStock": [
+    "M",
+    "L"
+   ],
+   "availability": "in_stock",
+   "checkedAt": "2026-12-16T15:04:05.123456Z",
+   "match": "confirmed",
+   "notConfirmed": [],
+   "verdict": "strong",
+   "closestSize": "M"
+  }
+ ],
+ "live": [],
+ "unverified": [],
+ "openAtStore": [],
+ "messages": []
+}

@@ -1,0 +1,98 @@
+name: iPhone app
+
+# Mac minutes are counted ten for one, so this runs only for the iPhone branch or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios-build]
+    paths: ['ios/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: ios
+
+      - name: Start a simulator
+        run: |
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          id=$(xcrun simctl list devices available -j | SDK="$sdk" python3 -c '
+          import json, os, sys
+          sdk = [int(part) for part in os.environ["SDK"].split(".")][:2]
+          found = []
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              if ".iOS-" not in runtime:
+                  continue
+              version = [int(part) for part in runtime.split(".iOS-")[1].split("-")]
+              if version[:2] > sdk:
+                  continue
+              found += [(version, device["name"] == "iPhone 16", device["name"], device["udid"]) for device in devices if device["name"].startswith("iPhone")]
+          best = max(found)
+          print("Simulator:", best[2], best[0], file=sys.stderr)
+          print(best[3])
+          ')
+          echo "SIMULATOR=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
+
+      - name: Build
+        run: |
+          if ! xcodebuild build-for-testing -quiet -project ios/Forma.xcodeproj -scheme Forma -destination "id=$SIMULATOR" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1; then
+            echo "Errors, each once:"
+            grep -E "(error|fatal error): " build.log | sed "s|$PWD/||" | sort -u | head -80 || true
+            echo "The end of the log:"
+            tail -n 15 build.log
+            exit 1
+          fi
+          grep -E "warning: " build.log | sed "s|$PWD/||" | sort -u | head -40 || true
+
+      - name: Test
+        run: |
+          xcrun simctl bootstatus "$SIMULATOR" > /dev/null
+          status=0
+          xcodebuild test-without-building -project ios/Forma.xcodeproj -scheme Forma -destination "id=$SIMULATOR" -derivedDataPath build \
+            -resultBundlePath result.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO > test.log 2>&1 || status=$?
+          grep -E "^Test Case .*(passed|failed|skipped)" test.log || true
+          grep -E "error: |Test skipped" test.log | sed "s|$PWD/||" | sort -u | head -40 || true
+          grep -E "Executed [0-9]+ tests" test.log | tail -n 1 || true
+          if [ "$status" -ne 0 ]; then tail -n 15 test.log; fi
+          exit "$status"
+
+      - name: Collect the screenshots
+        if: ${{ !cancelled() }}
+        run: |
+          [ -d result.xcresult ] || exit 0
+          xcrun xcresulttool export attachments --path result.xcresult --output-path attachments > /dev/null
+          mkdir -p screenshots
+          python3 - <<'END'
+          import json, pathlib, re, subprocess
+          for test in json.load(open("attachments/manifest.json")):
+              for item in test["attachments"]:
+                  name = re.sub(r"_\d+_[0-9A-F-]{36}", "", item["suggestedHumanReadableName"])
+                  source = pathlib.Path("attachments") / item["exportedFileName"]
+                  if source.suffix.lower() not in (".png", ".jpg", ".jpeg", ".heic"):
+                      continue
+                  target = pathlib.Path("screenshots") / (pathlib.Path(name).stem + ".jpg")
+                  subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "60", "-Z", "1300", str(source), "--out", str(target)], check=True, stdout=subprocess.DEVNULL)
+          END
+          ls screenshots
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: screenshots
+          path: screenshots
+          retention-days: 3
+          if-no-files-found: ignore

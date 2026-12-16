@@ -1,0 +1,19 @@
+{
+ "me": {
+  "id": "00000000-0000-4000-8000-000900000001",
+  "email": "owner@example.com",
+  "role": "owner",
+  "empty": false
+ },
+ "tokens": {
+  "accessToken": "stub-access",
+  "refreshToken": "stub-refresh",
+  "expiresAt": 4102444800,
+  "me": {
+   "id": "00000000-0000-4000-8000-000900000001",
+   "email": "owner@example.com",
+   "role": "owner",
+   "empty": false
+  }
+ }
+}
