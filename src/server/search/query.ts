@@ -34,6 +34,8 @@ const COLOURS: [string, RegExp][] = [
   ['blue', /\bblue\b/i], ['brown', /\b(brown|chocolate)\b/i], ['olive', /\bolive\b/i], ['green', /\bgreen\b/i], ['beige', /\b(beige|stone|sand|tan)\b/i], ['burgundy', /\b(burgundy|wine)\b/i], ['red', /\bred\b/i],
   ['khaki', /\bkhaki\b/i], ['pink', /\bpink\b/i], ['purple', /\bpurple\b/i], ['yellow', /\byellow\b/i], ['orange', /\borange\b/i],
 ];
+/** Every colour a text names, in our words. */
+export const coloursIn = (text: string): string[] => COLOURS.filter(([, re]) => re.test(text)).map(([name]) => name);
 /** The same names applied to what a shop calls its colour. */
 export const colourMatches = (wanted: string, offered: string): boolean => COLOURS.find(([name]) => name === wanted.toLowerCase())?.[1].test(offered) ?? offered.toLowerCase().includes(wanted.toLowerCase());
 

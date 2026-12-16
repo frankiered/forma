@@ -7,79 +7,12 @@
  * example.com addresses receive no mail: the code is taken from the admin service.
  */
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { createClient, ApiError, type CallOptions, type Params } from '../src/contract/client';
-import { ENDPOINTS, type EndpointName, type Input, type Output } from '../src/contract/v1';
+import type { ApiError } from '../src/contract/client';
+import { ENDPOINTS, type EndpointName, type Input } from '../src/contract/v1';
+import { Device, account, check, knownPage, leftovers, made, refusal, rest, signIn, withCleanUp } from './live/support';
 
-const [path, origin, given] = process.argv.slice(2);
-if (!path || !origin) throw new Error('Name the secrets file and the site address.');
-// A page the online service has read before, so a failure here is about Forma and not about a link.
-const reads = JSON.parse(readFileSync('src/retailers/cloud-reads.json', 'utf8')) as { store: string; url: string; code: string }[];
-const link = given ?? reads.find((r) => r.store === 'everlane' && r.code === 'ok')!.url;
-const s = JSON.parse(readFileSync(path, 'utf8')) as { url: string; keys: { service_role: string } };
-
-let failed = 0;
-const check = (what: string, ok: boolean, detail: unknown = '') => {
-  if (!ok) failed++;
-  console.log(`${ok ? 'ok  ' : 'FAIL'}  ${what}${ok || detail === '' ? '' : `  (${JSON.stringify(detail)?.slice(0, 400)})`}`);
-};
-const admin = async (method: string, where: string, body?: object) => {
-  const r = await fetch(`${s.url}/auth/v1/admin${where}`, { method, headers: { apikey: s.keys.service_role, authorization: `Bearer ${s.keys.service_role}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
-  if (!r.ok) throw new Error(`The admin service answered ${r.status} to ${method} ${where.split('/')[1]}`);
-  return (await r.json().catch(() => ({}))) as { id?: string; email_otp?: string };
-};
-
-/** One device: a browser that keeps cookies, or an app that keeps tokens. */
-class Device {
-  private cookies = new Map<string, string>();
-  token: string | null = null;
-  constructor(readonly client: 'web' | 'native', private from = new URL(origin!).origin) {}
-  /** The same cookies, sent by a page of another website. */
-  elsewhere(): Device {
-    const d = new Device('web', 'https://elsewhere.example');
-    d.cookies = new Map(this.cookies);
-    return d;
-  }
-  private request: typeof fetch = async (input, init) => {
-    const headers = new Headers(init?.headers);
-    if (this.client === 'web') {
-      if (this.cookies.size) headers.set('cookie', [...this.cookies].map(([k, v]) => `${k}=${v}`).join('; '));
-      headers.set('origin', this.from);
-    } else if (this.token) headers.set('authorization', `Bearer ${this.token}`);
-    const r = await fetch(input, { ...init, headers });
-    for (const c of r.headers.getSetCookie()) {
-      const [pair] = c.split(';') as [string];
-      const at = pair.indexOf('=');
-      if (/max-age=0(;|$)/i.test(c)) this.cookies.delete(pair.slice(0, at));
-      else this.cookies.set(pair.slice(0, at), pair.slice(at + 1));
-      if (!/HttpOnly/i.test(c) || !/Secure/i.test(c) || !/SameSite=(Lax|Strict)/i.test(c)) check('every cookie is closed to scripts and other sites', false, c.replace(/=[^;]*/, '=…'));
-    }
-    return r;
-  };
-  private typed = createClient(`${origin}/api/v1`, (...a) => this.request(...a));
-  call = <N extends EndpointName>(name: N, input: Input<N>, id?: string, options?: CallOptions): Promise<Output<N>> => this.typed(name, input, { id } as Params<N>, options);
-  raw = (where: string, init?: RequestInit) => this.request(`${origin}/api/v1${where}`, init);
-  hasCookies = () => this.cookies.size;
-}
-/** How a call was refused, or the answer when it was not. A call that does not exist also answers 404, so the code is part of it. */
-const refusal = (work: Promise<unknown>): Promise<string | { answered: unknown }> => work.then((answered) => ({ answered }), (e: unknown) => (e instanceof ApiError ? `${e.status} ${e.code}` : Promise.reject(e)));
-
-const made: string[] = [];
-async function account(name: string): Promise<string> {
-  const email = `forma-check-${name}-${randomUUID().slice(0, 8)}@example.com`;
-  made.push((await admin('POST', '/users', { email, email_confirm: true })).id!);
-  return email;
-}
-async function signIn(email: string, client: 'web' | 'native'): Promise<Device> {
-  const { email_otp: code } = await admin('POST', '/generate_link', { type: 'magiclink', email });
-  const device = new Device(client);
-  const { me, tokens } = await device.call('POST /auth/verify', { email, code: code!, client });
-  if (me.email !== email) check('the right person is signed in', false);
-  if (client === 'web') check('the website gets a cookie and no token', tokens === null && device.hasCookies() === 2);
-  else device.token = tokens!.accessToken;
-  return device;
-}
+const link = rest[0] ?? knownPage();
 const garment = (name: string, chest: number): Input<'POST /garments'> => ({
   name, brand: 'Invented', category: 'tshirt', labelSize: 'M', overall: 9,
   measurements: Object.fromEntries(Object.entries({ shoulder: 45, chest, waist: 51, hem: 50, frontLength: 70, sleeveLength: 21, sleeveOpening: 18 }).map(([k, v]) => [k, { originalValue: v, originalUnit: 'cm' as const }])),
@@ -91,7 +24,7 @@ const took = async <T,>(what: string, work: Promise<T>): Promise<T> => {
   return value;
 };
 
-try {
+await withCleanUp(async () => {
   const stranger = new Device('web');
   check('the site is up and reaches its records', (await stranger.call('GET /health', {})).database);
   const [open, missing]: [string[], string[]] = [[], []];
@@ -176,14 +109,43 @@ try {
   check('a change sent from another website is refused, even with A\'s cookies', forged.every((r) => r === '403 forbidden'), forged);
   check('and changes nothing', (await a.call('GET /garments', {})).items.length === 1);
 
+  // A store that refuses tools: nobody asks it, and the page the person has open is read instead. The page here is invented.
+  const closed = 'https://www.mrporter.com/en-us/mens/product/invented/clothing/t-shirts/invented-tee/0000000000000001';
+  const sent = await a.call('POST /imports', { url: closed });
+  check('a store that refuses tools is answered at once with "open the page"', sent.status === 'failed' && sent.code === 'needs_page', [sent.status, sent.code, sent.message]);
+  const html = `<html><head><title>Invented tee</title><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: 'Invented tee', brand: { '@type': 'Brand', name: 'Invented' }, material: '100% cotton', offers: { '@type': 'Offer', price: '95.00', priceCurrency: 'USD', availability: 'https://schema.org/InStock' } })}</script></head><body><h1>Invented tee</h1><p>100% cotton. An invented page for a test.</p></body></html>`;
+  const shared = await a.call('POST /imports/page', { url: closed, html, via: 'share' });
+  const opened = shared.productId ? await a.call('GET /products/:id', {}, shared.productId) : null;
+  check('the open page becomes a product', opened?.title === 'Invented tee' && opened.priceFrom === 95, [shared.status, shared.code, shared.message]);
+
+  const began = performance.now();
+  let found = await took('asking for a search', a.call('POST /search', { text: 'white cotton crew neck t-shirt', filters: { stores: ['everlane', 'buckmason', 'vuori'] } }));
+  while (!['done', 'failed', 'cancelled'].includes(found.job.status) && performance.now() - began < 90_000) {
+    await new Promise((r) => setTimeout(r, 1500));
+    found = await a.call('GET /search/:id', {}, found.job.id);
+  }
+  console.log(`      searching: ${((performance.now() - began) / 1000).toFixed(1)} s, ${found.job.status}, ${found.saved.length} saved, ${found.live.length} live, ${found.unverified.length} not checked. ${found.messages.join(' ')}`);
+  for (const h of found.live.slice(0, 4)) console.log(`        ${h.store?.name}: ${h.title}, ${h.currency} ${h.priceFrom}, ${h.match}${h.notConfirmed.length ? `, not confirmed: ${h.notConfirmed.join(', ')}` : ''}`);
+  check('a search ends, and finds the piece already read', found.job.status === 'done' && found.saved.some((h) => h.productId === product.id), found.job);
+  check('B cannot open A\'s search', (await refusal(b.call('GET /search/:id', {}, found.job.id))) === '404 not_found');
+
+  const file = await took('exporting everything', a.call('GET /export', {}));
+  const trial = await b.call('POST /import', { mode: 'merge', dryRun: true, file });
+  check('a trial restore changes nothing', trial.dryRun && (await b.call('GET /garments', {})).items.length === 1, trial.counts);
+  const restored = await took('restoring it into B', b.call('POST /import', { mode: 'merge', dryRun: false, file }));
+  const copy = (await b.call('GET /garments', {})).items.find((g) => g.name === 'Invented tee');
+  check('the restore brings the garment and its photo', restored.problems.length === 0 && !!copy?.photos[0]?.url && (await fetch(copy.photos[0].url)).ok, restored);
+  const twice = await b.call('POST /import', { mode: 'merge', dryRun: false, file });
+  check('restoring again adds nothing', Object.values(twice.counts).every((c) => c.added === 0), twice.counts);
+
+  check('an account is not deleted by a half-hearted request', /^400/.test(String(await refusal(b.call('DELETE /account', { confirm: 'yes' } as never)))));
+  await took('deleting B\'s account', b.call('DELETE /account', { confirm: 'delete everything' }));
+  check('B\'s session ended with it', (await refusal(b.call('GET /me', {}))) === '401 signed_out');
+  const left = await leftovers(made[1]!);
+  check('nothing of B is left: no row, no photo, no login', left.rows === 0 && left.files === 0 && left.users === 0, left);
+  check('and A still has the photo', (await fetch((await a.call('GET /garments/:id', {}, mine.id)).photos[0]!.url)).ok);
+
   await a.call('POST /auth/signout', { everywhere: true });
   check('signing out removes the cookies', a.hasCookies() === 0);
   check('signing out everywhere ends the other device at once', (await refusal(again.call('GET /garments', {}))) === '401 signed_out');
-  check('and leaves B alone', (await b.call('GET /me', {})).email === emailB);
-} catch (error) {
-  check('the test ran to its end', false, error instanceof Error ? `${error.message} ${error.stack?.split('\n')[1]?.trim()}` : error);
-} finally {
-  for (const id of made) await admin('DELETE', `/users/${id}`).catch((e: Error) => check(`the invented account ${id} was removed`, false, e.message));
-}
-console.log(failed ? `${failed} failed` : 'All passed');
-process.exit(failed ? 1 : 0);
+});

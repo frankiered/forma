@@ -12,7 +12,8 @@ export interface SearchPlan {
   domains: string[];
   messages: string[];
 }
-const MOST_ASKED = 4;
+/** Each of these gets a small request of its own, four at a time. */
+const MOST_ASKED = 12;
 const MOST_LINKS = 8;
 const GROUPS: StoreManifest['group'][] = ['core', 'everyday', 'premium', 'multibrand', 'resale'];
 
@@ -64,10 +65,10 @@ export function planSearch(q: ShoppingQuery, stores: StoreManifest[], { adapterO
 
   const unknown = q.stores.filter((id) => !named.some((m) => m.id === id));
   if (unknown.length) plan.messages.push('One of the stores you picked is not in Forma’s list.');
-  const closed = named.filter((m) => !plan.ask.includes(m.id));
-  if (closed.length) plan.messages.push(`Forma cannot search ${list(closed.map((m) => m.name))} by itself.${closed.some((m) => searchLink(m, '')) ? ' Open the search at the store instead.' : ''}`);
-  const missing = named.filter((m) => !searchLink(m, ''));
-  if (missing.length) plan.messages.push(`No search address is on file for ${list(missing.map((m) => m.name))}. Open the store yourself and share the product page.`);
+  const closed = named.filter((m) => !mayAsk(m));
+  // Only where nothing else is left to do. A store that was asked needs no link.
+  const missing = closed.filter((m) => !searchLink(m, ''));
+  if (closed.length) plan.messages.push(`Forma cannot search ${list(closed.map((m) => m.name))} by itself.${missing.length < closed.length ? ' Open the search at the store instead.' : ''}${missing.length ? ` Open ${closed.length === 1 ? 'it' : list(missing.map((m) => m.name))} yourself and share the product page.` : ''}`);
   if (!named.length && !plan.ask.length) plan.messages.push(`No store that fits this can be searched automatically. ${plan.openAtStore.length ? 'Use the links, or paste' : 'Paste'} the address of a product.`);
   return plan;
 }

@@ -6,29 +6,14 @@
  * One invented account with invented measurements. It is removed at the end. No mail is sent: the request for a code is answered here,
  * and the code comes from the admin service. Pictures go to test-results/live/.
  */
-import { randomUUID } from 'node:crypto';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { chromium, devices, type Page } from '@playwright/test';
+import { account, check, codeFor, knownPage, origin, rest, withCleanUp } from './live/support';
 
-const [path, origin, size = 'phone'] = process.argv.slice(2);
-if (!path || !origin) throw new Error('Name the secrets file and the site address.');
-const s = JSON.parse(readFileSync(path, 'utf8')) as { url: string; keys: { service_role: string } };
-const link = (JSON.parse(readFileSync('src/retailers/cloud-reads.json', 'utf8')) as { store: string; url: string; code: string }[]).find((r) => r.store === 'everlane' && r.code === 'ok')!.url;
-const admin = async (method: string, where: string, body?: object) => {
-  const r = await fetch(`${s.url}/auth/v1/admin${where}`, { method, headers: { apikey: s.keys.service_role, authorization: `Bearer ${s.keys.service_role}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
-  if (!r.ok) throw new Error(`The admin service answered ${r.status}`);
-  return (await r.json().catch(() => ({}))) as { id?: string; email_otp?: string };
-};
+const size = rest[0] ?? 'phone';
+const link = knownPage();
 const folder = 'test-results/live';
 mkdirSync(folder, { recursive: true });
-let failed = 0;
-const check = (what: string, ok: boolean, detail = '') => {
-  if (!ok) failed++;
-  console.log(`${ok ? 'ok  ' : 'FAIL'}  ${what}${ok || !detail ? '' : `  (${detail.slice(0, 900)})`}`);
-};
-
-const email = `forma-check-site-${randomUUID().slice(0, 8)}@example.com`;
-const { id } = await admin('POST', '/users', { email, email_confirm: true });
 const { defaultBrowserType: _, ...phone } = devices['iPhone 14'];
 const browser = await chromium.launch({ channel: 'chrome' });
 let page: Page | undefined;
@@ -43,7 +28,8 @@ const shot = async (name: string) => {
   });
   if (wide.length) check(`${name} fits the screen`, false, wide.join(' | '));
 };
-try {
+const visit = async (): Promise<void> => {
+  const email = await account('site');
   const context = await browser.newContext(size === 'phone' ? phone : { viewport: { width: 1280, height: 900 } });
   page = await context.newPage();
   const troubles: string[] = [];
@@ -57,11 +43,11 @@ try {
   check('someone who is signed out lands on sign in', true);
   await page.getByLabel('Email').fill(email);
   await page.getByRole('button', { name: 'Email me a code' }).click();
-  const { email_otp: code } = await admin('POST', '/generate_link', { type: 'magiclink', email });
+  const code = await codeFor(email);
   const field = page.getByLabel('Six digits from the email');
   await field.waitFor();
   await shot('1-code');
-  await field.fill(code!);
+  await field.fill(code);
   // Some forms send themselves once the code is complete.
   await page.getByRole('button', { name: /sign in|continue/i }).click({ timeout: 3000 }).catch(() => undefined);
   const box = page.getByRole('textbox').or(page.getByRole('searchbox')).first();
@@ -95,12 +81,8 @@ try {
     await shot(name);
   }
   check('nothing went wrong in the page', troubles.length === 0, [...new Set(troubles)].join(' | '));
-} catch (error) {
-  check('the visit ran to its end', false, error instanceof Error ? error.message : String(error));
+};
+await withCleanUp(() => visit().catch(async (error: unknown) => {
   await shot('0-stopped-here').catch(() => undefined);
-} finally {
-  await browser.close();
-  await admin('DELETE', `/users/${id}`).catch((e: Error) => check('the invented account was removed', false, e.message));
-}
-console.log(failed ? `${failed} failed` : 'All passed');
-process.exit(failed ? 1 : 0);
+  throw error;
+}).finally(() => browser.close()));

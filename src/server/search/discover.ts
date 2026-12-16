@@ -5,6 +5,7 @@ import type { ParsedProduct } from '../import/types';
 import { checkAddress } from '../net/check';
 import { FetchProblem, type Net } from '../net/problem';
 import { matchFilters } from './filters';
+import { promising } from './promising';
 import { registryAdapter, type AdapterOf, type SearchPlan } from './plan';
 import type { Candidate, SearchProvider } from './providers';
 import { forStores, type ShoppingQuery } from './query';
@@ -64,7 +65,7 @@ export async function discover(query: ShoppingQuery, plan: SearchPlan, o: { net:
       if (!kept.has(url)) kept.set(url, { url, title: nameOnly(c.title) });
     } catch { /* not a public page, so it is not offered at all */ }
   }
-  out.candidates = [...kept.values()].slice(0, MOST_CANDIDATES);
+  out.candidates = promising([...kept.values()], q).slice(0, MOST_CANDIDATES);
   if (out.cancelled) out.messages.push('The search was stopped.');
   return out;
 }

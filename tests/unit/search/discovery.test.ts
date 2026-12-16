@@ -52,7 +52,7 @@ describe('choosing stores', () => {
   const many = Array.from({ length: 30 }, (_, i) => store(`shop${i}`, { discovery: 'verified' }));
   test('a small set, never all of them', () => {
     const plan = planSearch(ask('navy cotton tee'), many, { adapterOf: (id) => adapter(id) });
-    expect(plan.ask.length).toBe(4);
+    expect(plan.ask.length).toBe(12);
     expect(plan.openAtStore.length).toBe(8);
     expect(plan.domains.length).toBeLessThanOrEqual(8);
   });
@@ -70,7 +70,12 @@ describe('choosing stores', () => {
   test('a store without a search address is named, not guessed', () => {
     const plan = planSearch({ ...ask('navy tee'), stores: ['b'] }, [store('b', { searchUrl: null })]);
     expect(plan.openAtStore).toEqual([]);
-    expect(plan.messages.join(' ')).toMatch(/No search address is on file for B/);
+    expect(plan.messages.join(' ')).toBe('Forma cannot search B by itself. Open it yourself and share the product page.');
+  });
+  test('a store that is asked is never called impossible to search', () => {
+    const picked = ['a', 'b', 'c'].map((id) => store(id, { discovery: id === 'a' ? 'verified' : 'blocked', ...(id === 'b' ? {} : { searchUrl: null }) }));
+    const plan = planSearch({ ...ask('navy tee'), stores: ['a', 'b', 'c'] }, picked, { adapterOf: by(adapter('a')) });
+    expect(plan.messages).toEqual(['Forma cannot search B and C by itself. Open the search at the store instead. Open C yourself and share the product page.']);
   });
   test('the link carries the shopping words, escaped, and stays at the store', () => {
     const odd = store('a', { searchUrl: 'https://www.a.example/s?q={q}&l={q}' });
@@ -105,7 +110,7 @@ describe('choosing stores', () => {
   });
   test('the real list gives a valid plan', () => {
     const plan = planSearch(ask('navy cotton tee under $80'), STORE_MANIFESTS);
-    expect(plan.ask.length).toBeLessThanOrEqual(4);
+    expect(plan.ask.length).toBe(12);
     expect(plan.openAtStore.length).toBeLessThanOrEqual(8);
     for (const o of plan.openAtStore) expect(new URL(o.url).protocol).toBe('https:');
   });

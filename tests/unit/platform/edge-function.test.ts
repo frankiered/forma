@@ -29,6 +29,8 @@ let calls: string[] = [];
 let progress: SearchJobResult[] = [];
 let keepsProgress = true;
 let said: string[] = [];
+/** What the function sent to itself. */
+let parts: { part: { ask: string[]; pages: number } }[] = [];
 const pages = new Map<string, Page>();
 const html = (body: string, status = 200, headers = {}): Page => (r) => r.writeHead(status, { 'content-type': 'text/html', ...headers }).end(body);
 const json = (body: unknown) => html(JSON.stringify(body), 200, { 'content-type': 'application/json' });
@@ -63,6 +65,10 @@ beforeAll(async () => {
   const real = globalThis.fetch;
   vi.stubGlobal('fetch', (input: string, init: RequestInit = {}) => {
     const url = new URL(input);
+    if (url.href === `${PROJECT}/functions/v1/retrieve`) {
+      parts.push(JSON.parse(String(init.body)));
+      return handler(new Request(url, init));
+    }
     if (url.origin === PROJECT) return rpc(url.pathname.split('/').at(-1)!, init);
     return real(`http://127.0.0.1:${port}${url.pathname}${url.search}`, { ...init, headers: { ...(init.headers as Record<string, string>), 'x-test-host': url.host } });
   });
@@ -101,6 +107,7 @@ beforeEach(() => {
   progress = [];
   keepsProgress = true;
   said = [];
+  parts = [];
   pages.clear();
 });
 afterEach(async () => {
@@ -125,7 +132,8 @@ describe('who may call it', () => {
   test.each([[''], [SECRET.slice(0, -1)], [`${SECRET}x`], [SECRET.toUpperCase()]])('a wrong secret', async (secret) => expect((await ask({ jobId: crypto.randomUUID() }, secret)).status).toBe(401));
   test('other methods and bodies', async () => {
     expect((await ask(null, SECRET, 'GET')).status).toBe(405);
-    for (const body of [null, {}, { jobId: 'x' }, { jobId: "1' or 1=1" }, [], 'text', { jobId: 'x'.repeat(3000) }]) expect((await ask(body)).status).toBe(400);
+    for (const body of [null, {}, { jobId: 'x' }, { jobId: "1' or 1=1" }, [], 'text', { jobId: 'x'.repeat(3000) }, { part: {} }, { part: { query: {}, ask: ['a', 'b'], domains: [], services: false, pages: 3 } }]) expect((await ask(body)).status).toBe(400);
+    expect((await ask({ jobId: 'x'.repeat(30_000) })).status).toBe(400);
     expect(work).toEqual([]);
   });
   test('a health check takes no job', async () => {
@@ -280,10 +288,25 @@ describe('searching', () => {
     const row = await finish(await queue('search', null, { query, plan }));
     expect(hits.filter((h) => h.includes('/products/'))).toHaveLength(8);
     expect(titles(row.result)).toHaveLength(8);
-    expect((row.result as SearchJobResult).messages.join(' ')).toContain('3 links were left out');
+    expect((row.result as SearchJobResult).messages).toEqual([]);
     expect(calls.filter((c) => c === 'progress_job')).toHaveLength(1);
     expect(row.message).not.toContain('went wrong');
   }, 20_000);
+
+  test('several stores are asked in separate requests, and one that breaks costs only its own results', async () => {
+    tees('navy-one', 'red-two', 'navy-three', 'navy-four', 'grey-five');
+    const row = await finish(await queue('search', null, { query, plan: { ...plan, ask: ['jamesperse', 'buckmason'] } }));
+    const result = row.result as SearchJobResult;
+    expect(parts.map((p) => p.part.ask)).toEqual([['jamesperse'], ['buckmason']]);
+    expect([row.status, titles(result).sort()]).toEqual(['done', ['navy-four Tee', 'navy-one Tee', 'navy-three Tee']]);
+    expect(result.messages).toEqual([expect.stringContaining('Buck Mason could not be searched'), '2 pages were read and did not match your filters.']);
+    expect(progress).toHaveLength(2);
+  }, 20_000);
+  test('the navy pieces are opened before the others', async () => {
+    tees('red-one', 'grey-two', 'olive-three', 'navy-four');
+    await finish(await queue('search', null, { query, plan }));
+    expect(hits.filter((h) => h.includes('/products/'))[0]).toContain('navy-four');
+  }, 15_000);
 
   test('stops asking the shop once the person cancels', async () => {
     tees('navy-one', 'navy-two', 'navy-three', 'navy-four', 'navy-five', 'navy-six');
