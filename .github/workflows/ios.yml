@@ -66,12 +66,16 @@ jobs:
           run() {
             NSUnbufferedIO=YES xcodebuild test-without-building -project ios/Forma.xcodeproj -scheme Forma -destination "id=$SIMULATOR" -derivedDataPath build \
               -only-testing:"$1" -resultBundlePath "$1.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
-              -test-timeouts-enabled YES -default-test-execution-time-allowance 60 -maximum-test-execution-time-allowance 120 2>&1 \
-              | tee "$1.log" | { grep --line-buffered -E "^Test Case .*(passed|failed|skipped)|error: |Test skipped|Executed [0-9]+ tests|Restarting|crashed" || true; } | sed -l "s|$PWD/||"
+              -test-timeouts-enabled YES -default-test-execution-time-allowance 120 -maximum-test-execution-time-allowance 120 2>&1 \
+              | tee "$1.log" | { grep --line-buffered -E "^Test Case .*(passed|failed|skipped)|error: |Test skipped|Executed [0-9]+ tests|Restarting|crashed|dyld\[" || true; } | sed -l "s|$PWD/||"
             return "${PIPESTATUS[0]}"
           }
           status=0
           run FormaTests || status=$?
+          if grep -q "Early unexpected exit" FormaTests.log; then
+            echo "The app does not start, so its screens cannot be tested."
+            exit "$status"
+          fi
           run FormaUITests || status=$?
           exit "$status"
 

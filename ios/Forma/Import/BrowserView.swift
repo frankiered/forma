@@ -92,8 +92,11 @@ final class Browser: NSObject, WKNavigationDelegate, WKUIDelegate {
         guard let file = Bundle.main.url(forResource: "ReadPage", withExtension: "js"), let script = try? String(contentsOf: file, encoding: .utf8) else {
             throw APIError(code: .failed, message: "The page reader is missing from this build.")
         }
-        let answer: Any = try await withCheckedThrowingContinuation { done in
-            web.evaluateJavaScript("\(script)\nExtensionPreprocessingJS.page();", in: nil, in: .defaultClient) { done.resume(with: $0) }
+        let answer: Any? = try await withCheckedThrowingContinuation { done in
+            // Two underscores mark WebKit's own method. The usual Swift one needs a library that iOS 18 does not carry, and the app would not start.
+            web.__evaluateJavaScript("\(script)\nExtensionPreprocessingJS.page();", inFrame: nil, in: .defaultClient) { value, error in
+                if let error { done.resume(throwing: error) } else { done.resume(returning: value) }
+            }
         }
         guard let fields = answer as? [String: Any], let text = fields["url"] as? String, let url = URL(string: text), let link = LinkFinder.webAddress(url),
               let html = fields["html"] as? String, html.utf8.count >= 50
