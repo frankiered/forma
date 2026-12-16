@@ -76,7 +76,7 @@ export interface Reading { products: ParsedProduct[]; unverified: { url: string;
  * Reads the pages behind the links and hands the products back as they are. Nothing here knows the wardrobe, so hits, fit and order are
  * made later by `searchHits`. A link that could not be read stays a link, without a price or stock.
  */
-export async function readCandidates(query: ShoppingQuery, candidates: Candidate[], o: { net: Net; signal?: AbortSignal; limit?: number }): Promise<Reading> {
+export async function readCandidates(query: ShoppingQuery, candidates: Candidate[], o: { net: Net; signal?: AbortSignal; limit?: number; light?: boolean }): Promise<Reading> {
   const out: Reading = { products: [], unverified: [], messages: [] };
   const net = guarded(o.net, o.signal);
   const limit = Math.min(o.limit ?? MOST_PAGES, MOST_PAGES);
@@ -88,7 +88,7 @@ export async function readCandidates(query: ShoppingQuery, candidates: Candidate
   await Promise.all(candidates.slice(0, limit).map(async (c) => {
     const leave = (reason: string) => out.unverified.push({ url: c.url, title: c.title, reason });
     try {
-      const r = await stoppable(o.signal, () => importUrl(net, c.url, { light: true }));
+      const r = await stoppable(o.signal, () => importUrl(net, c.url, { light: o.light ?? true }));
       if (r.status === 'not_a_product') skipped++;
       else if (r.status !== 'ok') leave(r.message);
       else if (!seen.has(r.product.url)) {

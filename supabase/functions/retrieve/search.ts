@@ -22,7 +22,7 @@ export interface Part { query: ShoppingQuery; ask: string[]; domains: string[]; 
 export type PartResult = SearchJobResult & { dropped: number };
 type Found = (soFar: SearchJobResult, message: string) => Promise<void>;
 
-/** Finds the links of one store, then reads those that promise most, a few at a time. */
+/** Finds the links of one store, then reads those that promise most, a few at a time. Whole pages, because the price, its currency and the measurements are often only there. */
 export async function searchPart(part: Part, o: { net: Net; providers: SearchProvider[]; signal: AbortSignal; found?(soFar: PartResult, message: string): Promise<void> }): Promise<PartResult> {
   const { net, signal } = o;
   const plan: SearchPlan = { ask: part.ask, openAtStore: [], domains: part.domains, messages: [] };
@@ -34,7 +34,7 @@ export async function searchPart(part: Part, o: { net: Net; providers: SearchPro
 
   async function work(): Promise<void> {
     for (let c = waiting.shift(); c && !signal.aborted; c = waiting.shift()) {
-      const r = await readCandidates(part.query, [c], { net, signal, limit: 1 });
+      const r = await readCandidates(part.query, [c], { net, signal, limit: 1, light: false });
       if (signal.aborted) return;
       for (const p of r.products) if (!out.products.some((x) => x.url === p.url)) out.products.push(p);
       out.unverified.push(...r.unverified);

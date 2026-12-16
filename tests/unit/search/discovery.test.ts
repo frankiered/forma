@@ -72,6 +72,12 @@ describe('choosing stores', () => {
     expect(plan.openAtStore).toEqual([]);
     expect(plan.messages.join(' ')).toBe('Forma cannot search B by itself. Open it yourself and share the product page.');
   });
+  test('only tees are looked for, and any other garment says so at once', () => {
+    const plan = planSearch(ask('white linen shirt'), [store('a', { discovery: 'verified' })], { adapterOf: by(adapter('a')) });
+    expect(plan.ask).toEqual([]);
+    expect(plan.openAtStore).toHaveLength(1);
+    expect(plan.messages).toEqual(['Forma looks for tees by itself, and for nothing else yet. Use the links to search at the stores, then share the piece you like.']);
+  });
   test('a store that is asked is never called impossible to search', () => {
     const picked = ['a', 'b', 'c'].map((id) => store(id, { discovery: id === 'a' ? 'verified' : 'blocked', ...(id === 'b' ? {} : { searchUrl: null }) }));
     const plan = planSearch({ ...ask('navy tee'), stores: ['a', 'b', 'c'] }, picked, { adapterOf: by(adapter('a')) });

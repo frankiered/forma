@@ -55,7 +55,9 @@ export function planSearch(q: ShoppingQuery, stores: StoreManifest[], { adapterO
   const score = (m: StoreManifest) => (isBrand(m, q.brands) ? 0 : 100) + (isBrand(m, likedBrands) ? 0 : 50) + (mayAsk(m) ? 0 : 20) + (m.searchUrl ? 0 : 10) + GROUPS.indexOf(m.group);
   const pool = (q.stores.length ? named : open).map((m) => ({ m, s: score(m) })).sort((a, b) => a.s - b.s).map((x) => x.m);
 
-  plan.ask = pool.filter(mayAsk).slice(0, MOST_ASKED).map((m) => m.id);
+  // The lists that the stores publish, and that Forma can read, are their tees.
+  const tees = q.category === 'tshirt';
+  if (tees) plan.ask = pool.filter(mayAsk).slice(0, MOST_ASKED).map((m) => m.id);
   for (const m of pool) {
     const url = searchLink(m, wordsFor(q, !brandOf.get(m.id)!.many));
     if (url && plan.openAtStore.length < MOST_LINKS) plan.openAtStore.push({ store: { id: m.id, name: m.name }, url });
@@ -65,6 +67,10 @@ export function planSearch(q: ShoppingQuery, stores: StoreManifest[], { adapterO
 
   const unknown = q.stores.filter((id) => !named.some((m) => m.id === id));
   if (unknown.length) plan.messages.push('One of the stores you picked is not in Forma’s list.');
+  if (!tees) {
+    plan.messages.push(`Forma looks for tees by itself, and for nothing else yet. ${plan.openAtStore.length ? 'Use the links to search at the stores, then share' : 'Open a store yourself, and share'} the piece you like.`);
+    return plan;
+  }
   const closed = named.filter((m) => !mayAsk(m));
   // Only where nothing else is left to do. A store that was asked needs no link.
   const missing = closed.filter((m) => !searchLink(m, ''));

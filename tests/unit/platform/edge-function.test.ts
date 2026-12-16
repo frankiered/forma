@@ -286,12 +286,12 @@ describe('searching', () => {
     keepsProgress = false;
     tees(...Array.from({ length: 11 }, (_, i) => `navy-${i}`));
     const row = await finish(await queue('search', null, { query, plan }));
-    expect(hits.filter((h) => h.includes('/products/'))).toHaveLength(8);
+    expect(hits.filter((h) => h.endsWith('.js'))).toHaveLength(8);
     expect(titles(row.result)).toHaveLength(8);
     expect((row.result as SearchJobResult).messages).toEqual([]);
     expect(calls.filter((c) => c === 'progress_job')).toHaveLength(1);
     expect(row.message).not.toContain('went wrong');
-  }, 20_000);
+  }, 30_000);
 
   test('several stores are asked in separate requests, and one that breaks costs only its own results', async () => {
     tees('navy-one', 'red-two', 'navy-three', 'navy-four', 'grey-five');
@@ -302,6 +302,12 @@ describe('searching', () => {
     expect(result.messages).toEqual([expect.stringContaining('Buck Mason could not be searched'), '2 pages were read and did not match your filters.']);
     expect(progress).toHaveLength(2);
   }, 20_000);
+  test('a piece comes with its price and measurements, because its own page is read too', async () => {
+    tees('navy-one');
+    pages.set(`${shop}/products/navy-one`, html('<script>Shopify.currency = {"active":"USD","rate":"1.0"}; Shopify.country = "US";</script><h1>navy-one Tee</h1>'));
+    const row = await finish(await queue('search', null, { query, plan }));
+    expect((row.result as SearchJobResult).products[0]!.variants[0]).toMatchObject({ price: 95, currency: 'USD' });
+  }, 15_000);
   test('the navy pieces are opened before the others', async () => {
     tees('red-one', 'grey-two', 'olive-three', 'navy-four');
     await finish(await queue('search', null, { query, plan }));
