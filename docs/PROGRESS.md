@@ -34,7 +34,9 @@ Updated by the lead. A line is done only when its test ran. Times are UTC.
 
 - Two stores answered their plain address with British prices. Both are fixed, and `check-live-prices.mts` compares every store's list with its own pages.
 - The round first stopped after 29 lists, because the platform allows 30 calls between functions in a minute.
-- In the first page round, on 2026-12-17, Luca Faloni, rag & bone and Shopbop said no after three or four pages. They are left alone until the next round, and the function's log names the reason from now on. If it is `blocked` or `robots`, take the store out of `PAGES_SAY_MORE`.
+- The first page round, on 2026-12-17, opened 1,319 pages at nine stores in an hour, and 726 pieces of those stores now have real measurements. They showed that the ranges for shirts, polos, tees, jackets and coats began too wide. See `SIZING.md`.
+- The first search on a server that has just started takes three to five seconds for trousers with jeans, because 4,600 pieces are loaded and worked out once. After that it takes one to two.
+- In that round, Luca Faloni, rag & bone and Shopbop said no after three or four pages. They are left alone until the next round, and the function's log names the reason from now on. If it is `blocked` or `robots`, take the store out of `PAGES_SAY_MORE`.
 
 - An independent review of the sizing found ten mistakes on 2026-12-17, all fixed the same day. The worst: coats were turned down for being long, blazers and sweaters leaned a size up, and European and French waists were read as inches. `sizes-in-the-wild.test.ts` has each of them.
 
