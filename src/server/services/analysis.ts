@@ -8,7 +8,7 @@ import { bodyChartGuidance } from '@/engine/bodyChart';
 import { NO_RANGES, evaluateSize, prepare, type Ready } from '@/engine/evaluate';
 import { differences } from '@/engine/nearest';
 import { rankSizes, type Ranking } from '@/engine/rank';
-import { LIKELY } from '@/engine/say';
+import { LIKELY, sizeName } from '@/engine/say';
 import { ENGINE_VERSION } from '@/engine/settings';
 import { SCORED_FIELDS, type GarmentInput, type ReferenceGarment, type SizeEvaluation, type Verdict } from '@/engine/types';
 import { tidy } from '@/engine/units';
@@ -68,7 +68,7 @@ export function evaluateProduct(p: Wearable, ctx: Scoring): Evaluated {
 export const closestOf = (e: Evaluated): string | null => e.ranking.closest ?? closestIn(e.label);
 
 const SPOKEN: Record<string, string> = { XS: 'the extra small', S: 'the small', M: 'the medium', L: 'the large', XL: 'the extra large' };
-const spoken = (size: string): string => SPOKEN[size.toUpperCase()] ?? `size ${size}`;
+const spoken = (size: string): string => SPOKEN[sizeName(size).toUpperCase()] ?? `size ${sizeName(size)}`;
 const start = (text: string): string => `${text[0]!.toUpperCase()}${text.slice(1)}`;
 
 const unscored = (p: Pick<Product, 'category' | 'cut' | 'stretch'>, reason: string): string => {

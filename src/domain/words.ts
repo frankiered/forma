@@ -1,4 +1,4 @@
-import { LIKELY, MAYBE } from '@/engine/say';
+import { LIKELY, MAYBE, sizeName } from '@/engine/say';
 import type { Basis, FabricGroup, HemType, Landmark, Level, Method, Region, Reliability, Stretch, Unit, Verdict } from '@/engine/types';
 import { formatNumber } from '@/engine/units';
 
@@ -12,14 +12,14 @@ export const answer = (verdict: Verdict, likelihood: number | null): string =>
 const SIZES: Record<string, string> = { XXS: 'Extra extra small', XS: 'Extra small', S: 'Small', M: 'Medium', L: 'Large', XL: 'Extra large', XXL: 'Extra extra large' };
 /** `M Short` is "Medium short", `M or L` is "Medium or large", and a number stays "Size 34". */
 export function sizeWord(size: string): string {
-  const several = size.trim().split(/ or /i);
+  const several = size.trim().split(/ or /i).map(sizeName);
   if (several.length > 1) {
     const words = several.map((s) => SIZES[s.toUpperCase()]);
-    return words.every((w) => w) ? words.map((w, i) => (i ? w!.toLowerCase() : w!)).join(' or ') : `Size ${size}`;
+    return words.every((w) => w) ? words.map((w, i) => (i ? w!.toLowerCase() : w!)).join(' or ') : `Size ${several.join(' or ')}`;
   }
-  const [letters = '', ...cut] = size.trim().split(/\s+/);
+  const [letters = '', ...cut] = several[0]!.split(/\s+/);
   const word = SIZES[letters.toUpperCase()];
-  return word ? [word, ...cut.map((c) => c.toLowerCase())].join(' ') : `Size ${size}`;
+  return word ? [word, ...cut.map((c) => c.toLowerCase())].join(' ') : `Size ${several[0]}`;
 }
 /** The same inside a sentence. Letters that are not words stay as the shop writes them. */
 export const inSentence = (size: string): string => `${sizeWord(size)[0]!.toLowerCase()}${sizeWord(size).slice(1)}`;

@@ -14,6 +14,9 @@ describe('the answer in words', () => {
   });
   test('only a measured piece can be a strong match, and an estimate never says so', () => expect([answer('strong', 0.9), answer('try_first', 0.95), answer('try_first', null)]).toEqual(['Strong match', 'Likely fits', 'Try it first']));
   test('a size is said as people say it', () => expect(['M', 'XL Tall', 'S or M', '32 or 33', 'IT 50'].map(sizeWord)).toEqual(['Medium', 'Extra large tall', 'Small or medium', 'Size 32 or 33', 'Size IT 50']));
+  test('a size that a shop spells out is said the same way', () =>
+    expect(['Large', 'X-Large', 'XX-Large', '3X-Large', 'X-Small', 'Small or Medium', 'WAIST US 33', 'WAIST US 33 or WAIST US 34'].map(sizeWord))
+      .toEqual(['Large', 'Extra large', 'Extra extra large', 'Size 3XL', 'Extra small', 'Small or medium', 'Size 33', 'Size 33 or 34']));
   test('what likely fits has the color of good news', () => expect([toneOf('try_first', 0.6), toneOf('try_first', 0.59), toneOf('skip', 0.9)]).toEqual(['works', 'care', 'care']));
 });
 

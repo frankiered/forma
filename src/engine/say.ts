@@ -11,8 +11,14 @@ const PARTS: Partial<Record<GarmentField, { its: string; where: string; long?: t
 };
 const part = (field: GarmentField) => PARTS[field] ?? { its: PART_LABELS[field].toLowerCase(), where: `at the ${PART_LABELS[field].toLowerCase()}` };
 
+/** `X-Large` is XL and `WAIST US 33` is 33: shops write the same size in many ways. */
+export function sizeName(label: string): string {
+  const said = label.trim().replace(/^waist\s+(?:us\s+)?(?=\d)/i, '');
+  const m = /^(?:(\d)x|(x*))[\s-]*(small|medium|large)$/i.exec(said);
+  return m ? `${m[1] ? `${m[1]}X` : m[2]!.toUpperCase()}${m[3]![0]!.toUpperCase()}` : said;
+}
 const SIZES: Record<string, string> = { XS: 'an extra small', S: 'a small', M: 'a medium', L: 'a large', XL: 'an extra large' };
-export const aSize = (label: string): string => SIZES[label.trim().toUpperCase()] ?? `size ${label.trim()}`;
+export const aSize = (label: string): string => SIZES[sizeName(label).toUpperCase()] ?? `size ${sizeName(label)}`;
 const start = (text: string): string => `${text[0]!.toUpperCase()}${text.slice(1)}`;
 
 export const list = (items: string[]): string => (items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);

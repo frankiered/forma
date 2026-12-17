@@ -24,6 +24,11 @@ describe('which chart of a brand speaks for a piece', () => {
   const chestOf = (charts: Chart[], o: Partial<ModelPiece> = {}) => modelOf(charts)(piece(o)).get('M')!.chest!;
   const near = (a: number, b: number) => expect(Math.abs(a - b)).toBeLessThan(1.3);
   const body: Sizes = { S: { chest: 92 }, M: { chest: 100 }, L: { chest: 108 } };
+  test('a brand that ends in an apostrophe and s gets no second one', () => {
+    const why = (brand: string) => modelOf([chart(tee(55), { brand: [brand] })])(piece({ brand })).get('M')!.chest!.why;
+    expect(why("Miller's")).toContain("Miller's garment chart");
+    expect(why('Northfold')).toContain('Northfold’s garment chart');
+  });
 
   test('a model is looked for in the name only, a cut also in what the store says about the fit', () => {
     const charts = [chart(tee(48), { fit: ['Slim fit'] }), chart(tee(62), { fit: ['Harbour'] }), chart(tee(55))];

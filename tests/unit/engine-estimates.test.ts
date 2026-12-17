@@ -427,16 +427,17 @@ describe('what stays', () => {
   });
 });
 
-test('3,000 pieces with six sizes are ranked in under 300 ms', () => {
+/** About 200 ms on the owner's computer and 400 on GitHub's. It is here to notice when ranking becomes several times slower. */
+test('3,000 pieces with six sizes are ranked within a second', () => {
   const pieces = Array.from({ length: 3000 }, (_, n) => estimated(GARMENTS[n % GARMENTS.length]!, 'body_chart', { stretch: 'unknown' }).slice(0, 6));
   const ctx = { ...CTX, body: BODY };
   // The other tests run on the same machine at the same time, so it may try again until it was left alone once.
   let best = Infinity;
-  for (let i = 0; i < 30 && best >= 300; i++) {
+  for (let i = 0; i < 30 && best >= 1000; i++) {
     const ready = prepare(ctx);
     const start = performance.now();
     for (const p of pieces) rankSizes(p, ctx, ready);
     best = Math.min(best, performance.now() - start);
   }
-  expect(best).toBeLessThan(300);
+  expect(best).toBeLessThan(1000);
 }, 30_000);

@@ -72,6 +72,8 @@ const root = Math.sqrt;
 const SLEEVE_FIELDS = new Set(['sleeveLength', 'sleeveOpening', 'upperSleeve', 'cuff']);
 const CUT_FACTORS = new Set<Factor>(['skinny', 'slim', 'relaxed', 'oversized', 'unsaid']);
 const NOUN: Record<CategoryId, string> = { tshirt: 'T-shirt', polo: 'polo', shirt: 'shirt', knitwear: 'knit', jacket: 'jacket', trousers: 'trousers', jeans: 'jeans', shorts: 'shorts' };
+/** `Levi's` already ends like that. */
+const possessive = (brand: string) => (/['’]s$/i.test(brand) ? brand : `${brand}’s`);
 const listed = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
 /** Beyond this many errors a number is taken for a slip, and the other fields do not follow it any further. */
 const SLIP = 3;
@@ -171,7 +173,7 @@ export function makeModel(learned: Learned, charts: readonly Chart[], book = cha
     const part = onLegs(category) ? 'waist' : 'chest';
     const { factors, sleeves } = kind;
     const used = worn(piece);
-    const brand = piece.brand.trim() || 'the brand';
+    const whose = possessive(piece.brand.trim() || 'the brand');
     const cut = signs.fit ? `${signs.fit} ` : '';
     const room = onLegs(category) ? `the usual room of ${cut}${NOUN[category]}` : `the usual room of ${/^o/.test(cut) ? 'an' : 'a'} ${cut}${NOUN[category]}`;
 
@@ -201,7 +203,7 @@ export function makeModel(learned: Learned, charts: readonly Chart[], book = cha
 
     /** The brand's own way, from its charts or else from its other pieces. */
     const house = houses.get(brandKey(piece.brand))?.[category];
-    const others = `What ${brand}’s other pieces like this measure`;
+    const others = `What ${whose} other pieces like this measure`;
     const way = fields.map((field, f): Told | null => {
       const line = lines[field];
       if (!usable[f] || !line) return null;
@@ -209,20 +211,20 @@ export function makeModel(learned: Learned, charts: readonly Chart[], book = cha
         // Of a wide pair the brand's usual chart knows nothing but the waist.
         if (factors.includes('wide') && field !== 'trouserWaistband' && !(c.chart.names ?? []).some((n) => /wide|baggy|barrel|balloon|flare/.test(n)) && !c.chart.cuts?.some((x) => x === 'relaxed' || x === 'oversized')) continue;
         const points = told(c, field, line, category, part, bodies, factors);
-        if (points) return c.chart.pieces ? { points, sd: (house?.[field]?.spread ?? line.piece) / root(c.chart.pieces) + 0.2, why: others, firm: c.chart.pieces > 1 } : { points, sd: CHART_SD, why: `${brand}’s garment chart`, firm: true };
+        if (points) return c.chart.pieces ? { points, sd: (house?.[field]?.spread ?? line.piece) / root(c.chart.pieces) + 0.2, why: others, firm: c.chart.pieces > 1 } : { points, sd: CHART_SD, why: `${whose} garment chart`, firm: true };
       }
       const h = house?.[field];
       if (h) return { points: bodies.map((b) => ({ x: b.x, off: h.add + h.per * (b.x - REFERENCE[part]), half: 0 })), sd: h.spread / root(h.pieces) + 0.2, why: others, firm: h.pieces > 2 };
       for (const c of charted.other) {
         const theirs = c.chart.cuts![0]!;
         const points = told(c, field, line, category, part, bodies, [...(theirs === 'regular' ? [] : [theirs]), ...factors.filter((x) => !CUT_FACTORS.has(x))]);
-        if (points) return { points, sd: root(square(CHART_SD) + square(line.add[theirs as Factor]?.[1] ?? 0.5)), why: `${brand}’s garment chart for another cut`, firm: true };
+        if (points) return { points, sd: root(square(CHART_SD) + square(line.add[theirs as Factor]?.[1] ?? 0.5)), why: `${whose} garment chart for another cut`, firm: true };
       }
       return null;
     });
 
     const prior = bodies.map((b, i): (Prior | null)[] => {
-      const [from, why]: [From, string] = b.chart ? ['body_chart', `${b.chart === 'store' ? 'The store’s size chart' : `${brand}’s size chart`}, with ${room}`]
+      const [from, why]: [From, string] = b.chart ? ['body_chart', `${b.chart === 'store' ? 'The store’s size chart' : `${whose} size chart`}, with ${room}`]
         : ['label', b.label ? `What ${b.size} usually means, with ${room}` : `With ${room}, because the size is not known`];
       const row = fields.map((field, f): Prior | null => {
         const line = lines[field];
@@ -237,7 +239,7 @@ export function makeModel(learned: Learned, charts: readonly Chart[], book = cha
       return row.map((p, f) => {
         if (!p) return null;
         const u = by.left(f);
-        return { ...p, mean: p.mean + by.move(f), u, ...(way[f] ? { from: 'garment_chart' as const, why: way[f].why } : u < 0.75 * p.u ? { from: 'garment_chart' as const, why: `Worked out from how ${brand} cuts the rest of it` } : {}) };
+        return { ...p, mean: p.mean + by.move(f), u, ...(way[f] ? { from: 'garment_chart' as const, why: way[f].why } : u < 0.75 * p.u ? { from: 'garment_chart' as const, why: `Worked out from how ${piece.brand.trim() || 'the brand'} cuts the rest of it` } : {}) };
       });
     });
     return { bodies, base, prior };
@@ -248,7 +250,7 @@ export function makeModel(learned: Learned, charts: readonly Chart[], book = cha
     const lines = learned.lines[category];
     const { fields, r } = learned.together[category];
     const part = onLegs(category) ? 'waist' : 'chest';
-    const brand = piece.brand.trim() || 'the brand';
+    const whose = possessive(piece.brand.trim() || 'the brand');
     const out = new Map<string, Expected>();
     const real = (m: Measured): boolean => m.landmark !== 'different' && m.reliability !== 'retailer_generic';
     const given = Object.keys(piece.measured).length > 0;
@@ -288,10 +290,10 @@ export function makeModel(learned: Learned, charts: readonly Chart[], book = cha
           names.push(labelOf(category, field));
         } else if (m && m.landmark !== 'different') {
           // A number that the store prints on every piece says how the brand cuts, not how this one came out.
-          guess(m.cm, root(square(tapeError(m)) + square(line.piece)), 'garment_chart', `${brand}’s garment chart`);
+          guess(m.cm, root(square(tapeError(m)) + square(line.piece)), 'garment_chart', `${whose} garment chart`);
         } else if (printed) {
           const { off, half, away } = along(printed.points, b.x);
-          guess(usual + off, root(square(printed.sd) + since(field, line) + square(half * TOLERANCE) + square(line.perSd * away) + (away ? square(line.step) : 0)), 'garment_chart', `${brand}’s garment chart for this model`);
+          guess(usual + off, root(square(printed.sd) + since(field, line) + square(half * TOLERANCE) + square(line.perSd * away) + (away ? square(line.step) : 0)), 'garment_chart', `${whose} garment chart for this model`);
         } else if (m) {
           // Taken between other points. A sleeve from the center of the back has half of the shoulders in it.
           const s = here?.shoulder, k = fields.indexOf('shoulder');
@@ -304,7 +306,7 @@ export function makeModel(learned: Learned, charts: readonly Chart[], book = cha
       const shared = fields.map((field) => (lines[field] ? lines[field].per * b.sd : 0));
       const spread = row.map((p) => (p ? root(square(p.u) + square(p.v)) : 0));
       const by = seen.length ? follow(r, seen, spread, shared) : null;
-      const why = names.length ? `Worked out from this piece’s ${listed(names.slice(0, 3))}` : `Worked out from ${brand}’s garment chart for this model`;
+      const why = names.length ? `Worked out from this piece’s ${listed(names.slice(0, 3))}` : `Worked out from ${whose} garment chart for this model`;
       const [byFields, byCharts] = [trust('fields', category), trust('garment_chart', category)];
       const otherwise = trust(b.chart ? 'body_chart' : 'label', category);
       for (let f = 0; f < fields.length; f++) {
