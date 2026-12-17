@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { BUILT } from '../../playwright.config';
+import { BUILT, SHOTS } from '../../playwright.config';
 import { ask, checkAccess, checkWidth, signIn, someone, test } from './help';
 
 interface Screen { name: string; path: string | ((page: Page) => Promise<string>); shows: string | RegExp; before?: (page: Page) => Promise<void>; who?: 'empty' | 'nobody' }
@@ -8,8 +8,8 @@ const garment = async (page: Page) => `/wardrobe/${(await ask(page, 'GET /garmen
 const reading = (url: string) => async (page: Page) => `/reading/${(await ask(page, 'POST /imports', '/imports', { url, via: 'paste' })).id}`;
 const search = (text: string) => async (page: Page) => `/search/${(await ask(page, 'POST /search', '/search', { text })).job.id}`;
 const compare = async (page: Page) => {
-  const { items } = await ask(page, 'GET /products');
-  return `/compare?a=${items[0]!.id}&sizeA=M&b=${items[2]!.id}&sizeB=M`;
+  const [a, , b] = (await ask(page, 'GET /saved')).items;
+  return `/compare?${new URLSearchParams({ a: a!.product.id, sizeA: a!.size, b: b!.product.id, sizeB: b!.size })}`;
 };
 const unfold = async (page: Page) => {
   for (const fold of await page.locator('.fold > summary').all()) await fold.click();
@@ -22,6 +22,7 @@ const SCREENS: Screen[] = [
   { name: 'search-empty', path: '/', shows: 'Paste a link, or say what you want', who: 'empty' },
   { name: 'results', path: search('navy cotton tee, straight hem, under $80'), shows: 'Links nobody could check' },
   { name: 'results-none', path: search('nothing like this'), shows: 'Nothing matched' },
+  { name: 'results-other-kind', path: search('pleated trousers in stone'), shows: /Forma looks for tees by itself/ },
   { name: 'reading', path: reading('https://bottega-prova.example/slow-tee'), shows: 'Stop reading' },
   { name: 'hand-over', path: reading('https://officina-chiusa.example/boxy-tee'), shows: /Open the page and (share|send) it to Forma/ },
   { name: 'reading-refused', path: reading('https://bottega-prova.example/robots-tee'), shows: 'Send it yourself' },
@@ -61,7 +62,7 @@ const SCREENS: Screen[] = [
   { name: 'import', path: '/import', shows: 'Nothing arrived yet' },
   { name: 'help-sharing', path: '/help/sharing', shows: 'What it sends' },
   { name: 'help-home-screen', path: '/help/home-screen', shows: 'On iPhone and iPad' },
-  { name: 'offline', path: '/offline', shows: 'Try again' },
+  { name: 'offline', path: '/offline', shows: 'You are online' },
   { name: 'not-found', path: '/nowhere', shows: 'There is no such page' },
 ];
 
@@ -85,7 +86,7 @@ for (const s of SCREENS) {
       scrollTo(0, 0);
     });
     await page.waitForLoadState('networkidle');
-    await page.screenshot({ path: `test-results/screens/${s.name}-${info.project.name}.png`, fullPage: true });
+    await page.screenshot({ path: `${SHOTS}/${s.name}-${info.project.name}.png`, fullPage: true, animations: 'disabled' });
     await checkWidth(page);
     await checkAccess(page);
   });
@@ -104,19 +105,23 @@ test('the main navigation stays in reach on every page of a phone', async ({ pag
   }
 });
 
-test('at 200 percent zoom, and on a very small phone, nothing sticks out', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'One size is enough, because this test sets its own');
-  await signIn(page);
-  const paths = ['/', '/saved', '/wardrobe', '/wardrobe/new', '/profile/ranges', '/profile/log', '/profile/stores', '/profile/assistants/ask', await product(0)(page), await compare(page)];
-  for (const size of [{ width: 640, height: 450 }, { width: 320, height: 560 }]) {
-    await page.setViewportSize(size);
-    for (const path of paths) {
-      await page.goto(path);
-      await page.waitForLoadState('networkidle');
+/** 640 is a computer at 200 percent zoom. */
+const WIDTHS = [1280, 768, 640, 390, 320];
+for (const s of SCREENS) {
+  test(`the ${s.name} screen fits every width, whatever the shops publish`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'One computer is enough, because this test sets its own sizes');
+    if (s.who !== 'nobody') await signIn(page, someone(s.who ?? 'untidy'));
+    await page.goto(typeof s.path === 'string' ? s.path : await s.path(page));
+    await page.waitForLoadState('networkidle');
+    await s.before?.(page);
+    await expect(page.locator('main .waiting')).toHaveCount(0);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
       await checkWidth(page);
+      if (['product', 'saved', 'results', 'piece'].includes(s.name) && [1280, 390].includes(width)) await page.screenshot({ path: `${SHOTS}/untidy-${s.name}-${width}.png`, fullPage: true });
     }
-  }
-});
+  });
+}
 
 test('nothing moves for people who ask for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

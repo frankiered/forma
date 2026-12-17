@@ -9,7 +9,7 @@ import { Sheet } from '@/components/ui/Sheet';
 import { Loading, State, Trouble } from '@/components/ui/State';
 import type { ShownSaved } from '@/lib/offline/edits';
 import { dropRefused, settle, unsavePiece, useSaved, writeNote } from '@/lib/offline/saved';
-import { sizeWord } from '@/lib/verdict';
+import { inSentence } from '@/lib/verdict';
 import { updatedAt } from '@/lib/when';
 import { SavedLook } from './SavedLook';
 
@@ -36,7 +36,7 @@ export function SavedPage() {
   const noting = items?.find((s) => s.id === writing);
   const [a, b] = picked.map((id) => items?.find((s) => s.id === id));
   const toggle = (id: string) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id].slice(-2));
-  const called = (s: ShownSaved) => `${s.product.title}, ${sizeWord(s.size).toLowerCase()}`;
+  const called = (s: ShownSaved) => `${s.product.title}, ${inSentence(s.size)}`;
 
   return (
     <div className="page">
@@ -46,7 +46,7 @@ export function SavedPage() {
         {oldSince !== null && <p className="lead small" role="status">{updatedAt(oldSince)}. {error?.code === 'offline' ? 'This is the copy kept on this device.' : 'Forma could not read a newer list.'}</p>}
       </div>
       {!items && (error ? <Trouble error={error} retry={() => void reload()} /> : <Loading what="Opening your saved pieces" />)}
-      {items?.length === 0 && <State title="Nothing saved yet" actions={<Link className="button" href="/">Find something</Link>}>Open a piece and press Save. It stays here with the advice it had that day, so you can check it against the real thing.</State>}
+      {items?.length === 0 && <State plate title="Nothing saved yet" actions={<Link className="button" href="/">Find something</Link>}>Open a piece and press Save. It stays here with the advice it had that day, so you can check it against the real thing.</State>}
       {!!items?.length && (
         <div className={`lookbook${picking ? ' picking' : ''}`}>
           {items.map((s, i) => (

@@ -9,6 +9,7 @@
 
 .spread {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 
@@ -28,10 +29,13 @@
 .thumbs {
   display: flex;
   gap: 8px;
-  padding: 8px var(--gutter) 0;
+  overflow-x: auto;
+  /* Room for the underline and the focus outline, which a scrolling box would cut off. */
+  padding: 8px var(--gutter);
 }
 
 .thumbs button {
+  flex: none;
   width: 64px;
   padding: 0;
   border: 0;
@@ -62,12 +66,16 @@
 }
 
 .advice-more {
-  margin-top: 16px;
+  margin-top: 20px;
   color: var(--soft);
 }
 
 .advice-more p + p {
   margin-top: 4px;
+}
+
+.advice-more .button {
+  margin-top: 14px;
 }
 
 .name-line {
@@ -145,6 +153,13 @@
   margin-top: var(--section);
 }
 
+/* On a phone a drawing need not fill the screen before the advice begins. */
+@media (max-width: 699px) {
+  .plate .mat:has(.none) {
+    aspect-ratio: 5 / 4;
+  }
+}
+
 @media (min-width: 700px) {
   .spread {
     grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
@@ -157,7 +172,9 @@
   }
 
   .thumbs {
-    padding-inline: 0;
+    flex-wrap: wrap;
+    margin-inline: -4px;
+    padding-inline: 4px;
   }
 
   .piece > .back {
@@ -267,6 +284,7 @@
 
 .chart .sub {
   display: block;
+  font-weight: 400;
   color: var(--soft);
   font-size: var(--t13);
   line-height: 1.4;

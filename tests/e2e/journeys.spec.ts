@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, type Page } from '@playwright/test';
-import { STAND_IN, WEB } from '../../playwright.config';
-import { ask, checkAccess, signIn, someone, test } from './help';
+import { SHOTS, STAND_IN, WEB } from '../../playwright.config';
+import { ask, checkAccess, comeBack, goOffline, signIn, someone, test } from './help';
 import { GOOD_ANSWER } from './stub/answer.mjs';
 
 const PIMA = 'https://bottega-prova.example/pima-tee';
@@ -36,6 +36,7 @@ test('sign in, read a link, save the piece and find it again', async ({ page }) 
   const title = await page.locator('h1').innerText();
 
   await page.getByRole('link', { name: 'Saved', exact: true }).click();
+  await expect(page).toHaveURL(/\/saved$/);
   await expect(look(page, title)).toBeVisible();
   await page.reload();
   await look(page, title).getByRole('link').first().click();
@@ -116,6 +117,44 @@ test('search results stream in, can be narrowed, and lead to a piece', async ({ 
   await expect(page.getByRole('heading', { name: 'Matches every filter' })).toBeVisible();
 });
 
+test('pieces found store by store never move what is already on the page', async ({ page }) => {
+  await signIn(page);
+  const { job } = await ask(page, 'POST /search', '/search', { text: 'navy tee for slow days' });
+  await page.goto(`/search/${job.id}`);
+  await expect(page.getByText(/Looked at \d+ of 12 stores/)).toBeVisible();
+  const titles = () => page.locator('article.look h3').allInnerTexts();
+  const seen: string[][] = [];
+  await expect(async () => {
+    seen.push(await titles());
+    expect(await page.getByText(/each read at the shop before it was shown/).count()).toBe(1);
+  }).toPass({ intervals: [150] });
+  const sections = page.locator('section', { has: page.locator('article.look') });
+  expect(await sections.count()).toBe(2);
+  for (let i = 1; i < seen.length; i++) {
+    const [before, now] = [seen[i - 1]!, seen[i]!];
+    expect(now.filter((t) => before.includes(t)), 'what was there keeps its order').toEqual(before);
+  }
+  expect((await titles()).slice(0, 3)).toEqual(['Heavy jersey crew tee', 'Washed pima tee', 'Pocket tee in slub cotton']);
+  await page.getByRole('button', { name: 'Put the best matches first' }).click();
+  expect((await titles()).slice(0, 3)).toEqual(['Heavy jersey crew tee', 'Pocket tee in slub cotton', 'Washed pima tee']);
+  await expect(page.getByRole('button', { name: 'Put the best matches first' })).toHaveCount(0);
+});
+
+test('for anything but tees, the stores themselves come first', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/');
+  await page.getByLabel('Paste a link, or say what you want').fill('pleated trousers in stone');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page.getByText(/^Forma looks for tees by itself/)).toHaveCount(1);
+  const doors = page.getByRole('region', { name: 'Search at the stores' }).getByRole('listitem').getByRole('link');
+  const { openAtStore } = await ask(page, 'GET /search/:id', new URL(page.url()).pathname);
+  expect(openAtStore.length).toBeGreaterThan(3);
+  await expect(doors).toHaveText(openAtStore.map((s) => s.store.name));
+  await expect(doors.first()).toBeInViewport();
+  await expect(doors.first()).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(page.getByText('Nothing matched')).toHaveCount(0);
+});
+
 test('two saved pieces side by side, the differences first', async ({ page }) => {
   await signIn(page);
   await page.goto('/saved');
@@ -140,6 +179,44 @@ test('size, color and the owned piece stay in the address', async ({ page }) => 
   await expect(page.locator('.verdict')).toContainText('Large.');
   await page.reload();
   await expect(page.getByRole('radio', { name: /^L, large/ })).toBeChecked();
+});
+
+test('a size nobody chose is asked for, and never saved by itself', async ({ page }) => {
+  await signIn(page, someone('untidy'));
+  const { version, ...mine } = await ask(page, 'GET /preferences');
+  await ask(page, 'PATCH /preferences', '/preferences', { ...mine, usualSize: '', version });
+  const { items } = await ask(page, 'GET /products');
+  const kept = async () => (await ask(page, 'GET /saved')).items;
+  const sweater = items.find((p) => p.category === 'knitwear')!;
+  for (const s of await kept()) if (s.product.id === sweater.id) await ask(page, 'DELETE /saved/:id', `/saved/${s.id}`);
+
+  await page.goto(`/products/${sweater.id}`);
+  await expect(page.getByRole('group', { name: 'Size' }).getByRole('radio', { checked: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  const which = page.getByRole('dialog', { name: 'Which size?' });
+  await expect(which).toBeVisible();
+  expect((await kept()).some((s) => s.product.id === sweater.id)).toBe(false);
+  await which.getByRole('button', { name: 'L, Large' }).click();
+  await expect(page.getByRole('button', { name: 'Saved', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(async () => (await kept()).find((s) => s.product.id === sweater.id)?.size).toBe('L');
+
+  await page.goto(`/products/${sweater.id}`);
+  await page.getByRole('button', { name: /^Open at/ }).click();
+  await which.getByRole('button', { name: 'Choose it at the shop' }).click();
+  await expect(page.getByRole('dialog', { name: /^Open at/ }).getByText(/You order and pay there/)).toBeVisible();
+});
+
+test('with nine pictures and long names, Save stays in reach on a phone', async ({ page }) => {
+  await signIn(page, someone('untidy'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/products/${(await first(page)).id}?size=L+Long`);
+  const last = page.getByRole('button', { name: 'Picture 9 of 9' });
+  await last.focus();
+  await expect(last).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(last).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Saved', exact: true })).toBeVisible();
 });
 
 test('the whole picture opens, moves with the arrow keys and closes with Escape', async ({ page }) => {
@@ -172,7 +249,7 @@ test('corrections: settle two sources, type a number, paste a chart', async ({ p
   await expect(page.getByText('“wide” is not a length.')).toBeVisible();
   await chest.fill('53');
   await page.getByRole('button', { name: 'Save the numbers' }).click();
-  await expect(page.getByText('Saved. The advice above now uses them.')).toBeVisible();
+  await expect(page.locator('#numbers').getByText('Saved. The advice above now uses them.')).toBeVisible();
   expect((await ask(page, 'GET /products/:id', `/products/${id}`)).measurements.find((m) => m.size === 'M' && m.field === 'chest' && m.inUse)?.cm).toBe(53);
 
   await page.goto(`/products/${id}#chart`);
@@ -182,7 +259,7 @@ test('corrections: settle two sources, type a number, paste a chart', async ({ p
   await page.getByRole('button', { name: 'All the way around the garment' }).click();
   await expect(page.getByText('What was read. Nothing is saved yet.')).toBeVisible();
   await page.getByRole('button', { name: 'Use these numbers' }).click();
-  await expect(page.getByText('Saved. The advice above now uses them.')).toBeVisible();
+  await expect(page.locator('#chart').getByText('Saved. The advice above now uses them.')).toBeVisible();
 });
 
 test('opening at the store shows the choice first, then opens a plain new tab', async ({ page, context }) => {
@@ -196,15 +273,16 @@ test('opening at the store shows the choice first, then opens a plain new tab', 
   const link = sheet.getByRole('link', { name: 'Open Bottega Prova' });
   await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   const [shop] = await Promise.all([context.waitForEvent('page'), link.click()]);
-  expect(shop.url()).toContain(`${STAND_IN}/shop/`);
+  await expect(shop).toHaveURL(new RegExp(`^${STAND_IN}/shop/`));
   expect(await shop.evaluate(() => window.opener)).toBeNull();
   await page.keyboard.press('Escape');
   await expect(sheet).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open at Bottega Prova' })).toBeFocused();
 });
 
 test.describe('without a connection', () => {
   test.use({ serviceWorkers: 'allow' });
-  test('a note waits on the device, the saved list can be read, and the note is sent later', async ({ page, context }) => {
+  test('a note waits on the device, the saved list can be read, and the note is sent later', async ({ page, context }, info) => {
     await signIn(page);
     await page.goto('/saved');
     await expect(look(page, 'Heavy jersey crew tee')).toBeVisible();
@@ -213,7 +291,7 @@ test.describe('without a connection', () => {
     await expect(look(page, 'Heavy jersey crew tee')).toBeVisible();
     await page.waitForLoadState('networkidle');
 
-    await context.setOffline(true);
+    await goOffline(context);
     await page.getByRole('button', { name: /note on Heavy jersey crew tee/ }).click();
     await page.getByRole('dialog').getByRole('textbox').fill('Written on the train');
     await page.getByRole('button', { name: 'Keep the note' }).click();
@@ -226,9 +304,11 @@ test.describe('without a connection', () => {
     await expect(page.getByText(/^Last updated/)).toBeVisible();
     await expect(look(page, 'Heavy jersey crew tee')).toContainText('Written on the train');
     await checkAccess(page);
+    await page.screenshot({ path: `${SHOTS}/offline-kept-${info.project.name}.png`, fullPage: true });
 
-    await context.setOffline(false);
-    await page.goto('/saved');
+    // The page opens again by itself, and then sends what was waiting.
+    await comeBack(context);
+    await expect(page.getByRole('heading', { level: 1, name: 'Saved' })).toBeVisible();
     await expect(look(page, 'Heavy jersey crew tee')).toContainText('Written on the train');
     await expect.poll(async () => (await ask(page, 'GET /saved')).items.map((s) => s.note)).toContain('Written on the train');
     await expect.poll(async () => (await ask(page, 'GET /saved')).items.some((s) => s.product.title.startsWith('Pocket tee'))).toBe(false);
@@ -309,6 +389,15 @@ test('a chat answer is checked first, and a malformed one adds no facts', async 
 });
 
 test('a photo leaves its place and camera behind before it is sent', async ({ page }) => {
+  // Playwright does not show files inside a form, so the page keeps a copy of what it sends.
+  await page.addInitScript(() => {
+    const send = window.fetch;
+    window.fetch = async (to, how) => {
+      const file = how?.body instanceof FormData ? how.body.get('file') : null;
+      if (file instanceof File) Object.assign(window, { sent: { type: file.type, bytes: new TextDecoder('latin1').decode(await file.arrayBuffer()) } });
+      return send(to, how);
+    };
+  });
   await signIn(page);
   const { items } = await ask(page, 'GET /garments');
   await page.goto(`/wardrobe/${items[2]!.id}#photos`);
@@ -323,19 +412,24 @@ test('a photo leaves its place and camera behind before it is sent', async ({ pa
   });
   await page.getByLabel('Picture').setInputFiles({ name: 'tee.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(jpeg) });
   await expect(page.getByAltText('The picture you chose')).toBeVisible();
-  const [sent] = await Promise.all([page.waitForRequest(/\/photos$/), page.getByRole('button', { name: 'Add the photo' }).click()]);
-  const body = sent.postDataBuffer()?.toString('latin1') ?? '';
-  expect(body).toContain('image/jpeg');
-  expect(body).not.toContain('SECRET-PLACE');
+  await page.getByRole('button', { name: 'Add the photo' }).click();
   await expect(page.getByText('Added.')).toBeVisible();
+  const sent = await page.evaluate(() => (window as unknown as { sent: { type: string; bytes: string } }).sent);
+  const size = await page.evaluate(async (bytes) => {
+    const picture = await createImageBitmap(new Blob([Uint8Array.from(bytes, (c) => c.charCodeAt(0))], { type: 'image/jpeg' }));
+    return [picture.width, picture.height];
+  }, Buffer.from(sent.bytes, 'latin1').toString('latin1')).catch(() => null);
+  expect(sent.type).toBe('image/jpeg');
+  expect(sent.bytes).not.toContain('SECRET-PLACE');
+  expect(size).toEqual([1800, 1200]);
 });
 
 test('what happened to an order is noted, and a kept piece joins the wardrobe', async ({ page }) => {
   await signIn(page);
   const { id } = await first(page);
   await page.goto(`/profile/log?product=${id}&size=M#add`);
-  await expect(page.getByLabel('Size', { exact: true })).toHaveValue('M');
-  await page.getByLabel('Chest', { exact: true }).selectOption('-1');
+  await expect(page.getByRole('combobox', { name: 'Size' })).toHaveValue('M');
+  await page.getByRole('combobox', { name: 'Chest' }).selectOption('-1');
   await page.getByRole('button', { name: 'Note it' }).click();
   await expect(page.getByText(/^Noted/)).toBeVisible();
   const { items } = await ask(page, 'GET /outcomes');
@@ -355,6 +449,25 @@ test('a suggested range is taken, then undone', async ({ page }) => {
   await page.getByRole('button', { name: 'Go back one step' }).click();
   await expect(page.getByText('Went back one step.').first()).toBeVisible();
   expect((await ask(page, 'GET /fit')).current.settings.bands.low?.frontLength.max).toBe(66);
+});
+
+test('someone new sets ranges once, and then pieces are judged', async ({ page }) => {
+  await signIn(page, someone('empty'));
+  const { id } = await ask(page, 'POST /products', '/products', { title: 'Plain crew tee', category: 'tshirt' });
+  await page.goto(`/products/${id}`);
+  await page.getByRole('link', { name: 'Set your trial ranges' }).click();
+  await expect(page.getByRole('heading', { name: 'You have no ranges yet' })).toBeVisible();
+  await page.getByRole('button', { name: 'Save your ranges' }).click();
+  await expect(page.getByText('Fill in the widths and lengths for one kind of cloth first.')).toBeVisible();
+  const boxes = page.getByRole('textbox', { name: /barely stretches/ });
+  await expect(boxes).toHaveCount(16);
+  for (let i = 0; i < 16; i++) await boxes.nth(i).fill(i % 2 ? '52' : '49.5');
+  await page.getByRole('button', { name: 'Save your ranges' }).click();
+  await expect(page.getByText('Saved. Every tee is now judged by these.')).toBeVisible();
+  const { settings } = (await ask(page, 'GET /fit')).current;
+  expect([settings.bands.low?.chest, settings.bands.medium, settings.weights.chest]).toEqual([{ min: 49.5, max: 52 }, null, 17]);
+  await page.goto(`/products/${id}`);
+  await expect(page.locator('.verdict')).not.toContainText('Set your trial ranges');
 });
 
 test('take everything out, try putting it back, and nothing changes before a yes', async ({ page }) => {

@@ -9,11 +9,12 @@ import { Select } from '@/components/ui/Field';
 import { Fold } from '@/components/ui/Fold';
 import { Loading, Trouble } from '@/components/ui/State';
 import type { Product, SizeAnalysis } from '@/contract/v1';
-import { api, refreshAll, remember, useApi, useUnit } from '@/lib/data';
+import { api, refreshAll, remember, useApi, usePreferences } from '@/lib/data';
 import { useSaved } from '@/lib/offline/saved';
-import { sizeWord, verdictLine, verdictSize } from '@/lib/verdict';
+import { firstPick } from '@/lib/pick';
+import { inSentence, sizeWord, verdictLine, verdictParts, verdictSize } from '@/lib/verdict';
 import { readAt } from '@/lib/when';
-import { Buy, type Pick } from './Buy';
+import { Buy } from './Buy';
 import { Details, NumberGrid } from './Correct';
 import { Movement } from './Movement';
 import { Offers } from './Offers';
@@ -24,25 +25,24 @@ import { Sources } from './Sources';
 import { Tapes } from './Tape';
 import { useRefresh } from './useRefresh';
 
-const known = (list: string[], ...wishes: (string | null | undefined)[]) => wishes.find((w): w is string => !!w && list.includes(w));
-
-/** The size to open on: the one in the address, the one the shop's link pointed at, the closest, then any in stock. */
-function firstPick(p: Product, q: URLSearchParams): Pick {
-  const stocked = p.variants.filter((v) => v.availability === 'in_stock');
-  const colour = known(p.colours, q.get('color'), p.chosen?.colour, stocked[0]?.colour, p.colours[0]) ?? '';
-  return { colour, size: known(p.sizes, q.get('size'), p.chosen?.size, p.analysis.closestSize, stocked.find((v) => v.colour === colour)?.size, p.sizes[0]) ?? '' };
-}
-
 function Nearest({ of: s }: { of: SizeAnalysis }) {
   if (!s.nearest || s.nearest.claim === 'not_enough_data') return null;
   return <p>{s.nearest.claim === 'similar' ? 'It should wear like your' : 'Of what you own, it is nearest to your'} {s.nearest.label}{s.nearest.sameFabric === false ? ', in a different kind of cloth' : ''}.</p>;
+}
+
+/** Someone new has no ranges, so nothing can be judged yet. This is the way out. */
+function FirstRanges() {
+  const bands = useApi('GET /fit', {}, {}).data?.current.settings.bands;
+  if (!bands || bands.low || bands.medium) return null;
+  return <p><Link className="button" href="/profile/ranges">Set your trial ranges</Link></p>;
 }
 
 export function ProductPage() {
   const { id } = useParams<{ id: string }>();
   const query = useSearchParams();
   const router = useRouter();
-  const unit = useUnit();
+  const preferences = usePreferences();
+  const unit = preferences?.unit ?? 'cm';
   const tee = query.get('tee') ?? undefined;
   const { data: p, error, reload } = useApi('GET /products/:id', { tee }, { id });
   const { data: garments } = useApi('GET /garments', {}, {});
@@ -57,7 +57,7 @@ export function ProductPage() {
     );
   }
 
-  const pick = firstPick(p, new URLSearchParams(query));
+  const pick = firstPick(p, query, preferences?.usualSize ?? '');
   const go = (change: Record<string, string>) => {
     const q = new URLSearchParams(query);
     for (const [k, v] of Object.entries(change)) {
@@ -73,8 +73,9 @@ export function ProductPage() {
   const a = p.analysis;
   const size = a.sizes.find((s) => s.size === pick.size);
   const saved = items?.find((s) => s.product.id === p.id && s.size === pick.size && s.colour === pick.colour);
-  const word = pick.size ? sizeWord(pick.size).toLowerCase() : '';
-  const line = !size || size.size === a.closestSize || !a.closestSize ? verdictLine(a.headline, a.sentence) : `${sizeWord(pick.size)}. ${size.summary}`;
+  const word = pick.size ? inSentence(pick.size) : '';
+  const [short, reason] = verdictParts(a.headline, a.sentence);
+  const line = !a.calibrated ? short : !size || size.size === a.closestSize || !a.closestSize ? verdictLine(a.headline, a.sentence) : `${sizeWord(pick.size)}. ${size.summary}`;
   const sameKind = garments?.items.filter((g) => g.category === p.category) ?? [];
   const owned = a.owned && `Your ${garments?.items.find((g) => g.id === a.owned!.garmentId)?.name ?? a.owned.label}`;
   const cm = (field: string) => size?.fields.find((f) => f.field === field)?.cm;
@@ -89,7 +90,9 @@ export function ProductPage() {
         <div>
           <p className={`verdict ${verdictSize(line)}`}>{line}</p>
           <div className="advice-more">
-            {size && a.calibrated && <p>{size.compromise}</p>}
+            {!a.calibrated && <p>{reason}</p>}
+            {!a.calibrated && p.category === 'tshirt' && <FirstRanges />}
+            {size && a.calibrated && !line.includes(size.compromise) && <p>{size.compromise}</p>}
             {size && <Nearest of={size} />}
             {size?.withheldBecause && a.calibrated && <p>{size.withheldBecause}</p>}
           </div>
@@ -98,7 +101,7 @@ export function ProductPage() {
       </article>
 
       <div className="folds">
-        <Fold broad id="sizes" title="Sizes side by side" hint={a.sizes.length > 1 ? `${a.sizes.map((s) => s.size).join(', ')}, with every number the shop gives` : a.sizes.length ? 'Only one size is known' : 'No sizes are known yet'}><Sizes product={p} unit={unit} colour={pick.colour} /></Fold>
+        <Fold broad id="sizes" title="Sizes side by side" hint={a.sizes.length > 1 ? `${a.sizes.length > 6 ? `${a.sizes.length} sizes` : a.sizes.map((s) => s.size).join(', ')}, with every number the shop gives` : a.sizes.length ? 'Only one size is known' : 'No sizes are known yet'}><Sizes product={p} unit={unit} colour={pick.colour} /></Fold>
         {size && (
           <Fold id="measurements" title={`The ${word}, measured`} hint={!a.calibrated ? 'Against the one you own' : outside ? `${outside === 1 ? 'One part is' : `${outside} parts are`} outside your trial range` : 'Against your trial range and a piece you own'}>
             {sameKind.length > 1 && <div className="against"><Select label="Compare with" value={a.owned?.garmentId ?? ''} onChange={(e) => go({ tee: e.target.value })} options={sameKind.map((g) => [g.id, [g.brand, g.name, g.labelSize].filter(Boolean).join(' ')] as const)} /></div>}

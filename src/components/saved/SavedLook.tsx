@@ -4,11 +4,8 @@ import { Picture } from '@/components/ui/Picture';
 import { Ribbon } from '@/components/ui/Ribbon';
 import { money, STOCK } from '@/domain/words';
 import type { ShownSaved } from '@/lib/offline/edits';
-import { sizeWord } from '@/lib/verdict';
+import { catalogLine, inSentence, sizeWord } from '@/lib/verdict';
 import { readAt } from '@/lib/when';
-
-/** The first sentence is enough in the catalog. The piece's own page has the rest. */
-const opening = (sentence: string) => /^[^.]+\./.exec(sentence)?.[0] ?? sentence;
 
 interface Props { item: ShownSaved; eager?: boolean; /** Leads nowhere, for the offline page. */ still?: boolean; heading?: 'h2' | 'h3'; children?: ReactNode }
 export function SavedLook({ item, eager, still, heading: Name = 'h3', children }: Props) {
@@ -18,8 +15,9 @@ export function SavedLook({ item, eager, still, heading: Name = 'h3', children }
     <>
       <div className="mat"><Ribbon /><Picture src={p.imageUrl} alt={`${p.title}${item.colour ? ` in ${item.colour.toLowerCase()}` : ''}`} eager={eager} cut={{ category: p.category }} /></div>
       <div className="caption">
-        <p className="advice">{opening(item.sentence)}</p>
-        <Name className="name">{p.title}, {item.colour ? `${item.colour.toLowerCase()}, ` : ''}{sizeWord(item.size).toLowerCase()}</Name>
+        <p className="advice">{catalogLine(item)}</p>
+        <Name className="name">{p.title}</Name>
+        <p className="facts which">{item.colour ? `${item.colour}, ${inSentence(item.size)}` : sizeWord(item.size)}</p>
       </div>
     </>
   );

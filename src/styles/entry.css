@@ -104,3 +104,16 @@
 .offline-list {
   margin-top: var(--section);
 }
+
+/* A shop's address moves to a new line whole, and only breaks when it is wider than the page. */
+.host {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 699px) {
+  .page h2:has(> .host) {
+    font-size: var(--t28);
+  }
+}

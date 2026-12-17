@@ -53,7 +53,7 @@ export function ComparePage() {
     window.history.replaceState(null, '', `?${next}`);
   };
   const top = <div className="compare-top"><h1 className="wordmark">Two pieces</h1><Link className="plain" href="/saved">Close</Link></div>;
-  if (!whole) return <div className="compare">{top}<State title="Pick two pieces first" actions={<Link className="button" href="/saved">Go to saved pieces</Link>}>Open Saved, choose Compare two, and pick them there.</State></div>;
+  if (!whole) return <div className="compare">{top}<State plate title="Pick two pieces first" actions={<Link className="button" href="/saved">Go to saved pieces</Link>}>Open Saved, choose Compare two, and pick them there.</State></div>;
   if (!c) return <div className="compare">{top}{error ? <Trouble error={error} retry={() => void reload()} /> : <Loading what="Laying the two side by side" />}</div>;
 
   const differ = c.rows.filter((r) => r.differenceCm !== null && r.comparable && Math.abs(r.differenceCm) >= SAME);

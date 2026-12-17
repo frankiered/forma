@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
 /** Screen tests against the stand-in API. They use their own ports, and Chrome as it is installed on this computer. */
@@ -5,6 +6,8 @@ export const WEB = 'http://localhost:3211';
 export const STAND_IN = 'http://127.0.0.1:4611';
 /** `BUILT=1` tests a real build in its own folder, where the content policy is as strict as on the deployment. */
 export const BUILT = !!process.env.BUILT;
+/** Where the pictures of every screen go, for someone to look at. */
+export const SHOTS = join(__dirname, 'test-results/screens');
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -24,7 +27,8 @@ export default defineConfig({
     { command: 'node tests/e2e/stub-api.mjs', url: `${STAND_IN}/api/v1/health`, env: { STUB_PORT: '4611', STUB_SPEED: '2' } },
     {
       command: BUILT ? 'npx next build && npx next start -p 3211' : 'npx next dev -p 3211', url: `${WEB}/offline`, timeout: BUILT ? 600_000 : 180_000,
-      env: { FORMA_API_STUB: STAND_IN, NEXT_TELEMETRY_DISABLED: '1', ...(BUILT ? { FORMA_DIST: '.next-e2e' } : {}) },
+      // The content policy lets pages talk to this host only. Nothing answers there, so live updates fail and the pages must manage without.
+      env: { FORMA_API_STUB: STAND_IN, SUPABASE_URL: STAND_IN.replace('http:', 'https:'), NEXT_TELEMETRY_DISABLED: '1', ...(BUILT ? { FORMA_DIST: '.next-e2e' } : {}) },
     },
   ],
 });

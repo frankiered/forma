@@ -124,6 +124,52 @@
   margin-top: 24px;
 }
 
+/* The plate sits beside the words, as on a page whose photograph is still to come. */
+.state.plated {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  max-width: 60rem;
+}
+
+.state.plated .mat {
+  width: min(60%, 260px);
+  margin-bottom: 24px;
+}
+
+.state.plated .mat .drawing {
+  inset: 12%;
+  height: 76%;
+}
+
+.state.plated h2 {
+  font-size: var(--t28);
+}
+
+@media (min-width: 700px) {
+  .state.plated {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: 5vw;
+  }
+
+  .state.plated .mat {
+    grid-row: 1 / -1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .state.plated > :not(.mat) {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 26rem;
+  }
+
+  .state.plated h2 {
+    font-size: var(--t40);
+  }
+}
+
 .waiting {
   color: var(--soft);
 }

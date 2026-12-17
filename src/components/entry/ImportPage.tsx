@@ -92,7 +92,7 @@ export function ImportPage() {
       )}
       {from && offer && (
         <section className="asked-for">
-          <h2>Use this page from {shop}?</h2>
+          <h2>Use this page from <span className="host">{shop}?</span></h2>
           <p className="address">{offer.url}</p>
           <p className="soft">{Math.max(1, Math.round(offer.html.length / 1024)).toLocaleString('en-US')} KB, exactly as you saw it{offer.html.length >= HTML_CAP ? ', cut off at the longest length Forma takes' : ''}. Nothing has been sent yet. If the page shows your name because you are signed in at the shop, that is part of it.</p>
           <div className="row"><button type="button" className="button" disabled={busy} onClick={() => send(offer)}>Use it</button><Link className="plain" href="/">Leave it</Link></div>

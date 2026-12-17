@@ -6,7 +6,7 @@ import { Loading, Problem } from '@/components/ui/State';
 import type { Output, Product } from '@/contract/v1';
 import { host, money, STOCK } from '@/domain/words';
 import { api, useTask } from '@/lib/data';
-import { sizeWord } from '@/lib/verdict';
+import { inSentence } from '@/lib/verdict';
 import { readAt } from '@/lib/when';
 import { useRefresh } from './useRefresh';
 
@@ -33,7 +33,7 @@ export function Checkout({ product: p, size, colour, was, onClose, onRead }: Pro
         <div className="stack wide">
           <div className="stack close">
             <p>{p.title}</p>
-            <p className="soft">{[out.colour, out.size && sizeWord(out.size).toLowerCase()].filter(Boolean).join(', ') || 'No color or size chosen'}</p>
+            <p className="soft">{[out.colour, out.size && inSentence(out.size)].filter(Boolean).join(', ') || 'No color or size chosen'}</p>
           </div>
           <div className="stack close">
             <p className="price">{money(out.price, out.currency)}</p>
