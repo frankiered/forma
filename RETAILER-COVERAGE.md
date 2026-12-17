@@ -1,6 +1,6 @@
 # Store coverage
 
-Generated on 2026-12-16 by `npm run coverage` from each store's record and saved live checks. Counts are out of 55.
+Generated on 2026-12-17 by `npm run coverage` from each store's record and saved live checks. Counts are out of 55.
 
 - **Verified:** a real page gave the right answer on the date shown.
 - **Partial:** works with the gap that is named.
@@ -10,10 +10,10 @@ Generated on 2026-12-16 by `npm run coverage` from each store's record and saved
 
 | | Verified | Partial | Blocked | Unavailable | Untested |
 |---|---|---|---|---|---|
-| Find products | 19 | 1 | 28 | 1 | 6 |
-| Read a product | 27 | 3 | 25 | 0 | 0 |
-| Sizes and colors | 26 | 3 | 8 | 1 | 17 |
-| Stock | 21 | 8 | 8 | 0 | 18 |
+| Find products | 17 | 1 | 29 | 2 | 6 |
+| Read a product | 26 | 4 | 25 | 0 | 0 |
+| Sizes and colors | 25 | 4 | 8 | 1 | 17 |
+| Stock | 20 | 9 | 8 | 0 | 18 |
 | Garment measurements | 5 | 11 | 10 | 9 | 20 |
 
 The online service itself read a product page at 27 of the 28 stores where it was tried. The other checks were made from a computer at home.
@@ -23,7 +23,7 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 | Store | Find products | Read a product | Sizes and colors | Stock | Garment measurements |
 |---|---|---|---|---|---|
 | A.P.C. | untested | verified | verified | verified | unavailable |
-| Abercrombie & Fitch | verified | verified | verified | verified | partial |
+| Abercrombie & Fitch | blocked | partial | partial | partial | partial |
 | Alo | untested | verified | verified | verified | unavailable |
 | Banana Republic | verified | verified | verified | verified | untested |
 | Bloomingdale’s | blocked | blocked | untested | untested | untested |
@@ -76,7 +76,7 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 | Vuori | untested | verified | verified | verified | partial |
 | YOOX | blocked | blocked | untested | untested | untested |
 | Zara | blocked | partial | partial | partial | partial |
-| Zegna | verified | partial | untested | untested | partial |
+| Zegna | unavailable | partial | untested | untested | partial |
 
 ## Gaps and evidence
 
@@ -95,12 +95,13 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 
 ### Abercrombie & Fitch
 
-- Find products, verified 2026-12-16: One request to the men's T-shirts and tanks listing, one link per style. It is a listing, not a search for the words: the shop's search is closed to automated readers. Gave 20 links on 2026-12-16.
-- Read a product, verified 2026-12-16: Title, brand, every colour of the style, price, fabric and image read from the page's embedded state on a real tee page.
-- Sizes and colors, verified 2026-12-16: XS to XXL with Regular and Tall kept as a length when the style has them.
-- Stock, verified 2026-12-16: Each size carries an available or unavailable status.
+- Find products, blocked 2026-12-16: The shop answers Forma's online reader with a "Client Challenge" page, which is a check for robots. The listing is not asked for again.
+- Read a product, partial 2026-12-16: Title, brand, every colour of the style, price, fabric and image come from a page the person has open; the shop answers Forma's online reader with a "Client Challenge" page, which is a check for robots, so it is not asked.
+- Sizes and colors, partial 2026-12-16: XS to XXL, with Regular and Tall kept as a length when the style has them, from a page the person has open; the shop answers Forma's online reader with a "Client Challenge" page, which is a check for robots, so it is not asked.
+- Stock, partial 2026-12-16: An available or unavailable status for each size, from a page the person has open; the shop answers Forma's online reader with a "Client Challenge" page, which is a check for robots, so it is not asked.
 - Garment measurements, partial 2026-12-16: Only the base size (M) has a garment number, shoulder to hem, on the page. The full size chart is not on the page.
 - One address per style; colours are read from the one page.
+- An ordinary request from a home connection was answered on 2026-12-16, and one from the online service was not. Forma does not try to look like something else.
 - Checked 2026-12-16 by ordinary request: <https://www.abercrombie.com/> gave 20 product links.
 - Checked 2026-12-16 by ordinary request: <https://www.abercrombie.com/shop/us/p/premium-heavyweight-20-tee-58965824> gave title, fabric, 6 sizes, price, stock, 1 measurement.
 - Online service, 2026-12-16: nothing (not_a_product)
@@ -762,7 +763,7 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 
 ### Zegna
 
-- Find products, verified 2026-12-16: One request to the public US product sitemap (6 MB), filtered by T-shirt and color. It says nothing about stock. Gave 20 links on 2026-12-16.
+- Find products, unavailable 2026-12-16: The shop's public product list can be read, but at 6 MB it is larger than the 4 MB that Forma's online reader may take in for one store, so a search does not use it. A pasted link works.
 - Read a product, partial 2026-12-16: Title, brand, price, image and reference (productCode meta) from schema.org and meta tags on one real T-shirt page. No composition on that page; no style code named as such.
 - Sizes and colors, untested: The page draws its size list with a script after it loads, so an ordinary request does not contain it. The page the person has open may show it, which nobody has checked.
 - Stock, untested: The page draws its size list with a script after it loads, so an ordinary request does not contain it. The page the person has open may show it, which nobody has checked.

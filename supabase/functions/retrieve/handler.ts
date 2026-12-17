@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { Part, PartResult } from './search';
 
-const say = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const say = (status: number, body: unknown, more = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...more } });
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 /** Takes the same time whatever was sent, because two digests of equal length are compared to the end. */
@@ -16,6 +16,7 @@ const partSchema = z.object({ query: z.looseObject({ category: z.string(), clear
 
 export interface HandlerOptions {
   secret: string;
+  worker: string;
   /** Does the job after the answer has been sent. */
   start(jobId: string): void;
   /** Does one part of a search and answers with what it found. */
@@ -30,10 +31,10 @@ export const createHandler = (o: HandlerOptions) => async (request: Request): Pr
   if (o.secret.length < 32 || !(await same(request.headers.get('x-forma-secret') ?? '', o.secret))) return say(401, { error: 'Not allowed.' });
   if (Number(request.headers.get('content-length') ?? 0) > 20_000) return say(413, { error: 'Too large.' });
   const body = (await request.json().catch(() => null)) as { jobId?: unknown; check?: unknown; part?: unknown } | null;
-  if (body?.check === true) return say(200, await o.check());
+  if (body?.check === true) return say(200, await o.check(), { 'x-worker': o.worker });
   if (body?.part !== undefined) {
     const part = partSchema.safeParse(body.part);
-    return part.success ? say(200, await o.part(part.data as unknown as Part)) : say(400, { error: 'That part of a search cannot be read.' });
+    return part.success ? say(200, await o.part(part.data as unknown as Part), { 'x-worker': o.worker }) : say(400, { error: 'That part of a search cannot be read.' });
   }
   if (typeof body?.jobId !== 'string' || !UUID.test(body.jobId)) return say(400, { error: 'Send { "jobId": "<uuid>" }.' });
   o.start(body.jobId);

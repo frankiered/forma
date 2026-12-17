@@ -18,6 +18,9 @@ export const RISK: Record<string, string> = {
 };
 export const FILTER: Record<string, string> = { brand: 'brand', fabric: 'fabric', hem: 'hem', colour: 'color', size: 'size', price: 'price', stock: 'stock', condition: 'new or used', store: 'store', garment: 'type of garment' };
 
+/** "A", "A and B", "A, B and C". */
+export const list = (names: string[]): string => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
+
 const LONG: Region[] = ['sleeveLength', 'bodyLength'];
 const DEGREE = ['', 'slightly', 'clearly', 'far too'];
 /** "Slightly loose", "Clearly short", "Just right". */

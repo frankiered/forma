@@ -11,7 +11,7 @@ import { planSearch, type SearchPlan } from '../search/plan';
 import { forStores, requestMessages, withFilters, type ShoppingQuery } from '../search/query';
 import { factsOf, hitFrom, rankHits, searchHits } from '../search/rank';
 import { evaluateProduct, storeOf } from './analysis';
-import { checkLimits, getJob, jobView, queueImport, type JobRow } from './jobs';
+import { checkLimits, getJob, jobView, queueImport, untaken, type JobRow } from './jobs';
 import { scoring, type Scoring } from './predictions';
 import { gone } from './problem';
 import { listProducts, resolveSizes, sizeName, type Product } from './products';
@@ -93,7 +93,7 @@ export async function getSearch(db: Db, id: string): Promise<SearchState> {
   if (!row) return viewOf(db, await getJob(db, id), null);
   // The job is cleared away after a month. What it found is still here.
   const view: Job = job ? jobView(job) : { id, kind: 'search', status: 'done', message: 'Search finished', code: 'ok', url: null, store: null, productId: null, attempts: 0, retryAt: null, createdAt: row.createdAt, updatedAt: row.updatedAt };
-  return viewOf(db, view, row, job?.status === 'running' ? job.result : null);
+  return viewOf(db, view, row, job && (job.status === 'running' || untaken(job)) ? job.result : null);
 }
 
 async function viewOf(db: Db, job: Job, row: Row | null, partial: unknown = null): Promise<SearchState> {

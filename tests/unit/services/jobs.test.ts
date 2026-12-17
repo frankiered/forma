@@ -38,6 +38,16 @@ const edge = {
 const age = (id: string, column: string, by: string) => database.admin.query(`alter table app.jobs disable trigger a_touch`)
   .then(() => database.admin.query(`update app.jobs set ${column} = now() - $2::interval where id = $1`, [id, by])).then(() => database.admin.query('alter table app.jobs enable trigger a_touch'));
 
+describe('a link that was just read', () => {
+  test('is not called finished until its product is there', async () => {
+    const { id } = await add();
+    await edge.read(id);
+    expect(await look(id)).toMatchObject({ status: 'running', productId: null });
+    await me.run(finishJobs);
+    expect(await look(id)).toMatchObject({ status: 'done', productId: expect.any(String) });
+  });
+});
+
 describe('queueing a link', () => {
   test('takes tracking out of the address, and the same link twice is the same job', async () => {
     const first = await add(`${URL_A}?utm_source=mail#top`);

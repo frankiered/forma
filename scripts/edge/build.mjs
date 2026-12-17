@@ -1,6 +1,6 @@
 // Bundles the edge function, every store adapter and cheerio into one file that the Supabase CLI can deploy without Docker.
 // node scripts/edge/build.mjs
-import { mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -8,7 +8,10 @@ import { build } from 'esbuild';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const from = path.join(root, 'supabase/functions/retrieve');
 
-/** Writes a project folder of its own, so the CLI finds one function, its settings, and nothing else to upload. */
+/** The same code is deployed twice: `retrieve` takes jobs from the queue, `read-part` reads one store of a search. See index.ts for the reason. */
+const NAMES = ['retrieve', 'read-part'];
+
+/** Writes a project folder of its own, so the CLI finds the functions, their settings, and nothing else to upload. */
 export async function bundle(out = path.join(from, 'dist')) {
   const project = path.join(out, 'supabase');
   const outfile = path.join(project, 'functions/retrieve/index.ts');
@@ -21,7 +24,11 @@ export async function bundle(out = path.join(from, 'dist')) {
   });
   const outside = Object.values(r.metafile.outputs).flatMap((o) => o.imports).filter((i) => i.external);
   if (outside.length) throw new Error(`The bundle still imports ${outside.map((i) => i.path).join(', ')}`);
-  writeFileSync(path.join(project, 'config.toml'), '# Built by scripts/edge/build.mjs. The function checks its own secret, so Supabase must not ask for a sign-in.\n[functions.retrieve]\nverify_jwt = false\n');
+  for (const name of NAMES.slice(1)) {
+    mkdirSync(path.join(project, 'functions', name), { recursive: true });
+    copyFileSync(outfile, path.join(project, 'functions', name, 'index.ts'));
+  }
+  writeFileSync(path.join(project, 'config.toml'), `# Built by scripts/edge/build.mjs. The functions check their own secret, so Supabase must not ask for a sign-in.\n${NAMES.map((name) => `[functions.${name}]\nverify_jwt = false\n`).join('')}`);
   return outfile;
 }
 

@@ -27,12 +27,17 @@ function chosenIn(shared: string | null | undefined, url: string, product: Parse
 const SECURITY = /access denied|denied access|forbidden|captcha|robot|human|security|unusual (traffic|activity)|just a moment|attention required|request unsuccessful|are you there/i;
 const LITTLE_TEXT = 300;
 
+/** What came back in a few words, for the log: the shop's host, the size and the page's title. Never the address. */
+export function describePage(page: FetchResult, $ = cheerio.load(page.text)): { title: string; about: string } {
+  const title = plain($('title').first().text()).slice(0, 80);
+  return { title, about: `${new URL(page.url).host} ${Math.round(page.text.length / 1024)} KB ${JSON.stringify(title)}` };
+}
+
 /** A shop may send a data center something else than it sends a person. Then the link is fine, and the person can still share the page. */
 function withoutProduct(page: FetchResult | undefined, message: string): Outcome {
   if (!page) return { ok: false, code: 'not_a_product', message };
   const $ = cheerio.load(page.text);
-  const title = plain($('title').first().text()).slice(0, 80);
-  const about = `${new URL(page.url).host} ${Math.round(page.text.length / 1024)} KB ${JSON.stringify(title)}`;
+  const { title, about } = describePage(page, $);
   if (!SECURITY.test(title) && visibleText($).length >= LITTLE_TEXT) return { ok: false, code: 'not_a_product', message, about };
   return { ok: false, code: 'needs_page', message: 'The shop showed this tool an empty or security page instead of the product. Open the page yourself and share it.', about };
 }

@@ -52,7 +52,7 @@ describe('choosing stores', () => {
   const many = Array.from({ length: 30 }, (_, i) => store(`shop${i}`, { discovery: 'verified' }));
   test('a small set, never all of them', () => {
     const plan = planSearch(ask('navy cotton tee'), many, { adapterOf: (id) => adapter(id) });
-    expect(plan.ask.length).toBe(12);
+    expect(plan.ask.length).toBe(20);
     expect(plan.openAtStore.length).toBe(8);
     expect(plan.domains.length).toBeLessThanOrEqual(8);
   });
@@ -116,7 +116,10 @@ describe('choosing stores', () => {
   });
   test('the real list gives a valid plan', () => {
     const plan = planSearch(ask('navy cotton tee under $80'), STORE_MANIFESTS);
-    expect(plan.ask.length).toBe(12);
+    expect(plan.ask.length).toBe(18);
+    // Their records say that the online reader cannot use their lists.
+    expect(plan.ask).not.toContain('abercrombie');
+    expect(plan.ask).not.toContain('zegna');
     expect(plan.openAtStore.length).toBeLessThanOrEqual(8);
     for (const o of plan.openAtStore) expect(new URL(o.url).protocol).toBe('https:');
   });

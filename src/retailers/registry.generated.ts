@@ -128,28 +128,28 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "currency": "USD",
     "condition": "new",
     "retrieval": [
-      "http"
+      "page"
     ],
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "verified",
-        "note": "One request to the men's T-shirts and tanks listing, one link per style. It is a listing, not a search for the words: the shop's search is closed to automated readers. Gave 20 links on 2026-12-16.",
+        "status": "blocked",
+        "note": "The shop answers Forma's online reader with a \"Client Challenge\" page, which is a check for robots. The listing is not asked for again.",
         "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "verified",
-        "note": "Title, brand, every colour of the style, price, fabric and image read from the page's embedded state on a real tee page.",
+        "status": "partial",
+        "note": "Title, brand, every colour of the style, price, fabric and image come from a page the person has open; the shop answers Forma's online reader with a \"Client Challenge\" page, which is a check for robots, so it is not asked.",
         "checkedAt": "2026-12-16"
       },
       "sizes": {
-        "status": "verified",
-        "note": "XS to XXL with Regular and Tall kept as a length when the style has them.",
+        "status": "partial",
+        "note": "XS to XXL, with Regular and Tall kept as a length when the style has them, from a page the person has open; the shop answers Forma's online reader with a \"Client Challenge\" page, which is a check for robots, so it is not asked.",
         "checkedAt": "2026-12-16"
       },
       "availability": {
-        "status": "verified",
-        "note": "Each size carries an available or unavailable status.",
+        "status": "partial",
+        "note": "An available or unavailable status for each size, from a page the person has open; the shop answers Forma's online reader with a \"Client Challenge\" page, which is a check for robots, so it is not asked.",
         "checkedAt": "2026-12-16"
       },
       "measurements": {
@@ -159,7 +159,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       }
     },
     "notes": [
-      "One address per style; colours are read from the one page."
+      "One address per style; colours are read from the one page.",
+      "An ordinary request from a home connection was answered on 2026-12-16, and one from the online service was not. Forma does not try to look like something else."
     ]
   },
   {
@@ -2749,8 +2750,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "verified",
-        "note": "One request to the public US product sitemap (6 MB), filtered by T-shirt and color. It says nothing about stock. Gave 20 links on 2026-12-16.",
+        "status": "unavailable",
+        "note": "The shop's public product list can be read, but at 6 MB it is larger than the 4 MB that Forma's online reader may take in for one store, so a search does not use it. A pasted link works.",
         "checkedAt": "2026-12-16"
       },
       "import": {

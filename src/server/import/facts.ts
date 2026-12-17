@@ -62,7 +62,7 @@ export function gtinFrom(value: unknown): string | undefined {
 
 const KINDS: [CategoryId, RegExp][] = [
   ['polo', /\bpolos?\b/i], ['jeans', /\bjeans?\b|\bdenim pant/i], ['shorts', /\bshorts\b|\bshort\b(?![ -]sleeve)/i], ['trousers', /\b(trousers?|pants?|chinos?)\b/i],
-  ['tshirt', /\bt-?shirts?\b|\btees?\b/i], ['jacket', /\b(jacket|blazer|coat|bomber)\b/i], ['knitwear', /\b(sweater|jumper|cardigan|knit)\b/i], ['shirt', /\bshirts?\b/i],
+  ['tshirt', /\bt[- ]?shirts?\b|\btees?\b/i], ['jacket', /\b(jacket|blazer|coat|bomber)\b/i], ['knitwear', /\b(sweater|jumper|cardigan|knit)\b/i], ['shirt', /\bshirts?\b/i],
 ];
 export const categoryFrom = (title: string): CategoryId | null => KINDS.find(([, re]) => re.test(title))?.[0] ?? null;
 

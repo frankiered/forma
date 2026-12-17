@@ -69,6 +69,15 @@ describe('what the page reader is told', () => {
 });
 
 describe('what was found', () => {
+  test('is never called finished before it has been taken in, or the screen would stop looking too early', async () => {
+    const s = await search('navy cotton tee under $80');
+    await answer(s, [found('Good tee', { measurements: full })]);
+    // The reader finished between the taking in and the look, so nothing has been taken in yet.
+    const early = await me.run((db) => getSearch(db, s.job.id));
+    expect([early.job.status, early.live.map((h) => h.title)]).toEqual(['running', ['Good tee']]);
+    const r = await look(s.job.id);
+    expect([r.job.status, r.live.map((h) => h.title)]).toEqual(['done', ['Good tee']]);
+  });
   test('is scored against your own ranges, and confirmed matches come first', async () => {
     const s = await search('navy cotton tee under $80');
     await answer(s, [found('Unpriced tee', { variants: [{ ...page().variants[1]!, price: null }] }), found('Good tee', { measurements: full }), found('Wool tee', { composition: '100% wool' })], { messages: ['One shop was slow.'] });

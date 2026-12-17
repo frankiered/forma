@@ -31,6 +31,8 @@ let keepsProgress = true;
 let said: string[] = [];
 /** What the function sent to itself. */
 let parts: { part: { ask: string[]; pages: number } }[] = [];
+/** How many of those requests end because the platform stopped their worker. */
+let cutOff = 0;
 const pages = new Map<string, Page>();
 const html = (body: string, status = 200, headers = {}): Page => (r) => r.writeHead(status, { 'content-type': 'text/html', ...headers }).end(body);
 const json = (body: unknown) => html(JSON.stringify(body), 200, { 'content-type': 'application/json' });
@@ -65,8 +67,9 @@ beforeAll(async () => {
   const real = globalThis.fetch;
   vi.stubGlobal('fetch', (input: string, init: RequestInit = {}) => {
     const url = new URL(input);
-    if (url.href === `${PROJECT}/functions/v1/retrieve`) {
+    if (url.href === `${PROJECT}/functions/v1/read-part`) {
       parts.push(JSON.parse(String(init.body)));
+      if (cutOff-- > 0) return Promise.resolve(Response.json({ code: 'WORKER_LIMIT' }, { status: 546 }));
       return handler(new Request(url, init));
     }
     if (url.origin === PROJECT) return rpc(url.pathname.split('/').at(-1)!, init);
@@ -108,6 +111,7 @@ beforeEach(() => {
   keepsProgress = true;
   said = [];
   parts = [];
+  cutOff = 0;
   pages.clear();
 });
 afterEach(async () => {
@@ -308,6 +312,19 @@ describe('searching', () => {
     const row = await finish(await queue('search', null, { query, plan }));
     expect((row.result as SearchJobResult).products[0]!.variants[0]).toMatchObject({ price: 95, currency: 'USD' });
   }, 15_000);
+  test('a store whose worker was stopped gets one more try, and no third', async () => {
+    tees('navy-one');
+    const two = { query, plan: { ...plan, ask: ['jamesperse', 'buckmason'] } };
+    cutOff = 1;
+    const row = await finish(await queue('search', null, two));
+    expect(titles(row.result)).toEqual(['navy-one Tee']);
+    expect(parts.map((p) => p.part.ask[0]).sort()).toEqual(['buckmason', 'jamesperse', 'jamesperse']);
+    parts = [];
+    cutOff = 9;
+    const none = (await finish(await queue('search', null, two))).result as SearchJobResult;
+    expect([none.products, none.messages.sort()]).toEqual([[], ['Buck Mason could not be searched this time.', 'James Perse could not be searched this time.']]);
+    expect(parts).toHaveLength(4);
+  }, 20_000);
   test('the navy pieces are opened before the others', async () => {
     tees('red-one', 'grey-two', 'olive-three', 'navy-four');
     await finish(await queue('search', null, { query, plan }));

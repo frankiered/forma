@@ -1,3 +1,4 @@
+import { list } from '@/domain/words';
 import { adapterFor, storeById } from '@/retailers';
 import type { StoreAdapter, StoreManifest } from '@/retailers/contract';
 import { storeNames } from './names';
@@ -12,8 +13,8 @@ export interface SearchPlan {
   domains: string[];
   messages: string[];
 }
-/** Each of these gets a small request of its own, four at a time. */
-const MOST_ASKED = 12;
+/** Each of these gets a small request of its own, a few at a time. */
+const MOST_ASKED = 20;
 const MOST_LINKS = 8;
 const GROUPS: StoreManifest['group'][] = ['core', 'everyday', 'premium', 'multibrand', 'resale'];
 
@@ -24,7 +25,6 @@ export const registryAdapter: AdapterOf = (id) => {
   return store && adapterFor(new URL(store.home));
 };
 
-const list = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
 
 /** Short, because a shop's own search finds little with many words. */
 function wordsFor(q: ShoppingQuery, ownBrandOnly: boolean): string {

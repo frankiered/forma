@@ -16,8 +16,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "verified",
-      "note": "One request to the public US product sitemap (6 MB), filtered by T-shirt and color. It says nothing about stock. Gave 20 links on 2026-12-16.",
+      "status": "unavailable",
+      "note": "The shop's public product list can be read, but at 6 MB it is larger than the 4 MB that Forma's online reader may take in for one store, so a search does not use it. A pasted link works.",
       "checkedAt": "2026-12-16"
     },
     "import": {

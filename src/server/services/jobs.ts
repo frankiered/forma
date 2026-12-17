@@ -24,8 +24,10 @@ const MOST_A_DAY = 200;
 const ACTIVE = "status in ('queued', 'running', 'waiting')";
 const COLUMNS = 'id, kind, status, code, message, url, store, payload, dedupe_key, target_id, product_id, attempts, retry_at, applied_at, created_at, updated_at';
 
+/** Read, but not taken in yet. People see that as still running, because the product or the results are not there. */
+export const untaken = (j: JobRow): boolean => j.status === 'done' && !j.appliedAt;
 export const jobView = (j: JobRow): Job => ({
-  id: j.id, kind: j.kind, status: j.status, message: j.message, code: j.code, url: j.url, store: j.kind === 'search' ? null : storeOf(j.store, j.url), productId: j.productId, attempts: j.attempts, retryAt: j.retryAt, createdAt: j.createdAt, updatedAt: j.updatedAt,
+  id: j.id, kind: j.kind, status: untaken(j) ? 'running' : j.status, message: j.message, code: j.code, url: j.url, store: j.kind === 'search' ? null : storeOf(j.store, j.url), productId: j.productId, attempts: j.attempts, retryAt: j.retryAt, createdAt: j.createdAt, updatedAt: j.updatedAt,
 });
 const rows = async (db: Db, rest: string, params: unknown[] = []): Promise<JobRow[]> => (await db.query(`select ${COLUMNS} from jobs ${rest}`, params)).map((r) => camel<JobRow>(r));
 async function jobRow(db: Db, id: string): Promise<JobRow> {

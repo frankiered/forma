@@ -9,6 +9,7 @@ describe('security pages that answer 200', () => {
   test('a very long script with no page behind it', () => {
     expect(looksLikeBotCheck(`<!doctype html><html><head><title></title></head><body><script>window['istlWasHere'] = true;</script>${script(200_000)}</body></html>`)).toBe(true);
     expect(looksLikeBotCheck(`<html><head><title>Just a moment...</title></head><body>${script(80_000)}</body></html>`)).toBe(true);
+    expect(looksLikeBotCheck(`<html><head><title>Client Challenge</title></head><body>${script(2_000)}</body></html>`)).toBe(true);
   });
   test('a real long page that carries the same script is still a page', () => {
     const words = '<p>Heavyweight cotton tee with a straight hem and a ribbed collar.</p>'.repeat(60);
