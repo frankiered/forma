@@ -20,11 +20,15 @@ export function toRow(p: ListedPiece, place: number): CatalogRow {
 interface Stored { url: string; store: string; words: string; piece: ListedPiece; seen_at: string; page: ParsedProduct | null; page_at: string | null }
 export interface Known { product: ParsedProduct; words: string; /** Its own page was read, or tried. */ opened: boolean }
 
+/** The picture in the color that was asked for, where the store has one. */
+const pictureFor = (p: ListedPiece, q: ShoppingQuery) => p.pictures?.find((x) => q.colours.some((c) => colourMatches(c, x.colour)))?.imageUrl;
+
 /** The list is newer and knows price and stock. The page knows the measurements. */
-function known({ url, store, words, piece: p, seen_at, page, page_at }: Stored): Known {
+function known({ url, store, words, piece: p, seen_at, page, page_at }: Stored, q: ShoppingQuery): Known {
+  const imageUrl = pictureFor(p, q);
   const variants = p.variants.map((v) => ({ ...v, currency: p.currency, note: '', url }));
-  if (page && page_at) return { product: page_at < seen_at && p.variants.some((v) => v.size) ? { ...page, variants, currency: p.currency, fetchedAt: seen_at } : page, words, opened: true };
-  const product = assemble({ retailer: store, url, title: p.title, brand: p.brand, category: p.category, composition: p.composition, currency: p.currency, imageUrl: p.imageUrl, fitText: p.text ?? '', variants, fetchedAt: seen_at }, p.text ?? '', [], 'retailer_generic');
+  if (page && page_at) return { product: page_at < seen_at && p.variants.some((v) => v.size) ? { ...page, variants, currency: p.currency, fetchedAt: seen_at, ...(imageUrl ? { imageUrl } : {}) } : { ...page, ...(imageUrl ? { imageUrl } : {}) }, words, opened: true };
+  const product = assemble({ retailer: store, url, title: p.title, brand: p.brand, category: p.category, composition: p.composition, currency: p.currency, imageUrl: imageUrl ?? p.imageUrl, fitText: p.text ?? '', variants, fetchedAt: seen_at }, p.text ?? '', [], 'retailer_generic');
   return { product, words, opened: !!page_at };
 }
 
@@ -38,7 +42,7 @@ export async function fromCatalog(db: Db, q: ShoppingQuery, stores: string[]): P
      order by (select count(*) from unnest($6::text[]) w where position(' ' || w in ' ' || words) > 0) desc, place, store limit ${MOST}`,
     [q.category, stores, q.colours.length ? q.colours.map(patternOf).join('|') : null, q.maxPrice, q.currency, [...askedWords(q).telling, ...askedWords(q).nice]],
   );
-  return rows.map(known);
+  return rows.map((r) => known(r, q));
 }
 
 const FRESH_HOURS = 30;

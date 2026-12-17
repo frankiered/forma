@@ -69,6 +69,14 @@ describe('what a Shopify shop sells', () => {
     const [found] = await tagged.lists!.read(net({ 'mens-pants': [product('chino', { title: 'The Chino', product_type: 'Pants', options: [{ name: 'Size' }], variants: [{ option1: '32', price: '98.00', available: true }], tags: ['New', 'Navy'] })] }), 'trousers');
     expect(found!.variants).toMatchObject([{ colour: 'Navy', size: '32', price: 98 }]);
   });
+  test('has a picture for each color when there are several', async () => {
+    const shown = (colour: string, size: string, src?: string) => ({ option1: colour, option2: size, price: '98.00', available: true, ...(src ? { featured_image: { src } } : {}) });
+    const two = product('chino', { options: [{ name: 'Color' }, { name: 'Size' }], variants: [shown('Navy', '30', 'https://cdn.shop.example/navy.jpg'), shown('Navy', '32', 'https://cdn.shop.example/navy.jpg'), shown('Black', '30', '//cdn.shop.example/black.jpg'), shown('Sand', '30', 'javascript:alert(1)')] });
+    const one = product('one', { title: 'One Pant', options: [{ name: 'Color' }, { name: 'Size' }], variants: [shown('Navy', '30', 'https://cdn.shop.example/navy.jpg')] });
+    const [first, second] = await shop.lists!.read(net({ 'mens-pants': [two, one] }), 'trousers');
+    expect(first!.pictures).toEqual([{ colour: 'Navy', imageUrl: 'https://cdn.shop.example/navy.jpg' }, { colour: 'Black', imageUrl: 'https://cdn.shop.example/black.jpg' }]);
+    expect(second!.pictures).toBeUndefined();
+  });
   test('a strange handle never becomes an address', async () => {
     expect(await shop.lists!.read(net({ 'mens-pants': [product('../../cart'), product('a?b')], 'mens-chinos': [] }), 'trousers')).toEqual([]);
   });

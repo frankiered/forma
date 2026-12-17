@@ -8,7 +8,7 @@ import type { ShoppingQuery } from '@/server/search/query';
 import type { Candidate, ListedPiece, PageSource, StoreAdapter, StoreLists } from './contract';
 import { assemble, onHost, sizesOf, tableCharts } from './shared';
 
-interface ShopifyVariant { id?: number; option1?: string | null; option2?: string | null; option3?: string | null; price?: number; available?: boolean; barcode?: string | null }
+interface ShopifyVariant { id?: number; option1?: string | null; option2?: string | null; option3?: string | null; price?: number; available?: boolean; barcode?: string | null; sku?: string | null }
 export interface ShopifyProduct {
   title?: string; vendor?: string; type?: string; description?: string; images?: string[]; tags?: string[] | string;
   options?: ({ name?: string } | string)[]; variants?: ShopifyVariant[];
@@ -17,7 +17,7 @@ interface Options {
   id: string; label: string; host: string;
   /** When the shop sells only its own brand. Otherwise the vendor on the product is used. */
   brand?: string;
-  /** For shops that keep color in the title, such as "Crew Tee - Navy", or in their tags. */
+  /** For shops that keep color in the title, such as "Crew Tee - Navy", in their tags, or at the end of the stock number. */
   colourFrom?: (product: ShopifyProduct) => string;
   /** For size guides that are not ordinary tables. */
   charts?: (page: cheerio.CheerioAPI, sizes: string[], product: ShopifyProduct) => ReturnType<typeof tableCharts>;
@@ -41,7 +41,7 @@ export interface ShopifyLists {
 export interface ListedProduct {
   title?: string; handle?: string; vendor?: string; product_type?: string; tags?: string[] | string; body_html?: string;
   images?: { src?: string }[]; options?: { name?: string }[];
-  variants?: { option1?: string | null; option2?: string | null; option3?: string | null; price?: string; available?: boolean }[];
+  variants?: { option1?: string | null; option2?: string | null; option3?: string | null; price?: string; available?: boolean; sku?: string | null; featured_image?: { src?: string } | null }[];
 }
 
 /** The product file gives prices without a currency. Only the page says which market the shop is showing this visitor. */
@@ -78,16 +78,22 @@ function shopifyLists(o: Options, l: ShopifyLists): StoreLists {
     const names = (p.options ?? []).map((x) => (x.name ?? '').toLowerCase());
     const description = plain(p.body_html, 4000);
     const composition = compositionFrom(description);
-    const named = o.colourFrom ? plain(o.colourFrom({ title: p.title, vendor: p.vendor, type: p.product_type, tags: p.tags }), 80) : '';
-    const src = p.images?.[0]?.src ?? '';
-    const imageUrl = src.startsWith('//') ? `https:${src}` : src.startsWith('https://') ? src : null;
+    const named = o.colourFrom ? plain(o.colourFrom({ title: p.title, vendor: p.vendor, type: p.product_type, tags: p.tags, variants: p.variants?.map(({ sku }) => ({ sku })) }), 80) : '';
+    const picture = (src = '') => (src.startsWith('//') ? `https:${src}` : src.startsWith('https://') ? src : null);
+    const imageUrl = picture(p.images?.[0]?.src);
+    const colourOf = (v: NonNullable<ListedProduct['variants']>[number]) => titleCase(optionOf(names, v, /colou?r|shade/) || named);
+    const shown = new Map<string, string>();
+    for (const v of p.variants ?? []) {
+      const [colour, src] = [colourOf(v), picture(v.featured_image?.src)];
+      if (colour && src && !shown.has(colour)) shown.set(colour, src);
+    }
     return {
-      url: `https://${l.at}/products/${p.handle}`, title, brand: o.brand ?? plain(p.vendor, 80), category: wanted, imageUrl, currency: l.currency, ...(composition ? { composition } : {}), text: [type, description].filter(Boolean).join('. ').slice(0, 500),
+      url: `https://${l.at}/products/${p.handle}`, title, brand: o.brand ?? plain(p.vendor, 80), category: wanted, imageUrl, ...(shown.size > 1 ? { pictures: [...shown].slice(0, 20).map(([colour, src]) => ({ colour, imageUrl: src })) } : {}), currency: l.currency, ...(composition ? { composition } : {}), text: [type, description].filter(Boolean).join('. ').slice(0, 500),
       variants: (p.variants ?? []).slice(0, MOST_VARIANTS).map((v) => {
         const length = optionOf(names, v, /length|inseam|fit/).slice(0, 20);
         const size = optionOf(names, v, /size|waist/).slice(0, 20);
         return {
-          colour: titleCase(optionOf(names, v, /colou?r|shade/) || named), size: l.sizes?.[size] ?? size, ...(length ? { length } : {}),
+          colour: colourOf(v), size: l.sizes?.[size] ?? size, ...(length ? { length } : {}),
           price: Number.isFinite(Number(v.price)) && Number(v.price) > 0 ? Number(v.price) : null, availability: v.available === true ? 'in_stock' as const : v.available === false ? 'out_of_stock' as const : 'unknown' as const,
         };
       }),

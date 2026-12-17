@@ -72,11 +72,28 @@ const visit = async (): Promise<void> => {
   check('the shop\'s pictures load', pictures.length > 0 && pictures[0]!.wide > 100, JSON.stringify(pictures.slice(0, 2)));
 
   await page.getByRole('button', { name: /^save/i }).first().click();
+  // A size nobody chose is asked for, and never guessed.
+  const which = page.getByRole('dialog').getByRole('button', { name: /^(M|Medium)\b/ }).first();
+  if (await which.waitFor({ timeout: 3000 }).then(() => true, () => false)) await which.click();
   await page.waitForTimeout(1500);
   await page.goto(`${origin}/saved`, { waitUntil: 'networkidle' });
   await shot('5-saved');
   check('it is in Saved', (await page.getByRole('main').innerText()).toLowerCase().includes('crew'), await page.getByRole('main').innerText());
-  for (const [name, where] of [['6-wardrobe', '/wardrobe'], ['7-profile', '/profile']] as const) {
+
+  await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+  await page.getByRole('textbox').or(page.getByRole('searchbox')).first().fill('black pants');
+  const asked = performance.now();
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.waitForURL(/\/search\//, { timeout: 20_000 });
+  await page.locator('article.look').first().waitFor({ timeout: 20_000 });
+  console.log(`      from asking for black pants to the first piece on the screen: ${((performance.now() - asked) / 1000).toFixed(1)} s`);
+  check('a search for pants fills the page', (await page.locator('article.look').count()) >= 20, await page.locator('article.look').count());
+  await page.waitForTimeout(2500);
+  await shot('6-pants');
+  const drawn = await page.locator('article.look img').evaluateAll((all) => all.slice(0, 4).map((i) => (i as HTMLImageElement).naturalWidth));
+  check('with pictures', drawn.length > 0 && drawn.every((w) => w > 100), drawn);
+
+  for (const [name, where] of [['7-wardrobe', '/wardrobe'], ['8-profile', '/profile']] as const) {
     await page.goto(origin + where, { waitUntil: 'networkidle' });
     await shot(name);
   }

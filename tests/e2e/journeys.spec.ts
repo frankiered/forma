@@ -126,7 +126,7 @@ test('pieces found store by store never move what is already on the page', async
   const seen: string[][] = [];
   await expect(async () => {
     seen.push(await titles());
-    expect(await page.getByText(/Prices and stock were checked/).count()).toBe(1);
+    expect(await page.getByText(/Prices and stock are from/).count()).toBe(1);
   }).toPass({ intervals: [150] });
   const sections = page.locator('section', { has: page.locator('article.look') });
   expect(await sections.count()).toBe(2);
@@ -149,8 +149,7 @@ test('pants are found too, with the size to start with, and nothing to wait for'
   await expect(look('Cotton drill trousers')).toContainText('Start with size 48.');
   await expect(look('Linen drawstring trousers')).toContainText('Size 50 is sold out.');
   await expect(look('Wool flannel trousers')).toContainText('Open it for its sizes and numbers.');
-  await expect(page.getByText(/^4 pieces\. Prices and stock were checked since (today|yesterday) at /)).toBeVisible();
-  await expect(page.getByText('No piece mentions pleated, so these are the nearest there are.')).toBeVisible();
+  await expect(page.getByText(/^4 pieces\. Prices and stock are from (today|yesterday) at .* or later\. No piece mentions pleated/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Stop searching' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Look in the stores yourself' })).toBeVisible();
 });

@@ -64,6 +64,11 @@
   margin-top: var(--section);
 }
 
+/* The pictures are what people came for, so little stands before them. */
+.found + .home-part {
+  margin-top: 40px;
+}
+
 .part-head {
   display: flex;
   flex-wrap: wrap;

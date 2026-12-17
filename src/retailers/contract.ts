@@ -26,6 +26,8 @@ export interface ListedPiece {
   title: string; brand: string;
   category: CategoryId;
   imageUrl: string | null;
+  /** One picture for each color, spelled as in `variants`, so that someone who asks for black does not see beige. */
+  pictures?: { colour: string; imageUrl: string }[];
   currency: string;
   composition?: string;
   /** Words about the piece, for searching and for the cut and the hem. */

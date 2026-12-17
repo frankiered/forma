@@ -53,9 +53,8 @@ export function ResultsPage() {
         <p className="lead small">{describe(filters as Filters, stores?.items)}.</p>
       </div>
       {changing && <Ask key={id} again text={text} filters={filters as Filters} />}
-      <div className="stack" aria-live="polite">
-        {active ? <><p className="small">{data.job.message}. {found} so far.</p><div className="thread" /></> : <p className="small soft">{data.job.status === 'cancelled' ? `Stopped. ${found} before that.` : data.job.status === 'failed' ? data.job.message : all.length ? `${found}. ${checkedSince(all.map((h) => h.checkedAt))}` : ''}</p>}
-        {data.messages.length > 0 && <p className="small soft">{data.messages.join(' ')}</p>}
+      <div className="stack found" aria-live="polite">
+        {active ? <><p className="small">{data.job.message}. {found} so far.</p><div className="thread" /></> : <p className="small soft">{data.job.status === 'cancelled' ? `Stopped. ${found} before that.` : data.job.status === 'failed' ? data.job.message : all.length ? `${found}. ${checkedSince(all.map((h) => h.checkedAt))}` : ''}{data.messages.map((m) => ` ${m}`)}</p>}
       </div>
       {!active && all.some((h, i) => h.url !== asked[i]) && <p className="best-first"><button type="button" className="plain" onClick={() => setOrder(asked)}>Put the best matches first</button></p>}
       <Group title="Matches every filter" about="As the shops describe them." hits={sure} scored={scored} />

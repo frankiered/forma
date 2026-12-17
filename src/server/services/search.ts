@@ -95,7 +95,7 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
   }).slice(0, MOST_OPENED).map((h) => h.url);
   const messages = [
     ...(unheard.length && hits.length ? [`No piece mentions ${list(unheard)}${unheard.length === askedWords(query).telling.length ? ', so these are the nearest there are' : ''}.`] : []),
-    ...(hits.length > MOST_SHOWN ? [`${looked.length < MOST ? `${hits.length} pieces fit.` : 'More pieces fit than can be shown.'} These are the ${MOST_SHOWN} that fit best, so add a color, a price or a store to see others.`] : []),
+    ...(hits.length > MOST_SHOWN ? [`These are the best ${MOST_SHOWN} of ${looked.length < MOST ? hits.length : 'many'}. Add a color, a price or a store to see others.`] : []),
   ];
   return { hits: hits.slice(0, MOST_SHOWN), messages, toOpen };
 }

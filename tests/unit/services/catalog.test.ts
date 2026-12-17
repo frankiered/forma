@@ -129,6 +129,17 @@ describe('a search', () => {
     await me.run((db) => createBody(db, { label: 'Invented', measuredOn: '2026-01-02', notes: '', data: { context: {}, values: { trouserWaist: 88.9 }, pairs: {}, unknown: [] } }));
     expect(await label()).toEqual([['Letter Pant', null, null], ['Good Pant', '35', null], ['Gone Pant', '35', null]]);
   });
+  test('shows the color that was asked for', async () => {
+    const both: Partial<ListedPiece> = {
+      imageUrl: 'https://cdn.example/khaki.jpg', pictures: [{ colour: 'Khaki', imageUrl: 'https://cdn.example/khaki.jpg' }, { colour: 'Jet Black', imageUrl: 'https://cdn.example/black.jpg' }],
+      variants: ['Khaki', 'Jet Black'].map((c) => ({ colour: c, size: '32', price: 120, availability: 'in_stock' })),
+    };
+    await keep('jamesperse', 'trousers', [piece('Chino', both)]);
+    await allFresh('trousers');
+    const picture = async (words: string) => (await search(words)).live[0]!.imageUrl;
+    expect(await picture('black pants')).toBe('https://cdn.example/black.jpg');
+    expect(await picture('pants')).toBe('https://cdn.example/khaki.jpg');
+  });
   test('a rare fabric counts as much as a kind of garment, and a common one does not', async () => {
     const knit = (title: string, over: Partial<ListedPiece> = {}) => piece(title, { category: 'knitwear', ...over });
     await keep('jamesperse', 'knitwear', [knit('Ribbed Crew'), knit('Merino Wool Crew'), knit('Grade-A Cashmere Crew'), knit('Soft Cardigan', { composition: '100% cashmere' })]);
@@ -167,7 +178,7 @@ describe('a search', () => {
     await allFresh('trousers');
     const s = await search('pants');
     expect(s.live).toHaveLength(60);
-    expect(s.messages).toContain('More pieces fit than can be shown. These are the 60 that fit best, so add a color, a price or a store to see others.');
+    expect(s.messages).toContain('These are the best 60 of many. Add a color, a price or a store to see others.');
   });
   test('offline mode asks nobody and shows only your own', async () => {
     await keep('jamesperse', 'trousers', [piece('Navy Pant')]);

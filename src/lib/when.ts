@@ -23,6 +23,6 @@ export function checkedSince(times: (string | null)[], now = new Date()): string
   const oldest = times.flatMap((t) => (t ? [Date.parse(t)] : [])).sort((a, b) => a - b)[0];
   if (oldest === undefined) return '';
   const said = moment(new Date(oldest).toISOString(), now);
-  return `Prices and stock were checked ${said === 'just now' ? said : `since ${said}`}.`;
+  return `Prices and stock are from ${said === 'just now' ? 'this minute' : said}${times.length > 1 && said !== 'just now' ? ' or later' : ''}.`;
 }
 export const updatedAt = (at: number, now = new Date()): string => `Last updated ${moment(new Date(at).toISOString(), now)}`;
