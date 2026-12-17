@@ -1,7 +1,7 @@
 import type { CategoryId } from '@/domain/categories';
 import { createHandler } from './handler';
 import { createQueue } from './jobs';
-import { leave, refresh, run, runPart, type PartOptions, type Running } from './run';
+import { leave, refresh, run, runPart, type PartOptions, type Rounds, type Running } from './run';
 import type { Part, PartResult } from './search';
 
 /** Supabase gives every function its own address and keys. The newer keys arrive as a list by name. */
@@ -33,11 +33,12 @@ async function elsewhere(part: Part, signal: AbortSignal): Promise<PartResult> {
   }
 }
 /** The next garments of the daily round. A request that gets lost would leave them unread until tomorrow. */
-async function handOn(garments: CategoryId[]): Promise<void> {
+async function handOn(garments: CategoryId[], turn: number): Promise<void> {
   for (let left = 3; left; left--) {
-    const ok = await ask('retrieve', { refresh: garments }, AbortSignal.timeout(10_000)).then(async (r) => { await r.body?.cancel(); return r.ok; }, () => false);
+    const ok = await ask('retrieve', { refresh: garments, turn }, AbortSignal.timeout(10_000)).then(async (r) => { await r.body?.cancel(); return r.ok; }, () => false);
     if (ok) return;
-    await new Promise((r) => setTimeout(r, 1000));
+    // Over the limit of calls, the window of a minute has to pass first.
+    await new Promise((r) => setTimeout(r, 20_000));
   }
   console.error(`round could not hand on ${garments.join(', ')}`);
 }
@@ -45,7 +46,13 @@ const running: Running = new Map();
 /** Names this worker, to see how the platform spreads the work. */
 const worker = crypto.randomUUID().slice(0, 8);
 
-addEventListener('beforeunload', () => void leave(queue, running));
+const rounds: Rounds = new Set();
+
+/** The platform says so before it ends a worker that has used up its time. A worker that passes on a round has done about thirty lists. */
+addEventListener('beforeunload', () => {
+  void leave(queue, running);
+  for (const passOn of rounds) void passOn();
+});
 
 /** Goes on after the answer has been sent, and leaves one line in the log. */
 function later(name: string, work: Promise<string>): void {
@@ -57,9 +64,9 @@ Deno.serve(createHandler({
   secret, worker,
   part: (part) => runPart(part, queue, new AbortController().signal, options),
   start: (jobId) => later(jobId.slice(0, 8), run(jobId, queue, { ...options, running, elsewhere })),
-  refresh: (garments) => later('round', refresh(garments, queue, {
+  refresh: (garments, turn) => later('round', refresh(garments, queue, {
     part: (part) => elsewhere(part, AbortSignal.timeout(50_000)),
-    next: handOn,
+    next: (left) => handOn(left, turn + 1), rounds, turnMs: Deno.env.get('FORMA_ROUND_TURN_MS') ? Number(Deno.env.get('FORMA_ROUND_TURN_MS')) : undefined,
   })),
   async check() {
     const works = (p: Promise<unknown>) => p.then(() => true, () => false);

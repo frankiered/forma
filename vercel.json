@@ -9,6 +9,10 @@
     {
       "path": "/api/cron/lists",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/lists",
+      "schedule": "0 10 * * *"
     }
   ]
 }

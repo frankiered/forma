@@ -27,7 +27,7 @@ export interface HandlerOptions {
   /** Does one part of a search and answers with what it found. */
   part(part: Part): Promise<PartResult>;
   /** Starts the daily round and does it after the answer has been sent. */
-  refresh(garments: CategoryId[]): void;
+  refresh(garments: CategoryId[], turn: number): void;
   /** Whether names can be looked up and the queue can be reached. */
   check(): Promise<Record<string, boolean>>;
 }
@@ -37,7 +37,7 @@ export const createHandler = (o: HandlerOptions) => async (request: Request): Pr
   if (request.method !== 'POST') return say(405, { error: 'Use POST.' });
   if (o.secret.length < 32 || !(await same(request.headers.get('x-forma-secret') ?? '', o.secret))) return say(401, { error: 'Not allowed.' });
   if (Number(request.headers.get('content-length') ?? 0) > 20_000) return say(413, { error: 'Too large.' });
-  const body = (await request.json().catch(() => null)) as { jobId?: unknown; check?: unknown; part?: unknown; refresh?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { jobId?: unknown; check?: unknown; part?: unknown; refresh?: unknown; turn?: unknown } | null;
   if (body?.check === true) return say(200, await o.check(), { 'x-worker': o.worker });
   if (body?.part !== undefined) {
     const part = partSchema.safeParse(body.part);
@@ -45,8 +45,10 @@ export const createHandler = (o: HandlerOptions) => async (request: Request): Pr
   }
   if (body?.refresh !== undefined) {
     const garments = z.array(garment).min(1).max(CATEGORY_IDS.length).safeParse(body.refresh);
-    if (!garments.success) return say(400, { error: 'Name the garments to refresh.' });
-    o.refresh(garments.data);
+    // Each turn is a worker of its own. Eight garments take about ten, so a round that needs forty is going nowhere.
+    const turn = z.number().int().min(0).max(39).default(0).safeParse(body.turn);
+    if (!garments.success || !turn.success) return say(400, { error: 'Name the garments to refresh.' });
+    o.refresh(garments.data, turn.data);
     return say(202, { accepted: true });
   }
   if (typeof body?.jobId !== 'string' || !UUID.test(body.jobId)) return say(400, { error: 'Send { "jobId": "<uuid>" }.' });

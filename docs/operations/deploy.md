@@ -46,11 +46,12 @@ A push to GitHub does not deploy: the project is not connected to the repository
 
 ## The daily round
 
-Searches are answered from a shared list of what the stores sell, so that nobody waits for the stores. `vercel.json` has Vercel call `/api/cron/lists` once a day, at some time between 8 and 9 in the morning UTC. It sends `CRON_SECRET` by itself. The page reader then reads every list that is older than 20 hours, one garment after the other, in a few minutes. This also keeps the free database project awake.
+Searches are answered from a shared list of what the stores sell, so that nobody waits for the stores. `vercel.json` has Vercel call `/api/cron/lists` twice a day, at some time between 8 and 9 and between 10 and 11 in the morning UTC. It sends `CRON_SECRET` by itself. The page reader then reads every list that is older than 20 hours, one garment a minute, in about nine minutes. The second call picks up what the first one missed and otherwise does nothing. This also keeps the free database project awake.
 
 A search still works without it: it shows what is known and has lists older than 30 hours read again while the person looks at the results.
 
 ```
+npx tsx scripts/check-live-round.mts <secrets file> <app.env file> https://<site>
 npx tsx scripts/check-live-lists.mts <secrets file> all
 npx tsx scripts/check-live-search.mts <secrets file> https://<site> "black pants" "leather jacket"
 ```

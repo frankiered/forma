@@ -1,3 +1,49 @@
 # Forma
 
-A private menswear shopping and fit assistant. Under construction.
+A private lookbook for men's clothes that fit. Paste a link, share a page or say what you want. Forma reads the shops, compares the garment's own measurements with clothes that already fit you, and says which size to take and why. It opens the shop for you and never orders.
+
+It runs as a website that can be put on a phone's Home Screen, and as a native iPhone app that is built and tested in a simulator. It is invite-only and costs nothing to run.
+
+## Where things are
+
+| | |
+|---|---|
+| `src/app`, `src/components` | The website |
+| `src/app/api/v1`, `src/server` | The API that the website and the iPhone app share. Every call is listed in [docs/API.md](docs/API.md) |
+| `src/engine`, `src/domain` | Fit scoring, size advice, garments and units. No network, no database |
+| `src/retailers` | One folder for each of the 55 stores. What works at each one is in [RETAILER-COVERAGE.md](RETAILER-COVERAGE.md) |
+| `supabase` | Database, access rules, and the function that reads pages |
+| `ios` | The iPhone app and its share extension. See [ios/README.md](ios/README.md) |
+| `worker` | An optional reader for your own computer, for pages that need a real browser |
+
+How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). How it looks and speaks: [docs/DESIGN.md](docs/DESIGN.md). What is done and what is not: [docs/PROGRESS.md](docs/PROGRESS.md).
+
+## On your own computer
+
+Node 20.8 or newer. The tests need no account, no key and no network.
+
+```
+npm ci
+npm run typecheck
+npm run lint
+npm test
+npx playwright install chromium
+npx playwright test
+```
+
+To look around with invented data, start the stand-in API and the website:
+
+```
+STUB_PORT=4700 node tests/e2e/stub-api.mjs
+FORMA_API_STUB=http://127.0.0.1:4700 SUPABASE_URL=https://127.0.0.1:4700 npx next dev -p 3300
+```
+
+## Online
+
+[docs/operations/README.md](docs/operations/README.md) has deployment, going back a version, backups, limits, keys and what to do when something breaks.
+
+## Rules
+
+- Body measurements, photos and notes never go to a shop, a search service or an assistant, and never into this repository. `npm run check:privacy` looks for them.
+- A number that no page states stays empty. A shop that refuses automated reading is not worked around.
+- Nothing here can spend money. Features that could are switched off until the owner decides otherwise.

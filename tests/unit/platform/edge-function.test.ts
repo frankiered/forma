@@ -75,7 +75,7 @@ beforeAll(async () => {
     if (url.origin === PROJECT) return rpc(url.pathname.split('/').at(-1)!, init);
     return real(`http://127.0.0.1:${port}${url.pathname}${url.search}`, { ...init, headers: { ...(init.headers as Record<string, string>), 'x-test-host': url.host } });
   });
-  const settings: Record<string, string> = { SUPABASE_URL: PROJECT, SUPABASE_SECRET_KEYS: JSON.stringify({ default: KEY }), SUPABASE_SERVICE_ROLE_KEY: 'old', FORMA_RETRIEVE_SECRET: SECRET };
+  const settings: Record<string, string> = { SUPABASE_URL: PROJECT, SUPABASE_SECRET_KEYS: JSON.stringify({ default: KEY }), SUPABASE_SERVICE_ROLE_KEY: 'old', FORMA_RETRIEVE_SECRET: SECRET, FORMA_ROUND_TURN_MS: '0' };
   vi.stubGlobal('Deno', {
     env: { get: (k: string) => settings[k] }, serve: (h: typeof handler) => { handler = h; },
     resolveDns: async (_host: string, type: string) => {
@@ -386,6 +386,10 @@ describe('searching', () => {
       await round(['trousers', 'jacket']);
       expect(parts.filter((p) => p.part.list?.store === 'jamesperse')).toEqual([]);
     }, 60_000);
+    test('cannot go round for ever', async () => {
+      expect((await ask({ refresh: ['trousers'], turn: 40 })).status).toBe(400);
+      expect((await ask({ refresh: ['trousers'], turn: '1' })).status).toBe(400);
+    });
     test('refuses anything that is not a garment', async () => {
       for (const refresh of [[], ['hats'], 'tshirt', { a: 1 }, Array(20).fill('tshirt')]) expect((await ask({ refresh })).status).toBe(400);
     });

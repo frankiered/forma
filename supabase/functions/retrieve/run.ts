@@ -15,6 +15,11 @@ const REFRESH_HOURS = 20;
 const REFRESHED_AT_ONCE = 6;
 /** No new list is begun after this, so that the last ones end and the next request goes out before the platform's 150 s are over. */
 const REFRESH_MS = 70_000;
+/**
+ * Functions that call each other share 30 calls in 60 seconds, counted over the whole chain. A garment needs one for each store, up to 26, and one
+ * to hand on. So every garment gets a minute of its own. Nobody waits for the round.
+ */
+const TURN_MS = 62_000;
 /** Reading takes up to a third of a second and 70 MB of memory for each megabyte, and a function has 2 s and 256 MB. A page of 3 MB fits, one of 6 MB does not. See docs/operations/limits.md. */
 const PAGE_BYTES = 4_000_000;
 const SEARCH_BYTES = 4_000_000;
@@ -89,33 +94,46 @@ export async function leave(queue: Queue, running: Running): Promise<void> {
   }));
 }
 
+/** For each round in hand, how to pass on what is left of it. */
+export type Rounds = Set<() => Promise<void>>;
 /**
  * The daily round: reads the lists of one garment that are getting old, then hands the next garment on. One after the other, so that no store
  * ever gets two requests at once. Nobody waits for it.
  */
-export async function refresh(garments: CategoryId[], catalog: Catalog, o: { part(p: Part): Promise<PartResult>; next(garments: CategoryId[]): Promise<void>; untilMs?: number }): Promise<string> {
+export async function refresh(garments: CategoryId[], catalog: Catalog, o: { part(p: Part): Promise<PartResult>; next(garments: CategoryId[]): Promise<void>; untilMs?: number; turnMs?: number; rounds?: Rounds }): Promise<string> {
   const [garment, ...rest] = garments;
   if (!garment) return 'nothing to refresh';
-  const end = Date.now() + (o.untilMs ?? REFRESH_MS);
+  const [end, turn] = [Date.now() + (o.untilMs ?? REFRESH_MS), Date.now() + (o.turnMs ?? TURN_MS)];
   let waiting: string[] = [];
-  let [read, tried] = [0, 0];
+  let [read, tried, passed] = [0, 0, false];
+  /** A store that was tried counts as recent, so the same garment never comes back for ever. */
+  const passOn = async (everything = false): Promise<void> => {
+    if (passed) return;
+    passed = true;
+    const left = everything || (waiting.length && tried) ? garments : rest;
+    if (left.length) await o.next(left);
+  };
+  const cutShort = () => passOn(true);
+  o.rounds?.add(cutShort);
   try {
     const recent = await catalog.recent(garment, REFRESH_HOURS);
     waiting = storesWithLists(garment).filter((s) => !recent.includes(s));
     const total = waiting.length;
     const work = async (): Promise<void> => {
-      do {
+      while (!passed) {
         const store = waiting.shift();
         if (!store) return;
         tried++;
         await o.part({ list: { store, garment } }).then((r) => void (r.kept && read++), () => undefined);
-      } while (Date.now() < end);
+        if (Date.now() >= end) return;
+      }
     };
     await Promise.all(Array.from({ length: REFRESHED_AT_ONCE }, work));
     return `${garment}: ${read} of ${total} lists`;
   } finally {
-    // Whatever went wrong here, the other garments get their turn. A store that was tried counts as recent, so the same garment never comes back for ever.
-    const left = waiting.length && tried ? garments : rest;
-    if (left.length) await o.next(left);
+    // Whatever went wrong here, the other garments get their turn.
+    if (tried && !passed && (rest.length || waiting.length)) await new Promise((done) => setTimeout(done, Math.max(0, turn - Date.now())));
+    await passOn();
+    o.rounds?.delete(cutShort);
   }
 }

@@ -16,25 +16,35 @@ Updated by the lead. A line is done only when its test ran. Times are UTC.
 
 | Track | State |
 |---|---|
-| Engine, chart reader, safe fetcher, search wording | Carried over with their tests |
-| API contract, version 1 | Written, 63 calls |
-| Store contract, 55 records, Shopify reader, live checker | Written |
-| Python worker with one shared queue | Runs; its tests are part of Platform |
-| Coverage report with proof check | Works, 5 tests |
-| Database: tables, access rules, job queue, photo rules | Applied to the real project, 2026-12-16. Two invented accounts could not reach each other's rows, photos or live updates (`scripts/check-live-isolation.mts`). The same test through the API is still to come |
-| Backend services and API | In progress |
-| Website | In progress, against a stand-in API |
-| iPhone app | In progress, on branch `ios-build` |
-| Platform | In progress |
-| Search, matching and chat handoff | Done, 397 tests. Not connected to the API yet |
-| All 55 stores | Reviewed, 2026-12-16. 28 read live, 2 read in a real browser, 25 refuse or limit tools. `RETAILER-COVERAGE.md` has each one |
-| Page reading in the cloud (`retrieve`) | Online. Read 27 of 28 stores by itself, 2026-12-16 |
+| Website | Live at the project's free Vercel address. 197 browser tests on a real build, desktop and phone, with checks for accessibility |
+| API, version 1 | Live, 63 calls, used by both clients |
+| Database and access rules | Live, 8 migrations. Two invented accounts could not reach each other's rows, photos or live updates, directly and through the API (`check-live-isolation.mts`, `check-live-api.mts`) |
+| Fit scoring | Tees only, against garments that the owner measured. Other clothes get a size to start with, from the store's body chart or from what the label means |
+| Search | Answers for all eight garments from a shared catalog of the stores' lists. Understands color, fabric, cut, price, store, brand, and sizes such as M, 32x30, 40R and 15.5 |
+| Daily round | `/api/cron/lists`, one garment a minute. See the note below |
+| All 55 stores | Reviewed. 28 are read automatically, 24 of them with whole lists. The others refuse tools or limit them, and their pages are shared by hand. `RETAILER-COVERAGE.md` has each one |
+| Page reading in the cloud | Live, two functions |
+| Moving an old FrankieFit database | Done once for the owner, compared record by record, and it can be undone |
+| iPhone app | Built and tested in a simulator on GitHub's Macs: 40 unit and 12 screen tests |
+| Optional worker for one's own computer | Its tests pass |
+
+### Found by testing it live
+
+- Two stores answered their plain address with British prices. Both are fixed, and `check-live-prices.mts` compares every store's list with its own pages.
+- The round first stopped after 29 lists, because the platform allows 30 calls between functions in a minute.
+
+### Not proven
+
+- The iPhone app has never run on a real iPhone. That needs an Apple account for signing, and a Mac or a paid build. The share extension and the live service were not tried from it.
+- The Docker image was never built, and the worker's `serve` ran only against a stand-in queue.
+- Backup and restore were written down and not tried on the live project.
+- Links that only a real browser can open (Zara, Massimo Dutti) need the optional worker, or the page shared by hand.
 
 ## To resume
 
 1. Read `docs/ARCHITECTURE.md`, this file and `git log`.
 2. `npm ci`, `npx tsc --noEmit`, `npx vitest run`.
-3. Continue with the first track above that is not done.
+3. `docs/operations/README.md` has the live checks.
 
 Secrets are on the owner's computer, outside this folder, and in the settings of Vercel and Supabase. None are needed to build or test.
 

@@ -26,6 +26,8 @@ Searches are answered from lists, so a store without `lists` is found only by it
 - **Other shops:** read the data inside the public listing page (embedded state, schema.org) before its markup. `stores/boggi` is the worked example.
 - **Prices:** compare one listed price with the product's own page before you set the currency. Two stores answered their plain address with British prices, and both looked fine. `npx tsx scripts/check-live-prices.mts <secrets file> 2 <id>` does this for what is online.
 - Without sizes in the list: one variant for each color, with size `''` and stock `unknown`. A color that has its own picture goes in `pictures`.
+- When one of several requests fails, go on with the others and return what came. A refusal that `net` gives is noticed. Call `missed` for an answer that cannot be understood, and throw when none could be read. Return `[]` only when the store answered and sells none.
+- A collection that serves several garments: take only pieces whose kind is known.
 - Limits: 2 seconds of processor time, 256 MB and 4 MB for an answer. At most 300 pieces for a garment. Patterns on the raw text are safer than loading several MB into cheerio.
 
 ## Rules

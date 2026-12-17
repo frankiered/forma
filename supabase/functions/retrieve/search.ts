@@ -13,6 +13,8 @@ import type { Catalog } from './jobs';
 import { describePage, readPage } from './read';
 
 const PARTS_AT_ONCE = 6;
+/** The platform allows 30 calls from one function to another in a minute. Two are left for a worker that has to be asked again. */
+const MOST_PARTS = 28;
 const PAGES_AT_ONCE = 3;
 const MOST_PAGES = 8;
 
@@ -120,7 +122,7 @@ export async function search(work: SearchWork, o: { signal: AbortSignal; part(p:
   const silent: string[] = [];
   // Where a list is read anyway, the store's single pages wait for a later search.
   const pages = byStore(work.pages).filter((urls) => !work.lists.includes(storeFor(new URL(urls[0]!))!.id));
-  const waiting: Part[] = [...work.lists.map((store) => ({ list: { store, garment: work.garment } })), ...pages.map((urls) => ({ pages: urls })), ...(work.words ? [{ words: work.words }] : [])];
+  const waiting: Part[] = [...work.lists.map((store) => ({ list: { store, garment: work.garment } })), ...pages.map((urls) => ({ pages: urls })), ...(work.words ? [{ words: work.words }] : [])].slice(0, MOST_PARTS);
   let stores = 0;
 
   async function next(): Promise<void> {

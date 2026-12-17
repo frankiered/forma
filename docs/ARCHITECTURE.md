@@ -40,7 +40,7 @@ Website ────┘   rules, scoring, jobs   ├─ private photo storage
 ## How a search works
 
 1. Every store whose lists may be read has `lists` in its adapter: one to six requests give a whole garment, such as all its jackets, with price, colors, sizes and stock.
-2. These lists stand in the schema `shops`, the same for everyone. `GET /api/cron/lists` has them renewed once a day. Reading one is a request to the edge function of its own.
+2. These lists stand in the schema `shops`, the same for everyone. `GET /api/cron/lists` has them renewed every morning. A list that came only in part adds what came and takes nothing away. Reading one is a request to the edge function of its own.
 3. `POST /search` turns the words into filters and answers from `shops.pieces` in the same request. Unknown and wrong are kept apart: a piece whose color nobody stated is shown as "not confirmed".
 4. Only when a list is missing or older than 30 hours does a job have it read again. A store that just failed is left in peace for an hour.
 5. For tees the job also opens a few of the best pieces, because measurements stand only on their own pages. What it learns is kept for the next search.
