@@ -46,7 +46,7 @@ struct BodiesView: View {
             ForEach(values, id: \.key) { Fact(Words.spoken($0.key), Measure.length($0.value, model.unit)) }
             ForEach(snapshot.data.pairs.sorted { $0.key < $1.key }, id: \.key) { name, pair in
                 if pair.left != nil || pair.right != nil {
-                    Fact(Words.spoken(name), "Left \(Measure.length(pair.left, model.unit)), right \(Measure.length(pair.right, model.unit))")
+                    Fact(Words.spoken(name), "Left \(side(pair.left)), right \(side(pair.right))")
                 }
             }
             if !snapshot.data.unknown.isEmpty { Quiet("Still to measure: \(snapshot.data.unknown.joined(separator: ", ")).") }
@@ -57,6 +57,8 @@ struct BodiesView: View {
             }
         }
     }
+
+    private func side(_ cm: Double?) -> String { Measure.length(cm, model.unit, orElse: "not measured") }
 
     private func load() async {
         await runner.run { bodies = try await model.client.send(API.bodies()).items }

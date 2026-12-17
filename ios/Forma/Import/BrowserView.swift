@@ -35,7 +35,7 @@ struct BrowserView: View {
                     Task { await runner.run { confirming = try await browser.read() } }
                 }
                 .buttonStyle(.inkButton)
-                .disabled(browser.isLoading || runner.isBusy)
+                .disabled(browser.isLoading || browser.problem != nil || runner.isBusy)
                 .accessibilityIdentifier("browser.read")
             }
             .padding(.horizontal, 20)
@@ -115,7 +115,8 @@ final class Browser: NSObject, WKNavigationDelegate, WKUIDelegate {
         update(isLoading: true)
     }
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { update(isLoading: false) }
-    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { failed(error) }
+    /// The page is on screen already, and only the rest of it did not come. The reader judges whether it is enough.
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { update(isLoading: false) }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }
 
     private func failed(_ error: Error) {

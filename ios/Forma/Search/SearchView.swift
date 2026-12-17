@@ -32,7 +32,8 @@ struct SearchView: View {
     private func field(text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             TextField("Link or words", text: text, prompt: Text("Navy tee with a straight hem").foregroundStyle(.softInk), axis: .vertical)
-                .lineLimit(1...5)
+                // As tall as the text. A field that scrolls inside would keep the page from moving when the text is large.
+                .lineLimit(1...)
                 .focused($isFieldFocused)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

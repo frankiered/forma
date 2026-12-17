@@ -24,7 +24,6 @@ struct SignInView: View {
                 Notice("The link you shared is kept.", detail: "It opens after you sign in.")
             }
             if isCodeSent { codeStep } else { emailStep }
-            Problem(runner.problem)
         }
     }
 
@@ -40,6 +39,7 @@ struct SignInView: View {
                 .fieldLook()
                 .accessibilityIdentifier("signin.email")
         }
+        Problem(runner.problem)
         Button(runner.isBusy ? "Sending" : "Email me a code") { sendCode() }
             .buttonStyle(.inkButton)
             .disabled(runner.isBusy || !email.contains("@"))
@@ -61,6 +61,8 @@ struct SignInView: View {
                 }
         }
         .onAppear { isCodeFocused = true }
+        // Right below the field, because the keyboard covers the lower half of the screen.
+        Problem(runner.problem)
         Button(runner.isBusy ? "Signing in" : "Sign in") { signIn() }
             .buttonStyle(.inkButton)
             .disabled(runner.isBusy || code.count != 6)

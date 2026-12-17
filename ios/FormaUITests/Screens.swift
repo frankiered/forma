@@ -23,7 +23,7 @@ class ScreenTest: XCTestCase {
     @discardableResult
     func see(_ element: XCUIElement, within seconds: TimeInterval = 10, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         if !element.waitForExistence(timeout: seconds) {
-            shoot("Missing")
+            shootScreen("Missing")
             XCTFail("Not on screen: \(element)", file: file, line: line)
         }
         return element
@@ -47,6 +47,7 @@ class ScreenTest: XCTestCase {
             app.swipeUp(velocity: .slow)
             tries += 1
         }
+        if !element.isHittable { shootScreen("Out of reach") }
         XCTAssertTrue(element.isHittable, "Cannot be reached by scrolling: \(element)", file: file, line: line)
     }
 
@@ -55,8 +56,13 @@ class ScreenTest: XCTestCase {
         element(id).typeText(text)
     }
 
-    func shoot(_ name: String) {
-        let picture = XCTAttachment(screenshot: app.screenshot())
+    func shoot(_ name: String) { keep(app.screenshot(), name) }
+
+    /// The whole screen, with whatever the system put over the app.
+    func shootScreen(_ name: String) { keep(XCUIScreen.main.screenshot(), name) }
+
+    private func keep(_ screenshot: XCUIScreenshot, _ name: String) {
+        let picture = XCTAttachment(screenshot: screenshot)
         picture.name = name
         picture.lifetime = .keepAlways
         add(picture)
@@ -75,6 +81,17 @@ class ScreenTest: XCTestCase {
         enter(Self.link, into: "search.field")
         press(element("search.look"))
         see(element("product.verdict"), within: 20)
+    }
+
+    /// Opens an address the way another app does, through the system. The system may ask before it switches apps.
+    func openFromOutside(_ address: URL, file: StaticString = #filePath, line: UInt = #line) {
+        XCUIDevice.shared.system.open(address)
+        let agree = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Open"]
+        if agree.waitForExistence(timeout: 3) { agree.tap() }
+        if !app.wait(for: .runningForeground, timeout: 15) {
+            shootScreen("Not opened")
+            XCTFail("The system did not open the app", file: file, line: line)
+        }
     }
 
     /// The test runs in another process, so the switch travels as a system notification.

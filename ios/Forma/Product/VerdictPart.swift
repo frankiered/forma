@@ -11,7 +11,7 @@ struct VerdictPart: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(product.title).font(.body.weight(.medium)).fixedSize(horizontal: false, vertical: true)
-                Quiet([product.brand, product.store?.name ?? ""].filter { !$0.isEmpty }.joined(separator: ", "))
+                Quiet(origin)
             }
             Headline(product.line(for: page.size), size: .verdict).accessibilityIdentifier("product.verdict")
             if let size = page.current {
@@ -24,6 +24,12 @@ struct VerdictPart: View {
             if let guidance = product.analysis.bodyGuidance { Quiet(guidance) }
             ForEach(product.analysis.settle, id: \.self) { Text($0).font(.subheadline).foregroundStyle(.ochre) }
         }
+    }
+
+    /// Brand and shop, or one name when a brand sells its own clothes.
+    private var origin: String {
+        guard let store = product.store?.name, !store.isEmpty, store != product.brand else { return product.brand }
+        return product.brand.isEmpty ? store : "\(product.brand), \(store)"
     }
 
     @ViewBuilder private func owned(_ size: SizeAnalysis) -> some View {

@@ -22,6 +22,8 @@ struct Page<Content: View>: View {
         .scrollDismissesKeyboard(.interactively)
         .foregroundStyle(.ink)
         .background(Color.paper.ignoresSafeArea())
+        // Paper behind the clock, so nothing scrolls through it.
+        .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: 0).background(Color.paper, ignoresSafeAreaEdges: .top) }
     }
 }
 

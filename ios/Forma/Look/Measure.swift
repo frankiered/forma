@@ -10,8 +10,8 @@ enum Measure {
         let steady = (value(cm, unit) * 1_000_000).rounded() / 1_000_000
         return plain((steady * factor).rounded() / factor)
     }
-    static func length(_ cm: Double?, _ unit: LengthUnit) -> String {
-        cm.map { "\(number($0, unit)) \(unit.rawValue)" } ?? "Not published"
+    static func length(_ cm: Double?, _ unit: LengthUnit, orElse missing: String = "Not published") -> String {
+        cm.map { "\(number($0, unit)) \(unit.rawValue)" } ?? missing
     }
     static func range(_ min: Double, _ max: Double, _ unit: LengthUnit) -> String {
         "\(number(min, unit))–\(number(max, unit)) \(unit.rawValue)"

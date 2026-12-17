@@ -8,8 +8,9 @@ final class FlowTests: ScreenTest {
         enter("owner@example.com", into: "signin.email")
         press(element("signin.send"))
         enter("000000", into: "signin.code")
-        see(words("That code is not right"))
+        let refusal = see(words("That code is not right"))
         shoot("02 Wrong code")
+        XCTAssertTrue(refusal.isHittable, "The keyboard covers the reason")
         enter("123456", into: "signin.code")
         see(element("tab.Search"))
         shoot("03 Search")
@@ -49,12 +50,11 @@ final class FlowTests: ScreenTest {
         app.terminate()
 
         // This is how the share sheet opens the app. The system passes no launch arguments then.
-        app.launchArguments = []
         var address = URLComponents()
         address.scheme = "forma"
         address.host = "import"
         address.queryItems = [URLQueryItem(name: "url", value: Self.link), URLQueryItem(name: "page", value: "link")]
-        app.open(try XCTUnwrap(address.url))
+        openFromOutside(try XCTUnwrap(address.url))
         see(words("The link you shared is kept"), within: 20)
         shoot("09 Shared link before signing in")
         signIn()

@@ -15,19 +15,23 @@ struct CompareView: View {
     let pair: ComparedPair
 
     var body: some View {
-        Page {
+        VStack(spacing: 0) {
             HStack {
                 Spacer()
                 Button("Close") { dismiss() }.buttonStyle(.quietButton).accessibilityIdentifier("compare.close")
             }
-            Beside(spacing: 12) {
-                side(pair.a)
-                side(pair.b)
+            .padding(.horizontal, 20)
+            Page {
+                Beside(spacing: 12) {
+                    side(pair.a)
+                    side(pair.b)
+                }
+                if let comparison { result(comparison) } else if runner.isBusy { Loading("Comparing the two") }
+                Problem(runner.problem)
+                if comparison == nil, !runner.isBusy { Button("Try again") { Task { await load() } }.buttonStyle(.quietButton) }
             }
-            if let comparison { result(comparison) } else if runner.isBusy { Loading("Comparing the two") }
-            Problem(runner.problem)
-            if comparison == nil, !runner.isBusy { Button("Try again") { Task { await load() } }.buttonStyle(.quietButton) }
         }
+        .background(Color.paper.ignoresSafeArea())
         .task { await load() }
     }
 

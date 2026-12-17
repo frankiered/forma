@@ -2,6 +2,8 @@ import XCTest
 
 /// Opens every main screen once and keeps a picture of it.
 final class TourTests: ScreenTest {
+    private static let largestText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+
     private func goBack() { app.navigationBars.buttons.firstMatch.tap() }
 
     func testSearchingWithWordsFillsThreeGroups() {
@@ -81,7 +83,7 @@ final class TourTests: ScreenTest {
     }
 
     func testTheLargestTextStillWorks() {
-        launch("signedIn", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        launch("signedIn", Self.largestText)
         see(element("search.field"))
         shoot("40 Search, largest text")
         openProduct()
@@ -91,11 +93,21 @@ final class TourTests: ScreenTest {
         press(element("product.shop"))
         bring(see(element("checkout.open")))
         shoot("43 Checkout, largest text")
+    }
+
+    func testTheLargestTextFitsEveryTab() {
+        launch("signedIn", Self.largestText)
         press(element("tab.Saved"))
+        see(words("Fine Merino Tee"))
         shoot("44 Saved, largest text")
         press(element("tab.Wardrobe"))
+        see(words("Alpha Cotton Tee"))
         shoot("45 Wardrobe, largest text")
         press(element("tab.Profile"))
+        see(words("owner@example.com"))
         shoot("46 Profile, largest text")
+        press(element("profile.Body"))
+        see(words("Nov 2, 2026"))
+        shoot("47 Body, largest text")
     }
 }
