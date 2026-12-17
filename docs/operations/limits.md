@@ -9,9 +9,9 @@ Read on 2026-12-16 from the pages linked below. Nothing can be charged: both pla
 | 500 MB database | The organization can be restricted, and requests answer 402. The disk is 2 GB: from 95% full the database can only be read |
 | 1 GB of files | Restricted in the same way |
 | 5 GB of traffic a month | An email and a time to lower it, then requests answer 402 until the next month. Data is kept |
-| 500,000 function calls a month | Forma uses one for each page, and about 200 for the daily round over the stores' lists. Reading pages stops. Everything else works |
+| 500,000 function calls a month | Forma uses one for each page, and about 250 for the daily round over the stores' lists. Reading pages stops. Everything else works |
 | A week without use | The project is paused |
-| 30 calls from function to function in 60 seconds, counted over a whole chain | The calls above it fail. So the daily round takes one garment a minute, and a search has at most 28 parts |
+| 30 calls from function to function in 60 seconds, counted over a whole chain | The calls above it fail. So the daily round takes one garment a minute, or two minutes where more than 27 stores list it, and a search has at most 28 parts |
 | A function: 2 s of processor time, 256 MB, 150 s | The job gets one more try in a fresh worker. Then Forma asks you to share the page yourself |
 
 **Waking a paused project.** An email comes about a week before. In the Supabase dashboard choose the project, Resume project, confirm, and wait some minutes. This works for up to a year after the pause. Data and settings come back. Supabase does not say whether functions and their secrets do, so run the two health checks in [README.md](README.md) and deploy `retrieve` again if the second one fails. The daily round keeps it awake.

@@ -47,6 +47,7 @@ final class SearchModel {
         }
         loop?.cancel()
         asking?.cancel()
+        isNarrowing = false
         isStarting = true
         problem = nil
         narrowingFailed = false
@@ -91,13 +92,15 @@ final class SearchModel {
         guard next != narrowing, state != nil else { return }
         narrowing = next
         asking?.cancel()
-        asking = Task { await narrow() }
+        asking = Task { await narrow(next) }
     }
 
+    /// Ends when the newest choice has its answer.
+    func settle() async { await asking?.value }
+
     /// Only the answer to the newest choice is shown.
-    func narrow() async {
-        guard let id = state?.job.id else { return }
-        let asked = narrowing
+    private func narrow(_ asked: Narrowing) async {
+        guard !Task.isCancelled, let id = state?.job.id else { return }
         isNarrowing = true
         do {
             let answer = try await client.send(API.search(id: id, asked))
@@ -106,7 +109,7 @@ final class SearchModel {
             problem = nil
             narrowingFailed = false
         } catch {
-            guard asked == narrowing, state?.job.id == id else { return }
+            guard !Task.isCancelled, asked == narrowing, state?.job.id == id else { return }
             problem = error.words
             narrowingFailed = true
         }
@@ -115,7 +118,7 @@ final class SearchModel {
 
     /// After a problem: asks again for what did not arrive.
     func again() async {
-        if narrowingFailed { await narrow() } else { await run() }
+        if narrowingFailed { await narrow(narrowing) } else { await run() }
     }
 
     /// What the last sentence meant does not carry over to a new one. A filter changed by hand does.

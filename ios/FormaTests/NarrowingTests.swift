@@ -19,6 +19,7 @@ final class NarrowingTests: XCTestCase {
 
     func testAPriceIsSentWithoutCentsOrSigns() {
         XCTAssertEqual(Narrowing.amount("$80.50"), "80")
+        XCTAssertEqual(Narrowing.amount("1,200"), "1200")
         XCTAssertEqual(Narrowing.amount("12345678"), "123456")
         XCTAssertEqual(Narrowing.amount("cheap"), "")
     }
@@ -33,7 +34,7 @@ final class NarrowingTests: XCTestCase {
         XCTAssertEqual(model.narrowing.limit, 120)
         model.change { $0.order = .priceDown }
         XCTAssertEqual(model.narrowing.limit, Narrowing.page)
-        await model.narrow()
+        await model.settle()
         XCTAssertEqual(script.requests.last?.query, "sort=price_down")
         XCTAssertFalse(model.isNarrowing)
         XCTAssertEqual(model.inOrder.count, 2, "In this order everything stands in one line")
@@ -61,7 +62,7 @@ final class NarrowingTests: XCTestCase {
         await model.run()
         script.change { _ in (400, ["error": ["code": "invalid", "message": "That did not work."]]) }
         model.change { $0.inStock = true }
-        await model.narrow()
+        await model.settle()
         XCTAssertNotNil(model.problem)
         script.change { _ in (200, Fixture.value("search-done")) }
         await model.again()

@@ -31,8 +31,10 @@ struct SearchResults: View {
                     Notice("Nothing was found.", detail: "Loosen a filter, or open a store below and look there yourself.")
                 }
             }
-            unchecked(search.state?.unverified ?? [])
-            stores(search.state?.openAtStore ?? [])
+            Group {
+                unchecked(search.state?.unverified ?? [])
+                stores(search.state?.openAtStore ?? [])
+            }
         }
     }
 

@@ -11,10 +11,11 @@ It runs as a website that can be put on a phone's Home Screen, and as a native i
 | `src/app`, `src/components` | The website |
 | `src/app/api/v1`, `src/server` | The API that the website and the iPhone app share. Every call is listed in [docs/API.md](docs/API.md) |
 | `src/engine`, `src/domain` | Fit scoring, size advice, garments and units. No network, no database |
-| `src/retailers` | One folder for each of the 55 stores. What works at each one is in [RETAILER-COVERAGE.md](RETAILER-COVERAGE.md) |
+| `src/retailers` | One folder for each of the 62 stores, used markets included. What works at each one is in [RETAILER-COVERAGE.md](RETAILER-COVERAGE.md) |
 | `supabase` | Database, access rules, and the function that reads pages |
 | `ios` | The iPhone app and its share extension. See [ios/README.md](ios/README.md) |
-| `worker` | An optional reader for your own computer, for pages that need a real browser |
+| `home` | The reader at home: Zara and Massimo Dutti in a Chrome window on your own computer. See [docs/operations/home-reader.md](docs/operations/home-reader.md) |
+| `worker` | Another optional reader, in Python and Firefox, and the tool for trying a store's pages |
 
 How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). How it looks and speaks: [docs/DESIGN.md](docs/DESIGN.md). What is done and what is not: [docs/PROGRESS.md](docs/PROGRESS.md).
 

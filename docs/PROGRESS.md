@@ -18,11 +18,13 @@ Updated by the lead. A line is done only when its test ran. Times are UTC.
 |---|---|
 | Website | Live at the project's free Vercel address. 197 browser tests on a real build, desktop and phone, with checks for accessibility |
 | API, version 1 | Live, 63 calls, used by both clients |
-| Database and access rules | Live, 8 migrations. Two invented accounts could not reach each other's rows, photos or live updates, directly and through the API (`check-live-isolation.mts`, `check-live-api.mts`) |
+| Database and access rules | Live, 9 migrations. Two invented accounts could not reach each other's rows, photos or live updates, directly and through the API (`check-live-isolation.mts`, `check-live-api.mts`) |
 | Fit scoring | Tees only, against garments that the owner measured. Other clothes get a size to start with, from the store's body chart or from what the label means |
 | Search | Answers for all eight garments from a shared catalog of the stores' lists. Understands color, fabric, cut, price, store, brand, and sizes such as M, 32x30, 40R and 15.5 |
 | Daily round | `/api/cron/lists`, one garment a minute. See the note below |
-| All 55 stores | Reviewed. 28 are read automatically, 24 of them with whole lists. The others refuse tools or limit them, and their pages are shared by hand. `RETAILER-COVERAGE.md` has each one |
+| Sorting and filtering | On the website and in the iPhone app: by price or brand, and by store, brand, color, size, condition, price and stock, over everything that was found |
+| The 55 stores of the plan | Reviewed. 29 are read automatically, 25 of them with whole lists. Two more, Zara and Massimo Dutti, are read by the reader at home. The others refuse tools or limit them, and their pages are shared by hand. `RETAILER-COVERAGE.md` has each one |
+| Used markets | Poshmark of the plan, and seven more: Marrkt, Geartrade, Justin Reed, INA, Levi's Secondhand, Carhartt Reworked and Arc'teryx ReGear. About 4,700 pieces. Grailed, eBay, Depop, Vestiaire, The RealReal, thredUP, Mercari and Etsy refuse tools |
 | Page reading in the cloud | Live, two functions |
 | Moving an old FrankieFit database | Done once for the owner, compared record by record, and it can be undone |
 | iPhone app | Built and tested in a simulator on GitHub's Macs: 40 unit and 12 screen tests |
@@ -38,7 +40,7 @@ Updated by the lead. A line is done only when its test ran. Times are UTC.
 - The iPhone app has never run on a real iPhone. That needs an Apple account for signing, and a Mac or a paid build. The share extension and the live service were not tried from it.
 - The Docker image was never built, and the worker's `serve` ran only against a stand-in queue.
 - Backup and restore were written down and not tried on the live project.
-- Links that only a real browser can open (Zara, Massimo Dutti) need the optional worker, or the page shared by hand.
+- Zara and Massimo Dutti stay current only while the reader at home runs every day on the owner's computer.
 
 ## To resume
 

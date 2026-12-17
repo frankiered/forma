@@ -48,7 +48,7 @@ function pictureOf(detail: Detail, id: string): string {
 /** A section loads its pieces in portions while it is scrolled, with every color, size, price and most of the size guide. */
 const windowLists: WindowLists = {
   sections: {
-    tshirt: [section('t-shirts-n1369')], polo: [section('polos-n1407')], shirt: [section('shirts-n1356'), section('overshirts/overshirts-n4949')], knitwear: [section('jumpers-n1384'), section('cardigans-n1370')],
+    tshirt: [section('t-shirts-n1369')], polo: [section('polos-n1407')], shirt: [section('shirts-n1356'), section('overshirts/overshirts-n4949')], knitwear: [section('jumpers-n1384')],
     jacket: [section('jackets-n1372'), section('coats-n1344'), section('jackets/leather-n1375')], trousers: [section('trousers-n1399')], jeans: [section('trousers/jeans-n1405')], shorts: [section('trousers/shorts-n1401')],
   },
   holds: (url) => url.hostname === 'www.massimodutti.com' && /^\/itxrest\/\d+\/catalog\/store\/\d+\/\d+\/productsArray$/.test(url.pathname),

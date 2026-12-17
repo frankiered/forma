@@ -8,6 +8,7 @@ iPhone app ─┐                          ┌─ Postgres (row security per own
 Website ────┘   rules, scoring, jobs   ├─ private photo storage
    │                                   ├─ live updates
    └─ page the person has open         └─ edge function "retrieve": shop pages, and lists once a day
+                                          reader at home: Zara and Massimo Dutti in a Chrome window
                                           optional worker on a computer: Python and Firefox
 ```
 
@@ -18,7 +19,8 @@ Website ────┘   rules, scoring, jobs   ├─ private photo storage
 | Hosting | Next.js on Vercel Hobby. It never requests a shop page. | Vercel's acceptable use policy forbids scraping and proxying on every plan |
 | Shop pages | A Supabase Edge Function reads the page a person asks for, and each store's public lists once a day, after checking robots.txt | Works with the computer off, inside free limits |
 | Shops that refuse servers | The page the person already has open is sent from the iPhone share sheet, the in-app browser, or a Safari bookmarklet. Nothing is fetched. | No block is worked around |
-| Firefox | Only in the optional Python worker | Free hosting cannot run a browser |
+| Zara and Massimo Dutti | A Chrome window on the owner's computer reads their lists and the links that were asked for (`home/`). It is visible, does not hide that a program drives it, and stops at a check | They answer browsers and not servers, free hosting cannot run a browser, and the owner asked for it |
+| Firefox | Only in the optional Python worker | The same |
 | Database access | `pg` through the pooler. Each request runs in one transaction as the database role `authenticated` with the caller's id in `request.jwt.claims`, so row security always applies | The service key is never used to serve a person |
 | Tests without Docker | PGlite runs the real migrations in memory | This computer has no Docker |
 | Scoring | `src/engine`, pure and versioned, runs only on the server | Both clients show the same result |
@@ -40,8 +42,11 @@ Website ────┘   rules, scoring, jobs   ├─ private photo storage
 ## How a search works
 
 1. Every store whose lists may be read has `lists` in its adapter: one to six requests give a whole garment, such as all its jackets, with price, colors, sizes and stock.
-2. These lists stand in the schema `shops`, the same for everyone. `GET /api/cron/lists` has them renewed every morning. A list that came only in part adds what came and takes nothing away. Reading one is a request to the edge function of its own.
+2. Used markets are stores like the others. Each piece says whether it is new or used, or that the store does not tell. Both are found unless the words or the choices say otherwise.
+   These lists stand in the schema `shops`, the same for everyone. `GET /api/cron/lists` has them renewed every morning. A list that came only in part adds what came and takes nothing away. Reading one is a request to the edge function of its own.
 3. `POST /search` turns the words into filters and answers from `shops.pieces` in the same request. Unknown and wrong are kept apart: a piece whose color nobody stated is shown as "not confirmed".
+   The whole garment stays in the function's memory for ten minutes, or until something in it changes, so sorting and filtering ask the database one short question.
+   `GET /search/:id` takes the order and the choices (`src/server/search/narrow.ts`). They count for every piece that was found, and the answer says how many pieces each other choice would leave.
 4. Only when a list is missing or older than 30 hours does a job have it read again. A store that just failed is left in peace for an hour.
 5. For tees the job also opens a few of the best pieces, because measurements stand only on their own pages. What it learns is kept for the next search.
 6. A garment that is not scored gets the size to start with from the store's body chart, or from the label where the label is a measurement (`src/domain/labelSize.ts`).

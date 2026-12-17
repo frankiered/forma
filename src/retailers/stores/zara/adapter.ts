@@ -24,11 +24,11 @@ const windowLists: WindowLists = {
   // The page of a whole garment shows a selection, so the larger sections below it are read too.
   sections: {
     tshirt: [page('man-tshirts-l855'), page('man-tshirts-basics-l856'), page('man-t-shirts-short-sleeved-l19355'), page('man-tshirts-long-length-l863'), page('man-tshirts-printed-l867')],
-    polo: [page('man-polos-l733'), page('man-polos-short-sleeve-l7194'), page('man-polos-long-sleeve-l2550')],
+    polo: [page('man-polos-l733'), page('man-polos-long-sleeve-l2550')],
     shirt: [page('man-shirts-l737'), page('man-shirts-basics-l741'), page('man-shirts-formal-l751'), page('man-overshirts-l3174')],
     knitwear: [page('man-knitwear-l681'), page('man-half-zip-tops-l16485'), page('man-sweatshirts-l821'), page('man-sweatshirts-hoodies-l1525')],
     jacket: [page('man-jackets-l640'), page('man-outerwear-coats-l719'), page('man-blazers-l608')],
-    trousers: [page('man-trousers-l838'), page('man-trousers-chinos-l845'), page('man-trousers-formal-l847'), page('man-trousers-joggers-l849')],
+    trousers: [page('man-trousers-l838')],
     jeans: [page('man-jeans-l659'), page('man-jeans-straight-l677'), page('man-jeans-slim-l675')], shorts: [page('man-bermudas-l592')],
   },
   holds: (url) => url.hostname === 'www.zara.com' && /^\/us\/en\/category\/\d+\/products$/.test(url.pathname),

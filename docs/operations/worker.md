@@ -1,6 +1,6 @@
 # The optional worker
 
-Forma works without it. The worker reads pages that need a real browser, on a computer of yours. It opens only stores whose record allows `browser`. Today no store's record does, so there is no reason to run it yet.
+Forma works without it, and you most likely want [the reader at home](home-reader.md) instead: that one reads Zara and Massimo Dutti, the only two stores whose record allows `browser`. The worker does the same for single links, in Firefox and on any system, and it is the one tool for trying a store's pages while writing its reader. Do not run `serve` and the reader at home together, because both take the same links.
 
 ```
 cd worker

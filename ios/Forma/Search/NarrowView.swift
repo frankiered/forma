@@ -69,7 +69,7 @@ private struct NarrowSheet: View {
             label: "Condition",
             value: Binding { search.narrowing.condition } set: { condition in search.change { $0.condition = condition } },
             options: [(value: "any", words: "New and used"), (value: "new", words: "New"), (value: "used", words: "Used")],
-            help: facets.conditions.map { "\($0.count) \($0.label.lowercased())" }.joined(separator: ", ")
+            help: facets.conditions.isEmpty ? nil : facets.conditions.map { "\($0.count) \($0.label.lowercased())" }.joined(separator: ", ")
         )
         if facets.mySize > 0 || search.narrowing.mySize {
             Switch(label: "In stock in my size (\(facets.mySize))", isOn: Binding { search.narrowing.mySize } set: { isOn in search.change { $0.mySize = isOn } })
@@ -124,7 +124,7 @@ private struct Several: View {
             VStack(alignment: .leading, spacing: 10) {
                 Hairline()
                 Text(title).font(.body.weight(.medium)).accessibilityAddTraits(.isHeader)
-                Wrap {
+                Wrap(spacing: 8) {
                     ForEach(shown(chosen)) { option in
                         ChoiceButton(text: option.label, note: String(option.count), isChosen: isOn(option, in: chosen)) { flip(option) }
                             .accessibilityLabel("\(option.label), \(option.count == 1 ? "one piece" : "\(option.count) pieces")")

@@ -70,7 +70,9 @@ struct Narrowing: Hashable {
 
     /// A price without cents, as the service takes it.
     static func amount(_ text: String) -> String {
-        let whole = text.split(whereSeparator: { $0 == "." || $0 == "," }).first.map(String.init) ?? ""
+        var whole = text[...]
+        // "80.50" ends in cents. "1,200" does not.
+        if let mark = text.lastIndex(where: { $0 == "." || $0 == "," }), text.distance(from: mark, to: text.endIndex) <= 3 { whole = text[..<mark] }
         return String(whole.filter { $0.isASCII && $0.isNumber }.prefix(6))
     }
 }

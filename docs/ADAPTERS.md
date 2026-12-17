@@ -30,6 +30,12 @@ Searches are answered from lists, so a store without `lists` is found only by it
 - A collection that serves several garments: take only pieces whose kind is known.
 - Limits: 2 seconds of processor time, 256 MB and 4 MB for an answer. At most 300 pieces for a garment. Patterns on the raw text are safer than loading several MB into cheerio.
 
+## Stores that only open in a browser
+Zara and Massimo Dutti have `windowLists` in place of `lists`: the addresses of their sections, which answers of the page to keep (`holds`), and how to read them (`read`). The reader at home opens them, see `docs/operations/home-reader.md`. A store gets this only when its owner asked for it and its manifest has `browser` in `retrieval`. `chart` on a listed piece holds its size chart as rows, so that it can be scored before its page was opened.
+
+## Used markets
+`src/retailers/used/shop.ts` reads second-hand shops on Shopify, and `used/trove.ts` the brands' own used shops. Set `condition` only when the store says it. A used piece is one of a kind, so only what is in stock is listed. Names of sellers are never passed on.
+
 ## Rules
 - **Network:** only through `python -m forma_worker` or `npm run check:store`. They share one queue with every other agent. Never use curl, WebFetch, or your own script on a store. At most about six requests per store.
 - **A refusal is an answer.** On `blocked`, `robots`, a login wall or a CAPTCHA, stop asking that store, record `blocked` and go on. Do not try other clients, headers, proxies, mobile sites, caches or mirrors. `blocked` from an ordinary request means do not try `browser` either. Use `browser` only when the page loads but is an empty JavaScript shell.
