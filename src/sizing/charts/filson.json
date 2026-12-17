@@ -1,0 +1,20 @@
+[
+  {"brand": ["Filson"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.filson.com/products/alaskan-guide-shirt-midnight-black", "readAt": "2026-12-17", "says": "Body in inches, a general guide. The page says that the fit varies between products."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [34.5, 36.5], "waist": [28, 30], "neck": [14.5, 15], "sleeve": [32.5, 33]}},
+    {"size": "S", "is": {"chest": [37.5, 39.5], "waist": [31, 33], "neck": [15.25, 15.75], "sleeve": [33.5, 34]}},
+    {"size": "M", "is": {"chest": [40.5, 42.5], "waist": [34, 36], "neck": [16, 16.5], "sleeve": [34.5, 35]}},
+    {"size": "L", "is": {"chest": [43.5, 45.5], "waist": [37, 39], "neck": [17, 17.5], "sleeve": [35.5, 36]}},
+    {"size": "XL", "is": {"chest": [46.5, 48.5], "waist": [40, 42], "neck": [18, 18.5], "sleeve": [36.25, 36.75]}},
+    {"size": "2XL", "is": {"chest": [49.5, 51.5], "waist": [43, 45], "neck": [19, 19.5], "sleeve": [37, 37.5]}},
+    {"size": "3XL", "is": {"chest": [52.5, 54.5], "waist": [46, 48], "neck": [20, 20.5], "sleeve": [37.75, 38.25]}}
+  ]},
+  {"brand": ["Filson"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.filson.com/products/alaskan-guide-shirt-midnight-black", "readAt": "2026-12-17", "says": "The waist of the same body chart, in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": [28, 30]}},
+    {"size": "S", "is": {"waist": [31, 33]}},
+    {"size": "M", "is": {"waist": [34, 36]}},
+    {"size": "L", "is": {"waist": [37, 39]}},
+    {"size": "XL", "is": {"waist": [40, 42]}},
+    {"size": "2XL", "is": {"waist": [43, 45]}},
+    {"size": "3XL", "is": {"waist": [46, 48]}}
+  ]}
+]

@@ -1,0 +1,20 @@
+[
+  {"brand": ["Faherty", "Faherty Brand"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://fahertybrand.com/products/legend-sweater-shirt-lake-sherwood-check", "readAt": "2026-12-17", "says": "Size Guide, Men's Tops, Standard. Sleeve from the base of the neck over the elbow to the wrist bone, chest at the fullest part."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"neck": [12, 14], "chest": [34, 36], "sleeve": [32.5, 33]}},
+    {"size": "S", "is": {"neck": [12, 14.5], "chest": [37, 39], "sleeve": [32.5, 34]}},
+    {"size": "M", "is": {"neck": [15, 15.5], "chest": [40, 41], "sleeve": [34, 35]}},
+    {"size": "L", "is": {"neck": [16, 16.5], "chest": [42, 44], "sleeve": [35, 36]}},
+    {"size": "XL", "is": {"neck": [17, 17.5], "chest": [45, 47], "sleeve": [36, 36.5]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"neck": [18, 18.5], "chest": [48, 51], "sleeve": [36.5, 37]}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"neck": [19, 19.5], "chest": [52, 54], "sleeve": [37.5, 38]}}
+  ]},
+  {"brand": ["Faherty", "Faherty Brand"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "fit": ["tall"], "of": "body", "unit": "in", "source": {"url": "https://fahertybrand.com/products/legend-sweater-shirt-lake-sherwood-check", "readAt": "2026-12-17", "says": "Size Guide, Men's Tops, Tall. Sleeve from the base of the neck over the elbow to the wrist bone, chest at the fullest part."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["XST"], "is": {"neck": [12, 14], "chest": [34, 36], "sleeve": [34, 34.5]}},
+    {"size": "S", "also": ["ST"], "is": {"neck": [12, 14.5], "chest": [37, 39], "sleeve": [34, 34.5]}},
+    {"size": "M", "also": ["MT"], "is": {"neck": [15, 15.5], "chest": [40, 41], "sleeve": [35.5, 36.5]}},
+    {"size": "L", "also": ["LT"], "is": {"neck": [16, 16.5], "chest": [42, 44], "sleeve": [36.5, 37.5]}},
+    {"size": "XL", "also": ["XLT"], "is": {"neck": [17, 17.5], "chest": [45, 47], "sleeve": [37.5, 38]}},
+    {"size": "XXL", "also": ["2XLT", "XXLT"], "is": {"neck": [18, 18.5], "chest": [48, 51], "sleeve": [38, 38.5]}},
+    {"size": "XXXL", "also": ["3XLT"], "is": {"neck": [19, 19.5], "chest": [52, 54], "sleeve": [39, 39.5]}}
+  ]}
+]

@@ -36,9 +36,9 @@
       "checkedAt": "2026-12-17"
     },
     "measurements": {
-      "status": "untested",
-      "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
-      "checkedAt": null
+      "status": "partial",
+      "note": "One product page was read and holds no measurements of single pieces, because one product stands for many. Only shorts say their inseam, in the name of the style.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

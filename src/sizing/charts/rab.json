@@ -1,0 +1,21 @@
+[
+  {"brand": ["Rab"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://rab.equipment/us/help/sizing-guide-mens", "readAt": "2026-12-17", "says": "Men's jackets and tops in cm. \"These are body measurements, not the measurements of our garments.\""}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": 86, "waist": 68.5, "sleeve": 81}},
+    {"size": "XS", "is": {"chest": 90, "waist": 71, "sleeve": 83}},
+    {"size": "S", "is": {"chest": 94, "waist": 76, "sleeve": 83}},
+    {"size": "M", "is": {"chest": 102, "waist": 81, "sleeve": 86}},
+    {"size": "L", "is": {"chest": 109, "waist": 86, "sleeve": 89}},
+    {"size": "XL", "is": {"chest": 117, "waist": 91, "sleeve": 91}},
+    {"size": "XXL", "is": {"chest": 122, "waist": 96, "sleeve": 91}},
+    {"size": "3XL", "is": {"chest": 129.5, "waist": 104, "sleeve": 93}}
+  ]},
+  {"brand": ["Rab"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://rab.equipment/us/help/sizing-guide-mens", "readAt": "2026-12-17", "says": "Men's legwear, body in cm, regular length."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": 71, "inseam": 81}},
+    {"size": "S", "is": {"waist": 76, "inseam": 81}},
+    {"size": "M", "is": {"waist": 81, "inseam": 81}},
+    {"size": "L", "is": {"waist": 86, "inseam": 81}},
+    {"size": "XL", "is": {"waist": 91, "inseam": 81}},
+    {"size": "XXL", "is": {"waist": 96, "inseam": 81}},
+    {"size": "3XL", "is": {"waist": 101.5, "inseam": 81}}
+  ]}
+]

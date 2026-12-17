@@ -6,12 +6,12 @@ const offer = (size: string, stock: string, price = 98) => ({
   url: `https://theoutnet.com/en-us/products/sample-brand-logo-print-cotton-jersey-t-shirt?Shirt+Size=${size}&Color=Off+White`,
 });
 
-export const page = (sizeWord = 'Shirt Size') => `<html><head>
+export const page = (sizeWord = 'Shirt Size', sizes: [string, string][] = [['XL', 'OutOfStock'], ['M', 'InStock'], ['S', 'InStock']]) => `<html><head>
 <script type="application/ld+json">{"@type":"Organization","name":"The Outnet ","url":"https://theoutnet.com/x"}</script>
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Product', name: 'Sample Brand Logo-Print Cotton-Jersey T-Shirt', brand: { '@type': 'Brand', name: 'Sample Brand' },
   description: 'An invented tee. Expertly crafted in Portugal...', image: ['https://cdn.shopify.com/s/files/sample.jpg'], sku: '0000-XS',
-  offers: [offer('XL', 'OutOfStock'), offer('M', 'InStock'), offer('S', 'InStock')].map((o) => ({ ...o, url: o.url.replace('Shirt+Size', sizeWord.replace(' ', '+')) })),
+  offers: sizes.map(([size, stock]) => offer(size, stock)).map((o) => ({ ...o, url: o.url.replace('Shirt+Size', sizeWord.replace(' ', '+')) })),
 })}</script></head><body><h1>Sample Brand Logo-Print Cotton-Jersey T-Shirt</h1>
 <p>Model is 185cm and is wearing a Medium</p></body></html>`;
 
@@ -27,6 +27,12 @@ function flatten(value: unknown): unknown[] {
   put(value);
   return flat;
 }
+/** A product page with the shop's advice on the fit, which stands with each size and may be in another language. */
+export const advised = (html: string, advice: string[], size = 'L') => {
+  const variant = (sizeAndFit: string) => ({ selectedOptions: [{ name: 'Shirt Size', value: size }, { name: 'Color', value: 'Off white' }], sizeAndFit: { value: sizeAndFit } });
+  const data = { loaderData: { root: { marketCurrency: 'USD' }, 'routes/product': { product: { title: 'Sample', selectedOrFirstAvailableVariant: variant(advice[0]!), options: [{ name: 'Shirt Size', optionValues: advice.slice(1).map((a) => ({ name: size, firstSelectableVariant: variant(a) })) }] } } } };
+  return html.replace('</body>', () => `<script>window.__reactRouterContext.streamController.enqueue(${JSON.stringify(`${JSON.stringify(flatten(data))}\n`)});</script></body>`);
+};
 interface Offer { size: string; colour: string; stock: boolean; price?: string; length?: string }
 const firstOf = (o: Offer) => ({
   id: `gid://${o.colour}/${o.size}/${o.length ?? ''}`, availableForSale: o.stock, price: { amount: o.price ?? '98.0', currencyCode: 'USD' }, image: { url: `https://img.example.net/${o.colour.toLowerCase().replace(' ', '-')}.jpg` },

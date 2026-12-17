@@ -94,7 +94,7 @@ describe('size charts', () => {
 
 describe('facts from text', () => {
   test.each([['Signature curved hem', 'curved'], ['Straight hem', 'straight'], ['side vents', 'split'], ['Soft tee', 'unknown'], ['curved hem, straight hem', 'unknown']])('%s is %s', (t, hem) => expect(hemFrom(t)).toBe(hem));
-  test.each([['Oversized tee', 'unusual'], ['raglan sleeve', 'unusual'], ['Slim fit', 'standard']])('%s cut is %s', (t, cut) => expect(cutFrom(t)).toBe(cut));
+  test.each([['Raglan tee', 'unusual'], ['a dropped shoulder', 'unusual'], ['Sleeveless top', 'unusual'], ['Oversized tee', 'standard'], ['Long sleeve tee', 'standard'], ['Slim fit', 'standard']])('%s cut is %s', (t, cut) => expect(cutFrom(t)).toBe(cut));
   test('reads composition without turning it into stretch', () => expect(compositionFrom('Made of 95% cotton, 5% elastane jersey')).toBe('95% cotton, 5% elastane'));
 });
 

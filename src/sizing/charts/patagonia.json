@@ -1,0 +1,37 @@
+[
+  {"brand": ["Patagonia"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.patagonia.com/size-mens-tops-data.html?format=ajax", "readAt": "2026-12-17", "says": "Men's tops, body in inches. \"Arm Length\" only fits a sleeve from the center of the back. Nothing in numbers for slim, regular or relaxed fit."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": 33, "hip": 32, "sleeve": 30}},
+    {"size": "XS", "is": {"chest": 35, "hip": 34, "sleeve": 32}},
+    {"size": "S", "is": {"chest": 37, "hip": 36, "sleeve": 33}},
+    {"size": "M", "is": {"chest": 40, "hip": 39, "sleeve": 34}},
+    {"size": "L", "is": {"chest": 44, "hip": 43, "sleeve": 35}},
+    {"size": "XL", "is": {"chest": 47, "hip": 46, "sleeve": 36}},
+    {"size": "XXL", "is": {"chest": 50, "hip": 49, "sleeve": 37}},
+    {"size": "XXXL", "is": {"chest": 56, "hip": 55, "sleeve": 37.5}}
+  ]},
+  {"brand": ["Patagonia"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.patagonia.com/size-mens-bottoms-alpha-data.html?format=ajax", "readAt": "2026-12-17", "says": "Men's bottoms by letter, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"waist": 26, "hip": 32}},
+    {"size": "XS", "is": {"waist": 28, "hip": 34}},
+    {"size": "S", "is": {"waist": 30, "hip": 36}},
+    {"size": "M", "is": {"waist": 33, "hip": 39}},
+    {"size": "L", "is": {"waist": 36, "hip": 42}},
+    {"size": "XL", "is": {"waist": 39, "hip": 45}},
+    {"size": "XXL", "is": {"waist": 42, "hip": 48}},
+    {"size": "XXXL", "is": {"waist": 45, "hip": 51}}
+  ]},
+  {"brand": ["Patagonia"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.patagonia.com/size-mens-bottoms-numeric-data.html?format=ajax", "readAt": "2026-12-17", "says": "Men's bottoms by waist number, body in inches."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"waist": 29, "hip": 35}},
+    {"size": "29", "is": {"waist": 30, "hip": 36}},
+    {"size": "30", "is": {"waist": 31, "hip": 37}},
+    {"size": "31", "is": {"waist": 32, "hip": 38}},
+    {"size": "32", "is": {"waist": 33, "hip": 39}},
+    {"size": "33", "is": {"waist": 34, "hip": 40}},
+    {"size": "34", "is": {"waist": 35, "hip": 41}},
+    {"size": "35", "is": {"waist": 36, "hip": 42}},
+    {"size": "36", "is": {"waist": 37, "hip": 43}},
+    {"size": "38", "is": {"waist": 39, "hip": 45}},
+    {"size": "40", "is": {"waist": 41, "hip": 47}},
+    {"size": "42", "is": {"waist": 43, "hip": 49}},
+    {"size": "44", "is": {"waist": 45, "hip": 51}}
+  ]}
+]

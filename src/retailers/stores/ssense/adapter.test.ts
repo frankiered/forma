@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { product, section, withoutPayload } from './fixture';
+import { measured, product, section, withoutPayload } from './fixture';
 
 const url = 'https://www.ssense.com/en-us/men/product/testmaker/navy-crewneck-t-shirt/100200300';
 const at = '2026-01-02T00:00:00.000Z';
@@ -46,6 +46,11 @@ describe('SSENSE', () => {
     expect(p.measurements.some((m) => m.cm === 90 || m.cm === 185)).toBe(false);
     expect(p.bodyRanges).toEqual([]);
     expect(p.notes.join(' ')).toMatch(/model/i);
+  });
+  test('reads what the shop measured on trousers, and a length of a shirt as the one at the back', () => {
+    const cm = (p: ReturnType<typeof read>, size: string) => Object.fromEntries(p.measurements.filter((m) => m.size === size).map((m) => [m.field, m.cm]));
+    expect(cm(read(measured('Navy Wide Trousers', { 46: { waist: 41, inseam: 80, front_rise: 30, leg_opening: 24 }, 48: { waist: 43, inseam: 80, front_rise: 31, leg_opening: 25 } })), '48')).toEqual({ trouserWaistband: 43, inseam: 80, frontRise: 31, legOpening: 25 });
+    expect(cm(read(measured('Navy Poplin Shirt', { M: { chest: 62, length: 75, shoulder: 50 } })), 'M')).toEqual({ chest: 62, backLength: 75, shoulder: 50 });
   });
   test('without the page payload it still gives title, price and no invented sizes', () => {
     const p = read(withoutPayload);

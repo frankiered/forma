@@ -6,7 +6,7 @@ import { Sheet } from '@/components/ui/Sheet';
 import type { SearchState } from '@/contract/v1';
 import { flip, has, picks, type Lists, type View } from '@/lib/view';
 
-export const ORDER = { best: 'Best match', price_up: 'Lowest price', price_down: 'Highest price', brand: 'Brand, A to Z' } as const;
+export const ORDER = { best: 'Best match', fit: 'Best fit', price_up: 'Lowest price', price_down: 'Highest price', brand: 'Brand, A to Z' } as const;
 type Order = keyof typeof ORDER;
 interface Props { view: View; onChange: (view: View) => void; state: SearchState }
 const pieces = (n: number) => (n === 1 ? 'one piece' : `${n.toLocaleString('en-US')} pieces`);
@@ -24,6 +24,7 @@ export function Narrow(props: Props) {
       <div className="order-line">
         <label className="sort"><span>Sort by</span><select value={view.sort ?? 'best'} onChange={(e) => change({ sort: e.target.value === 'best' ? undefined : (e.target.value as Order) })}>{Object.entries(ORDER).map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>
         <button type="button" className="button quiet" aria-haspopup="dialog" onClick={() => setOpen(true)}>Filter{on.length > 0 && `, ${on.length} on`}</button>
+        {state.facets.likely > 0 && view.likely !== 'true' && <button type="button" className="plain" onClick={() => change({ likely: 'true' })}>Only what likely fits</button>}
         {state.facets.mySize > 0 && view.mySize !== 'true' && <button type="button" className="plain" onClick={() => change({ mySize: 'true' })}>Only my size</button>}
       </div>
       {on.length > 0 && (
@@ -49,6 +50,7 @@ function Choices({ onClose, ...props }: Props & { onClose: () => void }) {
           {conditions && <p className="small soft">{conditions}.</p>}
         </div>
         <div>
+          {(f.likely > 0 || view.likely === 'true') && <Check checked={view.likely === 'true'} onChange={(e) => change({ likely: e.target.checked ? 'true' : undefined })}>Likely fits me <Count n={f.likely} /></Check>}
           {(f.mySize > 0 || view.mySize === 'true') && <Check checked={view.mySize === 'true'} onChange={(e) => change({ mySize: e.target.checked ? 'true' : undefined })}>In stock in my size <Count n={f.mySize} /></Check>}
           <Check checked={view.inStock === 'true'} onChange={(e) => change({ inStock: e.target.checked ? 'true' : undefined })}>In stock <Count n={f.inStock} /></Check>
         </div>

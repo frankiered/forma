@@ -25,7 +25,7 @@ export const generic: StoreAdapter = {
     if (isProduct && !variants.length && meta('product:price:amount')) {
       variants.push({ colour: '', size: '', price: Number(meta('product:price:amount')) || null, currency: meta('product:price:currency').toUpperCase().slice(0, 3), availability: 'unknown', note: '', url });
     }
-    const charts = tableCharts($, sizesOf(variants));
+    const charts = tableCharts($, sizesOf(variants), linked?.name || meta('og:title'));
     const description = linked?.description || meta('og:description');
     const og = meta('og:image');
     return assemble({

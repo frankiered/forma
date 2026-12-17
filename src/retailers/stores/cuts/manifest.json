@@ -36,9 +36,9 @@
       "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "The page's embedded data holds size charts for every product type, not tied to this product by anything the adapter could rely on, so none is used.",
-      "checkedAt": null
+      "status": "partial",
+      "note": "No garment chart in general. The size guides in the page data are body tables, the same for all tops and for all bottoms, and they are kept with the size charts of the brands. Of ten pages read, two had lengths for each size (Riviera Knit Button Up, AO Short); the product reader does not use them yet.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

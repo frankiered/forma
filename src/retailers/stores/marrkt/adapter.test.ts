@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { parseChart } from '@/server/import/chart';
 import type { Net } from '@/server/net/problem';
 import { NOT_LEGS, beforeMeasures, usedSize } from '@/retailers/used/shop';
 import marrkt from './adapter';
-import { URL_MARRKT, dataFile, denim, home, page, shirts } from './fixture';
+import { URL_MARRKT, dataFile, denim, home, jeansFile, measured, page, shirts } from './fixture';
 
 const at = '2026-12-17T00:00:00Z';
 const netOf = (answers: Record<string, string>, urls: string[] = []): Net => ({
@@ -39,6 +40,19 @@ describe('marrkt', () => {
     expect(pieces[0]!.text).toMatch(/Size on the label: 3\b/);
     expect(pieces[1]!.variants[0]).not.toHaveProperty('length');
   });
+  it('brings waist and inseam of the name into the list, with the waist as the whole way around', async () => {
+    const [full, plain] = await marrkt.lists!.read(netOf(shop()), 'jeans');
+    expect(full!.chart!.rows).toEqual([['Size', 'Waist', 'Inseam'], ['32', '32 in', '30 in']]);
+    expect(plain).not.toHaveProperty('chart');
+    const { measurements } = parseChart(full!.chart!.rows, { category: 'jeans', context: full!.chart!.about, knownSizes: ['32'], reliability: 'retailer_product' });
+    expect(measurements.map((m) => [m.field, m.cm])).toEqual([['trouserWaistband', 40.64], ['inseam', 76.2]]);
+  });
+  it('files a label that only its maker understands under the letter that the shop gives', async () => {
+    const [plain, odd, french] = await marrkt.lists!.read(netOf({ '/collections/tops-': shirts, ...shop() }), 'polo');
+    expect([plain, odd, french].map((p) => p!.variants[0]!.size)).toEqual(['M', 'M', 'EU 50']);
+    expect(odd!.text).toMatch(/Size on the label: 3\b/);
+    expect(plain!.text).not.toMatch(/label/);
+  });
   it('gives prices in the money that the shop shows this visitor', async () => {
     expect((await marrkt.lists!.read(netOf(shop('GBP')), 'shirt'))[0]!.currency).toBe('GBP');
     await expect(marrkt.lists!.read(netOf({ ...shop(), 'marrkt.com/': '<html></html>' }), 'shirt')).rejects.toThrow(/currency/);
@@ -50,8 +64,17 @@ describe('marrkt', () => {
     const p = parse();
     expect(p).toMatchObject({ title: 'Test Flannel Shirt', brand: 'Test Maker', category: 'shirt', condition: 'used', currency: 'USD', composition: '100% Cotton' });
     expect(p.variants).toEqual([expect.objectContaining({ colour: 'Navy', size: 'M', price: 96, availability: 'in_stock' })]);
-    expect(p.measurements.map((m) => [m.field, m.size, m.cm])).toEqual([['chest', 'M', 55.88], ['frontLength', 'M', 73.66]]);
+    expect(p.measurements.map((m) => [m.field, m.size, m.cm])).toEqual([['chest', 'M', 55.88], ['backLength', 'M', 73.66]]);
     expect(p.sold).toBeUndefined();
+  });
+  it('reads the table on the page before the words, and passes no inner sleeve off as a sleeve', () => {
+    const p = parse(dataFile, measured([['Chest', '21.5'], ['Shoulder', '18.0'], ['Sleeve', '17.5'], ['Length', '28.5']]));
+    expect(p.measurements.map((m) => [m.field, m.size, m.cm, m.method])).toEqual([['chest', 'M', 54.61, 'unstated'], ['shoulder', 'M', 45.72, 'unstated'], ['backLength', 'M', 72.39, 'unstated']]);
+  });
+  it('reads the table of a pair of trousers, where the waist is half of the one in the name', () => {
+    const fields = (html: string) => parse(jeansFile, html).measurements.map((m) => [m.field, m.size, m.cm]);
+    expect(fields(measured([['Waist', '16.0'], ['Inseam', '30.0'], ['Hem', '7.5'], ['Front rise', '11.0'], ['Thigh', '12.0']]))).toEqual([['trouserWaistband', '32', 40.64], ['inseam', '32', 76.2], ['legOpening', '32', 19.05], ['frontRise', '32', 27.94], ['thigh', '32', 30.48]]);
+    expect(fields(page)).toEqual([['trouserWaistband', '32', 40.64], ['inseam', '32', 76.2]]);
   });
   it('marks a piece that is gone as sold', () => {
     expect(parse(dataFile.replace('"available":true', '"available":false'))).toMatchObject({ sold: true, variants: [{ availability: 'out_of_stock' }] });
@@ -61,8 +84,8 @@ describe('marrkt', () => {
 describe('what second-hand shops have in common', () => {
   it('reads a size as each label writes it', () => {
     const read = (label: string) => { const { size, length } = usedSize(label); return length ? `${size}/${length}` : size; };
-    const written = ['W36-L34', 'W42 L34', 'W32 L40', '31  30', '32" x  30"', '32x30', 'W36', '25W', 'REG W36', '36.0', '29  9', 'W32 11', 'REG L', 'TALL XL', 'TLL L', 'REG SML', '34-R', 'MR', 'MS', '2XR', '2X', 'XS', 'XXS', 'M/Tall', 'Estimated M', 'LARGE', 'Default Title', 'see tech specs', '17 - 43', 'EU 50'];
-    expect(written.map(read)).toEqual(['36/34', '42/34', '32/40', '31/30', '32/30', '32/30', '36', '25', '36/Regular', '36', '29/9', '32/11', 'L/Regular', 'XL/Tall', 'L/Tall', 'S/Regular', '34/Regular', 'M/Regular', 'M/Short', '2XL/Regular', '2XL', 'XS', 'XXS', 'M/Tall', 'M', 'L', '', '', '17 - 43', 'EU 50']);
+    const written = ['W36-L34', 'W42 L34', 'W32 L40', '31  30', '32" x  30"', '32x30', 'W36', '25W', 'REG W36', '36.0', '29  9', 'W32 11', 'REG L', 'TALL XL', 'TLL L', 'REG SML', '34-R', 'MR', 'MS', '2XR', '2X', 'XS', 'XXS', 'M/Tall', 'Estimated M', 'LARGE', 'Default Title', 'see tech specs', '17 - 43', 'EU 50', 'L/G', 'M/M', 'XLARGE/X-GRANDE', '4X-Large', 'X3L', '2XLT', 'W35/L30', '33S', '30 L', '48/48', 'M/L', 'NST', 'SLIM FIT'];
+    expect(written.map(read)).toEqual(['36/34', '42/34', '32/40', '31/30', '32/30', '32/30', '36', '25', '36/Regular', '36', '29/9', '32/11', 'L/Regular', 'XL/Tall', 'L/Tall', 'S/Regular', '34/Regular', 'M/Regular', 'M/Short', '2XL/Regular', '2XL', 'XS', 'XXS', 'M/Tall', 'M', 'L', '', '', '17 - 43', 'EU 50', 'L', 'M', 'XL', '4XL', '3XL', '2XL/Tall', '35/30', '33/Short', '30/Long', '48', 'M/L', '', '']);
   });
   it('cuts the words where the measurements start, and nowhere else', () => {
     expect(['Fine shirt. Armpit to armpit 20 Length 27', 'Fine shirt. Chest 24.5 / Shoulder 19', 'Fine shirt. Measurements: 20', 'Fine shirt. Waist: 13 in', 'Fine shirt. ptp 20'].map(beforeMeasures)).toEqual(Array(5).fill('Fine shirt.'));

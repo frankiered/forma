@@ -1,0 +1,47 @@
+[
+  {"brand": ["Levi's", "Levis", "Levi’s", "Levi", "Levi Strauss & Co", "Levi's Vintage Clothing", "Levis Vintage Clothing"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.levi.com/US/en_US/info/sizeguide", "readAt": "2026-12-17", "says": "Men's tops, body in inches. LMC sizes 0 to 4 are XS to XL. \"Seat\" is the hip."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["0"], "is": {"neck": [14.75, 14.9], "chest": [32, 34], "waist": [26, 28], "hip": [32, 34]}},
+    {"size": "S", "also": ["1"], "is": {"neck": [15, 15.25], "chest": [35, 37], "waist": [29, 31], "hip": [35, 37]}},
+    {"size": "M", "also": ["2"], "is": {"neck": [15.4, 15.75], "chest": [38, 40], "waist": [32, 34], "hip": [38, 40]}},
+    {"size": "L", "also": ["3"], "is": {"neck": [16.1, 16.5], "chest": [41, 43], "waist": [35, 37], "hip": [41, 43]}},
+    {"size": "XL", "also": ["4"], "is": {"neck": [16.9, 17.25], "chest": [44, 46], "waist": [38, 40], "hip": [44, 46]}},
+    {"size": "XXL", "is": {"neck": [17.6, 18], "chest": [47, 49], "waist": [41, 43], "hip": [47, 49]}},
+    {"size": "3XL", "is": {"neck": [18.4, 18.75], "chest": [50, 52], "waist": [44, 46], "hip": [50, 52]}},
+    {"size": "4XL", "is": {"neck": [19.1, 19.5], "chest": [54, 56], "waist": [48, 50], "hip": [54, 56]}},
+    {"size": "5XL", "is": {"neck": [20.1, 20.5], "chest": [58, 60], "waist": [52, 54], "hip": [58, 60]}}
+  ]},
+  {"brand": ["Levi's", "Levis", "Levi’s", "Levi", "Levi Strauss & Co", "Levi's Vintage Clothing", "Levis Vintage Clothing"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.levi.com/US/en_US/info/sizeguide", "readAt": "2026-12-17", "says": "Men's jeans by waist size, body in inches. The same for every fit: no numbers for 501 or 511. \"Seat\" is the hip."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"waist": [26.5, 27], "hip": [32.5, 33], "thigh": [20.5, 21]}},
+    {"size": "27", "is": {"waist": [27.5, 28], "hip": [33.5, 34], "thigh": [21, 21.5]}},
+    {"size": "28", "is": {"waist": [28.5, 29], "hip": [34.5, 35], "thigh": [21.5, 22]}},
+    {"size": "29", "is": {"waist": [29.5, 30], "hip": [35.5, 36], "thigh": [22, 22.5]}},
+    {"size": "30", "is": {"waist": [30.5, 31], "hip": [36.5, 37], "thigh": [22.5, 23]}},
+    {"size": "31", "is": {"waist": [31.5, 32], "hip": [37.5, 38], "thigh": [23, 23.5]}},
+    {"size": "32", "is": {"waist": [32.5, 33], "hip": [38.5, 39], "thigh": [23.5, 24]}},
+    {"size": "33", "is": {"waist": [33.5, 34], "hip": [39.5, 40], "thigh": [23, 24.5]}},
+    {"size": "34", "is": {"waist": [34.5, 35], "hip": [40.5, 41], "thigh": [24, 25]}},
+    {"size": "35", "is": {"waist": [35.5, 36], "hip": [41.5, 42], "thigh": [25, 26]}},
+    {"size": "36", "is": {"waist": [36.5, 37.5], "hip": [42.5, 43.5], "thigh": [26, 27]}},
+    {"size": "38", "is": {"waist": [38.5, 39.5], "hip": [44.5, 45.5], "thigh": [27, 28]}},
+    {"size": "40", "is": {"waist": [40.5, 41.5], "hip": [46.5, 47.5], "thigh": [27.25, 28.25]}},
+    {"size": "42", "is": {"waist": [42.5, 43.5], "hip": [48.5, 49.5], "thigh": [28, 29]}},
+    {"size": "44", "is": {"waist": [44.5, 45.5], "hip": [50.5, 51.5], "thigh": [28.75, 29.75]}},
+    {"size": "46", "is": {"waist": [46.5, 47.5], "hip": [52.5, 53.5], "thigh": [29.5, 30.5]}},
+    {"size": "48", "is": {"waist": [48.5, 49.5], "hip": [54.5, 55.5], "thigh": [30.25, 31.25]}},
+    {"size": "50", "is": {"waist": [50.5, 51.5], "hip": [56.5, 57.5], "thigh": [31, 32]}},
+    {"size": "52", "is": {"waist": [52.5, 53.5], "hip": [58.5, 59.5], "thigh": [31.75, 32.75]}},
+    {"size": "54", "is": {"waist": [54.5, 55.5], "hip": [60.5, 61.5], "thigh": [32.5, 33.5]}},
+    {"size": "56", "is": {"waist": [56.5, 57.5], "hip": [62.5, 63.5], "thigh": [33.25, 34.5]}},
+    {"size": "58", "is": {"waist": [58.5, 59.5], "hip": [64.5, 65.5], "thigh": [33.5, 34.75]}},
+    {"size": "60", "is": {"waist": [60.5, 61.5], "hip": [66.5, 67.5], "thigh": [34.75, 36]}}
+  ]},
+  {"brand": ["Levi's", "Levis", "Levi’s", "Levi", "Levi Strauss & Co", "Levi's Vintage Clothing", "Levis Vintage Clothing"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://www.levi.com/IT/en/info/sizechart", "readAt": "2026-12-17", "says": "Men's bottoms by letter, natural waist, seat and thigh in cm."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"waist": [61, 63.5], "hip": [77.5, 80], "thigh": [47, 48.3]}},
+    {"size": "XS", "is": {"waist": [66, 71], "hip": [82.5, 87.5], "thigh": [49.5, 52]}},
+    {"size": "S", "is": {"waist": [73.7, 78.7], "hip": [90.2, 95.3], "thigh": [53.3, 56]}},
+    {"size": "M", "is": {"waist": [81.3, 86.4], "hip": [97.8, 103], "thigh": [57.2, 59.7]}},
+    {"size": "L", "is": {"waist": [89, 94], "hip": [105.5, 110], "thigh": [61, 63]}},
+    {"size": "XL", "is": {"waist": [96.5, 104], "hip": [113, 121], "thigh": [63.5, 66.7]}},
+    {"size": "XXL", "is": {"waist": [106.7, 114.3], "hip": [123.2, 133.4], "thigh": [67.6, 70.5]}}
+  ]}
+]

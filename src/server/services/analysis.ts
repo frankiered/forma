@@ -1,20 +1,21 @@
 import type { z } from 'zod';
 import type { Analysis, FieldView, Product as ProductView, ProductSummary, SizeAnalysis, fieldView } from '@/contract/v1';
 import { categoryField, categoryOf, isEngineField } from '@/domain/categories';
-import { closestIn, labelSize, type LabelAdvice, type LabelledPiece } from '@/domain/labelSize';
-import { VERDICT, host } from '@/domain/words';
+import { closestIn, labelSize, type LabelAdvice } from '@/domain/labelSize';
+import { answer, host } from '@/domain/words';
 import { suggestAlterations } from '@/engine/alterations';
 import { bodyChartGuidance } from '@/engine/bodyChart';
-import { NO_RANGES, evaluateSize } from '@/engine/evaluate';
+import { NO_RANGES, evaluateSize, prepare, type Ready } from '@/engine/evaluate';
 import { differences } from '@/engine/nearest';
 import { rankSizes, type Ranking } from '@/engine/rank';
+import { LIKELY } from '@/engine/say';
 import { ENGINE_VERSION } from '@/engine/settings';
 import { SCORED_FIELDS, type GarmentInput, type ReferenceGarment, type SizeEvaluation, type Verdict } from '@/engine/types';
 import { tidy } from '@/engine/units';
 import { storeById, storeFor } from '@/retailers';
 import { toReference, type Garment } from './garments';
 import type { Scoring } from './predictions';
-import { sizeInput, startingSize, type Product } from './products';
+import { outlookOf, sizeInput, startingSize, type Product, type Wearable } from './products';
 
 /** Price and stock older than this are shown as old. */
 export const FRESH_MS = 24 * 60 * 60_000;
@@ -27,41 +28,74 @@ export const storeOf = (retailer: string, url: string | null): { id: string; nam
 };
 
 // One product -----------------------------------------------------------------------
-export interface Evaluated { ranking: Ranking; bySize: Map<string, SizeEvaluation>; focus: string | undefined; /** The size to start with, where nothing is scored. */ label: LabelAdvice | null }
-/** Every size, scored. `focus` is the size to talk about: the closest one, or your usual one when nothing can be ranked. */
-export function evaluateProduct(p: Pick<Product, 'sizes' | 'resolved' | 'category' | 'stretch' | 'cut' | 'hemType' | 'composition'> & LabelledPiece, ctx: Scoring): Evaluated {
-  const ranking = rankSizes(p.sizes.map((s) => sizeInput(p, s)), ctx);
-  const ranked = new Map(ranking.sizes.map((s) => [s.id, s.evaluation]));
-  const label = ctx.settings.calibratedCategories.includes(p.category) ? null : labelSize(p, ctx.labelBody, ctx.usualSize);
-  return { ranking, label, bySize: new Map(p.sizes.map((s) => [s, ranked.get(s) ?? evaluateSize(sizeInput(p, s), ctx)])), focus: ranking.closest ?? label?.sizes[0] ?? startingSize(p.sizes, ctx.usualSize) };
+export interface Evaluated {
+  ranking: Ranking; sizes: string[]; focus: string | undefined;
+  /** One size in full. It is worked out when somebody asks, because a list shows no more than the closest. */
+  of(size: string | undefined): SizeEvaluation | undefined;
+  /** The size to start with, where the label is in a spelling that says nothing about centimeters. */
+  label: LabelAdvice | null;
+  /** Judged in the usual sizes, because the store's list names none. */
+  assumed: boolean;
+}
+const readied = new WeakMap<Scoring, Ready>();
+/** What fits this person is the same for every piece of a list, so it is worked out once. */
+function readyFor(ctx: Scoring): Ready {
+  const before = readied.get(ctx);
+  if (before) return before;
+  const now = prepare(ctx);
+  readied.set(ctx, now);
+  return now;
+}
+/** Every size, held against the person. `focus` is the size to talk about: the closest one, or your usual one when nothing can be ranked. */
+export function evaluateProduct(p: Wearable, ctx: Scoring): Evaluated {
+  const ready = readyFor(ctx);
+  const inputs = new Map(p.sizes.map((s) => [s, sizeInput(p, s)]));
+  const ranking = rankSizes([...inputs.values()], ctx, ready);
+  const ranked = new Map(ranking.sizes.map((s) => [s.id, s]));
+  const made = new Map<string, SizeEvaluation>();
+  const of = (size: string | undefined): SizeEvaluation | undefined => {
+    const g = size === undefined ? undefined : inputs.get(size);
+    if (!g) return undefined;
+    const e = made.get(g.id) ?? ranked.get(g.id)?.evaluation ?? evaluateSize(g, ctx, ready);
+    made.set(g.id, e);
+    return e;
+  };
+  const label = ranking.closest && of(ranking.closest)!.likelihood !== null ? null : labelSize({ ...p, advice: outlookOf(p).signs.advice }, ctx.labelBody, ctx.usualSize);
+  return { ranking, label, assumed: !!p.assumed, sizes: p.sizes, of, focus: ranking.closest ?? label?.sizes[0] ?? startingSize(p.sizes, ctx.usualSize) };
 }
 
-/** Measured against what you own, or else read from the label. */
+/** Held against the person, or else read from the label. */
 export const closestOf = (e: Evaluated): string | null => e.ranking.closest ?? closestIn(e.label);
 
 const SPOKEN: Record<string, string> = { XS: 'the extra small', S: 'the small', M: 'the medium', L: 'the large', XL: 'the extra large' };
 const spoken = (size: string): string => SPOKEN[size.toUpperCase()] ?? `size ${size}`;
+const start = (text: string): string => `${text[0]!.toUpperCase()}${text.slice(1)}`;
 
 const unscored = (p: Pick<Product, 'category' | 'cut' | 'stretch'>, reason: string): string => {
   if (p.category !== 'tshirt') return 'No size advice for this one.';
-  if (p.cut === 'unusual') return 'This cut is not scored.';
   return reason === NO_RANGES ? 'Set your trial ranges first.' : 'This fabric is not scored.';
 };
 
 /** The line at the top of a product: what to do, then the one reason that matters most. */
 export function advice(p: Pick<Product, 'category' | 'cut' | 'stretch'>, e: Evaluated, guidance: string | null): { headline: string; sentence: string; verdict: Verdict } {
   const { closest } = e.ranking;
-  const evaluation = e.bySize.get(closest ?? e.focus ?? '');
+  const evaluation = e.of(closest ?? e.focus);
   if (!evaluation) return { headline: 'No sizes are listed yet.', sentence: 'Add a size and its measurements, or read the page again.', verdict: 'insufficient' };
   const { verdict } = evaluation;
   const reason = evaluation.verdictReasons[0] ?? evaluation.summary;
   if (e.label) return { headline: `Start with ${e.label.spoken}.`, sentence: e.label.sentence, verdict };
-  if (!evaluation.calibrated) return { headline: unscored(p, reason), sentence: reason, verdict };
-  if (!closest) return { headline: 'Not enough is published to call it.', sentence: guidance ?? reason, verdict };
+  if (evaluation.likelihood === null && !evaluation.calibrated) return { headline: unscored(p, reason), sentence: reason, verdict };
+  if (!closest || evaluation.likelihood === null) return { headline: 'Not enough is published to call it.', sentence: guidance ?? reason, verdict };
+  const { between } = e.ranking;
+  if (between && verdict === 'try_first') {
+    const [sizes, ...rest] = between.text.split('. ');
+    return { headline: `${sizes}.`, sentence: [rest.join('. '), reason].filter(Boolean).join(' '), verdict };
+  }
+  const nearest = evaluation.likelihood >= LIKELY ? `Try ${spoken(closest)} first.` : `${start(spoken(closest))} comes closest.`;
   return {
     verdict,
-    headline: { strong: `Take ${spoken(closest)}.`, try_first: `Try ${spoken(closest)} first.`, skip: 'Leave this one.', insufficient: 'Not enough is published to call it.' }[verdict],
-    sentence: verdict === 'strong' ? evaluation.compromise : verdict === 'skip' ? `${SPOKEN[closest.toUpperCase()] ? spoken(closest)[0]!.toUpperCase() + spoken(closest).slice(1) : `Size ${closest}`} comes closest. ${reason}` : reason,
+    headline: { strong: `Take ${spoken(closest)}.`, try_first: nearest, skip: 'Leave this one.', insufficient: 'Not enough is published to call it.' }[verdict],
+    sentence: verdict === 'strong' ? evaluation.compromise : verdict === 'skip' ? `${start(spoken(closest))} comes closest. ${reason}` : reason,
   };
 }
 
@@ -83,7 +117,8 @@ const base = (p: Product) => ({
 });
 export function summaryView(p: Product, ctx: Scoring, e = evaluateProduct(p, ctx)): ProductSummary {
   const { headline, verdict } = advice(p, e, guidanceFor(p, ctx));
-  return { ...base(p), verdict, closestSize: closestOf(e), headline };
+  const about = e.of(e.focus);
+  return { ...base(p), verdict, likelihood: about?.likelihood ?? null, basis: about?.basis ?? null, closestSize: closestOf(e), headline };
 }
 
 // One size ----------------------------------------------------------------------------
@@ -100,20 +135,25 @@ export function compareWith(g: GarmentInput, field: string, cm: number | null, o
 function fieldViews(p: Product, size: string, e: SizeEvaluation, ctx: Scoring, owned: Garment | null): FieldView[] {
   const g = sizeInput(p, size);
   const found = p.resolved[size]?.measurements ?? {};
-  const known = (key: string) => !!found[key] || !!owned?.measurements[key];
+  const judged = new Map(e.judged.map((j) => [j.field as string, j]));
+  const known = (key: string) => !!found[key] || !!owned?.measurements[key] || judged.has(key);
   return categoryOf(p.category).fields.filter((f) => known(f.key) || (e.calibrated && SCORED_FIELDS.includes(f.key as never))).map((f) => {
     const m = found[f.key];
     const cm = m?.cm ?? null;
     const scored = e.calibrated && (SCORED_FIELDS as readonly string[]).includes(f.key);
     const places = new Set(e.scenarios.map((s) => s.fields.find((x) => x.field === f.key)?.direction));
     const [place] = places;
+    const j = judged.get(f.key);
+    // A number from the tape stays in view, also where a brand-wide chart had the last word about it.
+    const guess = cm === null && j && j.from !== 'measured' ? j : null;
     return {
       field: f.key, label: f.label, cm, landmark: m?.landmark ?? null, ...compareWith(g, f.key, cm, owned),
       bands: scored ? e.scenarios.flatMap((s) => {
         const band = ctx.settings.bands[s.fabric]?.[f.key as (typeof SCORED_FIELDS)[number]];
         return band ? [{ fabric: s.fabric, min: band.min, max: band.max }] : [];
       }) : [],
-      position: !scored ? 'not_scored' as const : !place ? 'unknown' as const : places.size > 1 ? 'depends' as const : place,
+      position: places.size > 1 && scored ? 'depends' as const : scored && place ? place : j ? j.direction : scored ? 'unknown' as const : 'not_scored' as const,
+      estimate: guess && { cm: guess.cm, sd: guess.sd, why: guess.why }, aim: j ? { min: j.target.min, max: j.target.max, from: j.target.from } : null,
     };
   });
 }
@@ -121,7 +161,7 @@ function fieldViews(p: Product, size: string, e: SizeEvaluation, ctx: Scoring, o
 export function sizeView(p: Product, size: string, e: SizeEvaluation, ctx: Scoring, owned: Garment | null): SizeAnalysis {
   const withheld = e.score !== null || e.scoreRange ? null : (e.scenarios.find((s) => s.withheldBecause.length)?.withheldBecause.join(' ') || e.verdictReasons[0] || 'Not enough is published.');
   return {
-    size, verdict: e.verdict, verdictText: VERDICT[e.verdict], summary: e.summary, compromise: e.compromise, reasons: e.verdictReasons, score: e.score, scoreRange: e.scoreRange, withheldBecause: withheld, coverage: e.coverage,
+    size, verdict: e.verdict, verdictText: answer(e.verdict, e.likelihood), likelihood: e.likelihood, basis: e.basis, summary: e.summary, compromise: e.compromise, reasons: e.verdictReasons, score: e.score, scoreRange: e.scoreRange, withheldBecause: withheld, coverage: e.coverage,
     evidence: e.evidence, confidence: e.confidence, silhouette: e.silhouette,
     nearest: e.nearest && { garmentId: e.nearest.id, label: e.nearest.label, claim: e.nearest.claim, sameFabric: e.nearest.sameFabric },
     fields: fieldViews(p, size, e, ctx, owned), risks: e.risks.map(({ code, severity, text }) => ({ code, severity, text })), shape: e.flags.map((f) => f.text),
@@ -148,14 +188,15 @@ function questionFor(p: Product, size: string | undefined, e: SizeEvaluation | u
 
 export function analysisView(p: Product, ctx: Scoring, tee?: string): Analysis {
   const e = evaluateProduct(p, ctx);
-  const focus = e.focus ? e.bySize.get(e.focus) : undefined;
+  const all = e.sizes.map((size) => [size, e.of(size)!] as const);
+  const focus = e.of(e.focus);
   const bodyGuidance = guidanceFor(p, ctx);
   const owned = ownedFor(ctx, focus, tee);
   const open = e.focus ? (p.resolved[e.focus]?.disagreements ?? []).filter((d) => !d.settled).map((d) => `${categoryField(p.category, d.field)?.label ?? d.field}: two numbers disagree. Choose the one to believe.`) : [];
   return {
-    calibrated: [...e.bySize.values()].some((x) => x.calibrated), engineVersion: ENGINE_VERSION, closestSize: closestOf(e), provisional: e.ranking.provisional, goodBuy: e.ranking.goodBuy,
-    ...advice(p, e, bodyGuidance), sizes: [...e.bySize].map(([size, x]) => sizeView(p, size, x, ctx, owned?.garment ?? null)), notes: e.ranking.notes, unranked: e.ranking.unranked,
-    bodyGuidance, settle: [...open, ...(focus?.calibrated ? focus.missingEvidence : [])], questionForShop: questionFor(p, e.focus, focus), owned: owned && { garmentId: owned.garment.id, label: owned.reference.label },
+    calibrated: all.some(([, x]) => x.calibrated), engineVersion: ENGINE_VERSION, closestSize: closestOf(e), provisional: e.ranking.provisional, goodBuy: e.ranking.goodBuy,
+    ...advice(p, e, bodyGuidance), sizes: all.map(([size, x]) => sizeView(p, size, x, ctx, owned?.garment ?? null)), notes: e.ranking.notes, unranked: e.ranking.unranked,
+    between: e.ranking.between, bodyGuidance, settle: [...open, ...(focus?.calibrated ? focus.missingEvidence : [])], questionForShop: questionFor(p, e.focus, focus), owned: owned && { garmentId: owned.garment.id, label: owned.reference.label },
   };
 }
 

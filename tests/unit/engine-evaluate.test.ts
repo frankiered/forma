@@ -21,9 +21,13 @@ describe('verdicts', () => {
   test('a poor score with good coverage says skip', () => {
     expect(evaluateSize(GAMMA, others('EX-C')).verdict).toBe('skip');
   });
-  test('missing dimensions mean insufficient data, not a low score', () => {
+  test('missing dimensions lower the confidence and hold back the score, not the answer', () => {
     const e = evaluateSize(garment({ chest: 51, sleeveLength: 20.5, frontLength: 65 }), CTX);
-    expect(e.verdict).toBe('insufficient');
+    expect(e.verdict).toBe('try_first');
+    expect(e.basis).toBe('partly_measured');
+    expect(e.likelihood!).toBeLessThan(evaluateSize(garment(IDEAL_LOW), CTX).likelihood!);
+    expect(e.confidence.level).not.toBe('high');
+    expect(e.confidence.reasons.join(' ')).toMatch(/Only 37% of what matters was measured/);
     expect(e.score).toBeNull();
     expect(e.silhouette).toBe('unresolved');
     expect(e.missingEvidence.join(' ')).toMatch(/shoulder/i);
@@ -99,14 +103,23 @@ describe('stretch', () => {
     expect(evaluateSize(garment(IDEAL_LOW, { stretch: 'none' }), CTX).scenarios[0]?.fabric).toBe('low');
   });
   test.each([
-    ['high stretch', garment(IDEAL_LOW, { stretch: 'high' })],
-    ['an unusual cut', garment(IDEAL_LOW, { cut: 'unusual' })],
-    ['another category', garment(IDEAL_LOW, { category: 'polo' })],
-  ])('%s needs its own calibration', (_n, g) => {
+    ['high stretch', garment(IDEAL_LOW, { stretch: 'high' }), 'wardrobe'],
+    ['another category', garment(IDEAL_LOW, { category: 'polo' }), 'tees'],
+  ])('%s has no score of its own, and is still answered from the tees they like', (_n, g, from) => {
     const e = evaluateSize(g, CTX);
     expect(e.calibrated).toBe(false);
     expect(e.score).toBeNull();
-    expect(e.verdict).toBe('insufficient');
+    expect(e.verdict).toBe('try_first');
+    expect(e.targetFrom).toBe(from);
+  });
+  test('a raglan is judged as usual, all but its shoulder', () => {
+    const raglan = evaluateSize(garment(IDEAL_LOW, { cut: 'unusual' }), CTX);
+    expect(raglan).toMatchObject({ calibrated: true, score: null, verdict: 'try_first', basis: 'measured', targetFrom: 'trial_ranges' });
+    expect(raglan.judged.map((f) => f.field)).not.toContain('shoulder');
+    expect(raglan.missingEvidence).toContain('Shoulder: cut in another way, so its width cannot be compared.');
+    // The number on the page changes nothing, however odd it is.
+    expect(evaluateSize(garment({ ...IDEAL_LOW, shoulder: 70 }, { cut: 'unusual' }), CTX).likelihood).toBe(raglan.likelihood);
+    expect(evaluateSize(garment({ ...IDEAL_LOW, chest: 47.5 }, { cut: 'unusual' }), CTX).verdict).toBe('skip');
   });
   test('no bands in settings means uncalibrated, not an invented default', () => {
     const e = evaluateSize(garment(IDEAL_LOW), { ...CTX, settings: { ...SETTINGS, bands: { low: null, medium: null } } });
@@ -161,7 +174,7 @@ describe('personal references', () => {
     expect(e.scenarios[0]!.fields.find((f) => f.field === 'waist')!.valueCm).toBe(49.54);
   });
   test('anatomical shoulder width never touches a garment result', () => {
-    const anatomy = { ...CTX, body: { ...BODY, shoulderWidthAnatomical: 46 } };
+    const anatomy = { ...CTX, body: { ...BODY, shoulderWidthAnatomicalCm: 46 } };
     expect(evaluateSize(BETA, anatomy)).toEqual(evaluateSize(BETA, CTX));
   });
 });

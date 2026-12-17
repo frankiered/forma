@@ -1,14 +1,16 @@
 import type { z } from 'zod';
-import { categoryField, isEngineField, type CategoryId } from '@/domain/categories';
+import { categoryField, type CategoryId } from '@/domain/categories';
 import { bodyRangeSchema, measurementRowsSchema, productInputSchema, type MeasurementRowInput, type ProductInputData } from '@/domain/schemas';
-import type { Cut, Field, GarmentInput, HemType, Landmark, Measurement, Method, Reliability, Stretch, Unit } from '@/engine/types';
+import { isGarmentField, type Cut, type GarmentInput, type HemType, type Landmark, type Method, type Reliability, type Stretch, type Unit } from '@/engine/types';
 import { tidy, toCm } from '@/engine/units';
 import { adapterFor } from '@/retailers';
+import { sleevesOf } from '@/sizing/model.kinds';
 import type { Db } from '../db/db';
 import { camel, change, hold, insert, lock, remove, touch } from '../db/rows';
 import type { Availability, ParsedBodyRange, ParsedProduct, Rejection } from '../import/types';
 import { checkAddress } from '../net/check';
 import { FetchProblem } from '../net/problem';
+import { outlookFor, stretchOf, type Looked, type Outlook } from './expect';
 import { Problem, gone } from './problem';
 
 export interface ProductMeasurement {
@@ -79,16 +81,30 @@ export function resolveSizes(p: SizedParts & { measurements: ProductMeasurement[
   return { sizes, resolved: Object.fromEntries(sizes.map((s) => [s, resolveMeasurements(rowsFor(p.measurements, s))])) };
 }
 
-/** What the engine is told about one size. */
-export function sizeInput(p: Pick<Product, 'category' | 'stretch' | 'cut' | 'hemType' | 'composition' | 'resolved'>, size: string): GarmentInput {
+/** As much of a product as it takes to say how it fits. */
+export type Wearable = Pick<Product, 'stretch' | 'cut' | 'hemType' | 'resolved'> & Looked & { /** The list named no size, so `sizes` are the ones that are usual and not ones that can be bought. */ assumed?: true };
+const outlooks = new WeakMap<object, Outlook>();
+/** Worked out once for a piece, because all of its sizes go together. */
+export function outlookOf(p: Wearable): Outlook {
+  const before = outlooks.get(p);
+  if (before) return before;
+  const now = outlookFor(p);
+  outlooks.set(p, now);
+  return now;
+}
+
+/** What the engine is told about one size: the numbers of this piece, and apart from them what was worked out. */
+export function sizeInput(p: Wearable, size: string): GarmentInput {
   const resolved = p.resolved[size];
-  const measurements: Partial<Record<Field, Measurement>> = {};
+  const measurements: GarmentInput['measurements'] = {};
   for (const [field, m] of Object.entries(resolved?.measurements ?? {})) {
-    if (isEngineField(field)) measurements[field] = { cm: m.cm, method: m.method, landmark: m.landmark, reliability: m.reliability };
+    if (isGarmentField(field)) measurements[field] = { cm: m.cm, method: m.method, landmark: m.landmark, reliability: m.reliability };
   }
+  const { signs, bySize } = outlookOf(p);
+  const expected = bySize.get(size);
   return {
-    id: size, label: size, category: p.category, stretch: p.stretch, cut: p.cut, hemType: p.hemType, composition: p.composition,
-    measurements, conflicts: (resolved?.conflicts ?? []).filter(isEngineField),
+    id: size, label: size, category: p.category, ...stretchOf(p.stretch, signs), cut: p.cut, hemType: p.hemType, composition: p.composition,
+    measurements, conflicts: (resolved?.conflicts ?? []).filter(isGarmentField), fit: signs.fit, advice: signs.advice, ...(['tshirt', 'polo'].includes(p.category) && sleevesOf(p.category, p.title) === 'long' ? { longSleeve: true } : {}), ...(expected ? { expected } : {}),
   };
 }
 

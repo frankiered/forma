@@ -16,7 +16,9 @@ import { useVersioned } from '@/lib/useVersioned';
 import { SubPage } from './SubPage';
 
 type Snapshot = Output<'GET /body'>['items'][number];
-const VALUES = ['neck', 'upperChest', 'fullChest', 'underChest', 'naturalWaist', 'navel', 'trouserWaist', 'highHip', 'seat', 'shoulderCircumference', 'shoulderWidthAnatomical', 'acrossBack', 'acrossFront'];
+const VALUES = ['neck', 'upperChest', 'fullChest', 'underChest', 'naturalWaist', 'navel', 'trouserWaist', 'highHip', 'seat', 'shoulderCircumference', 'shoulderWidthAnatomical', 'acrossBack', 'acrossFront', 'sleeve', 'thigh', 'inseam'];
+/** Where the name alone leaves open between which points to measure. */
+const WHERE: Record<string, string> = { sleeve: 'Center of the back, over the shoulder, to the wrist', thigh: 'Around the widest part', inseam: 'Crotch to the floor, without shoes' };
 const PAIRS = ['bicepsRelaxed', 'bicepsFlexed', 'forearms', 'wrists', 'elbows'];
 const CONTEXT: Record<string, string> = { heightCm: 'Height, cm', weightLb: 'Weight, lb', bodyFatPct: 'Body fat, %', ageAtIntake: 'Age when measured', handedness: 'Handedness' };
 const merge = (known: string[], extra: object) => [...new Set([...known, ...Object.keys(extra)])];
@@ -70,7 +72,7 @@ function BodyForm({ from, change, unit, onDone }: { from: BodyInput; change?: Sn
         {contexts.map((k) => <Field key={k} label={CONTEXT[k] ?? spoken(k)} name={`c-${k}`} maxLength={80} defaultValue={data.context[k] ?? ''} />)}
       </div>
       <fieldset className="group"><legend>Around and across the body, {unit}</legend>
-        <div className="fields tight">{values.map((k) => <Field key={k} label={spoken(k)} name={`v-${k}`} inputMode="decimal" defaultValue={show(data.values[k])} placeholder="Unknown" />)}</div>
+        <div className="fields tight">{values.map((k) => <Field key={k} label={spoken(k)} hint={WHERE[k]} name={`v-${k}`} inputMode="decimal" defaultValue={show(data.values[k])} placeholder="Unknown" />)}</div>
       </fieldset>
       <fieldset className="group"><legend>Left and right, {unit}</legend>
         <div className="fields tight">{pairs.map((k) => (

@@ -179,7 +179,7 @@ private struct ChartSheet: View {
     }
 
     private func read() async {
-        var options: [String: JSONValue] = ["knownSizes": .strings(product.sizes)]
+        var options: [String: JSONValue] = ["knownSizes": .strings(product.sizes), "category": .string(product.category.rawValue)]
         if !unit.isEmpty { options["unit"] = .string(unit) }
         if !kind.isEmpty { options["kind"] = .string(kind) }
         if !size.isEmpty { options["size"] = .string(size) }

@@ -1,4 +1,4 @@
-import { FIELD_LABELS, FIELD_REGION } from './settings';
+import { FIELD_LABELS, FIELD_REGION, REGION_OF } from './settings';
 import { REGIONS, SCORED_FIELDS, type Band, type EngineSettings, type FabricGroup, type Region, type RegionRatings, type ScoredField, type SizeEvaluation } from './types';
 import { tidy } from './units';
 
@@ -90,12 +90,12 @@ export interface RegionReview {
   agrees: boolean;
 }
 
-/** Sets what the numbers implied beside what was felt, for regions that have both. */
+/** Sets what the numbers implied beside what was felt, for regions that have both. A prediction from before version 2 has only its scenarios. */
 export function reviewPrediction(e: SizeEvaluation, ratings: RegionRatings): RegionReview[] {
   const scenario = e.scenarios.find((s) => s.verdict === e.verdict) ?? e.scenarios[0];
-  if (!scenario) return [];
+  const judged = (e as Partial<SizeEvaluation>).judged ?? [];
   return REGIONS.flatMap((region) => {
-    const field = scenario.fields.find((f) => FIELD_REGION[f.field] === region);
+    const field = scenario?.fields.find((f) => FIELD_REGION[f.field] === region) ?? judged.find((f) => REGION_OF[f.field] === region);
     const rating = ratings[region];
     if (!field || rating === undefined) return [];
     const predicted: Feel = field.direction === 'below' ? 'tight' : field.direction === 'above' ? 'loose' : 'fine';

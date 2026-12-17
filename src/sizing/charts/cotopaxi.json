@@ -1,0 +1,16 @@
+[
+  {"brand": ["Cotopaxi"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://uk.cotopaxi.com/pages/sizing-information", "readAt": "2026-12-17", "says": "Men's sizing, body in inches, on the British site."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": [34, 36.5], "waist": [27, 29.5], "hip": [33, 36], "sleeve": [32, 32.5]}},
+    {"size": "M", "is": {"chest": [37, 40], "waist": [30, 33], "hip": [36.5, 39.5], "sleeve": [33, 33.5]}},
+    {"size": "L", "is": {"chest": [41, 43.5], "waist": [34, 36.5], "hip": [40, 43], "sleeve": [33.5, 34]}},
+    {"size": "XL", "is": {"chest": [44, 47], "waist": [37, 40.5], "hip": [44, 46.5], "sleeve": [34.5, 35]}},
+    {"size": "XXL", "is": {"chest": [48, 50.5], "waist": [41, 45.5], "hip": [47, 50], "sleeve": [35, 35.5]}}
+  ]},
+  {"brand": ["Cotopaxi"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://uk.cotopaxi.com/pages/sizing-information", "readAt": "2026-12-17", "says": "Men's sizing, body in inches, on the British site."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"waist": [27, 29.5], "hip": [33, 36], "inseam": 32}},
+    {"size": "M", "is": {"waist": [30, 33], "hip": [36.5, 39.5], "inseam": 32}},
+    {"size": "L", "is": {"waist": [34, 36.5], "hip": [40, 43], "inseam": 32}},
+    {"size": "XL", "is": {"waist": [37, 40.5], "hip": [44, 46.5], "inseam": 32}},
+    {"size": "XXL", "is": {"waist": [41, 45.5], "hip": [47, 50], "inseam": 32}}
+  ]}
+]

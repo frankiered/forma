@@ -1,0 +1,303 @@
+[
+  {"brand": ["Buck Mason"], "garments": ["shirt"], "fit": ["Pacific Twill Flannel One Pocket Shirt"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/pacific-twill-flannel-one-pocket-shirt", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate. The sleeve is given from the center back, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 39.5, "backLength": 29}},
+    {"size": "S", "is": {"chest": 41.5, "backLength": 29.5}},
+    {"size": "M", "is": {"chest": 43.5, "backLength": 30}},
+    {"size": "L", "is": {"chest": 46.5, "backLength": 30.75}},
+    {"size": "XL", "is": {"chest": 49.5, "backLength": 31.75}},
+    {"size": "XXL", "is": {"chest": 52.5, "backLength": 32.75}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["shirt"], "fit": ["Big Oxford"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/big-oxford", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate. The sleeve is given from the center back, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 41.5, "backLength": 30.25}},
+    {"size": "S", "is": {"chest": 43.5, "backLength": 30.75}},
+    {"size": "M", "is": {"chest": 45.5, "backLength": 31.25}},
+    {"size": "L", "is": {"chest": 48.5, "backLength": 32}},
+    {"size": "XL", "is": {"chest": 51.5, "backLength": 33}},
+    {"size": "XXL", "is": {"chest": 54.5, "backLength": 34}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["shorts"], "fit": ["6\" Deck Short"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/6-deck-short", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 27.5, "frontRise": 10.75}},
+    {"size": "S", "is": {"trouserWaistband": 29.5, "frontRise": 11.25}},
+    {"size": "M", "is": {"trouserWaistband": 31.5, "frontRise": 11.75}},
+    {"size": "L", "is": {"trouserWaistband": 33.5, "frontRise": 12.25}},
+    {"size": "XL", "is": {"trouserWaistband": 35.5, "frontRise": 12.75}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["tshirt"], "fit": ["Slub Curved Hem Tee"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/black-slub-curved-hem-tee", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 18.75, "sleeveLength": 7.25, "frontLength": 27}},
+    {"size": "S", "is": {"chest": 19.75, "sleeveLength": 7.75, "frontLength": 27.5}},
+    {"size": "M", "is": {"chest": 20.75, "sleeveLength": 8.25, "frontLength": 28}},
+    {"size": "L", "is": {"chest": 21.75, "sleeveLength": 8.75, "frontLength": 28.5}},
+    {"size": "XL", "is": {"chest": 23.25, "sleeveLength": 9.25, "frontLength": 29.25}},
+    {"size": "XXL", "is": {"chest": 24.75, "sleeveLength": 9.75, "frontLength": 30}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["tshirt"], "fit": ["90s Boxy Heavy Tee"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/field-spec-90s-boxy-heavy-tee", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 20.5, "sleeveLength": 7.25, "frontLength": 24}},
+    {"size": "S", "is": {"chest": 21.5, "sleeveLength": 7.75, "frontLength": 24.5}},
+    {"size": "M", "is": {"chest": 22.5, "sleeveLength": 8.25, "frontLength": 25}},
+    {"size": "L", "is": {"chest": 23.5, "sleeveLength": 8.75, "frontLength": 25.5}},
+    {"size": "XL", "is": {"chest": 25, "sleeveLength": 9.25, "frontLength": 26.25}},
+    {"size": "XXL", "is": {"chest": 26.5, "sleeveLength": 9.75, "frontLength": 27}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["knitwear"], "fit": ["Seafarer Cotton Rib Crew"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/seafarer-cotton-rib-crew", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate. The sleeve was given from the center back, and half the shoulder is taken off here."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 18.75, "frontLength": 23.5, "sleeveLength": 23.75, "shoulder": 15.25}},
+    {"size": "S", "is": {"chest": 19.75, "frontLength": 24.25, "sleeveLength": 24.25, "shoulder": 15.75}},
+    {"size": "M", "is": {"chest": 20.75, "frontLength": 25, "sleeveLength": 24.75, "shoulder": 16.25}},
+    {"size": "L", "is": {"chest": 22.25, "frontLength": 25.75, "sleeveLength": 25.25, "shoulder": 17}},
+    {"size": "XL", "is": {"chest": 23.75, "frontLength": 26.5, "sleeveLength": 25.75, "shoulder": 17.75}},
+    {"size": "XXL", "is": {"chest": 25.25, "frontLength": 27.25, "sleeveLength": 26.25, "shoulder": 18.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["polo"], "fit": ["California Cashmere Polo"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/california-cashmere-polo", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 18.5, "sleeveLength": 24.125, "frontLength": 25}},
+    {"size": "S", "is": {"chest": 19.5, "sleeveLength": 24.625, "frontLength": 25.5}},
+    {"size": "M", "is": {"chest": 20.5, "sleeveLength": 25.125, "frontLength": 26}},
+    {"size": "L", "is": {"chest": 22, "sleeveLength": 25.625, "frontLength": 26.75}},
+    {"size": "XL", "is": {"chest": 23.5, "sleeveLength": 26.125, "frontLength": 27.5}},
+    {"size": "XXL", "is": {"chest": 25, "sleeveLength": 26.625, "frontLength": 28.25}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jeans"], "fit": ["Japanese Loomstate Selvedge Full Saddle Jean"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/japanese-loomstate-selvedge-full-saddle-jean", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 30.5, "frontRise": 11.625, "legOpening": 16.625, "inseam": 33.5}},
+    {"size": "29", "is": {"trouserWaistband": 31.5, "frontRise": 11.875, "legOpening": 16.875, "inseam": 33.5}},
+    {"size": "30", "is": {"trouserWaistband": 32.5, "frontRise": 12.125, "legOpening": 17.125, "inseam": 33.5}},
+    {"size": "31", "is": {"trouserWaistband": 33.5, "frontRise": 12.375, "legOpening": 17.375, "inseam": 33.5}},
+    {"size": "32", "is": {"trouserWaistband": 34.5, "frontRise": 12.625, "legOpening": 17.625, "inseam": 33.5}},
+    {"size": "33", "is": {"trouserWaistband": 35.5, "frontRise": 12.875, "legOpening": 17.875, "inseam": 33.5}},
+    {"size": "34", "is": {"trouserWaistband": 36.5, "frontRise": 13.125, "legOpening": 18.125, "inseam": 33.5}},
+    {"size": "36", "is": {"trouserWaistband": 38.5, "frontRise": 13.5, "legOpening": 18.625, "inseam": 33.5}},
+    {"size": "38", "is": {"trouserWaistband": 40.5, "frontRise": 13.875, "legOpening": 19.125, "inseam": 33.5}},
+    {"size": "40", "is": {"trouserWaistband": 42.5, "frontRise": 14.143, "legOpening": 19.625, "inseam": 33.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jeans"], "fit": ["Japanese Denim Maverick Slim Jean"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/japanese-denim-maverick-slim-jean", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 30.5, "frontRise": 10, "legOpening": 13, "inseam": 33.5}},
+    {"size": "29", "is": {"trouserWaistband": 31.5, "frontRise": 10.25, "legOpening": 13.25, "inseam": 33.5}},
+    {"size": "30", "is": {"trouserWaistband": 32.5, "frontRise": 10.5, "legOpening": 13.5, "inseam": 33.5}},
+    {"size": "31", "is": {"trouserWaistband": 33.5, "frontRise": 10.75, "legOpening": 13.75, "inseam": 33.5}},
+    {"size": "32", "is": {"trouserWaistband": 34.5, "frontRise": 11, "legOpening": 14, "inseam": 33.5}},
+    {"size": "33", "is": {"trouserWaistband": 35.5, "frontRise": 11.25, "legOpening": 14.25, "inseam": 33.5}},
+    {"size": "34", "is": {"trouserWaistband": 36.5, "frontRise": 11.5, "legOpening": 14.5, "inseam": 33.5}},
+    {"size": "36", "is": {"trouserWaistband": 38.5, "frontRise": 11.875, "legOpening": 15, "inseam": 33.5}},
+    {"size": "38", "is": {"trouserWaistband": 40.5, "frontRise": 12.25, "legOpening": 15.5, "inseam": 33.5}},
+    {"size": "40", "is": {"trouserWaistband": 42.5, "frontRise": 12.625, "legOpening": 16, "inseam": 33.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["knitwear"], "fit": ["Featherweight Terry Quarter Zip"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/featherweight-terry-quarter-zip", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 20, "frontLength": 25.25, "sleeveLength": 21.75}},
+    {"size": "S", "is": {"chest": 21, "frontLength": 25.75, "sleeveLength": 22.25}},
+    {"size": "M", "is": {"chest": 22.5, "frontLength": 26.5, "sleeveLength": 22.75}},
+    {"size": "L", "is": {"chest": 24, "frontLength": 27.25, "sleeveLength": 23.25}},
+    {"size": "XL", "is": {"chest": 25.5, "frontLength": 28, "sleeveLength": 23.75}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jacket"], "fit": ["Felted Chore Coat"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/felted-chore-coat", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate. The sleeve was given from the center back, and half the shoulder is taken off here."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 40, "backLength": 28, "sleeveLength": 24.25, "shoulder": 16.5}},
+    {"size": "S", "is": {"chest": 42, "backLength": 28.75, "sleeveLength": 24.75, "shoulder": 17}},
+    {"size": "M", "is": {"chest": 44, "backLength": 29.5, "sleeveLength": 25.25, "shoulder": 17.5}},
+    {"size": "L", "is": {"chest": 47, "backLength": 30.25, "sleeveLength": 25.625, "shoulder": 18.25}},
+    {"size": "XL", "is": {"chest": 50, "backLength": 31, "sleeveLength": 26, "shoulder": 19}},
+    {"size": "XXL", "is": {"chest": 53, "backLength": 31.75, "sleeveLength": 26.375, "shoulder": 19.75}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["trousers"], "fit": ["Craftsman Corduroy Ford Standard Jean"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/craftsman-corduroy-ford-standard-jean", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 30.5, "frontRise": 10.75, "legOpening": 14.75, "inseam": 33.5}},
+    {"size": "29", "is": {"trouserWaistband": 31.5, "frontRise": 11, "legOpening": 15, "inseam": 33.5}},
+    {"size": "30", "is": {"trouserWaistband": 32.5, "frontRise": 11.25, "legOpening": 15.25, "inseam": 33.5}},
+    {"size": "31", "is": {"trouserWaistband": 33.5, "frontRise": 11.5, "legOpening": 15.5, "inseam": 33.5}},
+    {"size": "32", "is": {"trouserWaistband": 34.5, "frontRise": 11.75, "legOpening": 15.75, "inseam": 33.5}},
+    {"size": "33", "is": {"trouserWaistband": 35.5, "frontRise": 12.125, "legOpening": 16, "inseam": 33.5}},
+    {"size": "34", "is": {"trouserWaistband": 36.5, "frontRise": 12.5, "legOpening": 16.25, "inseam": 33.5}},
+    {"size": "36", "is": {"trouserWaistband": 38.5, "frontRise": 12.875, "legOpening": 16.75, "inseam": 33.5}},
+    {"size": "38", "is": {"trouserWaistband": 40.5, "frontRise": 13.25, "legOpening": 17.25, "inseam": 33.5}},
+    {"size": "40", "is": {"trouserWaistband": 42.5, "frontRise": 13.625, "legOpening": 17.75, "inseam": 33.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["tshirt"], "fit": ["Field-Spec Cotton Heavy Tee"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/field-spec-cotton-heavy-tee", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 19, "sleeveLength": 6.75, "frontLength": 26}},
+    {"size": "S", "is": {"chest": 20, "sleeveLength": 7.25, "frontLength": 26.5}},
+    {"size": "M", "is": {"chest": 21, "sleeveLength": 7.75, "frontLength": 27}},
+    {"size": "L", "is": {"chest": 22, "sleeveLength": 8.25, "frontLength": 27.5}},
+    {"size": "XL", "is": {"chest": 23.5, "sleeveLength": 8.75, "frontLength": 28.25}},
+    {"size": "XXL", "is": {"chest": 25, "sleeveLength": 9.25, "frontLength": 29}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["trousers"], "fit": ["Paperback Twill Full Saddle Chino"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/paperback-twill-full-saddle-chino", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 29.5, "hip": 38.5, "frontRise": 11.5, "inseam": 32.5, "legOpening": 17, "thigh": 24.125}},
+    {"size": "29", "is": {"trouserWaistband": 30.5, "hip": 39.5, "frontRise": 11.75, "inseam": 32.5, "legOpening": 17.25, "thigh": 24.75}},
+    {"size": "30", "is": {"trouserWaistband": 31.5, "hip": 40.5, "frontRise": 12, "inseam": 32.5, "legOpening": 17.5, "thigh": 25.375}},
+    {"size": "31", "is": {"trouserWaistband": 32.5, "hip": 41.5, "frontRise": 12.25, "inseam": 32.5, "legOpening": 17.75, "thigh": 26}},
+    {"size": "32", "is": {"trouserWaistband": 33.5, "hip": 42.5, "frontRise": 12.5, "inseam": 32.5, "legOpening": 18, "thigh": 26.625}},
+    {"size": "33", "is": {"trouserWaistband": 34.5, "hip": 43.5, "frontRise": 12.75, "inseam": 32.5, "legOpening": 18.25, "thigh": 27.25}},
+    {"size": "34", "is": {"trouserWaistband": 35.5, "hip": 44.5, "frontRise": 13, "inseam": 32.5, "legOpening": 18.5, "thigh": 27.875}},
+    {"size": "36", "is": {"trouserWaistband": 37.5, "hip": 46.5, "frontRise": 13.25, "inseam": 32.5, "legOpening": 19, "thigh": 29.125}},
+    {"size": "38", "is": {"trouserWaistband": 39.5, "hip": 48.5, "frontRise": 13.5, "inseam": 32.5, "legOpening": 19.5, "thigh": 30.375}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["shirt"], "fit": ["Draped Twill One Pocket Shirt"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/draped-twill-one-pocket-shirt", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 39.5, "sleeveLength": 24.25, "backLength": 29}},
+    {"size": "S", "is": {"chest": 41.5, "sleeveLength": 24.75, "backLength": 29.5}},
+    {"size": "M", "is": {"chest": 43.5, "sleeveLength": 25.25, "backLength": 30}},
+    {"size": "L", "is": {"chest": 46.5, "sleeveLength": 25.625, "backLength": 30.75}},
+    {"size": "XL", "is": {"chest": 49.5, "sleeveLength": 26, "backLength": 31.75}},
+    {"size": "XXL", "is": {"chest": 52.5, "sleeveLength": 26.375, "backLength": 32.75}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jeans"], "fit": ["Japanese Denim Ford Standard Jean"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/m099-japanese-denim-ford-standard-jean", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 30, "frontRise": 10.75, "legOpening": 14.75, "inseam": 33.5}},
+    {"size": "29", "is": {"trouserWaistband": 31, "frontRise": 11, "legOpening": 15, "inseam": 33.5}},
+    {"size": "30", "is": {"trouserWaistband": 32, "frontRise": 11.25, "legOpening": 15.25, "inseam": 33.5}},
+    {"size": "31", "is": {"trouserWaistband": 33, "frontRise": 11.5, "legOpening": 15.5, "inseam": 33.5}},
+    {"size": "32", "is": {"trouserWaistband": 34, "frontRise": 11.75, "legOpening": 15.75, "inseam": 33.5}},
+    {"size": "33", "is": {"trouserWaistband": 35, "frontRise": 12, "legOpening": 16, "inseam": 33.5}},
+    {"size": "34", "is": {"trouserWaistband": 36, "frontRise": 12.25, "legOpening": 16.25, "inseam": 33.5}},
+    {"size": "36", "is": {"trouserWaistband": 38, "frontRise": 12.625, "legOpening": 16.75, "inseam": 33.5}},
+    {"size": "38", "is": {"trouserWaistband": 40, "frontRise": 13, "legOpening": 17.25, "inseam": 33.5}},
+    {"size": "40", "is": {"trouserWaistband": 42, "frontRise": 13.375, "legOpening": 17.75, "inseam": 33.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["tshirt"], "fit": ["Pima Classic Tee"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/pima-classic-tee", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 18.75, "sleeveLength": 7.25, "frontLength": 26.5}},
+    {"size": "S", "is": {"chest": 19.75, "sleeveLength": 7.75, "frontLength": 27}},
+    {"size": "M", "is": {"chest": 20.75, "sleeveLength": 8.25, "frontLength": 27.5}},
+    {"size": "L", "is": {"chest": 21.75, "sleeveLength": 8.75, "frontLength": 28}},
+    {"size": "XL", "is": {"chest": 23.25, "sleeveLength": 9.25, "frontLength": 28.75}},
+    {"size": "XXL", "is": {"chest": 24.75, "sleeveLength": 9.75, "frontLength": 29.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jacket"], "fit": ["Sirocco Seersucker Graduate Jacket"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.buckmason.com/products/grey-stripe-sirocco-seersucker-graduate-jacket", "readAt": "2026-12-17", "says": "Measurements reflect garment dimensions. All units are in inches. Measurements are approximate. The sleeve was given from the center back, and half the shoulder is taken off here. Regular lengths."}, "basis": "published", "sizes": [
+    {"size": "36", "is": {"chest": 38.5, "backLength": 30.75, "sleeveLength": 24.375, "shoulder": 17.75}},
+    {"size": "38", "is": {"chest": 40.5, "backLength": 31, "sleeveLength": 24.875, "shoulder": 18.25}},
+    {"size": "40", "is": {"chest": 42.5, "backLength": 31.25, "sleeveLength": 25.375, "shoulder": 18.75}},
+    {"size": "42", "is": {"chest": 44.5, "backLength": 31.5, "sleeveLength": 25.875, "shoulder": 19.25}},
+    {"size": "44", "is": {"chest": 46.5, "backLength": 31.75, "sleeveLength": 26.375, "shoulder": 19.75}},
+    {"size": "46", "is": {"chest": 48.5, "backLength": 32, "sleeveLength": 26.875, "shoulder": 20.25}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["tshirt"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/pima-classic-tee", "readAt": "2026-12-17", "says": "The middle of the Pima Classic, Slub and Field-Spec Heavy tees, all standard fit. Widths laid flat."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"chest": 18.75, "sleeveLength": 7.25, "frontLength": 26.5}},
+    {"size": "S", "is": {"chest": 19.75, "sleeveLength": 7.75, "frontLength": 27}},
+    {"size": "M", "is": {"chest": 20.75, "sleeveLength": 8.25, "frontLength": 27.5}},
+    {"size": "L", "is": {"chest": 21.75, "sleeveLength": 8.75, "frontLength": 28}},
+    {"size": "XL", "is": {"chest": 23.25, "sleeveLength": 9.25, "frontLength": 28.75}},
+    {"size": "XXL", "is": {"chest": 24.75, "sleeveLength": 9.75, "frontLength": 29.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["tshirt"], "fit": ["boxy"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/field-spec-90s-boxy-heavy-tee", "readAt": "2026-12-17", "says": "Taken from the Field-Spec 90s Boxy Heavy Tee. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XS", "is": {"chest": 20.5, "sleeveLength": 7.25, "frontLength": 24}},
+    {"size": "S", "is": {"chest": 21.5, "sleeveLength": 7.75, "frontLength": 24.5}},
+    {"size": "M", "is": {"chest": 22.5, "sleeveLength": 8.25, "frontLength": 25}},
+    {"size": "L", "is": {"chest": 23.5, "sleeveLength": 8.75, "frontLength": 25.5}},
+    {"size": "XL", "is": {"chest": 25, "sleeveLength": 9.25, "frontLength": 26.25}},
+    {"size": "XXL", "is": {"chest": 26.5, "sleeveLength": 9.75, "frontLength": 27}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["polo"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/california-cashmere-polo", "readAt": "2026-12-17", "says": "Taken from the California Cashmere Polo, a slim knit. Its long sleeve is left out. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XS", "is": {"chest": 18.5, "frontLength": 25}},
+    {"size": "S", "is": {"chest": 19.5, "frontLength": 25.5}},
+    {"size": "M", "is": {"chest": 20.5, "frontLength": 26}},
+    {"size": "L", "is": {"chest": 22, "frontLength": 26.75}},
+    {"size": "XL", "is": {"chest": 23.5, "frontLength": 27.5}},
+    {"size": "XXL", "is": {"chest": 25, "frontLength": 28.25}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["shirt"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/pacific-twill-flannel-one-pocket-shirt", "readAt": "2026-12-17", "says": "The middle of the Pacific Twill and the Draped Twill shirt. Widths laid flat."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"chest": 19.75, "backLength": 29}},
+    {"size": "S", "is": {"chest": 20.75, "backLength": 29.5}},
+    {"size": "M", "is": {"chest": 21.75, "backLength": 30}},
+    {"size": "L", "is": {"chest": 23.25, "backLength": 30.75}},
+    {"size": "XL", "is": {"chest": 24.75, "backLength": 31.75}},
+    {"size": "XXL", "is": {"chest": 26.25, "backLength": 32.75}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["shirt"], "fit": ["relaxed"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/big-oxford", "readAt": "2026-12-17", "says": "Taken from the Big Oxford, full fit. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XS", "is": {"chest": 20.75, "backLength": 30.25}},
+    {"size": "S", "is": {"chest": 21.75, "backLength": 30.75}},
+    {"size": "M", "is": {"chest": 22.75, "backLength": 31.25}},
+    {"size": "L", "is": {"chest": 24.25, "backLength": 32}},
+    {"size": "XL", "is": {"chest": 25.75, "backLength": 33}},
+    {"size": "XXL", "is": {"chest": 27.25, "backLength": 34}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["knitwear"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/seafarer-cotton-rib-crew", "readAt": "2026-12-17", "says": "The middle of the Seafarer rib crew and the Featherweight Terry quarter zip. Widths laid flat."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"chest": 19.375, "frontLength": 24.375, "sleeveLength": 22.75}},
+    {"size": "S", "is": {"chest": 20.375, "frontLength": 25, "sleeveLength": 23.25}},
+    {"size": "M", "is": {"chest": 21.625, "frontLength": 25.75, "sleeveLength": 23.75}},
+    {"size": "L", "is": {"chest": 23.125, "frontLength": 26.5, "sleeveLength": 24.25}},
+    {"size": "XL", "is": {"chest": 24.625, "frontLength": 27.25, "sleeveLength": 24.75}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jacket"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/felted-chore-coat", "readAt": "2026-12-17", "says": "Taken from the Felted Chore Coat. Its length is left out, because jackets differ in it. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XS", "is": {"chest": 20, "sleeveLength": 24.25, "shoulder": 16.5}},
+    {"size": "S", "is": {"chest": 21, "sleeveLength": 24.75, "shoulder": 17}},
+    {"size": "M", "is": {"chest": 22, "sleeveLength": 25.25, "shoulder": 17.5}},
+    {"size": "L", "is": {"chest": 23.5, "sleeveLength": 25.625, "shoulder": 18.25}},
+    {"size": "XL", "is": {"chest": 25, "sleeveLength": 26, "shoulder": 19}},
+    {"size": "XXL", "is": {"chest": 26.5, "sleeveLength": 26.375, "shoulder": 19.75}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jacket"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/grey-stripe-sirocco-seersucker-graduate-jacket", "readAt": "2026-12-17", "says": "Taken from the Sirocco Seersucker Graduate Jacket, regular lengths. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "36", "is": {"chest": 19.25, "backLength": 30.75, "sleeveLength": 24.375, "shoulder": 17.75}},
+    {"size": "38", "is": {"chest": 20.25, "backLength": 31, "sleeveLength": 24.875, "shoulder": 18.25}},
+    {"size": "40", "is": {"chest": 21.25, "backLength": 31.25, "sleeveLength": 25.375, "shoulder": 18.75}},
+    {"size": "42", "is": {"chest": 22.25, "backLength": 31.5, "sleeveLength": 25.875, "shoulder": 19.25}},
+    {"size": "44", "is": {"chest": 23.25, "backLength": 31.75, "sleeveLength": 26.375, "shoulder": 19.75}},
+    {"size": "46", "is": {"chest": 24.25, "backLength": 32, "sleeveLength": 26.875, "shoulder": 20.25}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jeans"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/m099-japanese-denim-ford-standard-jean", "readAt": "2026-12-17", "says": "Taken from the Ford Standard jean, standard fit with an easy taper. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 15, "frontRise": 10.75, "legOpening": 7.375, "inseam": 33.5}},
+    {"size": "29", "is": {"trouserWaistband": 15.5, "frontRise": 11, "legOpening": 7.5, "inseam": 33.5}},
+    {"size": "30", "is": {"trouserWaistband": 16, "frontRise": 11.25, "legOpening": 7.625, "inseam": 33.5}},
+    {"size": "31", "is": {"trouserWaistband": 16.5, "frontRise": 11.5, "legOpening": 7.75, "inseam": 33.5}},
+    {"size": "32", "is": {"trouserWaistband": 17, "frontRise": 11.75, "legOpening": 7.875, "inseam": 33.5}},
+    {"size": "33", "is": {"trouserWaistband": 17.5, "frontRise": 12, "legOpening": 8, "inseam": 33.5}},
+    {"size": "34", "is": {"trouserWaistband": 18, "frontRise": 12.25, "legOpening": 8.125, "inseam": 33.5}},
+    {"size": "36", "is": {"trouserWaistband": 19, "frontRise": 12.625, "legOpening": 8.375, "inseam": 33.5}},
+    {"size": "38", "is": {"trouserWaistband": 20, "frontRise": 13, "legOpening": 8.625, "inseam": 33.5}},
+    {"size": "40", "is": {"trouserWaistband": 21, "frontRise": 13.375, "legOpening": 8.875, "inseam": 33.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jeans"], "fit": ["slim"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/japanese-denim-maverick-slim-jean", "readAt": "2026-12-17", "says": "Taken from the Maverick Slim jean. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 15.25, "frontRise": 10, "legOpening": 6.5, "inseam": 33.5}},
+    {"size": "29", "is": {"trouserWaistband": 15.75, "frontRise": 10.25, "legOpening": 6.625, "inseam": 33.5}},
+    {"size": "30", "is": {"trouserWaistband": 16.25, "frontRise": 10.5, "legOpening": 6.75, "inseam": 33.5}},
+    {"size": "31", "is": {"trouserWaistband": 16.75, "frontRise": 10.75, "legOpening": 6.875, "inseam": 33.5}},
+    {"size": "32", "is": {"trouserWaistband": 17.25, "frontRise": 11, "legOpening": 7, "inseam": 33.5}},
+    {"size": "33", "is": {"trouserWaistband": 17.75, "frontRise": 11.25, "legOpening": 7.125, "inseam": 33.5}},
+    {"size": "34", "is": {"trouserWaistband": 18.25, "frontRise": 11.5, "legOpening": 7.25, "inseam": 33.5}},
+    {"size": "36", "is": {"trouserWaistband": 19.25, "frontRise": 11.875, "legOpening": 7.5, "inseam": 33.5}},
+    {"size": "38", "is": {"trouserWaistband": 20.25, "frontRise": 12.25, "legOpening": 7.75, "inseam": 33.5}},
+    {"size": "40", "is": {"trouserWaistband": 21.25, "frontRise": 12.625, "legOpening": 8, "inseam": 33.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["jeans"], "fit": ["Full Saddle"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/japanese-loomstate-selvedge-full-saddle-jean", "readAt": "2026-12-17", "says": "Taken from the Full Saddle jean, high rise and straight leg. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 15.25, "frontRise": 11.625, "legOpening": 8.312, "inseam": 33.5}},
+    {"size": "29", "is": {"trouserWaistband": 15.75, "frontRise": 11.875, "legOpening": 8.438, "inseam": 33.5}},
+    {"size": "30", "is": {"trouserWaistband": 16.25, "frontRise": 12.125, "legOpening": 8.562, "inseam": 33.5}},
+    {"size": "31", "is": {"trouserWaistband": 16.75, "frontRise": 12.375, "legOpening": 8.688, "inseam": 33.5}},
+    {"size": "32", "is": {"trouserWaistband": 17.25, "frontRise": 12.625, "legOpening": 8.812, "inseam": 33.5}},
+    {"size": "33", "is": {"trouserWaistband": 17.75, "frontRise": 12.875, "legOpening": 8.938, "inseam": 33.5}},
+    {"size": "34", "is": {"trouserWaistband": 18.25, "frontRise": 13.125, "legOpening": 9.062, "inseam": 33.5}},
+    {"size": "36", "is": {"trouserWaistband": 19.25, "frontRise": 13.5, "legOpening": 9.312, "inseam": 33.5}},
+    {"size": "38", "is": {"trouserWaistband": 20.25, "frontRise": 13.875, "legOpening": 9.562, "inseam": 33.5}},
+    {"size": "40", "is": {"trouserWaistband": 21.25, "frontRise": 14.143, "legOpening": 9.812, "inseam": 33.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["trousers"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/craftsman-corduroy-ford-standard-jean", "readAt": "2026-12-17", "says": "The middle of the Ford Standard corduroy and the Full Saddle chino. Widths laid flat."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 15, "frontRise": 11.125, "legOpening": 7.938, "inseam": 33}},
+    {"size": "29", "is": {"trouserWaistband": 15.5, "frontRise": 11.375, "legOpening": 8.062, "inseam": 33}},
+    {"size": "30", "is": {"trouserWaistband": 16, "frontRise": 11.625, "legOpening": 8.188, "inseam": 33}},
+    {"size": "31", "is": {"trouserWaistband": 16.5, "frontRise": 11.875, "legOpening": 8.312, "inseam": 33}},
+    {"size": "32", "is": {"trouserWaistband": 17, "frontRise": 12.125, "legOpening": 8.438, "inseam": 33}},
+    {"size": "33", "is": {"trouserWaistband": 17.5, "frontRise": 12.438, "legOpening": 8.562, "inseam": 33}},
+    {"size": "34", "is": {"trouserWaistband": 18, "frontRise": 12.75, "legOpening": 8.688, "inseam": 33}},
+    {"size": "36", "is": {"trouserWaistband": 19, "frontRise": 13.062, "legOpening": 8.938, "inseam": 33}},
+    {"size": "38", "is": {"trouserWaistband": 20, "frontRise": 13.375, "legOpening": 9.188, "inseam": 33}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["trousers"], "fit": ["Ford Standard"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/craftsman-corduroy-ford-standard-jean", "readAt": "2026-12-17", "says": "Taken from the Craftsman Corduroy Ford Standard Jean, standard fit. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 15.25, "frontRise": 10.75, "legOpening": 7.375, "inseam": 33.5}},
+    {"size": "29", "is": {"trouserWaistband": 15.75, "frontRise": 11, "legOpening": 7.5, "inseam": 33.5}},
+    {"size": "30", "is": {"trouserWaistband": 16.25, "frontRise": 11.25, "legOpening": 7.625, "inseam": 33.5}},
+    {"size": "31", "is": {"trouserWaistband": 16.75, "frontRise": 11.5, "legOpening": 7.75, "inseam": 33.5}},
+    {"size": "32", "is": {"trouserWaistband": 17.25, "frontRise": 11.75, "legOpening": 7.875, "inseam": 33.5}},
+    {"size": "33", "is": {"trouserWaistband": 17.75, "frontRise": 12.125, "legOpening": 8, "inseam": 33.5}},
+    {"size": "34", "is": {"trouserWaistband": 18.25, "frontRise": 12.5, "legOpening": 8.125, "inseam": 33.5}},
+    {"size": "36", "is": {"trouserWaistband": 19.25, "frontRise": 12.875, "legOpening": 8.375, "inseam": 33.5}},
+    {"size": "38", "is": {"trouserWaistband": 20.25, "frontRise": 13.25, "legOpening": 8.625, "inseam": 33.5}},
+    {"size": "40", "is": {"trouserWaistband": 21.25, "frontRise": 13.625, "legOpening": 8.875, "inseam": 33.5}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["trousers"], "fit": ["Full Saddle"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/paperback-twill-full-saddle-chino", "readAt": "2026-12-17", "says": "Taken from the Paperback Twill Full Saddle Chino, high rise and straight leg. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 14.75, "hip": 19.25, "frontRise": 11.5, "inseam": 32.5, "legOpening": 8.5, "thigh": 12.062}},
+    {"size": "29", "is": {"trouserWaistband": 15.25, "hip": 19.75, "frontRise": 11.75, "inseam": 32.5, "legOpening": 8.625, "thigh": 12.375}},
+    {"size": "30", "is": {"trouserWaistband": 15.75, "hip": 20.25, "frontRise": 12, "inseam": 32.5, "legOpening": 8.75, "thigh": 12.688}},
+    {"size": "31", "is": {"trouserWaistband": 16.25, "hip": 20.75, "frontRise": 12.25, "inseam": 32.5, "legOpening": 8.875, "thigh": 13}},
+    {"size": "32", "is": {"trouserWaistband": 16.75, "hip": 21.25, "frontRise": 12.5, "inseam": 32.5, "legOpening": 9, "thigh": 13.312}},
+    {"size": "33", "is": {"trouserWaistband": 17.25, "hip": 21.75, "frontRise": 12.75, "inseam": 32.5, "legOpening": 9.125, "thigh": 13.625}},
+    {"size": "34", "is": {"trouserWaistband": 17.75, "hip": 22.25, "frontRise": 13, "inseam": 32.5, "legOpening": 9.25, "thigh": 13.938}},
+    {"size": "36", "is": {"trouserWaistband": 18.75, "hip": 23.25, "frontRise": 13.25, "inseam": 32.5, "legOpening": 9.5, "thigh": 14.562}},
+    {"size": "38", "is": {"trouserWaistband": 19.75, "hip": 24.25, "frontRise": 13.5, "inseam": 32.5, "legOpening": 9.75, "thigh": 15.188}}
+  ]},
+  {"brand": ["Buck Mason"], "garments": ["shorts"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.buckmason.com/products/6-deck-short", "readAt": "2026-12-17", "says": "Taken from the 6\" Deck Short: its waist and rise. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 13.75, "frontRise": 10.75}},
+    {"size": "S", "is": {"trouserWaistband": 14.75, "frontRise": 11.25}},
+    {"size": "M", "is": {"trouserWaistband": 15.75, "frontRise": 11.75}},
+    {"size": "L", "is": {"trouserWaistband": 16.75, "frontRise": 12.25}},
+    {"size": "XL", "is": {"trouserWaistband": 17.75, "frontRise": 12.75}}
+  ]}
+]

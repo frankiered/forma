@@ -1,0 +1,110 @@
+[
+  {"brand": ["Versace"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.versace.com/us/en/size-guide-mensclothing.html", "readAt": "2026-12-17", "says": "Men's tops, body. Sleeve from the nape over the shoulder to the wrist."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "XS", "UK 34", "US 34", "FR 40"], "is": {"chest": 88, "sleeve": 85, "shoulder": 43}},
+    {"size": "46", "also": ["IT 46", "EU 46", "S", "UK 36", "US 36", "FR 42"], "is": {"chest": 92, "sleeve": 86.5, "shoulder": 44}},
+    {"size": "48", "also": ["IT 48", "EU 48", "M", "UK 38", "US 38", "FR 44"], "is": {"chest": 96, "sleeve": 88, "shoulder": 45}},
+    {"size": "50", "also": ["IT 50", "EU 50", "L", "UK 40", "US 40", "FR 46"], "is": {"chest": 100, "sleeve": 89.5, "shoulder": 46}},
+    {"size": "52", "also": ["IT 52", "EU 52", "XL", "UK 42", "US 42", "FR 48"], "is": {"chest": 104, "sleeve": 91, "shoulder": 47}},
+    {"size": "54", "also": ["IT 54", "EU 54", "2XL", "UK 44", "US 44", "FR 50", "XXL"], "is": {"chest": 108, "sleeve": 92.5, "shoulder": 48}},
+    {"size": "56", "also": ["IT 56", "EU 56", "3XL", "UK 46", "US 46", "FR 52", "XXXL"], "is": {"chest": 112, "sleeve": 94, "shoulder": 49}},
+    {"size": "58", "also": ["IT 58", "EU 58", "4XL", "UK 48", "US 48", "FR 54"], "is": {"chest": 116, "sleeve": 95, "shoulder": 50}},
+    {"size": "60", "also": ["IT 60", "EU 60", "5XL", "UK 50", "US 50", "FR 56"], "is": {"chest": 120, "sleeve": 95, "shoulder": 51}},
+    {"size": "62", "also": ["IT 62", "EU 62", "6XL", "UK 52", "US 52", "FR 58"], "is": {"chest": 124, "sleeve": 95, "shoulder": 52}}
+  ]},
+  {"brand": ["Versace"], "garments": ["shirt"], "fit": ["slim"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.versace.com/us/en/size-guide-mensshirts.html", "readAt": "2026-12-17", "says": "Measure half the chest circumference of a personal garment that fits you well. Lay the garment flat. Slim fit."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "XS", "UK 34", "US 34", "FR 40"], "is": {"chest": 50, "shoulder": 45, "sleeveLength": 62}},
+    {"size": "46", "also": ["IT 46", "EU 46", "S", "UK 36", "US 36", "FR 42"], "is": {"chest": 52, "shoulder": 46, "sleeveLength": 63}},
+    {"size": "48", "also": ["IT 48", "EU 48", "M", "UK 38", "US 38", "FR 44"], "is": {"chest": 54, "shoulder": 47, "sleeveLength": 64}},
+    {"size": "50", "also": ["IT 50", "EU 50", "L", "UK 40", "US 40", "FR 46"], "is": {"chest": 56, "shoulder": 48, "sleeveLength": 65}},
+    {"size": "52", "also": ["IT 52", "EU 52", "XL", "UK 42", "US 42", "FR 48"], "is": {"chest": 58, "shoulder": 49, "sleeveLength": 66}},
+    {"size": "54", "also": ["IT 54", "EU 54", "2XL", "UK 44", "US 44", "FR 50", "XXL"], "is": {"chest": 60, "shoulder": 51, "sleeveLength": 67}},
+    {"size": "56", "also": ["IT 56", "EU 56", "3XL", "UK 46", "US 46", "FR 52", "XXXL"], "is": {"chest": 62, "shoulder": 52, "sleeveLength": 68}},
+    {"size": "58", "also": ["IT 58", "EU 58", "4XL", "UK 48", "US 48", "FR 54"], "is": {"chest": 64, "shoulder": 53, "sleeveLength": 68}},
+    {"size": "60", "also": ["IT 60", "EU 60", "5XL", "UK 50", "US 50", "FR 56"], "is": {"chest": 66, "shoulder": 54, "sleeveLength": 68}},
+    {"size": "62", "also": ["IT 62", "EU 62", "6XL", "UK 52", "US 52", "FR 58"], "is": {"chest": 68, "shoulder": 55, "sleeveLength": 69}}
+  ]},
+  {"brand": ["Versace"], "garments": ["shirt"], "fit": ["loose", "oversized", "relaxed", "boxy"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.versace.com/us/en/size-guide-mensshirts.html", "readAt": "2026-12-17", "says": "Measure half the chest circumference of a personal garment that fits you well. Lay the garment flat. Loose fit."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "XS", "UK 34", "US 34", "FR 40"], "is": {"chest": 63, "shoulder": 58, "sleeveLength": 60}},
+    {"size": "46", "also": ["IT 46", "EU 46", "S", "UK 36", "US 36", "FR 42"], "is": {"chest": 65, "shoulder": 59, "sleeveLength": 61}},
+    {"size": "48", "also": ["IT 48", "EU 48", "M", "UK 38", "US 38", "FR 44"], "is": {"chest": 67, "shoulder": 60, "sleeveLength": 62}},
+    {"size": "50", "also": ["IT 50", "EU 50", "L", "UK 40", "US 40", "FR 46"], "is": {"chest": 69, "shoulder": 61, "sleeveLength": 62}},
+    {"size": "52", "also": ["IT 52", "EU 52", "XL", "UK 42", "US 42", "FR 48"], "is": {"chest": 71, "shoulder": 62, "sleeveLength": 63}},
+    {"size": "54", "also": ["IT 54", "EU 54", "2XL", "UK 44", "US 44", "FR 50", "XXL"], "is": {"chest": 73, "shoulder": 64, "sleeveLength": 63}},
+    {"size": "56", "also": ["IT 56", "EU 56", "3XL", "UK 46", "US 46", "FR 52", "XXXL"], "is": {"chest": 75, "shoulder": 65, "sleeveLength": 64}},
+    {"size": "58", "also": ["IT 58", "EU 58", "4XL", "UK 48", "US 48", "FR 54"], "is": {"chest": 77, "shoulder": 66, "sleeveLength": 64}},
+    {"size": "60", "also": ["IT 60", "EU 60", "5XL", "UK 50", "US 50", "FR 56"], "is": {"chest": 79, "shoulder": 67, "sleeveLength": 64}},
+    {"size": "62", "also": ["IT 62", "EU 62", "6XL", "UK 52", "US 52", "FR 58"], "is": {"chest": 81, "shoulder": 68, "sleeveLength": 65}}
+  ]},
+  {"brand": ["Versace"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.versace.com/us/en/size-guide-mensshirts.html", "readAt": "2026-12-17", "says": "Measure half the chest circumference of a personal garment that fits you well. Lay the garment flat. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "XS", "UK 34", "US 34", "FR 40"], "is": {"chest": 55, "shoulder": 46, "sleeveLength": 63}},
+    {"size": "46", "also": ["IT 46", "EU 46", "S", "UK 36", "US 36", "FR 42"], "is": {"chest": 57, "shoulder": 47, "sleeveLength": 64}},
+    {"size": "48", "also": ["IT 48", "EU 48", "M", "UK 38", "US 38", "FR 44"], "is": {"chest": 59, "shoulder": 48, "sleeveLength": 65}},
+    {"size": "50", "also": ["IT 50", "EU 50", "L", "UK 40", "US 40", "FR 46"], "is": {"chest": 61, "shoulder": 49, "sleeveLength": 65}},
+    {"size": "52", "also": ["IT 52", "EU 52", "XL", "UK 42", "US 42", "FR 48"], "is": {"chest": 63, "shoulder": 51, "sleeveLength": 66}},
+    {"size": "54", "also": ["IT 54", "EU 54", "2XL", "UK 44", "US 44", "FR 50", "XXL"], "is": {"chest": 65, "shoulder": 52, "sleeveLength": 66}},
+    {"size": "56", "also": ["IT 56", "EU 56", "3XL", "UK 46", "US 46", "FR 52", "XXXL"], "is": {"chest": 67, "shoulder": 53, "sleeveLength": 67}},
+    {"size": "58", "also": ["IT 58", "EU 58", "4XL", "UK 48", "US 48", "FR 54"], "is": {"chest": 69, "shoulder": 54, "sleeveLength": 67}},
+    {"size": "60", "also": ["IT 60", "EU 60", "5XL", "UK 50", "US 50", "FR 56"], "is": {"chest": 71, "shoulder": 55, "sleeveLength": 67}},
+    {"size": "62", "also": ["IT 62", "EU 62", "6XL", "UK 52", "US 52", "FR 58"], "is": {"chest": 73, "shoulder": 56, "sleeveLength": 68}}
+  ]},
+  {"brand": ["Versace"], "garments": ["trousers", "jeans"], "fit": ["slim", "skinny"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.versace.com/us/en/size-guide-menstrousersandjeans.html", "readAt": "2026-12-17", "says": "Lay the garment flat and measure straight across the waist, directly below the waistband. Slim fit."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "XS", "UK 34", "US 34", "FR 40"], "is": {"trouserWaistband": 39, "thigh": 30, "legOpening": 17}},
+    {"size": "46", "also": ["IT 46", "EU 46", "S", "UK 36", "US 36", "FR 42"], "is": {"trouserWaistband": 41, "thigh": 31, "legOpening": 17}},
+    {"size": "48", "also": ["IT 48", "EU 48", "M", "UK 38", "US 38", "FR 44"], "is": {"trouserWaistband": 43, "thigh": 32, "legOpening": 18}},
+    {"size": "50", "also": ["IT 50", "EU 50", "L", "UK 40", "US 40", "FR 46"], "is": {"trouserWaistband": 45, "thigh": 34, "legOpening": 19}},
+    {"size": "52", "also": ["IT 52", "EU 52", "XL", "UK 42", "US 42", "FR 48"], "is": {"trouserWaistband": 47, "thigh": 35, "legOpening": 20}},
+    {"size": "54", "also": ["IT 54", "EU 54", "2XL", "UK 44", "US 44", "FR 50", "XXL"], "is": {"trouserWaistband": 49, "thigh": 36, "legOpening": 20}},
+    {"size": "56", "also": ["IT 56", "EU 56", "3XL", "UK 46", "US 46", "FR 52", "XXXL"], "is": {"trouserWaistband": 51, "thigh": 37, "legOpening": 21}},
+    {"size": "58", "also": ["IT 58", "EU 58", "4XL", "UK 48", "US 48", "FR 54"], "is": {"trouserWaistband": 53, "thigh": 38, "legOpening": 22}},
+    {"size": "60", "also": ["IT 60", "EU 60", "5XL", "UK 50", "US 50", "FR 56"], "is": {"trouserWaistband": 55, "thigh": 40, "legOpening": 22}},
+    {"size": "62", "also": ["IT 62", "EU 62", "6XL", "UK 52", "US 52", "FR 58"], "is": {"trouserWaistband": 57, "thigh": 41, "legOpening": 23}}
+  ]},
+  {"brand": ["Versace"], "garments": ["trousers", "jeans"], "fit": ["loose", "relaxed"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.versace.com/us/en/size-guide-menstrousersandjeans.html", "readAt": "2026-12-17", "says": "Lay the garment flat and measure straight across the waist, directly below the waistband. Loose fit."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "XS", "UK 34", "US 34", "FR 40"], "is": {"trouserWaistband": 40, "thigh": 34, "legOpening": 23}},
+    {"size": "46", "also": ["IT 46", "EU 46", "S", "UK 36", "US 36", "FR 42"], "is": {"trouserWaistband": 42, "thigh": 35, "legOpening": 24}},
+    {"size": "48", "also": ["IT 48", "EU 48", "M", "UK 38", "US 38", "FR 44"], "is": {"trouserWaistband": 44, "thigh": 36, "legOpening": 25}},
+    {"size": "50", "also": ["IT 50", "EU 50", "L", "UK 40", "US 40", "FR 46"], "is": {"trouserWaistband": 46, "thigh": 37, "legOpening": 25}},
+    {"size": "52", "also": ["IT 52", "EU 52", "XL", "UK 42", "US 42", "FR 48"], "is": {"trouserWaistband": 48, "thigh": 38, "legOpening": 26}},
+    {"size": "54", "also": ["IT 54", "EU 54", "2XL", "UK 44", "US 44", "FR 50", "XXL"], "is": {"trouserWaistband": 50, "thigh": 40, "legOpening": 26}},
+    {"size": "56", "also": ["IT 56", "EU 56", "3XL", "UK 46", "US 46", "FR 52", "XXXL"], "is": {"trouserWaistband": 52, "thigh": 41, "legOpening": 27}},
+    {"size": "58", "also": ["IT 58", "EU 58", "4XL", "UK 48", "US 48", "FR 54"], "is": {"trouserWaistband": 54, "thigh": 42, "legOpening": 27}},
+    {"size": "60", "also": ["IT 60", "EU 60", "5XL", "UK 50", "US 50", "FR 56"], "is": {"trouserWaistband": 56, "thigh": 43, "legOpening": 27}},
+    {"size": "62", "also": ["IT 62", "EU 62", "6XL", "UK 52", "US 52", "FR 58"], "is": {"trouserWaistband": 58, "thigh": 44, "legOpening": 27}}
+  ]},
+  {"brand": ["Versace"], "garments": ["trousers"], "fit": ["jogger", "joggers", "sweatpants", "track pants"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.versace.com/us/en/size-guide-menstrousersandjeans.html", "readAt": "2026-12-17", "says": "Lay the garment flat and measure straight across the waist, directly below the waistband. Jogger fit."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "XS", "UK 34", "US 34", "FR 40"], "is": {"thigh": 33, "legOpening": 21}},
+    {"size": "46", "also": ["IT 46", "EU 46", "S", "UK 36", "US 36", "FR 42"], "is": {"thigh": 34, "legOpening": 21}},
+    {"size": "48", "also": ["IT 48", "EU 48", "M", "UK 38", "US 38", "FR 44"], "is": {"thigh": 35, "legOpening": 22}},
+    {"size": "50", "also": ["IT 50", "EU 50", "L", "UK 40", "US 40", "FR 46"], "is": {"thigh": 37, "legOpening": 22}},
+    {"size": "52", "also": ["IT 52", "EU 52", "XL", "UK 42", "US 42", "FR 48"], "is": {"thigh": 38, "legOpening": 23}},
+    {"size": "54", "also": ["IT 54", "EU 54", "2XL", "UK 44", "US 44", "FR 50", "XXL"], "is": {"thigh": 39, "legOpening": 23}},
+    {"size": "56", "also": ["IT 56", "EU 56", "3XL", "UK 46", "US 46", "FR 52", "XXXL"], "is": {"thigh": 40, "legOpening": 24}},
+    {"size": "58", "also": ["IT 58", "EU 58", "4XL", "UK 48", "US 48", "FR 54"], "is": {"thigh": 41, "legOpening": 24}},
+    {"size": "60", "also": ["IT 60", "EU 60", "5XL", "UK 50", "US 50", "FR 56"], "is": {"thigh": 43, "legOpening": 24}},
+    {"size": "62", "also": ["IT 62", "EU 62", "6XL", "UK 52", "US 52", "FR 58"], "is": {"thigh": 44, "legOpening": 24}}
+  ]},
+  {"brand": ["Versace"], "garments": ["trousers", "jeans"], "fit": ["oversized", "wide", "wide-leg", "baggy"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.versace.com/us/en/size-guide-menstrousersandjeans.html", "readAt": "2026-12-17", "says": "Lay the garment flat and measure straight across the waist, directly below the waistband. Oversized fit."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "XS", "UK 34", "US 34", "FR 40"], "is": {"trouserWaistband": 39, "thigh": 38, "legOpening": 23}},
+    {"size": "46", "also": ["IT 46", "EU 46", "S", "UK 36", "US 36", "FR 42"], "is": {"trouserWaistband": 41, "thigh": 39, "legOpening": 23}},
+    {"size": "48", "also": ["IT 48", "EU 48", "M", "UK 38", "US 38", "FR 44"], "is": {"trouserWaistband": 43, "thigh": 40, "legOpening": 24}},
+    {"size": "50", "also": ["IT 50", "EU 50", "L", "UK 40", "US 40", "FR 46"], "is": {"trouserWaistband": 45, "thigh": 41, "legOpening": 25}},
+    {"size": "52", "also": ["IT 52", "EU 52", "XL", "UK 42", "US 42", "FR 48"], "is": {"trouserWaistband": 47, "thigh": 42, "legOpening": 26}},
+    {"size": "54", "also": ["IT 54", "EU 54", "2XL", "UK 44", "US 44", "FR 50", "XXL"], "is": {"trouserWaistband": 49, "thigh": 44, "legOpening": 26}},
+    {"size": "56", "also": ["IT 56", "EU 56", "3XL", "UK 46", "US 46", "FR 52", "XXXL"], "is": {"trouserWaistband": 51, "thigh": 45, "legOpening": 27}},
+    {"size": "58", "also": ["IT 58", "EU 58", "4XL", "UK 48", "US 48", "FR 54"], "is": {"trouserWaistband": 53, "thigh": 46, "legOpening": 27}},
+    {"size": "60", "also": ["IT 60", "EU 60", "5XL", "UK 50", "US 50", "FR 56"], "is": {"trouserWaistband": 55, "thigh": 47, "legOpening": 28}},
+    {"size": "62", "also": ["IT 62", "EU 62", "6XL", "UK 52", "US 52", "FR 58"], "is": {"trouserWaistband": 57, "thigh": 49, "legOpening": 28}}
+  ]},
+  {"brand": ["Versace"], "garments": ["trousers", "jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.versace.com/us/en/size-guide-menstrousersandjeans.html", "readAt": "2026-12-17", "says": "Lay the garment flat and measure straight across the waist, directly below the waistband. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "XS", "UK 34", "US 34", "FR 40"], "is": {"trouserWaistband": 39, "thigh": 31, "legOpening": 20}},
+    {"size": "46", "also": ["IT 46", "EU 46", "S", "UK 36", "US 36", "FR 42"], "is": {"trouserWaistband": 41, "thigh": 32, "legOpening": 20}},
+    {"size": "48", "also": ["IT 48", "EU 48", "M", "UK 38", "US 38", "FR 44"], "is": {"trouserWaistband": 43, "thigh": 33, "legOpening": 21}},
+    {"size": "50", "also": ["IT 50", "EU 50", "L", "UK 40", "US 40", "FR 46"], "is": {"trouserWaistband": 45, "thigh": 34, "legOpening": 21}},
+    {"size": "52", "also": ["IT 52", "EU 52", "XL", "UK 42", "US 42", "FR 48"], "is": {"trouserWaistband": 47, "thigh": 35, "legOpening": 22}},
+    {"size": "54", "also": ["IT 54", "EU 54", "2XL", "UK 44", "US 44", "FR 50", "XXL"], "is": {"trouserWaistband": 49, "thigh": 37, "legOpening": 22}},
+    {"size": "56", "also": ["IT 56", "EU 56", "3XL", "UK 46", "US 46", "FR 52", "XXXL"], "is": {"trouserWaistband": 51, "thigh": 38, "legOpening": 23}},
+    {"size": "58", "also": ["IT 58", "EU 58", "4XL", "UK 48", "US 48", "FR 54"], "is": {"trouserWaistband": 53, "thigh": 39, "legOpening": 23}},
+    {"size": "60", "also": ["IT 60", "EU 60", "5XL", "UK 50", "US 50", "FR 56"], "is": {"trouserWaistband": 55, "thigh": 40, "legOpening": 24}},
+    {"size": "62", "also": ["IT 62", "EU 62", "6XL", "UK 52", "US 52", "FR 58"], "is": {"trouserWaistband": 57, "thigh": 41, "legOpening": 24}}
+  ]}
+]

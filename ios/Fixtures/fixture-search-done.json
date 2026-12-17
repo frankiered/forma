@@ -58,7 +58,16 @@
    "match": "confirmed",
    "notConfirmed": [],
    "verdict": "strong",
-   "closestSize": "M"
+   "closestSize": "M",
+   "fit": {
+    "size": "M",
+    "likelihood": 0.9,
+    "basis": "measured",
+    "text": "Strong match in medium.",
+    "rests": "Measured on this piece.",
+    "why": "",
+    "soldOut": false
+   }
   }
  ],
  "live": [
@@ -88,8 +97,17 @@
    "checkedAt": "2026-12-16T15:04:05.123456Z",
    "match": "confirmed",
    "notConfirmed": [],
-   "verdict": null,
-   "closestSize": null
+   "verdict": "try_first",
+   "closestSize": null,
+   "fit": {
+    "size": "M",
+    "likelihood": 0.52,
+    "basis": "size_chart",
+    "text": "Medium may fit.",
+    "rests": "Estimated from a size chart.",
+    "why": "",
+    "soldOut": false
+   }
   },
   {
    "productId": "00000000-0000-4000-8000-000100000002",
@@ -121,7 +139,16 @@
     "colour"
    ],
    "verdict": "try_first",
-   "closestSize": "M"
+   "closestSize": "M",
+   "fit": {
+    "size": "M",
+    "likelihood": 0.66,
+    "basis": "size_chart",
+    "text": "Medium likely fits.",
+    "rests": "Estimated from a size chart.",
+    "why": "",
+    "soldOut": false
+   }
   }
  ],
  "unverified": [
@@ -212,6 +239,7 @@
   "price": {
    "min": 48,
    "max": 95
-  }
+  },
+  "likely": 2
  }
 }

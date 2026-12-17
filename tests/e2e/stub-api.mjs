@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { GOOD_ANSWER } from './stub/answer.mjs';
-import { analyse, compare, fieldsOf, labelOf, VERDICT } from './stub/analysis.mjs';
+import { analyse, compare, fieldsOf, fitOf, labelOf, VERDICT } from './stub/analysis.mjs';
 import { LONG_NOTE, UNTIDY } from './stub/untidy.mjs';
 import { CATALOG, PROVIDERS, SHOPS, STORES, SUGGESTION, ago, garmentMeasure, makeBody, makeFit, makeGarments, makePhoto, makePreferences, makeProduct, measurement, ref, row } from './stub/data.mjs';
 
@@ -71,9 +71,11 @@ function viewProduct(w, p, tee) {
   return { ...shown, measurable: fieldsOf(p.category), analysis: analyse(p, w.fit.settings, w.garments, tee, wordsFor(p)) };
 }
 const SUMMARY = ['id', 'version', 'createdAt', 'updatedAt', 'title', 'brand', 'store', 'url', 'category', 'condition', 'seller', 'imageUrl', 'priceFrom', 'priceTo', 'currency', 'availability', 'checkedAt', 'stale'];
+/** The answer for the size it is about. */
+const about = (a) => { const size = a.sizes.find((x) => x.size === a.closestSize); return { likelihood: size?.likelihood ?? null, basis: size?.basis ?? null }; };
 function summary(w, p) {
   const a = analyse(p, w.fit.settings, w.garments, undefined, wordsFor(p));
-  return { ...Object.fromEntries(SUMMARY.map((k) => [k, p[k]])), verdict: a.verdict, closestSize: a.closestSize, headline: a.headline };
+  return { ...Object.fromEntries(SUMMARY.map((k) => [k, p[k]])), verdict: a.verdict, ...about(a), closestSize: a.closestSize, headline: a.headline };
 }
 function viewSaved(w, s) {
   const p = find(w.products, s.productId);
@@ -153,7 +155,7 @@ const hit = (w, key, match, notConfirmed = []) => {
   const a = p && summary(w, p);
   return {
     productId: p?.id ?? null, url, title: c.title, brand: c.brand, store: ref(c.shop), imageUrl: `/api/v1/pictures/${c.pictures[0]}.webp`, composition: c.composition, hemType: c.hemType, condition: c.condition ?? 'new', priceFrom: c.price, currency: c.currency ?? 'USD', colours: c.colours,
-    sizesInStock: c.sizes.filter((s) => !c.sold.includes(s)), availability: 'in_stock', checkedAt: p?.checkedAt ?? now(), match, notConfirmed, verdict: a?.verdict ?? null, closestSize: a?.closestSize ?? null, start: null,
+    sizesInStock: c.sizes.filter((s) => !c.sold.includes(s)), availability: 'in_stock', checkedAt: p?.checkedAt ?? now(), match, notConfirmed, verdict: a?.verdict ?? null, closestSize: a?.closestSize ?? null, fit: a ? fitOf(a.verdict, a.likelihood, a.basis, a.closestSize, c.sold.includes(a.closestSize)) : fitOf('try_first', 0.55, 'size_chart', c.sizes.includes('M') ? 'M' : c.sizes[0]),
   };
 };
 const tally = (hits, of) => {
@@ -163,13 +165,14 @@ const tally = (hits, of) => {
 };
 /** A short form of what the server does with the wanted order and the choices. Its own tests hold it to more than this. */
 function narrowed({ saved, live, ...rest }, view) {
-  const v = { sort: 'best', condition: 'any', stores: '', brands: '', colours: '', sizes: '', min: '', max: '', inStock: 'false', mySize: 'false', limit: '60', ...view };
+  const v = { sort: 'best', condition: 'any', stores: '', brands: '', colours: '', sizes: '', min: '', max: '', inStock: 'false', mySize: 'false', likely: 'false', limit: '60', ...view };
   const all = [...saved, ...live.filter((h) => !saved.some((m) => m.url === h.url))];
   const on = (text, values) => !text || values.some((x) => text.toLowerCase().split('|').includes(x.toLowerCase()));
-  const mine = (h) => h.sizesInStock.includes(h.start?.size ?? h.closestSize);
+  const mine = (h) => h.sizesInStock.includes(h.fit?.size ?? h.closestSize);
+  const likely = (h) => h.verdict === 'strong' || (h.verdict !== 'skip' && (h.fit?.likelihood ?? 0) >= 0.6);
   const left = all.filter((h) => (v.condition === 'any' || h.condition === v.condition) && on(v.stores, [h.store?.id ?? '']) && on(v.brands, [h.brand]) && on(v.colours, h.colours) && on(v.sizes, h.sizesInStock)
-    && (!v.min || h.priceFrom >= Number(v.min)) && (!v.max || (h.priceFrom !== null && h.priceFrom <= Number(v.max))) && (v.inStock === 'false' || h.availability === 'in_stock') && (v.mySize === 'false' || mine(h)));
-  const way = { price_up: (a, b) => (a.priceFrom ?? 1e9) - (b.priceFrom ?? 1e9), price_down: (a, b) => (b.priceFrom ?? -1) - (a.priceFrom ?? -1), brand: (a, b) => a.brand.localeCompare(b.brand) }[v.sort];
+    && (!v.min || h.priceFrom >= Number(v.min)) && (!v.max || (h.priceFrom !== null && h.priceFrom <= Number(v.max))) && (v.inStock === 'false' || h.availability === 'in_stock') && (v.mySize === 'false' || mine(h)) && (v.likely === 'false' || likely(h)));
+  const way = { fit: (a, b) => (b.fit?.likelihood ?? 0) - (a.fit?.likelihood ?? 0), price_up: (a, b) => (a.priceFrom ?? 1e9) - (b.priceFrom ?? 1e9), price_down: (a, b) => (b.priceFrom ?? -1) - (a.priceFrom ?? -1), brand: (a, b) => a.brand.localeCompare(b.brand) }[v.sort];
   if (way) left.sort(way);
   const shown = left.slice(0, Number(v.limit));
   const prices = all.flatMap((h) => (h.priceFrom === null ? [] : [h.priceFrom]));
@@ -177,7 +180,7 @@ function narrowed({ saved, live, ...rest }, view) {
     ...rest, saved: shown.filter((h) => saved.includes(h)), live: way ? shown : shown.filter((h) => !saved.includes(h)), found: all.length, total: left.length,
     facets: {
       stores: tally(all, (h) => (h.store ? [[h.store.id, h.store.name]] : [])), brands: tally(all, (h) => [[h.brand.toLowerCase(), h.brand]]), colours: tally(all, (h) => h.colours.map((c) => [c.toLowerCase(), c])), sizes: tally(all, (h) => h.sizesInStock.map((x) => [x, x])),
-      conditions: tally(all, (h) => [[h.condition, h.condition === 'used' ? 'Used' : 'New']]), inStock: all.filter((h) => h.availability === 'in_stock').length, mySize: all.filter(mine).length, price: { min: prices.length ? Math.min(...prices) : null, max: prices.length ? Math.max(...prices) : null },
+      conditions: tally(all, (h) => [[h.condition, h.condition === 'used' ? 'Used' : 'New']]), inStock: all.filter((h) => h.availability === 'in_stock').length, mySize: all.filter(mine).length, likely: all.filter(likely).length, price: { min: prices.length ? Math.min(...prices) : null, max: prices.length ? Math.max(...prices) : null },
     },
   };
 }
@@ -199,8 +202,8 @@ function wholeSearch(w, s, speed) {
   if (job.status === 'running') job.message = `Looked at ${Math.min(11, Math.floor(age / 300))} of 12 stores`;
   // The stores' lists of everything else are known already, so the whole answer is there at once.
   if (!tees) {
-    const pair = (title, over) => ({ ...hit(w, 'pleated-trousers', 'confirmed'), productId: null, url: `https://${SHOPS.finta.host}/${title.toLowerCase().replaceAll(' ', '-')}`, title, verdict: null, closestSize: null, checkedAt: new Date(Date.now() - 5 * 3_600_000).toISOString(), ...over });
-    const found = nothing ? [] : [pair('Cotton drill trousers', { closestSize: '48', start: { size: '48', soldOut: false } }), pair('Linen drawstring trousers', { start: { size: '50', soldOut: true }, sizesInStock: ['46', '48'] }), pair('Wool flannel trousers', { sizesInStock: ['S', 'M', 'L'] }), pair('Corduroy trousers', { sizesInStock: [], availability: 'in_stock' }), pair('Pleated evening trousers', { sizesInStock: [], availability: 'out_of_stock' }), ...(/every/i.test(s.text) ? Array.from({ length: 140 }, (_, i) => pair(`Trousers number ${i + 1}`, { priceFrom: 40 + i, condition: i % 4 ? 'new' : 'used', store: ref(i % 3 ? 'finta' : 'secondo') })) : [])];
+    const pair = (title, over) => ({ ...hit(w, 'pleated-trousers', 'confirmed'), productId: null, url: `https://${SHOPS.finta.host}/${title.toLowerCase().replaceAll(' ', '-')}`, title, verdict: null, closestSize: null, fit: null, checkedAt: new Date(Date.now() - 5 * 3_600_000).toISOString(), ...over });
+    const found = nothing ? [] : [pair('Cotton drill trousers', { closestSize: '48', verdict: 'try_first', fit: fitOf('try_first', 0.72, 'size_chart', '48') }), pair('Linen drawstring trousers', { verdict: 'try_first', fit: fitOf('try_first', 0.48, 'size_chart', '50', true), sizesInStock: ['46', '48'] }), pair('Wool flannel trousers', { verdict: 'try_first', fit: fitOf('try_first', 0.3, 'label', 'M'), sizesInStock: ['S', 'M', 'L'] }), pair('Corduroy trousers', { verdict: 'try_first', fit: fitOf('try_first', 0.64, 'size_chart', '48'), sizesInStock: [], availability: 'in_stock' }), pair('Pleated evening trousers', { sizesInStock: [], availability: 'out_of_stock' }), ...(/every/i.test(s.text) ? Array.from({ length: 140 }, (_, i) => pair(`Trousers number ${i + 1}`, { priceFrom: 40 + i, condition: i % 4 ? 'new' : 'used', store: ref(i % 3 ? 'finta' : 'secondo') })) : [])];
     const ended = { ...job, status: 'done', message: 'Search finished', code: 'ok' };
     return { job: ended, understood: { ...s.filters, category: 'trousers', fitWords: [] }, saved, live: found.filter(fits), unverified: [], openAtStore: Object.keys(SHOPS).map((k) => ({ store: ref(k), url: `https://${SHOPS[k].host}/search?q=${encodeURIComponent(s.text)}` })), messages: ['No piece mentions pleated, so these are the nearest there are.'] };
   }

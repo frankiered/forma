@@ -1,6 +1,9 @@
 import type { Output } from '@/contract/v1';
 import { feel } from '@/domain/words';
+import { LIKELY } from '@/engine/say';
 import { REGIONS, type Region, type RegionRatings } from '@/engine/types';
+
+export { inSentence, sizeWord } from '@/domain/words';
 
 const closed = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`);
 
@@ -24,15 +27,7 @@ export const verdictSize = (text: string): 'large' | 'medium' | 'small' => (text
 type Verdict = Output<'GET /products'>['items'][number]['verdict'];
 /** Olive says a size works, ochre asks for care. The words carry the meaning. */
 export const TONE: Record<Verdict, string> = { strong: 'works', try_first: 'care', skip: 'care', insufficient: 'soft' };
-
-const SIZES: Record<string, string> = { XXS: 'Extra extra small', XS: 'Extra small', S: 'Small', M: 'Medium', L: 'Large', XL: 'Extra large', XXL: 'Extra extra large' };
-export function sizeWord(size: string): string {
-  const [letters = '', ...cut] = size.trim().split(/\s+/);
-  const word = SIZES[letters.toUpperCase()];
-  return word ? [word, ...cut.map((c) => c.toLowerCase())].join(' ') : `Size ${size}`;
-}
-/** The same inside a sentence. Letters that are not words stay as the shop writes them. */
-export const inSentence = (size: string): string => `${sizeWord(size)[0]!.toLowerCase()}${sizeWord(size).slice(1)}`;
+export const toneOf = (verdict: Verdict, likelihood: number | null): string => (verdict === 'try_first' && likelihood !== null && likelihood >= LIKELY ? 'works' : TONE[verdict]);
 
 const PART: Record<Region, string> = {
   shoulders: 'shoulder line', upperBack: 'upper back', chest: 'chest', waist: 'waist', hemWidth: 'hem', biceps: 'upper arm', opening: 'sleeve opening', sleeveLength: 'sleeve', bodyLength: 'body', collar: 'collar',

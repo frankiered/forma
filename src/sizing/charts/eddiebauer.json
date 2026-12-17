@@ -1,0 +1,30 @@
+[
+  {"brand": ["Eddie Bauer"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.eddiebauer.com/products/mens-ss-lw-cotton-classic-tee-11302797-basics", "readAt": "2026-12-17", "says": "Men's letter sizes, body in inches. Tops and any bottoms sold by letter."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": [36, 38], "waist": [29, 31], "neck": [14, 14.5], "sleeve": [32.5, 33]}},
+    {"size": "M", "is": {"chest": [39, 41], "waist": [32, 34], "neck": [15, 15.5], "sleeve": [33.5, 34]}},
+    {"size": "L", "is": {"chest": [42, 44], "waist": [36, 38], "neck": [16, 16.5], "sleeve": [34.5, 35]}},
+    {"size": "XL", "is": {"chest": [45, 48], "waist": [40, 42], "neck": [17, 17.5], "sleeve": [35.5, 36]}},
+    {"size": "XXL", "is": {"chest": [50, 52], "waist": [44, 46], "neck": [18, 18.5], "sleeve": [36, 36.5]}},
+    {"size": "XXXL", "is": {"chest": [54, 56], "waist": [48, 50], "neck": [19, 19.5], "sleeve": [36.5, 37]}}
+  ]},
+  {"brand": ["Eddie Bauer"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.eddiebauer.com/products/mens-ss-lw-cotton-classic-tee-11302797-basics", "readAt": "2026-12-17", "says": "Men's letter sizes, body in inches. Tops and any bottoms sold by letter."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"waist": [29, 31]}},
+    {"size": "M", "is": {"waist": [32, 34]}},
+    {"size": "L", "is": {"waist": [36, 38]}},
+    {"size": "XL", "is": {"waist": [40, 42]}},
+    {"size": "XXL", "is": {"waist": [44, 46]}},
+    {"size": "XXXL", "is": {"waist": [48, 50]}}
+  ]},
+  {"brand": ["Eddie Bauer"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.eddiebauer.com/products/mens-ss-lw-cotton-classic-tee-11302797-basics", "readAt": "2026-12-17", "says": "Men's numeric sizes, body in inches."}, "basis": "published", "sizes": [
+    {"size": "30", "is": {"waist": 30, "hip": 35.5}},
+    {"size": "31", "is": {"waist": 31, "hip": 36.5}},
+    {"size": "32", "is": {"waist": 32, "hip": 37.5}},
+    {"size": "33", "is": {"waist": 33, "hip": 38.5}},
+    {"size": "34", "is": {"waist": 34, "hip": 39.5}},
+    {"size": "36", "is": {"waist": 36, "hip": 41.5}},
+    {"size": "38", "is": {"waist": 38, "hip": 43}},
+    {"size": "40", "is": {"waist": 40, "hip": 44.5}},
+    {"size": "42", "is": {"waist": 42, "hip": 46.5}},
+    {"size": "44", "is": {"waist": 44, "hip": 48.5}}
+  ]}
+]

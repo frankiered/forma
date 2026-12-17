@@ -46,6 +46,12 @@ describe('rag & bone', () => {
     expect(await sized('31')).toEqual([]);
     expect(await sized('42')).toEqual([[42, 'circumference_halved']]);
   });
+  test('a sleeve too long for a tee began at the center of the back, and is not compared', async () => {
+    const sleeve = async (inches: string) => (await read(page(dataProduct({ fitAndSizing: `&bull; Size Medium: Back length 27.5", chest 42", sleeve length ${inches}"` })))).measurements.find((m) => m.field === 'sleeveLength');
+    expect(await sleeve('17.5')).toMatchObject({ originalValue: 17.5, landmark: 'different' });
+    expect(await sleeve('8')).toMatchObject({ originalValue: 8, landmark: 'similar' });
+    expect(await sleeve('25')).toMatchObject({ originalValue: 25, landmark: 'similar' });
+  });
   test('without the data attribute it still gives the price from schema.org and no stock', async () => {
     const p = await read('<html><head><script type="application/ld+json">{"@type":"Product","name":"Test Slub Tee","offers":{"@type":"Offer","priceCurrency":"USD","price":"98.00","availability":"http://schema.org/InStock"}}</script></head></html>');
     expect(p.title).toBe('Test Slub Tee');

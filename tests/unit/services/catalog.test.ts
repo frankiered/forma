@@ -182,22 +182,23 @@ describe('a search', () => {
     expect(titles(await search('cream pants')).sort()).toEqual(['Ecru Pant', 'Ivory Pant']);
     expect(titles(await search('cream pants from Buck Mason'))).toEqual(['Ivory Pant']);
   });
-  test('names the size to start with, and puts what is sold out in that size last', async () => {
+  test('names the size that fits best, and puts what cannot fit or is sold out in that size behind', async () => {
     const sizes = (stock: Record<string, 'in_stock' | 'out_of_stock'>): Partial<ListedPiece> => ({ variants: Object.entries(stock).map(([size, availability]) => ({ colour: 'Navy', size, price: 120, availability })) });
-    await keep('jamesperse', 'trousers', [piece('Gone Pant', sizes({ 33: 'in_stock', 35: 'out_of_stock' })), piece('Letter Pant', sizes({ S: 'in_stock', M: 'in_stock' })), piece('Good Pant', sizes({ 33: 'in_stock', 35: 'in_stock' }))]);
+    await keep('jamesperse', 'trousers', [piece('Gone Pant', sizes({ 28: 'in_stock', 34: 'out_of_stock' })), piece('Small Pant', sizes({ XS: 'in_stock', S: 'in_stock' })), piece('Good Pant', sizes({ 28: 'in_stock', 34: 'in_stock' }))]);
     await allFresh('trousers');
-    const label = async () => (await search('pants')).live.map((h) => [h.title, h.start, h.closestSize, h.verdict]);
-    // Without a body record nothing is said about sizes.
-    expect(await label()).toEqual([['Gone Pant', null, null, null], ['Letter Pant', null, null, null], ['Good Pant', null, null, null]]);
+    const label = async () => (await search('pants')).live.map((h) => [h.title, h.fit && [h.fit.size, h.fit.soldOut, h.fit.basis], h.closestSize, h.verdict]);
     await me.run((db) => createBody(db, { label: 'Invented', measuredOn: '2026-01-02', notes: '', data: { context: {}, values: { trouserWaist: 88.9 }, pairs: {}, unknown: [] } }));
-    expect(await label()).toEqual([['Letter Pant', null, null, null], ['Good Pant', { size: '35', soldOut: false }, '35', null], ['Gone Pant', { size: '35', soldOut: true }, '35', null]]);
+    const after = await label();
+    expect(after[0]).toEqual(['Good Pant', ['34', false, expect.any(String)], '34', 'try_first']);
+    expect(after.find((x) => x[0] === 'Gone Pant')).toEqual(['Gone Pant', ['34', true, expect.any(String)], '34', 'try_first']);
+    expect(after.find((x) => x[0] === 'Small Pant')).toMatchObject(['Small Pant', [expect.any(String), false, expect.any(String)], expect.any(String), 'skip']);
   });
   test('names the waist alone where the length is yours to choose', async () => {
     const legs = (...sizes: [string, 'in_stock' | 'out_of_stock'][]): Partial<ListedPiece> => ({ variants: sizes.map(([size, availability]) => ({ colour: 'Navy', size, price: 120, availability })) });
     await keep('jamesperse', 'jeans', [piece('Jean', { category: 'jeans', ...legs(['35 30', 'out_of_stock'], ['35 32', 'in_stock'], ['36 32', 'in_stock']) })]);
     await allFresh('jeans');
     await me.run((db) => createBody(db, { label: 'Invented', measuredOn: '2026-01-02', notes: '', data: { context: {}, values: { trouserWaist: 88.9 }, pairs: {}, unknown: [] } }));
-    expect((await search('jeans')).live[0]).toMatchObject({ start: { size: '35', soldOut: false }, closestSize: null });
+    expect((await search('jeans')).live[0]).toMatchObject({ fit: { size: '35', soldOut: false } });
   });
   test('shows the color that was asked for', async () => {
     const both: Partial<ListedPiece> = {

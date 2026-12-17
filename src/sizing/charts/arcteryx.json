@@ -1,0 +1,33 @@
+[
+  {"brand": ["Arc'teryx", "Arcteryx"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://arcteryx.com/us/en/help/sizing/mens", "readAt": "2026-12-17", "says": "Men's body in cm. The page says: revised fit, M is unchanged, smaller sizes are now tighter and larger ones looser. Older pieces can differ."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": 84, "waist": 69, "hip": 83, "sleeve": 78}},
+    {"size": "XS", "is": {"chest": 89, "waist": 74, "hip": 88, "sleeve": 81}},
+    {"size": "S", "is": {"chest": 94, "waist": 79, "hip": 93, "sleeve": 83}},
+    {"size": "M", "is": {"chest": 102, "waist": 86, "hip": 100, "sleeve": 86}},
+    {"size": "L", "is": {"chest": 109, "waist": 94, "hip": 108, "sleeve": 89}},
+    {"size": "XL", "is": {"chest": 119, "waist": 104, "hip": 118, "sleeve": 91}},
+    {"size": "XXL", "is": {"chest": 129, "waist": 114, "hip": 128, "sleeve": 94}},
+    {"size": "XXXL", "is": {"chest": 139, "waist": 124, "hip": 138, "sleeve": 96}}
+  ]},
+  {"brand": ["Arc'teryx", "Arcteryx"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://arcteryx.com/us/en/help/sizing/mens", "readAt": "2026-12-17", "says": "Men's body in cm. The page says: revised fit, M is unchanged, smaller sizes are now tighter and larger ones looser. "}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"waist": 69, "hip": 83, "inseam": 78}},
+    {"size": "XS", "is": {"waist": 74, "hip": 88, "inseam": 79}},
+    {"size": "S", "is": {"waist": 79, "hip": 93, "inseam": 80}},
+    {"size": "M", "is": {"waist": 86, "hip": 100, "inseam": 81}},
+    {"size": "L", "is": {"waist": 94, "hip": 108, "inseam": 82}},
+    {"size": "XL", "is": {"waist": 104, "hip": 118, "inseam": 83}},
+    {"size": "XXL", "is": {"waist": 114, "hip": 128, "inseam": 83}},
+    {"size": "XXXL", "is": {"waist": 124, "hip": 138}}
+  ]},
+  {"brand": ["Arc'teryx", "Arcteryx"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://arcteryx.com/us/en/help/sizing/mens", "readAt": "2026-12-17", "says": "Men's body in cm. The page says: revised fit, M is unchanged, smaller sizes are now tighter and larger ones looser. "}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"waist": 76, "hip": 90, "inseam": 79}},
+    {"size": "29", "is": {"waist": 79, "hip": 93, "inseam": 80}},
+    {"size": "30", "is": {"waist": 81, "hip": 95, "inseam": 80}},
+    {"size": "31", "is": {"waist": 84, "hip": 98, "inseam": 81}},
+    {"size": "32", "is": {"waist": 86, "hip": 100, "inseam": 81}},
+    {"size": "33", "is": {"waist": 89, "hip": 103, "inseam": 81}},
+    {"size": "34", "is": {"waist": 91, "hip": 105, "inseam": 82}},
+    {"size": "36", "is": {"waist": 96, "hip": 110, "inseam": 83}},
+    {"size": "38", "is": {"waist": 101, "hip": 115, "inseam": 83}}
+  ]}
+]

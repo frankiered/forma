@@ -6,6 +6,7 @@
 | Make a backup, or restore one | [backup.md](backup.md) |
 | Know the free limits, or wake a paused project | [limits.md](limits.md) |
 | Change a password or key | [secrets.md](secrets.md) |
+| Add a size chart, or build the size data again | [../SIZING.md](../SIZING.md) |
 | Keep Zara and Massimo Dutti up to date | [home-reader.md](home-reader.md) |
 | Run the optional browser worker, or use proxies | [worker.md](worker.md) |
 | Move an old FrankieFit database over | [move-from-frankiefit.md](move-from-frankiefit.md) |

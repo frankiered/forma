@@ -1,0 +1,70 @@
+[
+  {"brand": ["ZEGNA", "Ermenegildo Zegna", "Zegna"], "garments": ["tshirt", "polo", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.zegna.com/us-en/ready-to-wear/sweaters/product.brown-vellus-aureum-crewneck.39320622/", "readAt": "2026-12-17", "says": "Chest, waist and hip of the body for each Italian size, with INT, US and UK sizes. The page does not say how to measure."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "US 34", "UK 34", "XS"], "is": {"chest": [86, 89], "waist": [74, 77], "hip": [90, 93]}},
+    {"size": "46", "also": ["IT 46", "US 36", "UK 36", "XS/S"], "is": {"chest": [90, 93], "waist": [78, 81], "hip": [94, 97]}},
+    {"size": "48", "also": ["IT 48", "US 38", "UK 38", "S/M"], "is": {"chest": [94, 97], "waist": [82, 85], "hip": [98, 101]}},
+    {"size": "50", "also": ["IT 50", "US 40", "UK 40", "M"], "is": {"chest": [98, 101], "waist": [86, 89], "hip": [102, 105]}},
+    {"size": "52", "also": ["IT 52", "US 42", "UK 42", "M/L"], "is": {"chest": [102, 105], "waist": [90, 93], "hip": [106, 109]}},
+    {"size": "54", "also": ["IT 54", "US 44", "UK 44", "L/XL"], "is": {"chest": [106, 109], "waist": [94, 97], "hip": [110, 113]}},
+    {"size": "56", "also": ["IT 56", "US 46", "UK 46", "XL"], "is": {"chest": [110, 113], "waist": [98, 101], "hip": [114, 117]}},
+    {"size": "58", "also": ["IT 58", "US 48", "UK 48", "XXL"], "is": {"chest": [114, 117], "waist": [102, 105], "hip": [118, 121]}},
+    {"size": "60", "also": ["IT 60", "US 50", "UK 50", "3XL"], "is": {"chest": [118, 121], "waist": [106, 109], "hip": [122, 125]}},
+    {"size": "62", "also": ["IT 62", "US 52", "UK 52", "4XL"], "is": {"chest": [122, 125], "waist": [110, 113], "hip": [126, 129]}},
+    {"size": "64", "also": ["IT 64", "US 54", "UK 54"], "is": {"chest": [126, 129], "waist": [114, 117], "hip": [130, 133]}}
+  ]},
+  {"brand": ["ZEGNA", "Ermenegildo Zegna", "Zegna"], "garments": ["shirt"], "of": "body", "unit": "cm", "source": {"url": "https://www.zegna.com/us-en/ready-to-wear/polo-shirts/product.brown-and-light-beige-cashco-polo-shirt.39319121/", "readAt": "2026-12-17", "says": "Shirts: neck, chest and waist of the body for each Italian neck size. 37 is IT 44, 40 is IT 50, 45 is IT 60."}, "basis": "published", "sizes": [
+    {"size": "37", "also": ["IT 44"], "is": {"neck": [36, 37], "chest": [89, 92], "waist": [79, 81]}},
+    {"size": "38", "also": ["IT 46"], "is": {"neck": [37, 38], "chest": [92, 95], "waist": [82, 84]}},
+    {"size": "39", "also": ["IT 48"], "is": {"neck": [38, 39], "chest": [95, 98], "waist": [85, 87]}},
+    {"size": "40", "also": ["IT 50"], "is": {"neck": [39, 40], "chest": [98, 101], "waist": [88, 90]}},
+    {"size": "41", "also": ["IT 52"], "is": {"neck": [40, 41], "chest": [101, 104], "waist": [91, 94]}},
+    {"size": "42", "also": ["IT 54"], "is": {"neck": [41, 42], "chest": [104, 108], "waist": [94, 98]}},
+    {"size": "43", "also": ["IT 56"], "is": {"neck": [42, 43], "chest": [109, 112], "waist": [99, 102]}},
+    {"size": "44", "also": ["IT 58"], "is": {"neck": [43, 44], "chest": [113, 116], "waist": [102, 105]}},
+    {"size": "45", "also": ["IT 60"], "is": {"neck": [44, 45], "chest": [116, 120], "waist": [106, 109]}}
+  ]},
+  {"brand": ["ZEGNA", "Ermenegildo Zegna", "Zegna"], "garments": ["shirt", "polo"], "of": "body", "unit": "cm", "source": {"url": "https://www.zegna.com/us-en/ready-to-wear/polo-shirts/product.brown-and-light-beige-cashco-polo-shirt.39319121/", "readAt": "2026-12-17", "says": "Letters in the shirt table stand for two neck sizes each (S 37-38, M 39-40, L 41-42, XL 43-44, XXL 45)."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"neck": [36, 38], "chest": [89, 95], "waist": [79, 84]}},
+    {"size": "M", "is": {"neck": [38, 40], "chest": [95, 101], "waist": [85, 90]}},
+    {"size": "L", "is": {"neck": [40, 42], "chest": [101, 108], "waist": [91, 98]}},
+    {"size": "XL", "is": {"neck": [42, 44], "chest": [109, 116], "waist": [99, 105]}},
+    {"size": "XXL", "is": {"neck": [44, 45], "chest": [116, 120], "waist": [106, 109]}}
+  ]},
+  {"brand": ["ZEGNA", "Ermenegildo Zegna", "Zegna"], "garments": ["trousers", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://www.zegna.com/us-en/ready-to-wear/pants/product.black-wool-and-mohair-pants.39883337/", "readAt": "2026-12-17", "says": "Waist and hip of the body for each Italian trouser size, with INT sizes. The page does not say where the waist is taken."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44"], "is": {"trouserWaist": [74, 77], "hip": [90, 93]}},
+    {"size": "46", "also": ["IT 46", "XS"], "is": {"trouserWaist": [78, 81], "hip": [94, 97]}},
+    {"size": "48", "also": ["IT 48", "S"], "is": {"trouserWaist": [82, 85], "hip": [98, 101]}},
+    {"size": "50", "also": ["IT 50", "M"], "is": {"trouserWaist": [86, 89], "hip": [102, 105]}},
+    {"size": "52", "also": ["IT 52", "M/L"], "is": {"trouserWaist": [90, 93], "hip": [106, 109]}},
+    {"size": "54", "also": ["IT 54", "L/XL"], "is": {"trouserWaist": [94, 97], "hip": [110, 113]}},
+    {"size": "56", "also": ["IT 56", "XL"], "is": {"trouserWaist": [98, 101], "hip": [114, 117]}},
+    {"size": "58", "also": ["IT 58", "XXL"], "is": {"trouserWaist": [102, 105], "hip": [118, 121]}},
+    {"size": "60", "also": ["IT 60", "3XL"], "is": {"trouserWaist": [106, 109], "hip": [122, 125]}},
+    {"size": "62", "also": ["IT 62", "4XL"], "is": {"trouserWaist": [110, 113], "hip": [126, 129]}},
+    {"size": "64", "also": ["IT 64"], "is": {"trouserWaist": [114, 117], "hip": [130, 133]}}
+  ]},
+  {"brand": ["ZEGNA", "Ermenegildo Zegna", "Zegna"], "garments": ["jeans"], "of": "body", "unit": "cm", "source": {"url": "https://www.zegna.com/us-en/ready-to-wear/jeans/product.light-blue-bleached-cotton-roccia-jeans.37316247/", "readAt": "2026-12-17", "says": "Jeans: waist and hip of the body for each UK/US size (28 is IT 42, 30/31 is IT 46, 32 is IT 48, 39/40 is IT 58)."}, "basis": "published", "sizes": [
+    {"size": "28", "also": ["IT 42", "XXS"], "is": {"trouserWaist": [74, 77], "hip": [90, 93]}},
+    {"size": "29", "also": ["IT 44", "XS"], "is": {"trouserWaist": [78, 81], "hip": [94, 97]}},
+    {"size": "30", "also": ["31", "IT 46", "S"], "is": {"trouserWaist": [82, 85], "hip": [98, 101]}},
+    {"size": "32", "also": ["IT 48", "M"], "is": {"trouserWaist": [86, 89], "hip": [102, 105]}},
+    {"size": "33", "also": ["34", "IT 50"], "is": {"trouserWaist": [90, 93], "hip": [106, 109]}},
+    {"size": "35", "also": ["IT 52"], "is": {"trouserWaist": [94, 97], "hip": [110, 113]}},
+    {"size": "36", "also": ["37", "IT 54", "XL"], "is": {"trouserWaist": [98, 101], "hip": [114, 117]}},
+    {"size": "38", "also": ["IT 56", "XXL"], "is": {"trouserWaist": [102, 105], "hip": [118, 121]}},
+    {"size": "39", "also": ["40", "IT 58", "3XL"], "is": {"trouserWaist": [106, 109], "hip": [122, 125]}},
+    {"size": "41", "also": ["42", "IT 60", "4XL"], "is": {"trouserWaist": [110, 113], "hip": [126, 129]}}
+  ]},
+  {"brand": ["ZEGNA", "Ermenegildo Zegna", "Zegna"], "garments": ["trousers"], "fit": ["Roccia"], "of": "body", "unit": "cm", "source": {"url": "https://www.zegna.com/us-en/ready-to-wear/jeans/product.light-blue-bleached-cotton-roccia-jeans.37316247/", "readAt": "2026-12-17", "says": "Five-pocket Roccia pants are sold in UK/US jeans sizes, so the jeans table counts: waist and hip of the body (28 is IT 42, 32 is IT 48)."}, "basis": "published", "sizes": [
+    {"size": "28", "also": ["IT 42", "XXS"], "is": {"trouserWaist": [74, 77], "hip": [90, 93]}},
+    {"size": "29", "also": ["IT 44", "XS"], "is": {"trouserWaist": [78, 81], "hip": [94, 97]}},
+    {"size": "30", "also": ["31", "IT 46", "S"], "is": {"trouserWaist": [82, 85], "hip": [98, 101]}},
+    {"size": "32", "also": ["IT 48", "M"], "is": {"trouserWaist": [86, 89], "hip": [102, 105]}},
+    {"size": "33", "also": ["34", "IT 50"], "is": {"trouserWaist": [90, 93], "hip": [106, 109]}},
+    {"size": "35", "also": ["IT 52"], "is": {"trouserWaist": [94, 97], "hip": [110, 113]}},
+    {"size": "36", "also": ["37", "IT 54", "XL"], "is": {"trouserWaist": [98, 101], "hip": [114, 117]}},
+    {"size": "38", "also": ["IT 56", "XXL"], "is": {"trouserWaist": [102, 105], "hip": [118, 121]}},
+    {"size": "39", "also": ["40", "IT 58", "3XL"], "is": {"trouserWaist": [106, 109], "hip": [122, 125]}},
+    {"size": "41", "also": ["42", "IT 60", "4XL"], "is": {"trouserWaist": [110, 113], "hip": [126, 129]}}
+  ]}
+]

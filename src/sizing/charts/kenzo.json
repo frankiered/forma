@@ -1,0 +1,83 @@
+[
+  {"brand": ["KENZO", "Kenzo"], "garments": ["tshirt"], "fit": ["oversize", "oversized", "loose", "relaxed"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.kenzo.com/en-us/faq", "readAt": "2026-12-17", "says": "Size chart on the help page, men. T-shirts, oversize fit. The garment, all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 48, "chest": 107, "sleeveLength": 22}},
+    {"size": "S", "is": {"shoulder": 50, "chest": 111, "sleeveLength": 23}},
+    {"size": "M", "is": {"shoulder": 52, "chest": 115, "sleeveLength": 24}},
+    {"size": "L", "is": {"shoulder": 54, "chest": 119, "sleeveLength": 25}},
+    {"size": "XL", "is": {"shoulder": 57, "chest": 125, "sleeveLength": 26}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 60, "chest": 131, "sleeveLength": 27}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"shoulder": 63, "chest": 137, "sleeveLength": 28}}
+  ]},
+  {"brand": ["KENZO", "Kenzo"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.kenzo.com/en-us/faq", "readAt": "2026-12-17", "says": "Size chart on the help page, men. T-shirts, classic fit. The garment, all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 44, "chest": 100, "sleeveLength": 21}},
+    {"size": "S", "is": {"shoulder": 46, "chest": 104, "sleeveLength": 23}},
+    {"size": "M", "is": {"shoulder": 48, "chest": 108, "sleeveLength": 23}},
+    {"size": "L", "is": {"shoulder": 50, "chest": 112, "sleeveLength": 24}},
+    {"size": "XL", "is": {"shoulder": 53, "chest": 118, "sleeveLength": 25}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 56, "chest": 124, "sleeveLength": 26}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"shoulder": 59, "chest": 130, "sleeveLength": 27}}
+  ]},
+  {"brand": ["KENZO", "Kenzo"], "garments": ["polo"], "fit": ["slim"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.kenzo.com/en-us/faq", "readAt": "2026-12-17", "says": "Size chart on the help page, men. Slim polo. The garment, all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 40, "chest": 98, "sleeveLength": 20.5}},
+    {"size": "S", "is": {"shoulder": 42, "chest": 102, "sleeveLength": 21.5}},
+    {"size": "M", "is": {"shoulder": 44, "chest": 106, "sleeveLength": 22.5}},
+    {"size": "L", "is": {"shoulder": 46, "chest": 110, "sleeveLength": 23.5}},
+    {"size": "XL", "is": {"shoulder": 49, "chest": 116, "sleeveLength": 24.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 52, "chest": 122, "sleeveLength": 25.5}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"shoulder": 55, "chest": 130, "sleeveLength": 26.5}}
+  ]},
+  {"brand": ["KENZO", "Kenzo"], "garments": ["polo"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.kenzo.com/en-us/faq", "readAt": "2026-12-17", "says": "Size chart on the help page, men. T-shirts and polos, classic fit. The garment, all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 44, "chest": 100, "sleeveLength": 21}},
+    {"size": "S", "is": {"shoulder": 46, "chest": 104, "sleeveLength": 23}},
+    {"size": "M", "is": {"shoulder": 48, "chest": 108, "sleeveLength": 23}},
+    {"size": "L", "is": {"shoulder": 50, "chest": 112, "sleeveLength": 24}},
+    {"size": "XL", "is": {"shoulder": 53, "chest": 118, "sleeveLength": 25}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 56, "chest": 124, "sleeveLength": 26}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"shoulder": 59, "chest": 130, "sleeveLength": 27}}
+  ]},
+  {"brand": ["KENZO", "Kenzo"], "garments": ["knitwear"], "fit": ["oversize", "oversized", "loose"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.kenzo.com/en-us/faq", "readAt": "2026-12-17", "says": "Size chart on the help page, men. Hoodies, oversize fit, inches. The garment, all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 22.4, "chest": 48.8, "sleeveLength": 23.6}},
+    {"size": "S", "is": {"shoulder": 23.2, "chest": 50.4, "sleeveLength": 24}},
+    {"size": "M", "is": {"shoulder": 24, "chest": 52, "sleeveLength": 24.4}},
+    {"size": "L", "is": {"shoulder": 24.8, "chest": 53.5, "sleeveLength": 24.8}},
+    {"size": "XL", "is": {"shoulder": 26, "chest": 55.9, "sleeveLength": 25.2}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 27.2, "chest": 58.3, "sleeveLength": 25.6}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"shoulder": 28.4, "chest": 60.6, "sleeveLength": 26}}
+  ]},
+  {"brand": ["KENZO", "Kenzo"], "garments": ["knitwear"], "fit": ["hoodie", "hooded"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.kenzo.com/en-us/faq", "readAt": "2026-12-17", "says": "Size chart on the help page, men. Hoodies, classic fit, inches. The garment, all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 19.7, "chest": 42.9, "sleeveLength": 24.4}},
+    {"size": "S", "is": {"shoulder": 20.5, "chest": 44.5, "sleeveLength": 24.8}},
+    {"size": "M", "is": {"shoulder": 21.3, "chest": 46.1, "sleeveLength": 25.2}},
+    {"size": "L", "is": {"shoulder": 22.1, "chest": 47.6, "sleeveLength": 25.6}},
+    {"size": "XL", "is": {"shoulder": 23.2, "chest": 50, "sleeveLength": 26}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 24.4, "chest": 52.4, "sleeveLength": 26.4}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"shoulder": 25.6, "chest": 54.7, "sleeveLength": 26.8}}
+  ]},
+  {"brand": ["KENZO", "Kenzo"], "garments": ["knitwear"], "fit": ["sweatshirt"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.kenzo.com/en-us/faq", "readAt": "2026-12-17", "says": "Size chart on the help page, men. Sweatshirts, classic fit, inches. The garment, all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 19.5, "chest": 42.9, "sleeveLength": 24.4}},
+    {"size": "S", "is": {"shoulder": 20.3, "chest": 44.5, "sleeveLength": 24.8}},
+    {"size": "M", "is": {"shoulder": 21.1, "chest": 46.1, "sleeveLength": 25.2}},
+    {"size": "L", "is": {"shoulder": 21.9, "chest": 47.6, "sleeveLength": 25.6}},
+    {"size": "XL", "is": {"shoulder": 23, "chest": 50, "sleeveLength": 26}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 24.2, "chest": 52.4, "sleeveLength": 26.4}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"shoulder": 25.4, "chest": 54.7, "sleeveLength": 26.8}}
+  ]},
+  {"brand": ["KENZO", "Kenzo"], "garments": ["trousers"], "fit": ["jogpant", "jogpants", "jogger", "joggers", "track pants", "sweatpants"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.kenzo.com/en-us/faq", "readAt": "2026-12-17", "says": "Size chart on the help page, men. Jogpants, classic fit: the waist at rest, all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 64}},
+    {"size": "S", "is": {"trouserWaistband": 68}},
+    {"size": "M", "is": {"trouserWaistband": 72}},
+    {"size": "L", "is": {"trouserWaistband": 76}},
+    {"size": "XL", "is": {"trouserWaistband": 82}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 88}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"trouserWaistband": 94}}
+  ]},
+  {"brand": ["KENZO", "Kenzo"], "garments": ["shorts"], "fit": ["jersey", "sweat"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.kenzo.com/en-us/faq", "readAt": "2026-12-17", "says": "Size chart on the help page, men. Shorts in jersey, classic fit: the waist at rest, all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 70}},
+    {"size": "S", "is": {"trouserWaistband": 74}},
+    {"size": "M", "is": {"trouserWaistband": 78}},
+    {"size": "L", "is": {"trouserWaistband": 82}},
+    {"size": "XL", "is": {"trouserWaistband": 88}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 94}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"trouserWaistband": 100}}
+  ]}
+]

@@ -1,0 +1,10 @@
+[
+  {"brand": ["TravisMathew", "Travis Mathew"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://travismathew.com/products/the-heater-polo", "readAt": "2026-12-17", "says": "Men's tops, body chest in inches. Nothing for trousers on this page."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": [34, 36]}},
+    {"size": "M", "is": {"chest": [37, 39]}},
+    {"size": "L", "is": {"chest": [40, 42]}},
+    {"size": "XL", "is": {"chest": [43, 45]}},
+    {"size": "2XL", "is": {"chest": [46, 48]}},
+    {"size": "3XL", "is": {"chest": [49, 50]}}
+  ]}
+]

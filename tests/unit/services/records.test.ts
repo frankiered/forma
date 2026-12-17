@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import example from '../../../seed/example-seed.json';
 import type { Db } from '@/server/db/db';
-import { evaluateProduct, guidanceFor } from '@/server/services/analysis';
+import { analysisView, evaluateProduct, guidanceFor } from '@/server/services/analysis';
 import { createBody, getBody, listBodies, updateBody } from '@/server/services/body';
 import { createGarment, getGarment, listGarments, logWear, removeGarment, toReference, updateGarment } from '@/server/services/garments';
 import { addToWardrobe, listOutcomes, logOutcome, outcomeReportOf, outcomeView } from '@/server/services/outcomes';
@@ -158,13 +158,16 @@ describe('products', () => {
     await saveImported(db, page({ measurements: [measured('chest', 50), measured('chest', 54)], fetchedAt: '2026-01-09T00:00:00.000Z' }));
     expect((await getProduct(db, id)).resolved.M!.measurements.chest!.cm).toBe(54);
   }));
-  test('a body chart gives brand guidance and no garment score', () => seeded(async (db) => {
+  test('a body chart gives an estimate that says so, and never a score or a strong match', () => seeded(async (db) => {
     const id = await saveImported(db, page({ measurements: [], bodyRanges: [{ size: 'M', measure: 'chest', minCm: 94, maxCm: 99, original: '37-39 in' }] }));
     const [p, ctx] = [await getProduct(db, id), await scoring(db)];
     const e = evaluateProduct(p, ctx);
-    expect(e.ranking.closest).toBeNull();
     expect(guidanceFor(p, ctx)).toMatch(/\bM\b/);
-    expect([...e.bySize.values()].every((s) => s.score === null)).toBe(true);
+    const all = e.sizes.map((s) => e.of(s)!);
+    expect(all.length).toBeGreaterThan(0);
+    expect(all.every((s) => s.score === null && s.verdict !== 'strong' && s.basis === 'size_chart' && s.likelihood !== null)).toBe(true);
+    const view = analysisView(p, ctx).sizes[0]!;
+    expect(view.fields.find((f) => f.field === 'chest')).toMatchObject({ cm: null, estimate: { cm: expect.any(Number), sd: expect.any(Number) } });
   }));
   test('two lengths are two sizes, and a plain chart speaks for the regular one only', () => me.run(async (db) => {
     const variant = page().variants[0]!;
@@ -176,7 +179,7 @@ describe('products', () => {
   }));
   test('the same facts always give the same scores', () => seeded(async (db) => {
     const id = await tee(db, 'Same', { ...IDEAL, waist: 48 });
-    const again = async () => JSON.stringify([...evaluateProduct(await getProduct(db, id), await scoring(db)).bySize]);
+    const again = async () => JSON.stringify(evaluateProduct(await getProduct(db, id), await scoring(db)).of('M'));
     expect(await again()).toBe(await again());
     const [one, two] = [await predict(db, id, 'M'), await predict(db, id, 'M')];
     expect(two.result).toEqual(one.result);

@@ -18,8 +18,8 @@ Updated by the lead. A line is done only when its test ran. Times are UTC.
 |---|---|
 | Website | Live at the project's free Vercel address. 197 browser tests on a real build, desktop and phone, with checks for accessibility |
 | API, version 1 | Live, 63 calls, used by both clients |
-| Database and access rules | Live, 9 migrations. Two invented accounts could not reach each other's rows, photos or live updates, directly and through the API (`check-live-isolation.mts`, `check-live-api.mts`) |
-| Fit scoring | Tees only, against garments that the owner measured. Other clothes get a size to start with, from the store's body chart or from what the label means |
+| Database and access rules | Live, 10 migrations. Two invented accounts could not reach each other's rows, photos or live updates, directly and through the API (`check-live-isolation.mts`, `check-live-api.mts`) |
+| Fit scoring | All eight garments. Each answer says whether it rests on measurements, a size chart or the label. 20,381 of 20,394 pieces get one. See `SIZING.md` |
 | Search | Answers for all eight garments from a shared catalog of the stores' lists. Understands color, fabric, cut, price, store, brand, and sizes such as M, 32x30, 40R and 15.5 |
 | Daily round | `/api/cron/lists`, one garment a minute. See the note below |
 | Sorting and filtering | On the website and in the iPhone app: by price or brand, and by store, brand, color, size, condition, price and stock, over everything that was found |

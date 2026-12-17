@@ -1,8 +1,8 @@
 import type { z } from 'zod';
 import type { garment, wash, wear } from '@/contract/v1';
-import { categoryField, categoryOf, isEngineField } from '@/domain/categories';
+import { categoryField, categoryOf } from '@/domain/categories';
 import { garmentInputSchema, washSchema, wearSchema, type GarmentInputData } from '@/domain/schemas';
-import type { Landmark, Method, ReferenceGarment, RegionRatings, Reliability, Unit } from '@/engine/types';
+import { isGarmentField, type Landmark, type Method, type ReferenceGarment, type RegionRatings, type Reliability, type Unit } from '@/engine/types';
 import { tidy, toCm } from '@/engine/units';
 import type { Db } from '../db/db';
 import { camel, change, hold, insert, remove, touch } from '../db/rows';
@@ -81,7 +81,7 @@ export const removeGarment = (db: Db, id: string): Promise<void> => remove(db, '
 export function toReference(g: Garment): ReferenceGarment {
   const measurements: ReferenceGarment['measurements'] = {};
   for (const [field, m] of Object.entries(g.measurements)) {
-    if (isEngineField(field)) measurements[field] = { cm: m.cm, method: m.method, landmark: m.landmark, reliability: m.reliability };
+    if (isGarmentField(field)) measurements[field] = { cm: m.cm, method: m.method, landmark: m.landmark, reliability: m.reliability };
   }
   return {
     id: g.id, label: g.brand ? `${g.brand} ${g.name}` : g.name, category: g.category, stretch: g.stretch, cut: g.cut, hemType: g.hemType, composition: g.composition,

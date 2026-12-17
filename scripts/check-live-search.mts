@@ -29,7 +29,8 @@ await withCleanUp(async () => {
     for (const u of found.unverified) console.log(`        not shown: ${u.store?.name ?? new URL(u.url).hostname}: ${u.reason}`);
     for (const m of found.messages) console.log(`        "${m}"`);
     console.log(`        links to the stores' own search: ${found.openAtStore.map((o) => o.store.name).join(', ') || 'none'}`);
-    check(`"${text}" brings a page of pieces from several stores`, found.live.length >= 8 && stores.size >= 3, { pieces: found.live.length, stores: stores.size });
+    const named = [...stores.keys()].some((name) => text.toLowerCase().includes(name.toLowerCase()));
+    check(`"${text}" brings a page of pieces from ${named ? 'the store it names' : 'several stores'}`, found.live.length >= 8 && (named || stores.size >= 3), { pieces: found.live.length, stores: stores.size });
     check(`"${text}" shows its first pieces within three seconds`, first > 0 && firstAfter < 3000, { pieces: first, seconds: (firstAfter / 1000).toFixed(1) });
   }
 });

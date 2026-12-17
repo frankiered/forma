@@ -99,6 +99,8 @@ const nn07: StoreAdapter = {
     const text = (key: string) => (typeof attributes[key] === 'string' ? (attributes[key] as string) : '');
     const type = isNode(attributes.saProductType) ? plain(attributes.saProductType.displayText, 40) : '';
 
+    const title = linked?.name ?? '';
+    const category = categoryFrom(`${title} ${type}`) ?? undefined;
     const notes: string[] = [];
     const sizes = [...new Set(variants.map((v) => v.size).filter(Boolean))];
     const ours = new Set($('script[type="application/ld+json"]').toArray().flatMap((el) => [...$(el).text().matchAll(/"sku"\s*:\s*"([^"]+)"/g)].map((m) => m[1]!)));
@@ -114,15 +116,14 @@ const nn07: StoreAdapter = {
           const cm = /^\s*(\d+(?:\.\d+)?)\s*\/\s*\d/.exec(String(r.cells.find((c) => plain(c.key, 20) === s)?.value ?? ''))?.[1];
           return cm ? `${cm} cm` : '';
         })])];
-        charts = [parseChart(grid, { unit: 'cm', kind: 'garment_flat', knownSizes: sizes, context: 'Garment measurements, centimeters', reliability: 'retailer_product' })];
+        charts = [parseChart(grid, { category, unit: 'cm', kind: 'garment_flat', knownSizes: sizes, context: 'Garment measurements, centimeters', reliability: 'retailer_product' })];
       }
     }
     const material = text('saMaterialDetails').split('\n').map((l) => l.trim()).filter(Boolean).join(', ');
     const fit = text('saFitDetails').split('\n').map((l) => l.trim()).filter(Boolean);
-    const title = linked?.name ?? '';
     return assemble({
       retailer: 'nn07', url, title, brand: 'NN.07', variants, fetchedAt, notes, composition: material, fitText: plain(fit.join('. '), 400),
-      category: categoryFrom(`${title} ${type}`) ?? undefined, imageUrl: linked?.image ?? null, ...(linked?.image ? { images: [linked.image] } : {}),
+      category, imageUrl: linked?.image ?? null, ...(linked?.image ? { images: [linked.image] } : {}),
     }, `${linked?.description ?? ''}. ${fit.join('. ')}. ${material}`, charts);
   },
 };

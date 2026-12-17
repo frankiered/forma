@@ -53,12 +53,24 @@ describe('Buck Mason', () => {
   test('a wash called by a code gets the shop\'s color group, and a suit size is read as size and length', () => {
     const url = `${b}/products/d035-test-jean`;
     const md = product.replace('title: "Navy Test Curved Hem Tee"', 'title: "D035 Test Jean"').replace('color: "navy"', 'color: "d035"\ncategory: "Jeans"').replace('- M: in stock', '- 40R: in stock');
-    const sheet = { handle: 'd035-test-jean', sizing: { sizing_table_garment: '<table><tr><th>Size</th><th>Chest</th></tr><tr><th>40R</th><td>21</td></tr></table>', measurement_copy_garment: 'Garment dimensions in inches.' },
+    const sheet = { handle: 'd035-test-jean', sizing: { sizing_table_garment: '<table><tr><th>Size</th><th>Waist</th></tr><tr><th>40R</th><td>44</td></tr></table>', measurement_copy_garment: 'Garment dimensions in inches.' },
       product_line: { name: 'Test Jean', colors: { standard: [{ name: 'd035', handle: 'd035-test-jean', group: 'Blues' }] } } };
     const p = adapter.parse([{ url, text: md, kind: 'page' }, { url, text: JSON.stringify({ result: { data: { product: sheet } } }), kind: 'data' }], url, at);
     expect(p).toMatchObject({ title: 'Test Jean', category: 'jeans' });
     expect(p.variants).toContainEqual(expect.objectContaining({ colour: 'Blue (D035)', size: '40', length: 'Regular', availability: 'in_stock' }));
-    expect(p.measurements.map((m) => m.size)).toEqual(['40 Regular']);
+    expect(p.measurements.map((m) => [m.size, m.field, m.cm])).toEqual([['40 Regular', 'trouserWaistband', 55.88]]);
+  });
+  test('takes half the shoulder off a sleeve measured from the center back, and ignores the sheet of a women\'s piece', () => {
+    const url = `${b}/products/test-shirt`;
+    const md = product.replace('title: "Navy Test Curved Hem Tee"', 'title: "Test Shirt"\ncategory: "Shirts"');
+    const read = (title: string, whole = false) => {
+      const sizing = { title, sizing_table_garment: '<table><tr><th>Size</th><th>Chest</th><th>Sleeve Length</th><th>Shoulder to Shoulder</th></tr><tr><th>M</th><td>44</td><td>34</td><td>18</td></tr></table>', measurement_copy_garment: 'Garment dimensions in inches.' };
+      return adapter.parse([{ url, text: md, kind: 'page' }, { url, text: JSON.stringify({ result: { data: { [whole ? 'productLine' : 'product']: { handle: 'test-shirt', sizing } } } }), kind: 'data' }], url, at);
+    };
+    expect(read('Test Shirt').measurements.map((m) => [m.field, m.cm])).toEqual([['chest', 55.88], ['sleeveLength', 63.5], ['shoulder', 45.72]]);
+    expect(read('Test Shirt', true).measurements).toEqual(read('Test Shirt').measurements);
+    expect(read('Womens Test Shirt').measurements).toEqual([]);
+    expect(read('Womens Test Shirt').notes.join(' ')).toMatch(/women's/);
   });
   test('lists men\'s pieces from the page data of the collections', async () => {
     const net: Net = { get: async (url) => ({ url, status: 200, contentType: 'application/json', text: collection, bytes: new Uint8Array(), fetchedAt: at }) };

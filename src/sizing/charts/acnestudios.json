@@ -1,0 +1,28 @@
+[
+  {"brand": ["Acne Studios", "Acne"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.acnestudios.com/us/en/help/faq.html", "readAt": "2026-12-17", "says": "Body Measurements, Man. EU 48 is M. Each item page also states its own garment measurements."}, "basis": "published", "sizes": [
+    {"size": "XXS", "also": ["42", "EU 42", "IT 42", "UK 32", "US 32"], "is": {"chest": 84, "waist": 72, "hip": 84}},
+    {"size": "XS", "also": ["44", "EU 44", "IT 44", "UK 34", "US 34"], "is": {"chest": 88, "waist": 76, "hip": 88}},
+    {"size": "S", "also": ["46", "EU 46", "IT 46", "UK 36", "US 36"], "is": {"chest": 92, "waist": 80, "hip": 92}},
+    {"size": "M", "also": ["48", "EU 48", "IT 48", "UK 38", "US 38"], "is": {"chest": 96, "waist": 84, "hip": 96}},
+    {"size": "L", "also": ["50", "EU 50", "IT 50", "UK 40", "US 40"], "is": {"chest": 100, "waist": 88, "hip": 100}},
+    {"size": "XL", "also": ["52", "EU 52", "IT 52", "UK 42", "US 42"], "is": {"chest": 104, "waist": 92, "hip": 104}},
+    {"size": "XXL", "also": ["54", "EU 54", "IT 54", "UK 44", "US 44"], "is": {"chest": 108, "waist": 96, "hip": 108}}
+  ]},
+  {"brand": ["Acne Studios", "Acne"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.acnestudios.com/us/en/help/faq.html", "readAt": "2026-12-17", "says": "Body Measurements, Man. EU 48 is M. Each item page also states its own garment measurements. For pieces sold in double sizes."}, "basis": "published", "sizes": [
+    {"size": "XXS/XS", "also": ["42-44"], "is": {"chest": [84, 88], "waist": [72, 76], "hip": [84, 88]}},
+    {"size": "XS/S", "also": ["44-46"], "is": {"chest": [88, 92], "waist": [76, 80], "hip": [88, 92]}},
+    {"size": "S/M", "also": ["46-48"], "is": {"chest": [92, 96], "waist": [80, 84], "hip": [92, 96]}},
+    {"size": "M/L", "also": ["48-50"], "is": {"chest": [96, 100], "waist": [84, 88], "hip": [96, 100]}},
+    {"size": "L/XL", "also": ["50-52"], "is": {"chest": [100, 104], "waist": [88, 92], "hip": [100, 104]}},
+    {"size": "XL/XXL", "also": ["52-54"], "is": {"chest": [104, 108], "waist": [92, 96], "hip": [104, 108]}}
+  ]},
+  {"brand": ["Acne Studios", "Acne"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://www.acnestudios.com/us/en/help/faq.html", "readAt": "2026-12-17", "says": "Body Measurements, Man bottoms, with the table \"Denim waist\" for jeans sizes."}, "basis": "published", "sizes": [
+    {"size": "XXS", "also": ["42", "EU 42", "IT 42", "26", "W26"], "is": {"trouserWaist": 72, "hip": 84, "inseam": 79}},
+    {"size": "XS", "also": ["44", "EU 44", "IT 44", "27", "28", "W27", "W28"], "is": {"trouserWaist": 76, "hip": 88, "inseam": 80}},
+    {"size": "S", "also": ["46", "EU 46", "IT 46", "29", "30", "W29", "W30"], "is": {"trouserWaist": 80, "hip": 92, "inseam": 81}},
+    {"size": "M", "also": ["48", "EU 48", "IT 48", "31", "W31"], "is": {"trouserWaist": 84, "hip": 96, "inseam": 82}},
+    {"size": "L", "also": ["50", "EU 50", "IT 50", "32", "33", "W32", "W33"], "is": {"trouserWaist": 88, "hip": 100, "inseam": 83}},
+    {"size": "XL", "also": ["52", "EU 52", "IT 52", "34", "W34"], "is": {"trouserWaist": 92, "hip": 104, "inseam": 84}},
+    {"size": "XXL", "also": ["54", "EU 54", "IT 54", "36", "37", "W36", "W37"], "is": {"trouserWaist": 96, "hip": 108, "inseam": 85}}
+  ]}
+]

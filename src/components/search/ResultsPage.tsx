@@ -14,16 +14,16 @@ import { describe, type Filters } from './Filters';
 import { HitLook } from './HitLook';
 import { Narrow } from './Narrow';
 
-const Group = ({ title, about, hits, scored }: { title: string; about: string; hits: SearchHit[]; scored: boolean }) => (hits.length === 0 ? null : (
+const Group = ({ title, about, hits }: { title: string; about: string; hits: SearchHit[] }) => (hits.length === 0 ? null : (
   <section className="home-part">
     <div className="part-head"><h2>{title}</h2><span className="small soft">{about}</span></div>
-    <div className="catalog four">{hits.map((h) => <HitLook key={h.url} hit={h} scored={scored} />)}</div>
+    <div className="catalog four">{hits.map((h) => <HitLook key={h.url} hit={h} />)}</div>
   </section>
 ));
 
 const PAGE = 60;
 const MOST = 960;
-const IN_ORDER = { price_up: 'Lowest price first', price_down: 'Highest price first', brand: 'By brand' } as const;
+const IN_ORDER = { fit: 'Best fit first', price_up: 'Lowest price first', price_down: 'Highest price first', brand: 'By brand' } as const;
 
 export function ResultsPage() {
   const { id } = useParams<{ id: string }>();
@@ -55,7 +55,6 @@ export function ResultsPage() {
   const all = sort ? ranked : steady(order, ranked);
   const asked = ranked.map((h) => h.url);
   if (!sort && fresh && all.some((h, i) => h.url !== order[i])) setOrder(all.map((h) => h.url));
-  const scored = data.understood.category === 'tshirt';
   const sure = all.filter((h) => h.match === 'confirmed');
   const maybe = all.filter((h) => h.match === 'possible');
   const { category: _category, fitWords: _fitWords, ...filters } = data.understood;
@@ -79,10 +78,10 @@ export function ResultsPage() {
       {data.found > 1 && <Narrow view={view} onChange={setView} state={data} />}
       {!active && all.some((h, i) => h.url !== asked[i]) && <p className="best-first"><button type="button" className="plain" onClick={() => setOrder(asked)}>Put the best matches first</button></p>}
       <div aria-busy={!fresh}>
-        {sort ? <Group title={IN_ORDER[sort]} about="Other kinds of pieces and sold out ones come last." hits={all} scored={scored} /> : (
+        {sort ? <Group title={IN_ORDER[sort]} about="Other kinds of pieces and sold out ones come last." hits={all} /> : (
           <>
-            <Group title="Matches every filter" about="As the shops describe them." hits={sure} scored={scored} />
-            <Group title="Might match" about="Something you asked for is not confirmed." hits={maybe} scored={scored} />
+            <Group title="Matches every filter" about="As the shops describe them." hits={sure} />
+            <Group title="Might match" about="Something you asked for is not confirmed." hits={maybe} />
           </>
         )}
       </div>

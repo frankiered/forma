@@ -1,0 +1,228 @@
+[
+  {"brand": ["Luca Faloni"], "garments": ["shirt"], "fit": ["Classic Shirt", "Portofino Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/sky-blue-portofino-linen-shirt", "readAt": "2026-12-17", "says": "Shirts that come in two fits, regular. Slim is 3 cm narrower in the half waist and otherwise the same. Sleeve from the shoulder seam, length on the back from the collar."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["38", "38/15", "38/15.0", "38/15xREGULAR", "38/15.0xREGULAR"], "is": {"sleeveLength": 64, "backLength": 73.5, "chest": 52.5, "neck": 38, "shoulder": 43, "waist": 46}},
+    {"size": "S", "also": ["39", "39/15.5", "39/15.5xREGULAR"], "is": {"sleeveLength": 65, "backLength": 74.5, "chest": 54.5, "neck": 39, "shoulder": 44, "waist": 48}},
+    {"size": "M", "also": ["40", "40/15.75", "40/15.75xREGULAR"], "is": {"sleeveLength": 66, "backLength": 76, "chest": 56.5, "neck": 40, "shoulder": 45, "waist": 50}},
+    {"size": "L", "also": ["41", "41/16", "41/16.0", "41/16xREGULAR", "41/16.0xREGULAR"], "is": {"sleeveLength": 67, "backLength": 77.5, "chest": 58.5, "neck": 41, "shoulder": 46, "waist": 52}},
+    {"size": "XL", "also": ["42", "42/16.5", "42/16.5xREGULAR"], "is": {"sleeveLength": 68, "backLength": 79, "chest": 60.5, "neck": 42, "shoulder": 47, "waist": 54}},
+    {"size": "2XL", "also": ["XXL", "43", "43/17", "43/17.0", "43/17xREGULAR", "43/17.0xREGULAR"], "is": {"sleeveLength": 69, "backLength": 80, "chest": 63, "neck": 43, "shoulder": 48, "waist": 56.5}},
+    {"size": "3XL", "also": ["XXXL", "44", "44/17.5", "44/17.5xREGULAR"], "is": {"sleeveLength": 70, "backLength": 81, "chest": 65.5, "neck": 44, "shoulder": 49, "waist": 59}},
+    {"size": "4XL", "also": ["XXXXL", "45", "45/18", "45/18.0", "45/18xREGULAR", "45/18.0xREGULAR"], "is": {"sleeveLength": 71, "backLength": 82, "chest": 68, "neck": 45, "shoulder": 50, "waist": 61.5}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["shirt"], "fit": ["Classic Shirt", "Portofino Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/sky-blue-portofino-linen-shirt", "readAt": "2026-12-17", "says": "Shirts that come in two fits, slim. Slim is 3 cm narrower in the half waist and otherwise the same. Sleeve from the shoulder seam, length on the back from the collar."}, "basis": "published", "sizes": [
+    {"size": "XS slim", "also": ["38/15xSLIM", "38/15.0xSLIM"], "is": {"sleeveLength": 64, "backLength": 73.5, "chest": 52.5, "neck": 38, "shoulder": 43, "waist": 43}},
+    {"size": "S slim", "also": ["39/15.5xSLIM"], "is": {"sleeveLength": 65, "backLength": 74.5, "chest": 54.5, "neck": 39, "shoulder": 44, "waist": 45}},
+    {"size": "M slim", "also": ["40/15.75xSLIM"], "is": {"sleeveLength": 66, "backLength": 76, "chest": 56.5, "neck": 40, "shoulder": 45, "waist": 47}},
+    {"size": "L slim", "also": ["41/16xSLIM", "41/16.0xSLIM"], "is": {"sleeveLength": 67, "backLength": 77.5, "chest": 58.5, "neck": 41, "shoulder": 46, "waist": 49}},
+    {"size": "XL slim", "also": ["42/16.5xSLIM"], "is": {"sleeveLength": 68, "backLength": 79, "chest": 60.5, "neck": 42, "shoulder": 47, "waist": 51}},
+    {"size": "2XL slim", "also": ["43/17xSLIM", "43/17.0xSLIM"], "is": {"sleeveLength": 69, "backLength": 80, "chest": 63, "neck": 43, "shoulder": 48, "waist": 53.5}},
+    {"size": "3XL slim", "also": ["44/17.5xSLIM"], "is": {"sleeveLength": 70, "backLength": 81, "chest": 65.5, "neck": 44, "shoulder": 49, "waist": 56}},
+    {"size": "4XL slim", "also": ["45/18xSLIM", "45/18.0xSLIM"], "is": {"sleeveLength": 71, "backLength": 82, "chest": 68, "neck": 45, "shoulder": 50, "waist": 58.5}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["shirt"], "fit": ["Versilia Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/white-versilia-linen-shirt", "readAt": "2026-12-17", "says": "Guide \"Shirts without Fit\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["38", "38/15", "38/15.0"], "is": {"sleeveLength": 63, "backLength": 70, "chest": 50, "waist": 46.5, "neck": 38, "shoulder": 43}},
+    {"size": "S", "also": ["39", "39/15.5"], "is": {"sleeveLength": 64, "backLength": 71, "chest": 52, "waist": 48.5, "neck": 39, "shoulder": 44}},
+    {"size": "M", "also": ["40", "40/15.75"], "is": {"sleeveLength": 65, "backLength": 72.5, "chest": 54, "waist": 50.5, "neck": 40, "shoulder": 45}},
+    {"size": "L", "also": ["41", "41/16", "41/16.0"], "is": {"sleeveLength": 66, "backLength": 74, "chest": 56, "waist": 52.5, "neck": 41, "shoulder": 46}},
+    {"size": "XL", "also": ["42", "42/16.5"], "is": {"sleeveLength": 67, "backLength": 75.5, "chest": 58, "waist": 54.5, "neck": 42, "shoulder": 47}},
+    {"size": "2XL", "also": ["XXL", "43", "43/17", "43/17.0"], "is": {"sleeveLength": 68, "backLength": 77, "chest": 60.5, "waist": 57, "neck": 43, "shoulder": 48}},
+    {"size": "3XL", "also": ["XXXL", "44", "44/17.5"], "is": {"sleeveLength": 69, "backLength": 78, "chest": 63, "waist": 59.5, "neck": 44, "shoulder": 49}},
+    {"size": "4XL", "also": ["XXXXL", "45", "45/18", "45/18.0"], "is": {"sleeveLength": 70, "backLength": 79, "chest": 65.5, "waist": 62, "neck": 45, "shoulder": 50}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["shirt"], "fit": ["Cashmere Overshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/midnight-blue-cashmere-overshirt", "readAt": "2026-12-17", "says": "Guide \"Cashmere Overshirt\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"sleeveLength": 65, "backLength": 69, "chest": 50, "shoulder": 40}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 66, "backLength": 71, "chest": 52, "shoulder": 41}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 67, "backLength": 73, "chest": 54, "shoulder": 42}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 68, "backLength": 75, "chest": 56, "shoulder": 43}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 69, "backLength": 77, "chest": 58, "shoulder": 44}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 70, "backLength": 79, "chest": 60, "shoulder": 45}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 71, "backLength": 81, "chest": 62, "shoulder": 46}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/white-cashmere-cotton-t-shirt", "readAt": "2026-12-17", "says": "Guide \"T-Shirts\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"sleeveLength": 19, "backLength": 68, "chest": 50, "shoulder": 42}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 20, "backLength": 70, "chest": 52, "shoulder": 43}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 21, "backLength": 72, "chest": 54, "shoulder": 44}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 22, "backLength": 74, "chest": 56, "shoulder": 45}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 23, "backLength": 76, "chest": 58.5, "shoulder": 46}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 24, "backLength": 78, "chest": 61, "shoulder": 47}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 25, "backLength": 80, "chest": 63.5, "shoulder": 48}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["tshirt"], "fit": ["Long-Sleeved"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/white-cashmere-cotton-t-shirt", "readAt": "2026-12-17", "says": "Guide \"T-Shirts\" without its sleeve, which is that of a short-sleeved T-shirt. Length on the back from the collar, half chest 1 inch below the armpit."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"backLength": 68, "chest": 50, "shoulder": 42}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"backLength": 70, "chest": 52, "shoulder": 43}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"backLength": 72, "chest": 54, "shoulder": 44}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"backLength": 74, "chest": 56, "shoulder": 45}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"backLength": 76, "chest": 58.5, "shoulder": 46}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"backLength": 78, "chest": 61, "shoulder": 47}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"backLength": 80, "chest": 63.5, "shoulder": 48}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["polo"], "fit": ["Silk-Cotton Polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/white-cashmere-cotton-t-shirt", "readAt": "2026-12-17", "says": "Guide \"Silk-Cotton Polo\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"sleeveLength": 19, "backLength": 68, "chest": 50, "shoulder": 42}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 20, "backLength": 70, "chest": 52, "shoulder": 43}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 21, "backLength": 72, "chest": 54, "shoulder": 44}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 22, "backLength": 74, "chest": 56, "shoulder": 45}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 23, "backLength": 76, "chest": 58.5, "shoulder": 46}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 24, "backLength": 78, "chest": 61, "shoulder": 47}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 25, "backLength": 80, "chest": 63.5, "shoulder": 48}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["polo"], "fit": ["Cotton Piqué Classic Polo", "Cotton Pique Classic Polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/white-classic-pique-polo", "readAt": "2026-12-17", "says": "Guide \"Classic Piqué Polo\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"sleeveLength": 19.5, "backLength": 70, "chest": 50, "shoulder": 42}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 20.5, "backLength": 72, "chest": 52, "shoulder": 43}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 21.5, "backLength": 74, "chest": 54, "shoulder": 44}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 22.5, "backLength": 76, "chest": 56, "shoulder": 45}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 23.5, "backLength": 78, "chest": 58.5, "shoulder": 46}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 24.5, "backLength": 80, "chest": 61, "shoulder": 47}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 25.5, "backLength": 82, "chest": 63.5, "shoulder": 48}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["polo"], "fit": ["Silk-Cashmere Knitted Polo", "Silk-Cashmere Knitted Polos"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/rust-silk-cashmere-polo", "readAt": "2026-12-17", "says": "Guide \"Silk-Cashmere Polo\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"sleeveLength": 64, "backLength": 63, "chest": 47, "shoulder": 39}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 65, "backLength": 65, "chest": 49, "shoulder": 40}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 66, "backLength": 67, "chest": 51, "shoulder": 41}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 67, "backLength": 69, "chest": 53, "shoulder": 42}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 68, "backLength": 71, "chest": 55, "shoulder": 43}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 69, "backLength": 73, "chest": 57, "shoulder": 44}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 70, "backLength": 75, "chest": 60, "shoulder": 45}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["knitwear"], "fit": ["2-Ply Cashmere Crew Neck", "2-Ply Cashmere V Neck", "2-Ply Cashmere Cable Knit", "2-Ply Cashmere Zip-up", "2-Ply Cashmere Zip Cardigan"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/ivory-cashmere-cable-knit", "readAt": "2026-12-17", "says": "Guide \"Cashmere (Crew, V, Roll, Zip-up)\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"sleeveLength": 61, "chest": 48, "shoulder": 40}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 63, "chest": 50, "shoulder": 41}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 65, "chest": 52, "shoulder": 42}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 67, "chest": 54, "shoulder": 43}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 69, "chest": 56, "shoulder": 44}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 71, "chest": 58, "shoulder": 45}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 73, "chest": 61, "shoulder": 47}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["knitwear"], "fit": ["Silk-Cashmere Crew Neck", "Silk-Cashmere V Neck", "Silk-Cashmere Mock Neck", "Silk-Cashmere Zip-up", "Silk-Cashmere Zip Cardigan"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/khaki-green-silk-cashmere-crew-neck", "readAt": "2026-12-17", "says": "Guide \"Silk-Cashmere\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"sleeveLength": 64, "chest": 47, "shoulder": 39}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 65, "chest": 49, "shoulder": 40}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 66, "chest": 51, "shoulder": 41}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 67, "chest": 53, "shoulder": 42}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 68, "chest": 55, "shoulder": 43}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 69, "chest": 57, "shoulder": 44}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 70, "chest": 60, "shoulder": 45}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/ivory-cashmere-cable-knit", "readAt": "2026-12-17", "says": "Middle of the guides for cashmere and for silk-cashmere knitwear, which differ by 1 cm in the half chest. For pieces whose own guide was not read."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"sleeveLength": 62.5, "chest": 47.5, "shoulder": 39.5}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 64, "chest": 49.5, "shoulder": 40.5}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 65.5, "chest": 51.5, "shoulder": 41.5}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 67, "chest": 53.5, "shoulder": 42.5}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 68.5, "chest": 55.5, "shoulder": 43.5}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 70, "chest": 57.5, "shoulder": 44.5}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 71.5, "chest": 60.5, "shoulder": 46}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/white-classic-pique-polo", "readAt": "2026-12-17", "says": "Middle of the guides for the silk-cotton and the classic piqué polo, whose half chests are the same. No sleeve, because others may be long. For polos whose own guide was not read."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "also": ["44/34", "IT 44", "US 34"], "is": {"backLength": 69, "chest": 50, "shoulder": 42}},
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"backLength": 71, "chest": 52, "shoulder": 43}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"backLength": 73, "chest": 54, "shoulder": 44}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"backLength": 75, "chest": 56, "shoulder": 45}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"backLength": 77, "chest": 58.5, "shoulder": 46}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"backLength": 79, "chest": 61, "shoulder": 47}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"backLength": 81, "chest": 63.5, "shoulder": 48}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/white-versilia-linen-shirt", "readAt": "2026-12-17", "says": "Middle of the guides \"Shirts with Fit\" (regular) and \"Shirts without Fit\", whose half chests differ by 2.5 cm. For shirts whose own guide was not read."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "also": ["38", "38/15", "38/15.0"], "is": {"sleeveLength": 63.5, "backLength": 71.75, "chest": 51.25, "neck": 38, "shoulder": 43, "waist": 46.25}},
+    {"size": "S", "also": ["39", "39/15.5"], "is": {"sleeveLength": 64.5, "backLength": 72.75, "chest": 53.25, "neck": 39, "shoulder": 44, "waist": 48.25}},
+    {"size": "M", "also": ["40", "40/15.75"], "is": {"sleeveLength": 65.5, "backLength": 74.25, "chest": 55.25, "neck": 40, "shoulder": 45, "waist": 50.25}},
+    {"size": "L", "also": ["41", "41/16", "41/16.0"], "is": {"sleeveLength": 66.5, "backLength": 75.75, "chest": 57.25, "neck": 41, "shoulder": 46, "waist": 52.25}},
+    {"size": "XL", "also": ["42", "42/16.5"], "is": {"sleeveLength": 67.5, "backLength": 77.25, "chest": 59.25, "neck": 42, "shoulder": 47, "waist": 54.25}},
+    {"size": "2XL", "also": ["XXL", "43", "43/17", "43/17.0"], "is": {"sleeveLength": 68.5, "backLength": 78.5, "chest": 61.75, "neck": 43, "shoulder": 48, "waist": 56.75}},
+    {"size": "3XL", "also": ["XXXL", "44", "44/17.5"], "is": {"sleeveLength": 69.5, "backLength": 79.5, "chest": 64.25, "neck": 44, "shoulder": 49, "waist": 59.25}},
+    {"size": "4XL", "also": ["XXXXL", "45", "45/18", "45/18.0"], "is": {"sleeveLength": 70.5, "backLength": 80.5, "chest": 66.75, "neck": 45, "shoulder": 50, "waist": 61.75}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["jacket"], "fit": ["Classic Bomber Jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/steel-blue-classic-bomber-jacket", "readAt": "2026-12-17", "says": "Guide \"Bomber Jacket\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 65, "backLength": 66, "chest": 55, "waist": 52, "shoulder": 41.5}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 66, "backLength": 67, "chest": 57, "waist": 54, "shoulder": 42.5}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 67, "backLength": 68, "chest": 59, "waist": 56, "shoulder": 43.5}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 68, "backLength": 69, "chest": 61, "waist": 58, "shoulder": 44.5}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 69, "backLength": 70, "chest": 64, "waist": 61, "shoulder": 46}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 70, "backLength": 71, "chest": 67, "waist": 64, "shoulder": 47.5}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["jacket"], "fit": ["Field Jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/light-grey-field-jacket", "readAt": "2026-12-17", "says": "Guide \"Field Jacket\". Sleeve from the top of the shoulder seam to the cuff, length on the back from the bottom of the collar, half chest 1 inch below the armpit. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"sleeveLength": 63, "backLength": 70.5, "chest": 57, "shoulder": 46.5}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"sleeveLength": 64, "backLength": 71.5, "chest": 59, "shoulder": 47.5}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"sleeveLength": 65, "backLength": 72.5, "chest": 61, "shoulder": 48.5}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"sleeveLength": 66, "backLength": 73.5, "chest": 63, "shoulder": 49.5}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"sleeveLength": 67, "backLength": 74.5, "chest": 66, "shoulder": 51}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"sleeveLength": 68, "backLength": 75.5, "chest": 69, "shoulder": 52.5}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["jacket"], "fit": ["Linen Blazer"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/azure-linen-blazer", "readAt": "2026-12-17", "says": "Guide \"Blazer\". Its \"half chest\" of 103 for M can only be all the way around, so it is halved here. Its sleeve of 85.5 cannot start at the shoulder, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "S", "also": ["46/36", "IT 46", "US 36"], "is": {"backLength": 72, "chest": 49.5, "waist": 45, "shoulder": 44}},
+    {"size": "M", "also": ["48/38", "IT 48", "US 38"], "is": {"backLength": 73, "chest": 51.5, "waist": 47, "shoulder": 45}},
+    {"size": "L", "also": ["50/40", "IT 50", "US 40"], "is": {"backLength": 74, "chest": 53.5, "waist": 49, "shoulder": 46}},
+    {"size": "XL", "also": ["52/42", "IT 52", "US 42"], "is": {"backLength": 75, "chest": 55.5, "waist": 51, "shoulder": 47}},
+    {"size": "2XL", "also": ["XXL", "54/44", "IT 54", "US 44"], "is": {"backLength": 76, "chest": 57.5, "waist": 53.5, "shoulder": 48}},
+    {"size": "3XL", "also": ["XXXL", "56/46", "IT 56", "US 46"], "is": {"backLength": 77, "chest": 59.5, "waist": 56, "shoulder": 49}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["trousers"], "fit": ["Cortina Chinos", "Corduroy Trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/midnight-blue-corduroy-trousers", "readAt": "2026-12-17", "says": "Guide \"Cortina Cotton Chinos\", also on the corduroy trousers. Half waist flat across the waist, inside leg from the seat seam to the hem. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44", "28", "44/28", "IT 44", "US 28"], "is": {"trouserWaistband": 40.5, "inseam": 77.2}},
+    {"size": "S", "also": ["46", "30", "46/30", "IT 46", "US 30"], "is": {"trouserWaistband": 42.5, "inseam": 77.8}},
+    {"size": "M", "also": ["48", "32", "48/32", "IT 48", "US 32"], "is": {"trouserWaistband": 44.5, "inseam": 78.4}},
+    {"size": "L", "also": ["50", "34", "50/34", "IT 50", "US 34"], "is": {"trouserWaistband": 46.5, "inseam": 79}},
+    {"size": "XL", "also": ["52", "36", "52/36", "IT 52", "US 36"], "is": {"trouserWaistband": 48.5, "inseam": 79.6}},
+    {"size": "2XL", "also": ["XXL", "54", "38", "54/38", "IT 54", "US 38"], "is": {"trouserWaistband": 50.5, "inseam": 80.2}},
+    {"size": "3XL", "also": ["XXXL", "56", "40", "56/40", "IT 56", "US 40"], "is": {"trouserWaistband": 52.5, "inseam": 80.8}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["trousers"], "fit": ["Lightweight Chinos"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/navy-blue-lightweight-cotton-chinos", "readAt": "2026-12-17", "says": "Guide \"Lightweight Cotton Chinos\". Half waist flat across the waist, inside leg from the seat seam to the hem. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44", "28", "44/28", "IT 44", "US 28"], "is": {"trouserWaistband": 40, "inseam": 77.9}},
+    {"size": "S", "also": ["46", "30", "46/30", "IT 46", "US 30"], "is": {"trouserWaistband": 42, "inseam": 78.5}},
+    {"size": "M", "also": ["48", "32", "48/32", "IT 48", "US 32"], "is": {"trouserWaistband": 44, "inseam": 79.2}},
+    {"size": "L", "also": ["50", "34", "50/34", "IT 50", "US 34"], "is": {"trouserWaistband": 46, "inseam": 79.8}},
+    {"size": "XL", "also": ["52", "36", "52/36", "IT 52", "US 36"], "is": {"trouserWaistband": 48, "inseam": 80.4}},
+    {"size": "2XL", "also": ["XXL", "54", "38", "54/38", "IT 54", "US 38"], "is": {"trouserWaistband": 50, "inseam": 81}},
+    {"size": "3XL", "also": ["XXXL", "56", "40", "56/40", "IT 56", "US 40"], "is": {"trouserWaistband": 52, "inseam": 81.7}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["trousers"], "fit": ["Virgin Wool Pleated Trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/classic-blue-wool-pleated-trousers", "readAt": "2026-12-17", "says": "Guide \"Wool Pleated Trousers\". Half waist flat across the waist, inside leg from the seat seam to the hem. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44", "28", "44/28", "IT 44", "US 28"], "is": {"trouserWaistband": 40, "inseam": 77.7}},
+    {"size": "S", "also": ["46", "30", "46/30", "IT 46", "US 30"], "is": {"trouserWaistband": 42, "inseam": 78.3}},
+    {"size": "M", "also": ["48", "32", "48/32", "IT 48", "US 32"], "is": {"trouserWaistband": 44, "inseam": 78.9}},
+    {"size": "L", "also": ["50", "34", "50/34", "IT 50", "US 34"], "is": {"trouserWaistband": 46, "inseam": 79.5}},
+    {"size": "XL", "also": ["52", "36", "52/36", "IT 52", "US 36"], "is": {"trouserWaistband": 48, "inseam": 80.1}},
+    {"size": "2XL", "also": ["XXL", "54", "38", "54/38", "IT 54", "US 38"], "is": {"trouserWaistband": 50, "inseam": 80.7}},
+    {"size": "3XL", "also": ["XXXL", "56", "40", "56/40", "IT 56", "US 40"], "is": {"trouserWaistband": 52, "inseam": 81.3}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["trousers"], "fit": ["Lipari Trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/chocolate-brown-lipari-linen-trousers", "readAt": "2026-12-17", "says": "Guide \"Lipari Linen Trousers\". Half waist flat across the waist, inside leg from the seat seam to the hem. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44", "28", "44/28", "IT 44", "US 28"], "is": {"trouserWaistband": 40, "inseam": 78}},
+    {"size": "S", "also": ["46", "30", "46/30", "IT 46", "US 30"], "is": {"trouserWaistband": 42, "inseam": 78.7}},
+    {"size": "M", "also": ["48", "32", "48/32", "IT 48", "US 32"], "is": {"trouserWaistband": 44, "inseam": 79.4}},
+    {"size": "L", "also": ["50", "34", "50/34", "IT 50", "US 34"], "is": {"trouserWaistband": 46, "inseam": 80}},
+    {"size": "XL", "also": ["52", "36", "52/36", "IT 52", "US 36"], "is": {"trouserWaistband": 48, "inseam": 80.6}},
+    {"size": "2XL", "also": ["XXL", "54", "38", "54/38", "IT 54", "US 38"], "is": {"trouserWaistband": 50, "inseam": 81.3}},
+    {"size": "3XL", "also": ["XXXL", "56", "40", "56/40", "IT 56", "US 40"], "is": {"trouserWaistband": 52, "inseam": 81.9}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/midnight-blue-corduroy-trousers", "readAt": "2026-12-17", "says": "Middle of the guides for Cortina chinos, lightweight chinos, wool pleated and Lipari linen trousers. Their half waists are within 0.5 cm, the inside legs within 1.5 cm."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XS", "also": ["44", "28", "44/28", "IT 44", "US 28"], "is": {"trouserWaistband": 40, "inseam": 77.75}},
+    {"size": "S", "also": ["46", "30", "46/30", "IT 46", "US 30"], "is": {"trouserWaistband": 42, "inseam": 78.5}},
+    {"size": "M", "also": ["48", "32", "48/32", "IT 48", "US 32"], "is": {"trouserWaistband": 44, "inseam": 79}},
+    {"size": "L", "also": ["50", "34", "50/34", "IT 50", "US 34"], "is": {"trouserWaistband": 46, "inseam": 79.75}},
+    {"size": "XL", "also": ["52", "36", "52/36", "IT 52", "US 36"], "is": {"trouserWaistband": 48, "inseam": 80.25}},
+    {"size": "2XL", "also": ["XXL", "54", "38", "54/38", "IT 54", "US 38"], "is": {"trouserWaistband": 50, "inseam": 80.75}},
+    {"size": "3XL", "also": ["XXXL", "56", "40", "56/40", "IT 56", "US 40"], "is": {"trouserWaistband": 52, "inseam": 81.5}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/dark-blue-jeans", "readAt": "2026-12-17", "says": "Guide \"Jeans\": tapered, mid-rise. Half waist flat across the waist, inside leg from the seat seam to the hem. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44", "28", "44/28", "IT 44", "US 28"], "is": {"trouserWaistband": 40.5, "inseam": 79.5}},
+    {"size": "S", "also": ["46", "30", "46/30", "IT 46", "US 30"], "is": {"trouserWaistband": 42.5, "inseam": 79.8}},
+    {"size": "M", "also": ["48", "32", "48/32", "IT 48", "US 32"], "is": {"trouserWaistband": 44.5, "inseam": 80.4}},
+    {"size": "L", "also": ["50", "34", "50/34", "IT 50", "US 34"], "is": {"trouserWaistband": 46.5, "inseam": 81}},
+    {"size": "XL", "also": ["52", "36", "52/36", "IT 52", "US 36"], "is": {"trouserWaistband": 48.5, "inseam": 81.5}},
+    {"size": "2XL", "also": ["XXL", "54", "38", "54/38", "IT 54", "US 38"], "is": {"trouserWaistband": 50.5, "inseam": 82}},
+    {"size": "3XL", "also": ["XXXL", "56", "40", "56/40", "IT 56", "US 40"], "is": {"trouserWaistband": 52.5, "inseam": 82.5}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["shorts"], "fit": ["Bermuda Shorts"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/light-blue-bermuda-linen-shorts", "readAt": "2026-12-17", "says": "Guide \"Linen Shorts\". Half waist flat across the waist, inside leg from the seat seam to the hem. Real pieces vary by 1-2%."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["44", "28", "44/28", "IT 44", "US 28"], "is": {"trouserWaistband": 41, "inseam": 24.2}},
+    {"size": "S", "also": ["46", "30", "46/30", "IT 46", "US 30"], "is": {"trouserWaistband": 43, "inseam": 24.7}},
+    {"size": "M", "also": ["48", "32", "48/32", "IT 48", "US 32"], "is": {"trouserWaistband": 45, "inseam": 25.2}},
+    {"size": "L", "also": ["50", "34", "50/34", "IT 50", "US 34"], "is": {"trouserWaistband": 47, "inseam": 25.7}},
+    {"size": "XL", "also": ["52", "36", "52/36", "IT 52", "US 36"], "is": {"trouserWaistband": 49, "inseam": 26.2}},
+    {"size": "2XL", "also": ["XXL", "54", "38", "54/38", "IT 54", "US 38"], "is": {"trouserWaistband": 51, "inseam": 26.7}},
+    {"size": "3XL", "also": ["XXXL", "56", "40", "56/40", "IT 56", "US 40"], "is": {"trouserWaistband": 53, "inseam": 27.2}}
+  ]},
+  {"brand": ["Luca Faloni"], "garments": ["polo"], "fit": ["Positano Polo Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://lucafaloni.com/en/us/shop/cream-positano-linen-jersey-polo-shirt", "readAt": "2026-12-17", "says": "Half chest, shoulders, sleeve and length of this piece, flat, as the app read them from its page. Its size guide was not read apart."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"sleeveLength": 63, "backLength": 68, "chest": 50, "shoulder": 42}},
+    {"size": "S", "is": {"sleeveLength": 64, "backLength": 70, "chest": 52, "shoulder": 43}},
+    {"size": "M", "is": {"sleeveLength": 65, "backLength": 72, "chest": 54, "shoulder": 44}},
+    {"size": "L", "is": {"sleeveLength": 66, "backLength": 74, "chest": 56, "shoulder": 45}},
+    {"size": "XL", "is": {"sleeveLength": 67, "backLength": 76, "chest": 58.5, "shoulder": 46}},
+    {"size": "XXL", "also": ["2XL"], "is": {"sleeveLength": 68, "backLength": 78, "chest": 61, "shoulder": 47}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"sleeveLength": 69, "backLength": 80, "chest": 63.5, "shoulder": 48}}
+  ]}
+]

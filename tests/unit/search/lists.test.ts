@@ -88,6 +88,15 @@ describe('what a Shopify shop sells', () => {
     expect(first!.pictures).toEqual([{ colour: 'Navy', imageUrl: 'https://cdn.shop.example/navy.jpg' }, { colour: 'Black', imageUrl: 'https://cdn.shop.example/black.jpg' }]);
     expect(second!.pictures).toBeUndefined();
   });
+  test('numbers that stand far down in a description become a chart, and a piece without them has none', async () => {
+    const measuring = shopifyStore({ id: 'invented', label: 'Invented', host: 'shop.example', lists: { at: 'www.shop.example', currency: 'USD', collections: { trousers: ['mens-pants'] },
+      chart: (p, category) => { const rise = /(\d+)" rise/.exec(p.body_html ?? '')?.[1]; return rise ? { rows: [['Size', 'Rise'], ['32', `${rise} in`]], about: category } : undefined; } } });
+    const long = product('long', { body_html: `<p>${'Woven in a small mill. '.repeat(60)}With a 11" rise.</p>` });
+    const [first, second] = await measuring.lists!.read(net({ 'mens-pants': [long, product('plain')] }), 'trousers');
+    expect(first!.text).not.toContain('rise');
+    expect(first!.chart).toEqual({ rows: [['Size', 'Rise'], ['32', '11 in']], about: 'trousers' });
+    expect(second).not.toHaveProperty('chart');
+  });
   test('a strange handle never becomes an address', async () => {
     expect(await shop.lists!.read(net({ 'mens-pants': [product('../../cart'), product('a?b')], 'mens-chinos': [] }), 'trousers')).toEqual([]);
   });

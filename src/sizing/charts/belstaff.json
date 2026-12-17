@@ -1,0 +1,24 @@
+[
+  {"brand": ["Belstaff"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://belstaff.com/en-us/pages/customer-service-size-guide", "readAt": "2026-12-17", "says": "Men's body in cm. \"Overarm\" goes from the neck over the shoulder to the wrist. "}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 90, "waist": 78.5, "hip": 91, "sleeve": 82.5}},
+    {"size": "S", "is": {"chest": [94, 98], "waist": [82.5, 86.5], "hip": [95, 99], "sleeve": [84, 85.5]}},
+    {"size": "M", "is": {"chest": [98, 102], "waist": [86.5, 90.5], "hip": [99, 103], "sleeve": [85.5, 87]}},
+    {"size": "L", "is": {"chest": [102, 106], "waist": [90.5, 94.5], "hip": [103, 107], "sleeve": [87, 88.5]}},
+    {"size": "XL", "is": {"chest": [106, 110], "waist": [94.5, 98.5], "hip": [107, 111], "sleeve": [88.5, 90]}},
+    {"size": "XXL", "is": {"chest": [110, 114], "waist": [98.5, 102.5], "hip": [111, 115], "sleeve": [90, 91.5]}},
+    {"size": "3XL", "is": {"chest": [114, 118], "waist": [102.5, 106.5], "hip": [115, 119], "sleeve": [91.5, 93]}},
+    {"size": "4XL", "is": {"chest": 118, "waist": 106.5, "hip": 119, "sleeve": 93}},
+    {"size": "5XL", "is": {"chest": 122, "waist": 110.5, "hip": 123, "sleeve": 94.5}}
+  ]},
+  {"brand": ["Belstaff"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://belstaff.com/en-us/pages/customer-service-size-guide", "readAt": "2026-12-17", "says": "Men's body in cm. \"Overarm\" goes from the neck over the shoulder to the wrist. By Italian size."}, "basis": "published", "sizes": [
+    {"size": "EU 44", "is": {"chest": 90, "waist": 78.5, "hip": 91, "sleeve": 82.5}},
+    {"size": "EU 46", "is": {"chest": 94, "waist": 82.5, "hip": 95, "sleeve": 84}},
+    {"size": "EU 48", "is": {"chest": 98, "waist": 86.5, "hip": 99, "sleeve": 85.5}},
+    {"size": "EU 50", "is": {"chest": 102, "waist": 90.5, "hip": 103, "sleeve": 87}},
+    {"size": "EU 52", "is": {"chest": 106, "waist": 94.5, "hip": 107, "sleeve": 88.5}},
+    {"size": "EU 54", "is": {"chest": 110, "waist": 98.5, "hip": 111, "sleeve": 90}},
+    {"size": "EU 56", "is": {"chest": 114, "waist": 102.5, "hip": 115, "sleeve": 91.5}},
+    {"size": "EU 58", "is": {"chest": 118, "waist": 106.5, "hip": 119, "sleeve": 93}},
+    {"size": "EU 60", "is": {"chest": 122, "waist": 110.5, "hip": 123, "sleeve": 94.5}}
+  ]}
+]

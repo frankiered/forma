@@ -12,6 +12,7 @@ import type { Product, SizeAnalysis } from '@/contract/v1';
 import { api, refreshAll, remember, useApi, usePreferences } from '@/lib/data';
 import { useSaved } from '@/lib/offline/saved';
 import { firstPick } from '@/lib/pick';
+import { BASIS } from '@/domain/words';
 import { inSentence, sizeWord, verdictLine, verdictParts, verdictSize } from '@/lib/verdict';
 import { readAt } from '@/lib/when';
 import { Buy } from './Buy';
@@ -22,7 +23,7 @@ import { PasteChart } from './PasteChart';
 import { Plate } from './Plate';
 import { Sizes } from './Sizes';
 import { Sources } from './Sources';
-import { Tapes } from './Tape';
+import { shownCm, Tapes } from './Tape';
 import { useRefresh } from './useRefresh';
 
 function Nearest({ of: s }: { of: SizeAnalysis }) {
@@ -78,8 +79,10 @@ export function ProductPage() {
   const line = !a.calibrated ? short : !size || size.size === a.closestSize || !a.closestSize ? verdictLine(a.headline, a.sentence) : `${sizeWord(pick.size)}. ${size.summary}`;
   const sameKind = garments?.items.filter((g) => g.category === p.category) ?? [];
   const owned = a.owned && `Your ${garments?.items.find((g) => g.id === a.owned!.garmentId)?.name ?? a.owned.label}`;
-  const cm = (field: string) => size?.fields.find((f) => f.field === field)?.cm;
+  const cm = (field: string) => { const f = size?.fields.find((x) => x.field === field); return f && shownCm(f); };
   const outside = size?.fields.filter((f) => ['above', 'below', 'depends'].includes(f.position)).length ?? 0;
+  const told = size?.fields.filter((f) => shownCm(f) !== null) ?? [];
+  const measured = told.every((f) => f.cm !== null) ? 'measured' : told.some((f) => f.cm !== null) ? 'partly measured' : 'estimated';
   const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
   return (
@@ -92,9 +95,10 @@ export function ProductPage() {
           <div className="advice-more">
             {!a.calibrated && <p>{reason}</p>}
             {!a.calibrated && p.category === 'tshirt' && <FirstRanges />}
+            {size?.basis && size.basis !== 'measured' && <p className="small soft">{BASIS[size.basis]}. {size.basis === 'partly_measured' ? 'The numbers below say which is which.' : 'Nobody has measured this piece for Forma yet.'}</p>}
             {size && a.calibrated && !line.includes(size.compromise) && <p>{size.compromise}</p>}
             {size && <Nearest of={size} />}
-            {size?.withheldBecause && a.calibrated && <p>{size.withheldBecause}</p>}
+            {size?.withheldBecause && size.likelihood === null && a.calibrated && <p>{size.withheldBecause}</p>}
           </div>
           <Buy product={p} pick={pick} saved={saved} refresh={refresh} onRead={reload} onFresh={setFresh} onPick={(next) => { setFresh(false); go({ size: next.size, color: next.colour }); }} />
         </div>
@@ -103,7 +107,7 @@ export function ProductPage() {
       <div className="folds">
         <Fold broad id="sizes" title="Sizes side by side" hint={a.sizes.length > 1 ? `${a.sizes.length > 6 ? `${a.sizes.length} sizes` : a.sizes.map((s) => s.size).join(', ')}, with every number the shop gives` : a.sizes.length ? 'Only one size is known' : 'No sizes are known yet'}><Sizes product={p} unit={unit} colour={pick.colour} /></Fold>
         {size && (
-          <Fold id="measurements" title={`The ${word}, measured`} hint={!a.calibrated ? 'Against the one you own' : outside ? `${outside === 1 ? 'One part is' : `${outside} parts are`} outside your trial range` : 'Against your trial range and a piece you own'}>
+          <Fold id="measurements" title={`The ${word}, ${measured}`} hint={!a.calibrated ? 'Against the one you own' : outside ? `${outside === 1 ? 'One part is' : `${outside} parts are`} outside what should fit you` : 'Against what should fit you and a piece you own'}>
             {sameKind.length > 1 && <div className="against"><Select label="Compare with" value={a.owned?.garmentId ?? ''} onChange={(e) => go({ tee: e.target.value })} options={sameKind.map((g) => [g.id, [g.brand, g.name, g.labelSize].filter(Boolean).join(' ')] as const)} /></div>}
             <Tapes fields={size.fields} unit={unit} name={`This piece, ${word}`} owned={owned} />
           </Fold>

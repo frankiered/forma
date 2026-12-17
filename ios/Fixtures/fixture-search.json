@@ -58,7 +58,16 @@
    "match": "confirmed",
    "notConfirmed": [],
    "verdict": "strong",
-   "closestSize": "M"
+   "closestSize": "M",
+   "fit": {
+    "size": "M",
+    "likelihood": 0.9,
+    "basis": "measured",
+    "text": "Strong match in medium.",
+    "rests": "Measured on this piece.",
+    "why": "",
+    "soldOut": false
+   }
   }
  ],
  "live": [],
@@ -113,6 +122,7 @@
   "price": {
    "min": 59,
    "max": 59
-  }
+  },
+  "likely": 1
  }
 }

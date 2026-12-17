@@ -36,17 +36,17 @@
       "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "unavailable",
-      "note": "The tee tested had no garment measurements, only a size-conversion table. Other products were not checked.",
-      "checkedAt": "2026-12-16"
+      "status": "partial",
+      "note": "The size guide in the page of a piece. Of 22 pieces on 2026-12-17, 3 gave the garment itself (MKI without a unit, read as inches, and Gramicci), 4 the body that the maker cuts for (Nike, adidas, Polo Ralph Lauren), and 1 a body table whose sizes are not the ones sold (Barbour, UK 36 to 42). The other 14 gave only sizes of other countries or ranges, which are not used.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [
     "Shopify storefront; robots.txt allows product and collection pages. Uses the product .js file and the page.",
     "Vendor is the brand. The maker style code is read only from a \"Style Code:\" line on the page.",
-    "The page's size table converts UK/US, EU and JP size labels. It is not a measurement table and is not used.",
     "Search address left empty: not confirmed from the site's own search form.",
     "The plain address answers price files and lists in pounds while its page shows dollars. Until 2026-12-16 this reader joined the two and called 20 pounds 20 dollars, as the two oldest checks in evidence.json still show. Every address now goes to www.endclothing.com/en-us, where list, file and page agree.",
-    "The garment comes from the shop's own group tag, because makers such as Polo Ralph Lauren or Nudie Jeans carry a garment in their name. Sizes such as \"28 inch Waist x 32 inch Leg\" are kept as size and length."
+    "The garment comes from the shop's own group tag, because makers such as Polo Ralph Lauren or Nudie Jeans carry a garment in their name. Sizes such as \"28 inch Waist x 32 inch Leg\" are kept as size and length.",
+    "The size guide is in the page only: neither the lists nor the product files name it, so each piece needs its own page. The same table of UK, EU, FR and JP sizes stands with many makers that have no guide of their own. It is not about the maker and is not used."
   ]
 }

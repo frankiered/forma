@@ -1,11 +1,12 @@
 import type { CategoryId } from '@/domain/categories';
-import { storesWithLists } from '@/server/search/catalog';
+import { storeFor } from '@/retailers';
+import { PAGES_SAY_MORE, storesWithLists } from '@/server/search/catalog';
 import { webSearch, type SearchProvider } from '@/server/search/providers';
 import type { SearchJobResult } from '@/server/services/ports';
 import type { Catalog, Job, Queue } from './jobs';
 import { createEdgeNet, type EdgeNet, type EdgeOptions } from './net';
 import { readPage } from './read';
-import { doPart, search, type Part, type PartResult } from './search';
+import { byStore, doPart, search, type Part, type PartResult } from './search';
 
 const BEAT_MS = 20_000;
 /** Longer than a slow shop needs, and well within the time the platform gives a request. */
@@ -101,7 +102,7 @@ export type Rounds = Set<() => Promise<void>>;
  * The daily round: reads the lists of one garment that are getting old, then hands the next garment on. One after the other, so that no store
  * ever gets two requests at once. Nobody waits for it.
  */
-export async function refresh(garments: CategoryId[], catalog: Catalog, o: { part(p: Part): Promise<PartResult>; next(garments: CategoryId[]): Promise<void>; untilMs?: number; turnMs?: number; rounds?: Rounds }): Promise<string> {
+export async function refresh(garments: CategoryId[], catalog: Catalog, o: { part(p: Part): Promise<PartResult>; next(garments: CategoryId[]): Promise<void>; /** Goes on with single pages once every list is read. */ pages?(): Promise<void>; untilMs?: number; turnMs?: number; rounds?: Rounds }): Promise<string> {
   const [garment, ...rest] = garments;
   if (!garment) return 'nothing to refresh';
   const [end, turn] = [Date.now() + (o.untilMs ?? REFRESH_MS), Date.now() + (o.turnMs ?? TURN_MS)];
@@ -113,6 +114,7 @@ export async function refresh(garments: CategoryId[], catalog: Catalog, o: { par
     passed = true;
     const left = everything || (waiting.length && tried) ? garments : rest;
     if (left.length) await o.next(left);
+    else await o.pages?.();
   };
   const cutShort = () => passOn(true);
   o.rounds?.add(cutShort);
@@ -137,4 +139,28 @@ export async function refresh(garments: CategoryId[], catalog: Catalog, o: { par
     await passOn();
     o.rounds?.delete(cutShort);
   }
+}
+
+/** An hour of pages is about 240 of each store, so a store with a thousand pieces is read in four days. It is a guest there. */
+export const MOST_PAGE_TURNS = 60;
+const PAGES_A_TURN = 4;
+/**
+ * After the lists: each minute a few pages of every store that says only there how a piece measures. The pages of one store are one part, so that
+ * they are opened one after the other. A store that says no is left alone until the next day.
+ */
+export async function readOn(turn: number, without: string[], catalog: Catalog, o: { part(p: Part): Promise<PartResult>; next(turn: number, without: string[]): Promise<void>; turnMs?: number }): Promise<string> {
+  const end = Date.now() + (o.turnMs ?? TURN_MS);
+  const urls = await catalog.nextPages(PAGES_SAY_MORE.filter((s) => !without.includes(s)), PAGES_A_TURN);
+  if (!urls.length) return 'no pages left';
+  const refused = new Set(without);
+  let read = 0;
+  await Promise.all(byStore(urls).map((pages) => o.part({ pages }).then((r) => {
+    read += r.kept;
+    if (r.refused) refused.add(storeFor(new URL(pages[0]!))!.id);
+  }, () => undefined)));
+  if (turn + 1 < MOST_PAGE_TURNS) {
+    await new Promise((done) => setTimeout(done, Math.max(0, end - Date.now())));
+    await o.next(turn + 1, [...refused]);
+  }
+  return `${read} of ${urls.length} pages`;
 }

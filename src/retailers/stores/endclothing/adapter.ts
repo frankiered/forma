@@ -1,9 +1,11 @@
 import * as cheerio from 'cheerio';
 import type { CategoryId } from '@/domain/categories';
 import type { StoreAdapter } from '@/retailers/contract';
-import { visibleText } from '@/retailers/shared';
+import { rowsOf, tableCharts, visibleText } from '@/retailers/shared';
 import { shopifyStore, type ListedProduct, type ShopifyProduct } from '@/retailers/shopify';
+import { parseChart, type ChartResult } from '@/server/import/chart';
 import { categoryFrom, plain, titleCase } from '@/server/import/facts';
+import { readSize } from '@/server/search/size';
 
 const GROUPS: Record<string, CategoryId> = { 'shirt jackets': 'jacket', gilets: 'jacket', 'fleece tops': 'knitwear', 'knitted vests': 'knitwear', 'long sleeve tops': 'tshirt' };
 /**
@@ -29,6 +31,42 @@ function sizeOf(text: string): { size: string; length?: string } {
   const named = /^\d{1,2}"?\s?\(([a-z]+)\)$/i.exec(text)?.[1] ?? /^([a-z-]+) \(\d\)$/i.exec(text)?.[1];
   return { size: american ?? worded(named ?? text.replace(/^IT ?(?=\d)/i, 'IT ')) };
 }
+
+/** Columns that only name the size in another country. "UK Chest 38" stands in END.'s own table for makers without one, the same numbers for each of them. */
+const COUNTRY = /^(uk|us|eu|it|fr|de|jp|asia|mens uk)\b/i;
+const CENTIMETERS = /\bcms?\b/i;
+const INCHES = /"|\(in\.?\)/i;
+/**
+ * The size guide of a piece. END. fills one drawer with different things, so the headings and the numbers decide which it is: names of sizes in other
+ * countries, the body that the maker cuts for ('Chest "' 38-40), or the garment ("Shoulder", "Chest", "Sleeve", "Back" of 23, 24, 8.5 and 26.5).
+ */
+function sizeGuide($: cheerio.CheerioAPI, sizes: string[], category: CategoryId | null): ChartResult[] {
+  // The drawer says "S" or "XX-Small" where the buttons say "Small" or "XXS". The name on the button is the one that counts.
+  const sold = new Map(sizes.map((s) => [readSize(sizeOf(s).size).size, sizeOf(s).size] as const));
+  const button = (s: string | undefined) => (s ? sold.get(readSize(sizeOf(s).size).size) : undefined);
+  return $('.drw-SizeGuide_Table table').toArray().slice(0, 4).flatMap((table): ChartResult[] => {
+    let rows = rowsOf($, table).map((r) => r.map((c) => c.replace(/[“”″]/g, '"')));
+    // A row for each size. Where the sizes stand at the top, the table is turned.
+    if (rows[0]?.slice(1).some(button)) rows = rows[0].map((_, i) => rows.map((r) => r[i] ?? ''));
+    const [head = [], ...lines] = rows;
+    const kept = lines.filter((r) => button(r[0]));
+    // The same width can stand there in inches and in centimeters. One of them is enough.
+    const part = (h: string) => h.replace(CENTIMETERS, '').replace(INCHES, '').trim().toLowerCase();
+    const columns = head.flatMap((h, i) => (i === 0 || COUNTRY.test(h) || (!CENTIMETERS.test(h) && head.some((o) => CENTIMETERS.test(o) && part(o) === part(h))) ? [] : [{ h, cells: kept.map((r) => r[i] ?? '') }]));
+    if (!kept.length || !columns.length) return [];
+    const said = [...columns.map(({ h }) => h), ...columns.flatMap(({ cells }) => cells)].join(' ');
+    /** The widest number of the largest size, also when that size is not sold. */
+    const widest = Math.max(0, ...columns.filter(({ h }) => /^(chest|waist)/i.test(h)).flatMap(({ h }) => lines.flatMap((r) => r[head.indexOf(h)]?.match(/\d+(\.\d+)?/g) ?? [])).map(Number));
+    // MKI gives no unit. A chest of 22.5 to 27.5 is half a garment in inches, and as centimeters it would fit nobody.
+    const unit = CENTIMETERS.test(said) ? 'cm' as const : INCHES.test(said) || (widest > 0 && widest < 36) ? 'in' as const : undefined;
+    // The largest man is wider than 80 cm, so a table that ends below that shows half of a garment. And nobody has a rise or a hem.
+    const legs = columns.some(({ h }) => /\brise\b|\bhem\b|leg opening/i.test(h));
+    const flat = widest > 0 && widest * (unit === 'in' ? 2.54 : 1) < 80;
+    const grid = [['', ...kept.map((r) => button(r[0])!)], ...columns.map(({ h, cells }) => [flat && /^back$/i.test(h) ? 'Back length' : h, ...cells])];
+    return [parseChart(grid, { context: `${title($)} size guide`, unit, kind: flat ? 'garment_flat' : legs ? undefined : widest ? 'body' : undefined, knownSizes: grid[0]!.slice(1), category: category ?? undefined, reliability: flat || legs ? 'retailer_product' : 'retailer_generic' })];
+  });
+}
+const title = ($: cheerio.CheerioAPI) => plain($('.drw-SizeGuide_Title').first().text(), 80).replace(/ size guide$/i, '');
 
 /** The US storefront. Without this path the files and lists answer in pounds, even to a visitor who gets the page in dollars. */
 const US = 'www.endclothing.com/en-us';
@@ -67,6 +105,7 @@ function colourOf(variants: { sku?: string | null }[] | undefined): string {
 const base = shopifyStore({
   id: 'endclothing', label: 'END. Clothing', host: 'endclothing.com',
   colourFrom: (p) => colourOf(p.variants),
+  charts: ($, sizes, p) => ($('.drw-SizeGuide').length ? sizeGuide($, sizes, kindOf(p) ?? categoryFrom(p.title ?? '')) : tableCharts($, sizes, p.title ?? '')),
   lists: {
     at: US, currency: 'USD',
     collections: {

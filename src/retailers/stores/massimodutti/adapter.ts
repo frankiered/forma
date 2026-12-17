@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import type { ListedPiece, StoreAdapter, WindowLists } from '@/retailers/contract';
 import { assemble, onHost, sizesOf, visibleText, withoutQuery } from '@/retailers/shared';
 import { parseChart } from '@/server/import/chart';
-import { plain, titleCase } from '@/server/import/facts';
+import { categoryFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
 import { answersOf, garmentOf } from '@/retailers/window';
 
@@ -41,25 +41,26 @@ function written(html: string): { products: Bundle[] } | null {
   };
 }
 const section = (path: string) => `https://www.massimodutti.com/us/men/${path}`;
-/** What the shop writes under every size guide. Its chest is the way round, not the width. */
+/** What the shop writes under its size guides. Only chest, waist and hip are doubled: its own file calls those contours, and shoulder, thigh and hem widths. */
 const ABOUT = 'Garment measurements. The contours have been calculated by measuring the garment flat and multiplying each measurement by two.';
 
-/** The numbers of the size guide, as they stand in the list. A size whose colors were measured differently is left out, because one number for both would be wrong. */
+/** The numbers of the size guide, as they stand in the list. Where two colors of one size were measured differently, that one number is left out, because one for both would be wrong. */
 function chartOf(colours: NonNullable<Detail['colors']>): ListedPiece['chart'] {
-  const sizes = new Map<string, Map<string, number>>();
-  const unsure = new Set<string>();
+  const sizes = new Map<string, Map<string, number | null>>();
   for (const s of colours.flatMap((c) => c.sizes ?? [])) {
     const size = plain(s.name, 20);
-    const numbers = new Map((s.skuDimensions ?? []).flatMap((d): [string, number][] => (d.dimensionName && typeof d.value === 'number' && d.value > 0 ? [[plain(d.dimensionName, 60), d.value]] : [])));
     if (!size) continue;
-    const before = sizes.get(size) ?? new Map<string, number>();
-    if ([...numbers].some(([k, v]) => before.has(k) && before.get(k) !== v)) unsure.add(size);
-    sizes.set(size, new Map([...before, ...numbers]));
+    const numbers = sizes.get(size) ?? new Map<string, number | null>();
+    sizes.set(size, numbers);
+    for (const { dimensionName, value } of s.skuDimensions ?? []) {
+      const name = plain(dimensionName, 60);
+      if (name && typeof value === 'number' && value > 0) numbers.set(name, numbers.has(name) && numbers.get(name) !== value ? null : value);
+    }
   }
-  const sure = [...sizes].filter(([size, numbers]) => numbers.size && !unsure.has(size));
-  const columns = [...new Set(sure.flatMap(([, n]) => [...n.keys()]))];
+  const sure = [...sizes].filter(([, numbers]) => [...numbers.values()].some((v) => v !== null));
+  const columns = [...new Set(sure.flatMap(([, n]) => [...n.keys()]))].filter((c) => sure.some(([, n]) => typeof n.get(c) === 'number'));
   if (!columns.length) return undefined;
-  return { rows: [['Size', ...columns.map((c) => c[0]! + c.slice(1).toLowerCase())], ...sure.map(([size, n]) => [size, ...columns.map((c) => (n.has(c) ? `${n.get(c)} cm` : ''))])], about: ABOUT };
+  return { rows: [['Size', ...columns.map((c) => c[0]! + c.slice(1).toLowerCase())], ...sure.map(([size, n]) => [size, ...columns.map((c) => (typeof n.get(c) === 'number' ? `${n.get(c)} cm` : ''))])], about: ABOUT };
 }
 function pictureOf(detail: Detail, id: string): string {
   const medias = detail.xmedia?.find((m) => m.path === `/${id}`)?.xmediaItems?.flatMap((i) => i.medias ?? []) ?? [];
@@ -114,6 +115,7 @@ const massimoDutti: StoreAdapter = {
     const variants = linked?.variants ?? [];
     const text = visibleText($);
     const notes: string[] = [];
+    const title = linked?.name || plain($('h1').first().text());
 
     // The page and its own data can disagree about stock. Neither side is believed then.
     if (/^(out of stock|sold out)/im.test(text)) {
@@ -129,13 +131,13 @@ const massimoDutti: StoreAdapter = {
       const size = $$('.size-guide-sizes [role="radio"][aria-checked="true"]').text().trim();
       if (!rows.length || !size) return [];
       const statement = /[^.\n]*contours?[^.\n]*\.?/i.exec(visibleText($$))?.[0] ?? '';
-      return [parseChart([['Measurement', size], ...rows as string[][]], { context: `Garment measurements. ${statement}`, knownSizes: sizesOf(variants), reliability: 'retailer_product' })];
+      return [parseChart([['Measurement', size], ...rows as string[][]], { category: categoryFrom(title) ?? undefined, context: `Garment measurements. ${statement}`, knownSizes: sizesOf(variants), reliability: 'retailer_product' })];
     });
     if (!charts.length) notes.push('The size guide was not open on this page, so there are no garment measurements. Open the size guide on the page and read it again.');
     const fit = /^this item [^\n]*(fit|length)[^\n]*$/im.exec(text)?.[0] ?? '';
     const described = text.split('\n').find((l) => /^t-?shirt|made (of|from|with)/i.test(l) && l.length > 20) ?? '';
     const reference = /^ref\.?\s*([\d/]+)/im.exec(text)?.[1] ?? '';
-    return assemble({ retailer: 'massimodutti', url, title: linked?.name || plain($('h1').first().text()), brand: 'Massimo Dutti', reference, imageUrl: linked?.image ?? null, variants, fetchedAt, notes, fitText: plain(`${fit} ${described}`, 400) }, `${linked?.name ?? ''}. ${described} ${fit}`, charts);
+    return assemble({ retailer: 'massimodutti', url, title, brand: 'Massimo Dutti', reference, imageUrl: linked?.image ?? null, variants, fetchedAt, notes, fitText: plain(`${fit} ${described}`, 400) }, `${linked?.name ?? ''}. ${described} ${fit}`, charts);
   },
 };
 

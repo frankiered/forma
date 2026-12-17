@@ -1,0 +1,31 @@
+[
+  {"brand": ["Vuori"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://vuoriclothing.com/products/v1-coach-jacket-truffle", "readAt": "2026-12-17", "says": "Men's Size Guide. Wrap the tape measure around your body and ensure the tape is parallel to the floor. The same chart stands on a tee, a sweater and a jacket."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": [33, 35]}},
+    {"size": "XS", "is": {"chest": [35, 37]}},
+    {"size": "S", "is": {"chest": [37, 39]}},
+    {"size": "M", "is": {"chest": [39, 41]}},
+    {"size": "L", "is": {"chest": [41, 43]}},
+    {"size": "XL", "is": {"chest": [43, 46]}},
+    {"size": "XXL", "is": {"chest": [46, 49]}},
+    {"size": "3XL", "is": {"chest": [49, 52]}}
+  ]},
+  {"brand": ["Vuori"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://vuoriclothing.com/products/meta-pant-black", "readAt": "2026-12-17", "says": "Men's Size Guide. Wrap the tape measure around your body and ensure the tape is parallel to the floor."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"waist": [25, 26], "hip": [32, 34]}},
+    {"size": "XS", "is": {"waist": [27, 28], "hip": [34, 36]}},
+    {"size": "S", "is": {"waist": [29, 31], "hip": [36, 40]}},
+    {"size": "M", "is": {"waist": [31, 32], "hip": [38, 40]}},
+    {"size": "L", "is": {"waist": [33, 34], "hip": [40, 42]}},
+    {"size": "XL", "is": {"waist": [35, 37], "hip": [42, 44]}},
+    {"size": "XXL", "is": {"waist": [38, 40], "hip": [44, 46]}}
+  ]},
+  {"brand": ["Vuori"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://vuoriclothing.com/products/meta-pant-black", "readAt": "2026-12-17", "says": "Men's Size Guide. Wrap the tape measure around your body and ensure the tape is parallel to the floor."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"waist": [27, 28], "hip": [34, 36]}},
+    {"size": "30", "is": {"waist": [29, 30], "hip": [36, 38]}},
+    {"size": "31", "is": {"waist": 31, "hip": [38, 40]}},
+    {"size": "32", "is": {"waist": 32, "hip": [38, 40]}},
+    {"size": "33", "is": {"waist": 33, "hip": [40, 42]}},
+    {"size": "34", "is": {"waist": 34, "hip": [40, 42]}},
+    {"size": "36", "is": {"waist": [35, 37], "hip": [42, 44]}},
+    {"size": "38", "is": {"waist": [38, 40], "hip": [44, 46]}}
+  ]}
+]

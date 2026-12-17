@@ -1,0 +1,77 @@
+[
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p2czd43-trapper-shirt-indigo", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its shirts."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "S", "is": {"chest": 60.2, "backLength": 73.3, "sleeveLength": 60}},
+    {"size": "M", "is": {"chest": 63.3, "backLength": 74.3, "sleeveLength": 60.5}},
+    {"size": "L", "is": {"chest": 67.1, "backLength": 75.3, "sleeveLength": 61}},
+    {"size": "XL", "is": {"chest": 70.9, "backLength": 76.3, "sleeveLength": 61.5}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["shirt"], "fit": ["curtis"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p2bmc40-curtis-shirt-navy", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Curtis shirt."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 56.7, "backLength": 74.9, "sleeveLength": 65.8}},
+    {"size": "M", "is": {"chest": 59.2, "backLength": 75.5, "sleeveLength": 66.3}},
+    {"size": "L", "is": {"chest": 63, "backLength": 76.5, "sleeveLength": 66.8}},
+    {"size": "XL", "is": {"chest": 66.8, "backLength": 77.5, "sleeveLength": 67.3}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["shirt"], "fit": ["trapper"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p2czd43-trapper-shirt-indigo", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Trapper shirt."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 60.8, "backLength": 70.9, "sleeveLength": 60}},
+    {"size": "M", "is": {"chest": 63.3, "backLength": 71.5, "sleeveLength": 60.5}},
+    {"size": "L", "is": {"chest": 67.1, "backLength": 72.5, "sleeveLength": 61}},
+    {"size": "XL", "is": {"chest": 70.9, "backLength": 73.5, "sleeveLength": 61.5}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["shirt"], "fit": ["wray"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p2bad40-wray-shirt-navy", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Wray shirt."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 60.2, "backLength": 73.3, "sleeveLength": 57.8}},
+    {"size": "M", "is": {"chest": 64, "backLength": 74.3, "sleeveLength": 58.8}},
+    {"size": "L", "is": {"chest": 67.8, "backLength": 75.3, "sleeveLength": 59.8}},
+    {"size": "XL", "is": {"chest": 71.6, "backLength": 76.3, "sleeveLength": 60.8}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p5bmc22-george-jacket-taupe", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its jackets and overshirts."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "S", "is": {"chest": 60.6, "backLength": 68.5, "sleeveLength": 58}},
+    {"size": "M", "is": {"chest": 63.1, "backLength": 69.1, "sleeveLength": 58.3}},
+    {"size": "L", "is": {"chest": 66.9, "backLength": 70.1, "sleeveLength": 58.8}},
+    {"size": "XL", "is": {"chest": 70.7, "backLength": 71.1, "sleeveLength": 59.3}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["jacket", "shirt"], "fit": ["george"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p5bmc22-george-jacket-taupe", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. George jacket."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 60.6, "backLength": 68.5, "sleeveLength": 58}},
+    {"size": "M", "is": {"chest": 63.1, "backLength": 69.1, "sleeveLength": 58.3}},
+    {"size": "L", "is": {"chest": 66.9, "backLength": 70.1, "sleeveLength": 58.8}},
+    {"size": "XL", "is": {"chest": 70.7, "backLength": 71.1, "sleeveLength": 59.3}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["jacket", "shirt"], "fit": ["pj"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p2bmg31-pj-overshirt-dark-olive", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. PJ overshirt."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 57.2, "backLength": 67, "sleeveLength": 56}},
+    {"size": "M", "is": {"chest": 61, "backLength": 68, "sleeveLength": 57.5}},
+    {"size": "L", "is": {"chest": 64.8, "backLength": 69, "sleeveLength": 58}},
+    {"size": "XL", "is": {"chest": 68.6, "backLength": 70, "sleeveLength": 58.5}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p8bme01-runaway-neck-jumper-black", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its jumpers."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "S", "is": {"chest": 54}},
+    {"size": "M", "is": {"chest": 57}},
+    {"size": "L", "is": {"chest": 60}},
+    {"size": "XL", "is": {"chest": 63}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["tshirt"], "fit": ["triple"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p6bma20-triple-t-shirt-brown", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Triple tee."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 57, "backLength": 69, "sleeveLength": 23}},
+    {"size": "M", "is": {"chest": 60, "backLength": 71, "sleeveLength": 23.5}},
+    {"size": "L", "is": {"chest": 63, "backLength": 73, "sleeveLength": 24}},
+    {"size": "XL", "is": {"chest": 66, "backLength": 75, "sleeveLength": 24.5}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p4bmb22-twisted-seam-trouser-taupe", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its trousers. The size is the waist in inches."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39.4, "inseam": 68.5, "frontRise": 28.5}},
+    {"size": "30", "is": {"trouserWaistband": 41.9, "inseam": 68.5, "frontRise": 30}},
+    {"size": "32", "is": {"trouserWaistband": 44.4, "inseam": 68.5, "frontRise": 31.5}},
+    {"size": "34", "is": {"trouserWaistband": 46.9, "inseam": 68.5, "frontRise": 32.5}},
+    {"size": "36", "is": {"trouserWaistband": 49.4, "inseam": 68.5, "frontRise": 33.5}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["trousers", "jeans"], "fit": ["files"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p4bma40-files-trouser-navy", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Files trouser."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39.4, "inseam": 73, "frontRise": 27}},
+    {"size": "30", "is": {"trouserWaistband": 41.9, "inseam": 73, "frontRise": 28}},
+    {"size": "32", "is": {"trouserWaistband": 44.4, "inseam": 73, "frontRise": 29}},
+    {"size": "34", "is": {"trouserWaistband": 46.9, "inseam": 73, "frontRise": 30}},
+    {"size": "36", "is": {"trouserWaistband": 49.4, "inseam": 73, "frontRise": 31}}
+  ]},
+  {"brand": ["YMC", "You Must Create", "YMC You Must Create"], "garments": ["trousers", "jeans"], "fit": ["deadbeat"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.youmustcreate.com/products/p4bmh40-deadbeat-trouser-navy", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Deadbeat trouser."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 38.6, "inseam": 68, "frontRise": 33.6}},
+    {"size": "30", "is": {"trouserWaistband": 41.1, "inseam": 68, "frontRise": 34.6}},
+    {"size": "32", "is": {"trouserWaistband": 43.6, "inseam": 68, "frontRise": 35.6}},
+    {"size": "34", "is": {"trouserWaistband": 46.1, "inseam": 68, "frontRise": 36.6}},
+    {"size": "36", "is": {"trouserWaistband": 48.6, "inseam": 68, "frontRise": 37.6}}
+  ]}
+]

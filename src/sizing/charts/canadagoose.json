@@ -1,0 +1,11 @@
+[
+  {"brand": ["Canada Goose"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "fit": ["fusion fit", "fusion"], "of": "body", "unit": "in", "source": {"url": "https://generations.canadagoose.com/pages/size-guide", "readAt": "2026-12-17", "says": "Men's Fusion Fit Size Chart, inches. Sleeve from the center back neck bone to the wrist."}, "basis": "published", "sizes": [
+    {"size": "2XS", "also": ["XXS"], "is": {"chest": [30.5, 32], "waist": [25.5, 27], "hip": [31.5, 33], "sleeve": [31, 32]}},
+    {"size": "XS", "is": {"chest": [32.5, 34], "waist": [27.5, 28.5], "hip": [33, 34.5], "sleeve": [31.5, 32.5]}},
+    {"size": "S", "is": {"chest": [34.5, 36], "waist": [29, 30.5], "hip": [35, 36.5], "sleeve": [32, 33]}},
+    {"size": "M", "is": {"chest": [36.5, 38], "waist": [31, 32.5], "hip": [37, 38.5], "sleeve": [32.5, 33.5]}},
+    {"size": "L", "is": {"chest": [38.5, 40], "waist": [33, 34.5], "hip": [39, 40.5], "sleeve": [33, 34]}},
+    {"size": "XL", "is": {"chest": [40.5, 42], "waist": [36, 37], "hip": [41, 42.5], "sleeve": [33.5, 34.5]}},
+    {"size": "2XL", "also": ["XXL"], "is": {"chest": [42.5, 44.5], "waist": [37.5, 39.5], "hip": [43, 44.5], "sleeve": [34, 35]}}
+  ]}
+]

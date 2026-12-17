@@ -1,0 +1,33 @@
+[
+  {"brand": ["Outdoor Research"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.outdoorresearch.com/pages/size-and-fit", "readAt": "2026-12-17", "says": "Men's apparel, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [33.5, 36], "waist": [26.5, 29], "hip": [32.5, 35]}},
+    {"size": "S", "is": {"chest": [36, 38.5], "waist": [29, 31.5], "hip": [35, 37.5]}},
+    {"size": "M", "is": {"chest": [38.5, 41.5], "waist": [31.5, 34.5], "hip": [37.5, 40.5]}},
+    {"size": "L", "is": {"chest": [41.5, 44.5], "waist": [34.5, 37.5], "hip": [40.5, 43.5]}},
+    {"size": "XL", "is": {"chest": [44.5, 48], "waist": [37.5, 41.5], "hip": [43.5, 46]}},
+    {"size": "XXL", "is": {"chest": [48, 52], "waist": [41.5, 45.5], "hip": [46, 49.5]}},
+    {"size": "XXXL", "is": {"chest": [52, 56], "waist": [45.5, 50], "hip": [49.5, 53]}}
+  ]},
+  {"brand": ["Outdoor Research"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.outdoorresearch.com/pages/size-and-fit", "readAt": "2026-12-17", "says": "Men's apparel by letter, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": [26.5, 29], "hip": [32.5, 35], "inseam": 31.5}},
+    {"size": "S", "is": {"waist": [29, 31.5], "hip": [35, 37.5], "inseam": 31.5}},
+    {"size": "M", "is": {"waist": [31.5, 34.5], "hip": [37.5, 40.5], "inseam": 32}},
+    {"size": "L", "is": {"waist": [34.5, 37.5], "hip": [40.5, 43.5], "inseam": 32.5}},
+    {"size": "XL", "is": {"waist": [37.5, 41.5], "hip": [43.5, 46], "inseam": 33}},
+    {"size": "XXL", "is": {"waist": [41.5, 45.5], "hip": [46, 49.5], "inseam": 33}},
+    {"size": "XXXL", "is": {"waist": [45.5, 50], "hip": [49.5, 53], "inseam": 33}}
+  ]},
+  {"brand": ["Outdoor Research"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.outdoorresearch.com/pages/size-and-fit", "readAt": "2026-12-17", "says": "Men's bottoms by waist number, body in inches, regular length."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"waist": 29.5, "hip": 35.5, "inseam": 32}},
+    {"size": "30", "is": {"waist": 31, "hip": 37, "inseam": 32}},
+    {"size": "31", "is": {"waist": 32, "hip": 38, "inseam": 32}},
+    {"size": "32", "is": {"waist": 33, "hip": 39, "inseam": 32}},
+    {"size": "33", "is": {"waist": 34, "hip": 40, "inseam": 32}},
+    {"size": "34", "is": {"waist": 35, "hip": 41, "inseam": 32}},
+    {"size": "35", "is": {"waist": 36, "hip": 42, "inseam": 32}},
+    {"size": "36", "is": {"waist": 37, "hip": 43, "inseam": 32}},
+    {"size": "38", "is": {"waist": 39, "hip": 44.5, "inseam": 32}},
+    {"size": "40", "is": {"waist": 41, "hip": 46, "inseam": 32}},
+    {"size": "42", "is": {"waist": 43, "hip": 47.5, "inseam": 32}}
+  ]}
+]

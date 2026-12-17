@@ -1,0 +1,41 @@
+[
+  {"brand": ["Gucci"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.gucci.com/us/en/st/gucci-clothing-size-chart", "readAt": "2026-12-17", "says": "Men's chart: size, US, IT, shoulders and chest; jeans, waist and hips. US 38 is IT 48 is M; jeans 34 is IT 48 and a waist of 79 cm."}, "basis": "published", "sizes": [
+    {"size": "40", "also": ["IT 40", "EU 40", "US 30", "UK 30"], "is": {"chest": 82, "shoulder": 43}},
+    {"size": "42", "also": ["IT 42", "EU 42", "US 32", "UK 32", "XXS"], "is": {"chest": 86, "shoulder": 44}},
+    {"size": "44", "also": ["IT 44", "EU 44", "US 34", "UK 34", "XS"], "is": {"chest": 90, "shoulder": 45}},
+    {"size": "46", "also": ["IT 46", "EU 46", "US 36", "UK 36", "S"], "is": {"chest": 94, "shoulder": 46}},
+    {"size": "48", "also": ["IT 48", "EU 48", "US 38", "UK 38", "M"], "is": {"chest": 98, "shoulder": 47}},
+    {"size": "50", "also": ["IT 50", "EU 50", "US 40", "UK 40", "L"], "is": {"chest": 102, "shoulder": 48}},
+    {"size": "52", "also": ["IT 52", "EU 52", "US 42", "UK 42", "XL"], "is": {"chest": 106, "shoulder": 49}},
+    {"size": "54", "also": ["IT 54", "EU 54", "US 44", "UK 44", "XXL"], "is": {"chest": 110, "shoulder": 50}},
+    {"size": "56", "also": ["IT 56", "EU 56", "US 46", "UK 46", "XXXL"], "is": {"chest": 114, "shoulder": 51}},
+    {"size": "58", "also": ["IT 58", "EU 58", "US 48", "UK 48"], "is": {"chest": 118, "shoulder": 52}},
+    {"size": "60", "also": ["IT 60", "EU 60", "US 50", "UK 50"], "is": {"chest": 122, "shoulder": 53}}
+  ]},
+  {"brand": ["Gucci"], "garments": ["jeans"], "of": "body", "unit": "cm", "source": {"url": "https://www.gucci.com/us/en/st/gucci-clothing-size-chart", "readAt": "2026-12-17", "says": "Men's chart: size, US, IT, shoulders and chest; jeans, waist and hips. US 38 is IT 48 is M; jeans 34 is IT 48 and a waist of 79 cm."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"trouserWaist": 63, "hip": 83}, "also": ["W26", "IT 40", "EU 40"]},
+    {"size": "28", "is": {"trouserWaist": 67, "hip": 87}, "also": ["W28", "IT 42", "EU 42"]},
+    {"size": "30", "is": {"trouserWaist": 71, "hip": 91}, "also": ["W30", "IT 44", "EU 44"]},
+    {"size": "32", "is": {"trouserWaist": 75, "hip": 95}, "also": ["W32", "IT 46", "EU 46"]},
+    {"size": "34", "is": {"trouserWaist": 79, "hip": 99}, "also": ["W34", "IT 48", "EU 48"]},
+    {"size": "36", "is": {"trouserWaist": 83, "hip": 103}, "also": ["W36", "IT 50", "EU 50"]},
+    {"size": "38", "is": {"trouserWaist": 87, "hip": 107}, "also": ["W38", "IT 52", "EU 52"]},
+    {"size": "40", "is": {"trouserWaist": 91, "hip": 111}, "also": ["W40", "IT 54", "EU 54"]},
+    {"size": "42", "is": {"trouserWaist": 95, "hip": 115}, "also": ["W42", "IT 56", "EU 56"]},
+    {"size": "44", "is": {"trouserWaist": 99, "hip": 119}, "also": ["W44", "IT 58", "EU 58"]},
+    {"size": "46", "is": {"trouserWaist": 103, "hip": 123}, "also": ["W46", "IT 60", "EU 60"]}
+  ]},
+  {"brand": ["Gucci"], "garments": ["trousers", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://www.gucci.com/us/en/st/gucci-clothing-size-chart", "readAt": "2026-12-17", "says": "Men's chart: size, US, IT, shoulders and chest; jeans, waist and hips. US 38 is IT 48 is M; jeans 34 is IT 48 and a waist of 79 cm."}, "basis": "published", "sizes": [
+    {"size": "40", "also": ["IT 40", "EU 40", "US 30", "UK 30"], "is": {"trouserWaist": 63, "hip": 83}},
+    {"size": "42", "also": ["IT 42", "EU 42", "US 32", "UK 32", "XXS"], "is": {"trouserWaist": 67, "hip": 87}},
+    {"size": "44", "also": ["IT 44", "EU 44", "US 34", "UK 34", "XS"], "is": {"trouserWaist": 71, "hip": 91}},
+    {"size": "46", "also": ["IT 46", "EU 46", "US 36", "UK 36", "S"], "is": {"trouserWaist": 75, "hip": 95}},
+    {"size": "48", "also": ["IT 48", "EU 48", "US 38", "UK 38", "M"], "is": {"trouserWaist": 79, "hip": 99}},
+    {"size": "50", "also": ["IT 50", "EU 50", "US 40", "UK 40", "L"], "is": {"trouserWaist": 83, "hip": 103}},
+    {"size": "52", "also": ["IT 52", "EU 52", "US 42", "UK 42", "XL"], "is": {"trouserWaist": 87, "hip": 107}},
+    {"size": "54", "also": ["IT 54", "EU 54", "US 44", "UK 44", "XXL"], "is": {"trouserWaist": 91, "hip": 111}},
+    {"size": "56", "also": ["IT 56", "EU 56", "US 46", "UK 46", "XXXL"], "is": {"trouserWaist": 95, "hip": 115}},
+    {"size": "58", "also": ["IT 58", "EU 58", "US 48", "UK 48"], "is": {"trouserWaist": 99, "hip": 119}},
+    {"size": "60", "also": ["IT 60", "EU 60", "US 50", "UK 50"], "is": {"trouserWaist": 103, "hip": 123}}
+  ]}
+]

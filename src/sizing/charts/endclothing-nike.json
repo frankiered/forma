@@ -1,0 +1,22 @@
+[
+  {"brand": ["Nike"], "stores": ["endclothing"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.endclothing.com/en-us/products/nike-x-nocta-t-shirt-ib5673-010", "readAt": "2026-12-17", "says": "Drawer \"Nike size guide\" on a tee: Chest, Waist and Hip in inches, ranges. For a height up to 6'0."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": [28.1, 31.5], "waist": [22.5, 25.5], "hip": [28.1, 31.5]}},
+    {"size": "XS", "is": {"chest": [31.5, 35], "waist": [25.5, 29], "hip": [31.5, 35]}},
+    {"size": "S", "is": {"chest": [35, 37.5], "waist": [29, 32], "hip": [35, 37.5]}},
+    {"size": "M", "is": {"chest": [37.5, 41], "waist": [32, 35], "hip": [37.5, 41]}},
+    {"size": "L", "is": {"chest": [41, 44], "waist": [35, 38], "hip": [41, 44]}},
+    {"size": "XL", "is": {"chest": [44, 48.5], "waist": [38, 43], "hip": [44, 48.5]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [48.5, 53.5], "waist": [43, 47.5], "hip": [48.5, 53.5]}}
+  ]},
+  {"brand": ["Nike"], "stores": ["endclothing"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.endclothing.com/en-us/products/nike-x-nocta-cardinal-stock-woven-trek-pant-fn7668-010", "readAt": "2026-12-17", "says": "Drawer \"Nike size guide\" on trousers: Waist and Hip in inches, ranges."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"waist": [22.5, 25.5], "hip": [28.5, 31.5]}},
+    {"size": "XS", "is": {"waist": [25.5, 29], "hip": [31.5, 35]}},
+    {"size": "S", "is": {"waist": [29, 32], "hip": [35, 37.5]}},
+    {"size": "M", "is": {"waist": [32, 35], "hip": [37.5, 41]}},
+    {"size": "L", "is": {"waist": [35, 38], "hip": [41, 44]}},
+    {"size": "XL", "is": {"waist": [38, 43]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"waist": [43, 47.5]}},
+    {"size": "3XL", "is": {"waist": [47.5, 52.5]}},
+    {"size": "4XL", "is": {"waist": [52.5, 57]}}
+  ]}
+]

@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import type { SearchHit, SearchState, searchView } from '@/contract/v1';
+import { LIKELY } from '@/engine/say';
 import { compareSizes } from '../services/products';
 import { coloursIn } from './query';
 import { nameOf, oncePerPiece } from './rank';
@@ -25,7 +26,10 @@ const capital = (s: string) => s.replace(/^\p{L}/u, (c) => c.toUpperCase());
 /** In our words. What has another name, such as petroleum, is found under "other". */
 export const baseColours = (hit: SearchHit): string[] => [...new Set(hit.colours.flatMap((c) => { const known = coloursIn(c); return known.length ? known : ['other']; }))];
 
-type Facet = 'stores' | 'brands' | 'colours' | 'sizes' | 'condition' | 'price' | 'inStock' | 'mySize';
+/** The same words as on the piece itself. */
+const likely = ({ verdict, fit }: SearchHit): boolean => verdict === 'strong' || (verdict === 'try_first' && !!fit && fit.likelihood >= LIKELY);
+
+type Facet = 'stores' | 'brands' | 'colours' | 'sizes' | 'condition' | 'price' | 'inStock' | 'mySize' | 'likely';
 interface Seen extends Rated { name: string; colours: string[] }
 
 function tests(v: View, currency: string): Record<Facet, (p: Seen) => boolean> {
@@ -40,6 +44,7 @@ function tests(v: View, currency: string): Record<Facet, (p: Seen) => boolean> {
     price: (p) => (min === null && max === null) || (p.hit.priceFrom !== null && p.hit.currency === currency && p.hit.priceFrom >= (min ?? 0) && p.hit.priceFrom <= (max ?? Infinity)),
     inStock: (p) => v.inStock === 'false' || p.hit.availability === 'in_stock',
     mySize: (p) => v.mySize === 'false' || p.mine,
+    likely: (p) => v.likely === 'false' || likely(p.hit),
   };
 }
 
@@ -68,7 +73,9 @@ function inOrder(pieces: Seen[], sort: View['sort'], currency: string): Seen[] {
   // A pound and a dollar cannot be put in one line, so other money comes after ours, and no price at all comes last.
   const money = (p: Seen) => (p.hit.priceFrom === null ? 2 : p.hit.currency === currency ? 0 : 1);
   const way = sort === 'price_down' ? -1 : 1;
-  const within = sort === 'brand'
+  // A strong match was measured, so it goes before any estimate. What nothing is known of goes last, also behind what does not fit.
+  const chance = (p: Seen) => (p.hit.verdict === 'strong' ? 2 : p.hit.fit?.likelihood ?? -1);
+  const within = sort === 'fit' ? (a: Seen, b: Seen) => chance(b) - chance(a) : sort === 'brand'
     ? (a: Seen, b: Seen) => Number(!a.hit.brand) - Number(!b.hit.brand) || a.hit.brand.localeCompare(b.hit.brand, 'en', { sensitivity: 'base' })
     : (a: Seen, b: Seen) => money(a) - money(b) || (money(a) === 1 ? a.hit.currency.localeCompare(b.hit.currency) : 0) || way * ((a.hit.priceFrom ?? 0) - (b.hit.priceFrom ?? 0));
   return [...pieces].sort((a, b) => group(a) - group(b) || within(a, b));
@@ -96,7 +103,7 @@ export function narrow(rated: Rated[], view: View, currency: string): { hits: Se
     colours: [...byColour.filter((c) => c.value !== 'other'), ...byColour.filter((c) => c.value === 'other')],
     sizes: most(count(but('sizes'), (p) => p.sizes.map((s) => [s, s]), sizes, (v) => v.toUpperCase()), sizes).sort((a, b) => compareSizes(a.label, b.label)).map((s) => ({ ...s, value: s.label })),
     conditions: count(but('condition'), (p) => [[p.hit.condition, { new: 'New', used: 'Used', unknown: 'Not stated' }[p.hit.condition]]], view.condition === 'any' ? [] : [view.condition]).sort((a, b) => a.value.localeCompare(b.value)),
-    inStock: unique(but('inStock').filter((p) => p.hit.availability === 'in_stock')), mySize: unique(but('mySize').filter((p) => p.mine)),
+    inStock: unique(but('inStock').filter((p) => p.hit.availability === 'in_stock')), mySize: unique(but('mySize').filter((p) => p.mine)), likely: unique(but('likely').filter((p) => likely(p.hit))),
     price: { min: prices.length ? Math.min(...prices) : null, max: prices.length ? Math.max(...prices) : null },
   };
   const left = inOrder(all.filter((_, i) => !fails[i]!.length), view.sort, currency);

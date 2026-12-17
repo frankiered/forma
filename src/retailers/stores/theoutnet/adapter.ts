@@ -80,6 +80,16 @@ function listed(html: string, wanted: CategoryId): { pieces: ListedPiece[]; curs
   return { pieces, cursor: get(products, 'pageInfo', 'hasNextPage') === true ? plain(get(products, 'pageInfo', 'endCursor'), 500) : '' };
 }
 
+/**
+ * The shop's advice on the fit, such as "Fits true to size, take your normal size". It stands with each size of the piece, now and then in another language,
+ * so the first one in English counts. What it says about the model is about a person and is left out.
+ */
+function fitAdvice({ get, all }: ReturnType<typeof pageData>, product: unknown): string {
+  const sizes = [get(product, 'selectedOrFirstAvailableVariant'), ...all(get(product, 'options')).flatMap((o) => all(get(o, 'optionValues'))).map((o) => get(o, 'firstSelectableVariant'))];
+  const said = sizes.map((v) => get(v, 'sizeAndFit', 'value')).filter((s): s is string => typeof s === 'string' && !/\b(Das Model|trägt|Le mannequin|La modelo|Il modello)\b/i.test(s));
+  return plain((said[0] ?? '').split('\n').filter((line) => !/\bmodel\b/i.test(line)).join('. '), 400);
+}
+
 /** One variant per offer in the page's Product data. The shared reader drops the offer address, which is where this shop puts the size. */
 function offersOf($: cheerio.CheerioAPI, pageUrl: string): ParsedVariant[] {
   const products: Node[] = [];
@@ -138,14 +148,23 @@ const theOutnet: StoreAdapter = {
     },
   },
   parse(sources, url, fetchedAt) {
-    const $ = cheerio.load(sources.find((s) => s.kind === 'page')?.text ?? '');
+    const html = sources.find((s) => s.kind === 'page')?.text ?? '';
+    const $ = cheerio.load(html);
     const linked = linkedProduct($, url);
+    const data = pageData(html);
+    const piece = data.values(data.get(data.root, 'loaderData')).map((route) => data.get(route, 'product')).find(isNode);
     const variants = offersOf($, url);
+    // The last size of a piece has an address without its size, so the page data says which one it is.
+    if (variants.length === 1 && !variants[0]!.size) {
+      const chosen = data.all(data.get(piece, 'selectedOrFirstAvailableVariant', 'selectedOptions')).map((o) => [plain(data.get(o, 'name'), 40), plain(data.get(o, 'value'), 40)] as const);
+      variants[0]!.size = chosen.find(([name]) => /size|waist/i.test(name))?.[1].slice(0, 20) ?? '';
+      variants[0]!.colour ||= titleCase(chosen.find(([name]) => /colou?r/i.test(name))?.[1] ?? '');
+    }
     const title = linked?.name || plain($('h1').first().text());
     return assemble({
       retailer: 'theoutnet', url, title, brand: linked?.brand ?? '', country: /^\/[a-z]{2}-([a-z]{2})\//.exec(new URL(url).pathname)?.[1]?.toUpperCase() ?? '',
       composition: linked?.composition, imageUrl: linked?.image ?? null, variants, fetchedAt, condition: 'new', category: categoryFrom(title) ?? undefined,
-      fitText: '',
+      fitText: fitAdvice(data, piece),
     }, linked?.description ?? '', []);
   },
 };

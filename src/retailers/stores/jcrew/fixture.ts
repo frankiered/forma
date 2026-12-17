@@ -20,6 +20,16 @@ const fits = { props: { initialState: { products: { productsByProductCode: { MP0
   Slim: { child: { XX102: { details: { ...product, productName: 'Slim Sample Tee', fit: 'Slim', url: `${tee}/slim-sample-tee/MP001` } } } },
 } } } } } } };
 export const fitsPage = `<html><body><script id="__NEXT_DATA__" type="application/json">${JSON.stringify(fits)}</script></body></html>`;
+/** Trousers with a few numbers of their own, all for one size. */
+const chino = {
+  ...product, productCode: 'MP002', productName: 'Sample chino pant', fit: 'Straight', url: '/m/mens/categories/clothing/pants-and-chinos/sample-chino-pant/MP002',
+  productDescriptionFit: ['Sits below waist.', 'Front rise: 10 3/4"; 15 1/2" leg opening (based on size 32/32).'],
+  skus: Object.fromEntries([sku('1', 'KH0001', 'KHAKI', '32/32', '32/32', true), sku('2', 'KH0001', 'KHAKI', '34/32', '34/32', true)]),
+};
+export const chinoPage = `<html><body><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { initialState: { products: { productsByProductCode: { MP002: chino } } } } })}</script></body></html>`;
+/** A page for several washes: the pieces lie one level higher than on a page for several fits. */
+const washes = { MP003: { productCode: 'MP003', child: { XX201: { details: { ...chino, productName: 'Sample chino pant in dark wash', url: '/m/mens/categories/clothing/pants-and-chinos/sample-chino-pant-in-dark-wash/MP003' } } } } };
+export const washesPage = `<html><body><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { initialState: { products: { productsByProductCode: washes } } } })}</script></body></html>`;
 
 const colors = [{ colorCode: 'WT0002', colorName: 'WHITE', skuShotTypes: ['_d1', '_m'] }, { colorCode: 'NA6445', colorName: 'DEEP NAVY', skuShotTypes: ['_m'] }, { colorCode: 'RD0001', colorName: 'OLD RED', skuShotTypes: [] }];
 const tile = (productCode: string, productDescription: string, shelf: string, over: Record<string, unknown> = {}) => ({

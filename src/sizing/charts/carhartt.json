@@ -1,0 +1,49 @@
+[
+  {"brand": ["Carhartt"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://reworked.carhartt.com/pages/mens-shirts-and-sweatshirts-size-guide", "readAt": "2026-12-17", "says": "Men's shirts and sweatshirts, body in inches. The guide on www.carhartt.com prints one number for each size, the top of these ranges."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": [34, 36], "waist": [28, 30], "hip": [34, 36]}},
+    {"size": "M", "is": {"chest": [38, 40], "waist": [32, 34], "hip": [38, 40]}},
+    {"size": "L", "is": {"chest": [42, 44], "waist": [36, 38], "hip": [42, 44]}},
+    {"size": "XL", "is": {"chest": [46, 48], "waist": [40, 42], "hip": [46, 48]}},
+    {"size": "2XL", "is": {"chest": [50, 52], "waist": [44, 46], "hip": [50, 52]}},
+    {"size": "3XL", "is": {"chest": [54, 56], "waist": [48, 50], "hip": [54, 56]}},
+    {"size": "4XL", "is": {"chest": [58, 60], "waist": [52, 54], "hip": [58, 60]}},
+    {"size": "5XL", "is": {"chest": [62, 64], "waist": [56, 58], "hip": [62, 64]}}
+  ]},
+  {"brand": ["Carhartt"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.carhartt.com/men-size-guide", "readAt": "2026-12-17", "says": "Men's body measurement chart in inches, by waist size. Waist and low hip."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"waist": 26.5, "hip": 31.5}},
+    {"size": "28", "is": {"waist": 28.5, "hip": 33.5}},
+    {"size": "29", "is": {"waist": 29.5, "hip": 34.5}},
+    {"size": "30", "is": {"waist": 30.5, "hip": 35.5}},
+    {"size": "31", "is": {"waist": 31.5, "hip": 36.5}},
+    {"size": "32", "is": {"waist": 32.5, "hip": 37.5}},
+    {"size": "33", "is": {"waist": 33.5, "hip": 38.5}},
+    {"size": "34", "is": {"waist": 34.5, "hip": 39.5}},
+    {"size": "35", "is": {"waist": 35.5, "hip": 40.375}},
+    {"size": "36", "is": {"waist": 36.5, "hip": 41.125}},
+    {"size": "38", "is": {"waist": 38.5, "hip": 42.75}},
+    {"size": "40", "is": {"waist": 40.5, "hip": 44.375}},
+    {"size": "42", "is": {"waist": 42.5, "hip": 46}},
+    {"size": "44", "is": {"waist": 44.5, "hip": 47.625}},
+    {"size": "46", "is": {"waist": 46.5, "hip": 49.25}},
+    {"size": "48", "is": {"waist": 48.5, "hip": 50.875}},
+    {"size": "50", "is": {"waist": 50.5, "hip": 52.5}},
+    {"size": "52", "is": {"waist": 52.5, "hip": 54.125}},
+    {"size": "54", "is": {"waist": 54.5, "hip": 55.75}},
+    {"size": "56", "is": {"waist": 56.5, "hip": 57.375}},
+    {"size": "58", "is": {"waist": 58.5, "hip": 58.875}},
+    {"size": "60", "is": {"waist": 60.5, "hip": 60.375}},
+    {"size": "62", "is": {"waist": 62.5, "hip": 62}}
+  ]},
+  {"brand": ["Carhartt"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.carhartt.com/men-size-guide", "readAt": "2026-12-17", "says": "Men's body measurement chart in inches, by letter size."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": 26.5, "hip": 31.5}},
+    {"size": "S", "is": {"waist": 30.5, "hip": 35.5}},
+    {"size": "M", "is": {"waist": 34.5, "hip": 39.5}},
+    {"size": "L", "is": {"waist": 38.5, "hip": 42.75}},
+    {"size": "XL", "is": {"waist": 42.5, "hip": 46}},
+    {"size": "2XL", "is": {"waist": 46.5, "hip": 49.25}},
+    {"size": "3XL", "is": {"waist": 50.5, "hip": 52.5}},
+    {"size": "4XL", "is": {"waist": 54.5, "hip": 55.75}},
+    {"size": "5XL", "is": {"waist": 58.5, "hip": 58.875}},
+    {"size": "6XL", "is": {"waist": 62.5, "hip": 62}}
+  ]}
+]

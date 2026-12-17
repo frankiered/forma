@@ -22,7 +22,7 @@ struct SizesTable: View {
                     ForEach(sizes) { size in
                         VStack(alignment: .leading, spacing: 2) {
                             Text(size.size).font(.body.weight(.medium))
-                            Text(size.verdict.words).font(.footnote).foregroundStyle(size.verdict.color)
+                            Text(size.verdictText).font(.footnote).foregroundStyle(size.verdict.color(size.likelihood))
                         }
                     }
                 }
@@ -44,24 +44,31 @@ struct SizesTable: View {
     private var stacked: some View {
         ForEach(sizes) { size in
             VStack(alignment: .leading, spacing: 8) {
-                Text("\(size.size), \(size.verdict.words)").font(.body.weight(.medium)).foregroundStyle(size.verdict.color)
-                ForEach(size.fields) { Fact($0.label, [Measure.length($0.cm, model.unit), $0.position.words ?? ""].filter { !$0.isEmpty }.joined(separator: ", ")) }
+                Text("\(size.size), \(size.verdictText)").font(.body.weight(.medium)).foregroundStyle(size.verdict.color(size.likelihood))
+                ForEach(size.fields) { Fact($0.label, [length($0), $0.placeWords ?? ""].filter { !$0.isEmpty }.joined(separator: ", ")) }
             }
         }
     }
 
     private func cell(_ size: SizeAnalysis, _ field: String) -> some View {
         let view = size.fields.first { $0.field == field }
-        let spoken = "\(size.size), \(view?.label ?? field): \(Measure.length(view?.cm, model.unit)). \(view?.position.words ?? "")"
+        let spoken = "\(size.size), \(view?.label ?? field): \(view.map(length) ?? Measure.length(nil, model.unit)). \(view?.placeWords ?? "")"
         return VStack(alignment: .leading, spacing: 2) {
-            Text(view?.cm.map { Measure.number($0, model.unit) } ?? "–").font(.subheadline).monospacedDigit()
-            if let view, let words = view.position.words, view.position != .unknown {
+            Text(view.flatMap { f in f.shownCm.map { (f.cm == nil ? "about " : "") + Measure.number($0, model.unit) } } ?? "–").font(.subheadline).monospacedDigit()
+            if let view, let words = view.placeWords, view.position != .unknown {
                 Text(words).font(.footnote).foregroundStyle(view.position == .within ? Color.olive : Color.ochre)
             }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spoken)
     }
+
+    private func length(_ field: FieldView) -> String { field.lengthWords(model.unit) }
+}
+
+extension FieldView {
+    /// An estimate is never shown like a measurement.
+    func lengthWords(_ unit: LengthUnit) -> String { (cm == nil && estimate != nil ? "About " : "") + Measure.length(shownCm, unit) }
 }
 
 extension SizeAnalysis {
@@ -83,13 +90,15 @@ struct MeasurementTable: View {
             Quiet(heading(size))
             ForEach(size.fields) { field in
                 VStack(alignment: .leading, spacing: 4) {
-                    Fact(field.label, Measure.length(field.cm, model.unit))
-                    if let words = field.position.words, field.position != .unknown {
+                    Fact(field.label, field.lengthWords(model.unit))
+                    if let words = field.placeWords, field.position != .unknown {
                         Text(words).font(.footnote).foregroundStyle(field.position == .within ? Color.olive : Color.ochre)
                     }
                     ForEach(field.bands, id: \.self) { band in
                         Quiet("Your range\(field.bands.count > 1 ? ", \(band.fabric.words.lowercased())" : ""): \(Measure.range(band.min, band.max, model.unit))")
                     }
+                    if field.bands.isEmpty, let aim = field.aim { Quiet("Should fit: \(Measure.range(aim.min, aim.max, model.unit))") }
+                    if field.cm == nil, let why = field.estimate?.why, !why.isEmpty { Quiet("Estimated from \(why)") }
                     if let owned = field.ownedCm { Quiet(comparison(field, owned)) }
                 }
                 .accessibilityElement(children: .combine)

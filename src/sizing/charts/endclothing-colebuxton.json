@@ -1,0 +1,10 @@
+[
+  {"brand": ["Cole Buxton"], "stores": ["endclothing"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.endclothing.com/en-us/products/cole-buxton-sportswear-t-shirt-aw23cbst001-000", "readAt": "2026-12-17", "says": "Drawer on a tee: Chest, Length and Sleeve in cm as ranges over several tees. A chest of 57 to 70 is flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [57, 61.8], "sleeveLength": [17.5, 19.5]}},
+    {"size": "S", "is": {"chest": [59.5, 63], "sleeveLength": [18, 19.5]}},
+    {"size": "M", "is": {"chest": [62.2, 64.3], "sleeveLength": [19, 21.5]}},
+    {"size": "L", "is": {"chest": [63.5, 65.5], "sleeveLength": [19.5, 22]}},
+    {"size": "XL", "is": {"chest": [64.5, 67], "sleeveLength": [20, 22]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [66, 69.5], "sleeveLength": [21, 22]}}
+  ]}
+]

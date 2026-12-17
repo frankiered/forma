@@ -1,0 +1,104 @@
+[
+  {"brand": ["Pini Parma"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/white-brushed-cotton-button-down-shirt-made-in-italy-1", "readAt": "2026-12-17", "says": "\"Take the measurements on your garments, not from your body.\" Chart \"Shirt - Vido - PP1\", tied by the shop to its tag PP1 and read on this shirt. Other shirts may have a chart of their own."}, "basis": "published", "sizes": [
+    {"size": "36", "also": ["36 / 14", "14"], "is": {"shoulder": 41, "backLength": 77, "chest": 47, "sleeveLength": 65}},
+    {"size": "37", "also": ["37 / 14 ½", "14 ½"], "is": {"shoulder": 42, "backLength": 78, "chest": 49, "waist": 45, "sleeveLength": 66}},
+    {"size": "38", "also": ["38 / 15", "15"], "is": {"shoulder": 43, "backLength": 79, "chest": 51, "waist": 47, "sleeveLength": 67}},
+    {"size": "39", "also": ["39 / 15 ½", "15 ½"], "is": {"shoulder": 44, "backLength": 80, "chest": 53, "waist": 49, "sleeveLength": 68}},
+    {"size": "40", "also": ["40 / 15 ¾", "15 ¾"], "is": {"shoulder": 45, "backLength": 81, "chest": 55, "waist": 51, "sleeveLength": 69}},
+    {"size": "41", "also": ["41 / 16", "16"], "is": {"shoulder": 46, "backLength": 82, "chest": 57, "waist": 53, "sleeveLength": 70}},
+    {"size": "42", "also": ["42 / 16 ½", "16 ½"], "is": {"shoulder": 47, "backLength": 83, "chest": 59, "waist": 55, "sleeveLength": 71}},
+    {"size": "43", "also": ["43 / 17", "17"], "is": {"shoulder": 48, "backLength": 84, "chest": 61, "waist": 57, "sleeveLength": 72}},
+    {"size": "44", "also": ["44 / 17 ½", "17 ½"], "is": {"shoulder": 49, "backLength": 85, "chest": 63, "waist": 59, "sleeveLength": 73}},
+    {"size": "45", "also": ["45 / 18", "18"], "is": {"shoulder": 50, "backLength": 86, "chest": 65, "waist": 61, "sleeveLength": 74}}
+  ]},
+  {"brand": ["Pini Parma"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/blue-nuvola-jacket-made-in-italy-1", "readAt": "2026-12-17", "says": "Chart \"Single Breasted Jacket\", which the shop ties to a whole collection: chest, waist, sleeve, back length, shoulders, flat. Drop 6, semi-slim."}, "basis": "published", "sizes": [
+    {"size": "42", "also": ["42 (IT-EU) / 32 (US-UK)", "IT 42", "EU 42", "US 32", "UK 32"], "is": {"chest": 50, "waist": 44, "sleeveLength": 60, "backLength": 70, "shoulder": 41.9}},
+    {"size": "44", "also": ["44 (IT-EU) / 34 (US-UK)", "IT 44", "EU 44", "US 34", "UK 34"], "is": {"chest": 52, "waist": 46, "sleeveLength": 61, "backLength": 71, "shoulder": 43.1}},
+    {"size": "46", "also": ["46 (IT-EU) / 36 (US-UK)", "IT 46", "EU 46", "US 36", "UK 36"], "is": {"chest": 54, "waist": 48, "sleeveLength": 62, "backLength": 72, "shoulder": 44.3}},
+    {"size": "48", "also": ["48 (IT-EU) / 38 (US-UK)", "IT 48", "EU 48", "US 38", "UK 38"], "is": {"chest": 56, "waist": 50, "sleeveLength": 63, "backLength": 73, "shoulder": 45.5}},
+    {"size": "50", "also": ["50 (IT-EU) / 40 (US-UK)", "IT 50", "EU 50", "US 40", "UK 40"], "is": {"chest": 58, "waist": 52, "sleeveLength": 64, "backLength": 74, "shoulder": 46.7}},
+    {"size": "52", "also": ["52 (IT-EU) / 42 (US-UK)", "IT 52", "EU 52", "US 42", "UK 42"], "is": {"chest": 60, "waist": 54, "sleeveLength": 65, "backLength": 75, "shoulder": 47.9}},
+    {"size": "54", "also": ["54 (IT-EU) / 44 (US-UK)", "IT 54", "EU 54", "US 44", "UK 44"], "is": {"chest": 62, "waist": 56, "sleeveLength": 66, "backLength": 76, "shoulder": 49.1}},
+    {"size": "56", "also": ["56 (IT-EU) / 46 (US-UK)", "IT 56", "EU 56", "US 46", "UK 46"], "is": {"chest": 64, "waist": 58, "sleeveLength": 67, "backLength": 77, "shoulder": 50.3}},
+    {"size": "58", "also": ["58 (IT-EU) / 48 (US-UK)", "IT 58", "EU 58", "US 48", "UK 48"], "is": {"chest": 66, "waist": 60, "sleeveLength": 68, "backLength": 78, "shoulder": 51.5}}
+  ]},
+  {"brand": ["Pini Parma"], "garments": ["trousers"], "fit": ["Soragna"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/navy-blue-flannel-soragna-trousers-made-in-italy", "readAt": "2026-12-17", "says": "Soragna size chart: waist, thigh, foot and front rise, flat. High rise, semi-slim. Sold unhemmed, so there is no inseam. A second, hidden table was not used."}, "basis": "published", "sizes": [
+    {"size": "42", "also": ["IT 42", "FR 36", "US 26", "UK 26"], "is": {"trouserWaistband": 38, "thigh": 33, "legOpening": 17.6, "frontRise": 25.7}},
+    {"size": "44", "also": ["IT 44", "FR 38", "US 28", "UK 28"], "is": {"trouserWaistband": 40, "thigh": 34, "legOpening": 17.9, "frontRise": 26.2}},
+    {"size": "46", "also": ["IT 46", "FR 40", "US 30", "UK 30"], "is": {"trouserWaistband": 42, "thigh": 35, "legOpening": 18.2, "frontRise": 26.7}},
+    {"size": "48", "also": ["IT 48", "FR 42", "US 32", "UK 32"], "is": {"trouserWaistband": 44, "thigh": 36, "legOpening": 18.5, "frontRise": 27.2}},
+    {"size": "50", "also": ["IT 50", "FR 44", "US 34", "UK 34"], "is": {"trouserWaistband": 46, "thigh": 37, "legOpening": 18.8, "frontRise": 27.7}},
+    {"size": "52", "also": ["IT 52", "FR 46", "US 36", "UK 36"], "is": {"trouserWaistband": 48, "thigh": 38, "legOpening": 19.1, "frontRise": 28.2}},
+    {"size": "54", "also": ["IT 54", "FR 48", "US 38", "UK 38"], "is": {"trouserWaistband": 50, "thigh": 39, "legOpening": 19.4, "frontRise": 28.7}},
+    {"size": "56", "also": ["IT 56", "FR 50", "US 40", "UK 40"], "is": {"trouserWaistband": 52, "thigh": 40, "legOpening": 19.7, "frontRise": 29.2}},
+    {"size": "58", "also": ["IT 58", "FR 52", "US 42", "UK 42"], "is": {"trouserWaistband": 54, "thigh": 41, "legOpening": 20, "frontRise": 29.7}}
+  ]},
+  {"brand": ["Pini Parma"], "garments": ["trousers"], "fit": ["Garda"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/blue-cotton-and-cashmere-garda-trousers-made-in-italy", "readAt": "2026-12-17", "says": "Garda trousers: waist, thigh, foot and inseam, flat. Slim fit, mid rise. A second, hidden table was not used."}, "basis": "published", "sizes": [
+    {"size": "42", "also": ["IT 42", "FR 36", "US 26", "UK 26", "26 -- 42"], "is": {"trouserWaistband": 37.7, "thigh": 30.5, "legOpening": 16.2, "inseam": 84.5}},
+    {"size": "44", "also": ["IT 44", "FR 38", "US 28", "UK 28", "28 -- 44"], "is": {"trouserWaistband": 39.7, "thigh": 31.5, "legOpening": 16.6, "inseam": 84.5}},
+    {"size": "46", "also": ["IT 46", "FR 40", "US 30", "UK 30", "30 -- 46"], "is": {"trouserWaistband": 41.7, "thigh": 32.5, "legOpening": 17.2, "inseam": 84.5}},
+    {"size": "48", "also": ["IT 48", "FR 42", "US 32", "UK 32", "32 -- 48"], "is": {"trouserWaistband": 43.7, "thigh": 33.5, "legOpening": 17.8, "inseam": 84.5}},
+    {"size": "50", "also": ["IT 50", "FR 44", "US 34", "UK 34", "34 -- 50"], "is": {"trouserWaistband": 45.7, "thigh": 34.5, "legOpening": 18.4, "inseam": 84.5}},
+    {"size": "52", "also": ["IT 52", "FR 46", "US 36", "UK 36", "36 -- 52"], "is": {"trouserWaistband": 47.7, "thigh": 35.5, "legOpening": 19, "inseam": 84.5}},
+    {"size": "54", "also": ["IT 54", "FR 48", "US 38", "UK 38", "38 -- 54"], "is": {"trouserWaistband": 49.7, "thigh": 36.5, "legOpening": 19.6, "inseam": 84.5}},
+    {"size": "56", "also": ["IT 56", "FR 50", "US 40", "UK 40", "40 -- 56"], "is": {"trouserWaistband": 51.7, "thigh": 37.5, "legOpening": 20.2, "inseam": 84.5}},
+    {"size": "58", "also": ["IT 58", "FR 52", "US 42", "UK 42", "42 -- 58"], "is": {"trouserWaistband": 53.7, "thigh": 38.7, "legOpening": 20.8, "inseam": 84.5}}
+  ]},
+  {"brand": ["Pini Parma"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/blue-cotton-and-cashmere-garda-trousers-made-in-italy", "readAt": "2026-12-17", "says": "Middle of the Soragna (semi-slim) and Garda (slim) charts, for trousers whose own chart was not read. Waists differ by 0.3 cm only."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "42", "also": ["IT 42", "FR 36", "US 26", "UK 26"], "is": {"trouserWaistband": 37.75, "thigh": 31.75, "legOpening": 17}},
+    {"size": "44", "also": ["IT 44", "FR 38", "US 28", "UK 28"], "is": {"trouserWaistband": 39.75, "thigh": 32.75, "legOpening": 17.25}},
+    {"size": "46", "also": ["IT 46", "FR 40", "US 30", "UK 30"], "is": {"trouserWaistband": 41.75, "thigh": 33.75, "legOpening": 17.75}},
+    {"size": "48", "also": ["IT 48", "FR 42", "US 32", "UK 32"], "is": {"trouserWaistband": 43.75, "thigh": 34.75, "legOpening": 18.25}},
+    {"size": "50", "also": ["IT 50", "FR 44", "US 34", "UK 34"], "is": {"trouserWaistband": 45.75, "thigh": 35.75, "legOpening": 18.5}},
+    {"size": "52", "also": ["IT 52", "FR 46", "US 36", "UK 36"], "is": {"trouserWaistband": 47.75, "thigh": 36.75, "legOpening": 19}},
+    {"size": "54", "also": ["IT 54", "FR 48", "US 38", "UK 38"], "is": {"trouserWaistband": 49.75, "thigh": 37.75, "legOpening": 19.5}},
+    {"size": "56", "also": ["IT 56", "FR 50", "US 40", "UK 40"], "is": {"trouserWaistband": 51.75, "thigh": 38.75, "legOpening": 20}},
+    {"size": "58", "also": ["IT 58", "FR 52", "US 42", "UK 42"], "is": {"trouserWaistband": 53.75, "thigh": 39.75, "legOpening": 20.5}}
+  ]},
+  {"brand": ["Pini Parma"], "garments": ["jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/mid-blue-tapered-jeans-candiani-cotton-made-in-italy", "readAt": "2026-12-17", "says": "\"Straight jeans\": waist, thigh, inseam and leg opening, flat. Here 32 is IT 46 and 33 is IT 48, which is not how the shop converts its trousers."}, "basis": "published", "sizes": [
+    {"size": "30", "also": ["US 30", "UK 30", "IT 44", "30 (UK-US) / 44 (IT)"], "is": {"trouserWaistband": 40, "thigh": 29.7, "inseam": 80.5, "legOpening": 17.5}},
+    {"size": "32", "also": ["US 32", "UK 32", "IT 46", "32 (UK-US) / 46 (IT)"], "is": {"trouserWaistband": 42.5, "thigh": 31.3, "inseam": 80.5, "legOpening": 18}},
+    {"size": "33", "also": ["US 33", "UK 33", "IT 48", "33 (UK-US) / 48 (IT)"], "is": {"trouserWaistband": 44, "thigh": 32.1, "inseam": 80.5, "legOpening": 18.25}},
+    {"size": "34", "also": ["US 34", "UK 34", "IT 50", "34 (UK-US) / 50 (IT)"], "is": {"trouserWaistband": 45, "thigh": 32.9, "inseam": 80.5, "legOpening": 18.5}},
+    {"size": "36", "also": ["US 36", "UK 36", "IT 52", "36 (UK-US) / 52 (IT)"], "is": {"trouserWaistband": 47.5, "thigh": 34.5, "inseam": 80.5, "legOpening": 19}},
+    {"size": "38", "also": ["US 38", "UK 38", "IT 54", "38 (UK-US) / 54 (IT)"], "is": {"trouserWaistband": 50, "thigh": 36.1, "inseam": 80.5, "legOpening": 19.5}},
+    {"size": "40", "also": ["US 40", "UK 40", "IT 56", "40 (UK-US) / 56 (IT)"], "is": {"trouserWaistband": 52.5, "thigh": 37.7, "inseam": 80.5, "legOpening": 20}},
+    {"size": "42", "also": ["US 42", "UK 42", "IT 58", "42 (UK-US) / 58 (IT)"], "is": {"trouserWaistband": 55, "thigh": 39.3, "inseam": 80.5, "legOpening": 20.5}}
+  ]},
+  {"brand": ["Pini Parma"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/white-jersey-t-shirt-made-in-italy", "readAt": "2026-12-17", "says": "Chart \"T-shirts\": chest, shoulders, sleeve length and back length, flat. Semi slim-fit. Read on the white jersey T-shirt."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 48, "shoulder": 43.5, "sleeveLength": 19, "backLength": 65}},
+    {"size": "S", "is": {"chest": 50, "shoulder": 45, "sleeveLength": 19.5, "backLength": 67}},
+    {"size": "M", "is": {"chest": 52, "shoulder": 46, "sleeveLength": 20, "backLength": 69}},
+    {"size": "L", "is": {"chest": 54, "shoulder": 47.5, "sleeveLength": 20.5, "backLength": 71}},
+    {"size": "XL", "is": {"chest": 56, "shoulder": 48.5, "sleeveLength": 21, "backLength": 73}},
+    {"size": "XXL", "is": {"chest": 58, "shoulder": 49.5, "sleeveLength": 21.5, "backLength": 75}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 60, "shoulder": 50.5, "sleeveLength": 22, "backLength": 77}}
+  ]},
+  {"brand": ["Pini Parma"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/blue-merinos-turtleneck-made-in-italy", "readAt": "2026-12-17", "says": "Chart \"Maglia Club\", which the shop ties to a whole collection: chest, shoulders, sleeves, flat. Where the length is taken is not said, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50, "shoulder": 36, "sleeveLength": 61}},
+    {"size": "S", "is": {"chest": 52, "shoulder": 38, "sleeveLength": 62}},
+    {"size": "M", "is": {"chest": 54, "shoulder": 40, "sleeveLength": 63}},
+    {"size": "L", "is": {"chest": 56, "shoulder": 42, "sleeveLength": 63}},
+    {"size": "XL", "is": {"chest": 58, "shoulder": 44, "sleeveLength": 63}},
+    {"size": "XXL", "is": {"chest": 60, "shoulder": 46, "sleeveLength": 64}},
+    {"size": "3XL", "also": ["XXXL"], "is": {"chest": 63, "shoulder": 49, "sleeveLength": 64}}
+  ]},
+  {"brand": ["Pini Parma"], "garments": ["polo"], "fit": ["Merino Polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/greige-merino-polo-made-in-italy", "readAt": "2026-12-17", "says": "Chart \"Maglia Club\" on the long-sleeved merino polo: chest, shoulders, sleeves, flat. Where the length is taken is not said, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50, "shoulder": 36, "sleeveLength": 61}},
+    {"size": "S", "is": {"chest": 52, "shoulder": 38, "sleeveLength": 62}},
+    {"size": "M", "is": {"chest": 54, "shoulder": 40, "sleeveLength": 63}},
+    {"size": "L", "is": {"chest": 56, "shoulder": 42, "sleeveLength": 63}},
+    {"size": "XL", "is": {"chest": 58, "shoulder": 44, "sleeveLength": 63}},
+    {"size": "XXL", "is": {"chest": 60, "shoulder": 46, "sleeveLength": 64}},
+    {"size": "3XL", "also": ["XXXL"], "is": {"chest": 63, "shoulder": 49, "sleeveLength": 64}}
+  ]},
+  {"brand": ["Pini Parma"], "garments": ["polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.piniparma.com/products/greige-merino-polo-made-in-italy", "readAt": "2026-12-17", "says": "Chart \"Maglia Club\", read on the merino polo, which the shop ties to a whole collection. Without the sleeve, because other polos may have short ones."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50, "shoulder": 36}},
+    {"size": "S", "is": {"chest": 52, "shoulder": 38}},
+    {"size": "M", "is": {"chest": 54, "shoulder": 40}},
+    {"size": "L", "is": {"chest": 56, "shoulder": 42}},
+    {"size": "XL", "is": {"chest": 58, "shoulder": 44}},
+    {"size": "XXL", "is": {"chest": 60, "shoulder": 46}},
+    {"size": "3XL", "also": ["XXXL"], "is": {"chest": 63, "shoulder": 49}}
+  ]}
+]

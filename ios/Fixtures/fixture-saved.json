@@ -29,7 +29,9 @@
     "stale": false,
     "verdict": "try_first",
     "closestSize": "M",
-    "headline": "Try the medium first."
+    "headline": "Try the medium first.",
+    "likelihood": 0.66,
+    "basis": "size_chart"
    },
    "size": "M",
    "colour": "Charcoal",
@@ -75,7 +77,9 @@
     "stale": true,
     "verdict": "skip",
     "closestSize": null,
-    "headline": "Leave this one."
+    "headline": "Leave this one.",
+    "likelihood": 0.12,
+    "basis": "size_chart"
    },
    "size": "L",
    "colour": "White",

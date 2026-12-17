@@ -1,0 +1,14 @@
+[
+  {"brand": ["AG"], "stores": ["shopbop"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.shopbop.com/everett-slim-straight-jeans-ag/vp/v=1/1576649043.htm", "readAt": "2026-12-17", "says": "AG Size Guide on jeans: Waist and Hip in inches. The waist is the number of the size, so it is the man's and not the waistband's."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaist": 28, "hip": 34.5}},
+    {"size": "29", "is": {"trouserWaist": 29, "hip": 35.5}},
+    {"size": "30", "is": {"trouserWaist": 30, "hip": 36.5}},
+    {"size": "31", "is": {"trouserWaist": 31, "hip": 37.8}},
+    {"size": "32", "is": {"trouserWaist": 32, "hip": 38.5}},
+    {"size": "33", "is": {"trouserWaist": 33, "hip": 39.5}},
+    {"size": "34", "is": {"trouserWaist": 34, "hip": 40.5}},
+    {"size": "36", "is": {"trouserWaist": 36, "hip": 42.5}},
+    {"size": "38", "is": {"trouserWaist": 38, "hip": 44.5}},
+    {"size": "40", "is": {"trouserWaist": 40, "hip": 46.5}}
+  ]}
+]

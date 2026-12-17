@@ -32,6 +32,20 @@ struct Graded: Codable, Hashable {
     let reasons: [String]
 }
 
+/// A number nobody measured, worked out from size charts and similar pieces. Two thirds of them are nearer than `sd`.
+struct Estimate: Codable, Hashable {
+    let cm: Double
+    let sd: Double
+    let why: String
+}
+
+/// What should fit, where you have no trial range for it.
+struct Aim: Codable, Hashable {
+    let min: Double
+    let max: Double
+    let from: String
+}
+
 struct FieldView: Codable, Hashable, Identifiable {
     let field: String
     let label: String
@@ -42,6 +56,8 @@ struct FieldView: Codable, Hashable, Identifiable {
     let differenceCm: Double?
     let comparable: Bool
     let landmark: Landmark?
+    let estimate: Estimate?
+    let aim: Aim?
 
     var id: String { field }
 }
@@ -63,6 +79,9 @@ struct SizeAnalysis: Codable, Hashable, Identifiable {
     let size: String
     let verdict: Verdict
     let verdictText: String
+    /// From 0 to 1. Nil where there is no answer.
+    let likelihood: Double?
+    let basis: Basis?
     let summary: String
     let compromise: String
     let reasons: [String]
@@ -88,6 +107,12 @@ struct OwnedRef: Codable, Hashable {
     let label: String
 }
 
+/// Sizes that the numbers cannot tell apart, the trimmer first.
+struct Between: Codable, Hashable {
+    let sizes: [String]
+    let text: String
+}
+
 struct Analysis: Codable, Hashable {
     let calibrated: Bool
     let engineVersion: String
@@ -100,6 +125,7 @@ struct Analysis: Codable, Hashable {
     let sizes: [SizeAnalysis]
     let notes: [String]
     let unranked: [String]
+    let between: Between?
     let bodyGuidance: String?
     let settle: [String]
     let questionForShop: String
@@ -126,6 +152,8 @@ struct ProductSummary: Codable, Hashable, Identifiable {
     let checkedAt: String?
     let stale: Bool
     let verdict: Verdict
+    let likelihood: Double?
+    let basis: Basis?
     let closestSize: String?
     let headline: String
 }
@@ -236,10 +264,11 @@ struct Product: Codable, Hashable, Identifiable {
     }
 
     var summary: ProductSummary {
-        ProductSummary(
+        let closest = analysis.closestSize.flatMap { analysis(for: $0) }
+        return ProductSummary(
             id: id, version: version, createdAt: createdAt, updatedAt: updatedAt, title: title, brand: brand, store: store, url: url, category: category,
             condition: condition, seller: seller, imageUrl: imageUrl, priceFrom: priceFrom, priceTo: priceTo, currency: currency, availability: availability,
-            checkedAt: checkedAt, stale: stale, verdict: analysis.verdict, closestSize: analysis.closestSize, headline: analysis.headline
+            checkedAt: checkedAt, stale: stale, verdict: analysis.verdict, likelihood: closest?.likelihood, basis: closest?.basis, closestSize: analysis.closestSize, headline: analysis.headline
         )
     }
 }

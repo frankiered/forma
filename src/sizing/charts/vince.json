@@ -1,0 +1,32 @@
+[
+  {"brand": ["Vince"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.vince.com/product/cotton-oxford-button-down-shirt-M18831614COBLUE.html", "readAt": "2026-12-17", "says": "Chest, waist and sleeve of the body. Waist: where you typically wear trousers. Sleeve: from the center back of the neck to the wrist."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["US 36"], "is": {"chest": [36, 38], "trouserWaist": [27.5, 28.5], "sleeve": [33, 34]}},
+    {"size": "S", "also": ["US 38"], "is": {"chest": [38, 40], "trouserWaist": [29.5, 30.5], "sleeve": [34, 35]}},
+    {"size": "M", "also": ["US 40"], "is": {"chest": [40, 42], "trouserWaist": [31.5, 32.5], "sleeve": [35, 36]}},
+    {"size": "L", "also": ["US 42"], "is": {"chest": [42, 44], "trouserWaist": [33.5, 34.5], "sleeve": [36, 36.5]}},
+    {"size": "XL", "also": ["US 44"], "is": {"chest": [44, 46], "trouserWaist": [34.5, 36.5], "sleeve": [36.5, 37]}},
+    {"size": "XXL", "also": ["US 46"], "is": {"chest": [46, 48], "trouserWaist": [36.5, 38.5], "sleeve": [37, 37.5]}}
+  ]},
+  {"brand": ["Vince"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.vince.com/product/cotton-oxford-button-down-shirt-M18831614COBLUE.html", "readAt": "2026-12-17", "says": "Waist of the body where you typically wear trousers, with the trouser size (28 to 38) that each letter stands for."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["28"], "is": {"trouserWaist": [27.5, 28.5]}},
+    {"size": "S", "also": ["30"], "is": {"trouserWaist": [29.5, 30.5]}},
+    {"size": "M", "also": ["32"], "is": {"trouserWaist": [31.5, 32.5]}},
+    {"size": "L", "also": ["34"], "is": {"trouserWaist": [33.5, 34.5]}},
+    {"size": "XL", "also": ["36"], "is": {"trouserWaist": [34.5, 36.5]}},
+    {"size": "XXL", "also": ["38"], "is": {"trouserWaist": [36.5, 38.5]}}
+  ]},
+  {"brand": ["Vince"], "garments": ["jacket"], "fit": ["Relaxed Notch-Lapel Sport Coat", "Wool Relaxed Sport Coat", "Wool-Silk Relaxed Sport Coat", "Cashmere Twill Sport Coat", "Knit Wool-Blend Sport Coat"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.vince.com/product/wool-relaxed-sport-coat-ICON1VU00031.html", "readAt": "2026-12-17", "says": "Suiting, coats ICON and IDRIS (same numbers): point to point, 1/2 waist, center back length. The sleeve is given as an inseam only, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "38R", "also": ["38"], "is": {"shoulder": 17.875, "waist": 19.25, "backLength": 29.0}},
+    {"size": "40R", "also": ["40"], "is": {"shoulder": 18.375, "waist": 20.25, "backLength": 29.25}},
+    {"size": "42R", "also": ["42"], "is": {"shoulder": 18.875, "waist": 21.25, "backLength": 29.5}},
+    {"size": "44R", "also": ["44"], "is": {"shoulder": 19.375, "waist": 22.25, "backLength": 29.75}},
+    {"size": "46R", "also": ["46"], "is": {"shoulder": 19.875, "waist": 23.25, "backLength": 30.0}}
+  ]},
+  {"brand": ["Vince"], "garments": ["trousers"], "fit": ["Wool Classic Pant", "Wool Classic Trouser", "Wool-Cashmere Classic Pleated Trouser"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.vince.com/product/wool-relaxed-sport-coat-ICON1VU00031.html", "readAt": "2026-12-17", "says": "Suiting, pant ISIDOR: waist, seat, bottom and inseam in inches, all the way around (size 32 has a waist of 33.5). The names are those of the pieces whose style number starts with ISID."}, "basis": "published", "sizes": [
+    {"size": "30W/32L", "is": {"trouserWaistband": 31.5, "hip": 39, "legOpening": 15.0, "inseam": 32}},
+    {"size": "32W/32L", "is": {"trouserWaistband": 33.5, "hip": 41, "legOpening": 15.25, "inseam": 32}},
+    {"size": "34W/32L", "is": {"trouserWaistband": 35.5, "hip": 43, "legOpening": 15.5, "inseam": 32}},
+    {"size": "36W/32L", "is": {"trouserWaistband": 37.5, "hip": 45, "legOpening": 15.75, "inseam": 32}},
+    {"size": "38W/32L", "is": {"trouserWaistband": 39.5, "hip": 47, "legOpening": 16.0, "inseam": 32}}
+  ]}
+]

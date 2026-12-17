@@ -3,11 +3,12 @@ import Foundation
 /// The order and the choices for what was found. The service does the work, so every piece it knows counts, not only the ones that were sent.
 struct Narrowing: Hashable {
     enum Order: String, CaseIterable {
-        case best, priceUp = "price_up", priceDown = "price_down", brand
+        case best, fit, priceUp = "price_up", priceDown = "price_down", brand
 
         var words: String {
             switch self {
             case .best: "Best match"
+            case .fit: "Best fit"
             case .priceUp: "Lowest price"
             case .priceDown: "Highest price"
             case .brand: "Brand, A to Z"
@@ -17,6 +18,7 @@ struct Narrowing: Hashable {
         var title: String {
             switch self {
             case .best: "Best matches"
+            case .fit: "Best fit first"
             case .priceUp: "Lowest price first"
             case .priceDown: "Highest price first"
             case .brand: "By brand"
@@ -37,6 +39,7 @@ struct Narrowing: Hashable {
     var highest = ""
     var inStock = false
     var mySize = false
+    var likely = false
     var limit = Narrowing.page
 
     /// Only what differs from the usual is sent.
@@ -51,13 +54,14 @@ struct Narrowing: Hashable {
         if !highest.isEmpty { parts["max"] = highest }
         if inStock { parts["inStock"] = "true" }
         if mySize { parts["mySize"] = "true" }
+        if likely { parts["likely"] = "true" }
         if limit != Self.page { parts["limit"] = String(limit) }
         return parts
     }
 
     /// How many choices are on. The order is not one of them.
     var count: Int {
-        let single = [condition != "any", !lowest.isEmpty, !highest.isEmpty, inStock, mySize].filter { $0 }.count
+        let single = [condition != "any", !lowest.isEmpty, !highest.isEmpty, inStock, mySize, likely].filter { $0 }.count
         return single + sizes.count + colours.count + brands.count + stores.count
     }
 

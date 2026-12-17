@@ -38,8 +38,8 @@
     },
     "measurements": {
       "status": "unavailable",
-      "note": "No garment or body table on the page. 'Model is 185cm and is wearing a Medium' is not used as a measurement. Composition was not stated for the tee checked.",
-      "checkedAt": "2026-12-16"
+      "note": "No garment or body table on any page read, 12 of them on 2026-12-17: the field for a size guide is empty. The shop's advice on the fit (\"Fits small to size, take one size larger than normal\") stands with each size and is kept as text. What it says about the model is left out.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

@@ -36,14 +36,14 @@
       "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "blocked",
-      "note": "The size chart module is disallowed by the shop's robots file, and the page itself holds no chart.",
-      "checkedAt": "2026-12-16"
+      "status": "partial",
+      "note": "Trouser and jean pages give a front rise and a leg opening for size 32/32 only, and these are kept for that size. Tees, shirts and shorts give no garment numbers. The size chart module is disallowed by the shop's robots file, so no size chart of the shop is used, also not from another address.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [
     "Slim and Tall fits of a style are separate pages and separate addresses.",
     "The pictures come from the lists. Those of the product page are not read.",
-    "A page for several fits (its code begins with M) holds each fit under its own address. Some of these pages come without product data, and then only the list's facts are known."
+    "A page for several fits (its code begins with M) holds each fit and each wash under its own address, and the reader takes the one of the address."
   ]
 }

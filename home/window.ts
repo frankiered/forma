@@ -25,6 +25,8 @@ export interface WindowOptions {
   channel?: string; headless?: boolean; scrollMs?: number; settleMs?: number; waitMs?: number; mayOpen?(url: URL): boolean;
 }
 const ANSWER_MINUTES = 3;
+/** Where the check for robots that these stores use reports back. Chrome can pass it without anybody noticing, and then no person has answered it. */
+const SILENT_CHECK = /^\/_sec\/|\/interstitial\//;
 const [MOST_ANSWERS, MOST_ANSWER_CHARS, MOST_SCROLLS, MOST_SIZES] = [60, 15_000_000, 80, 14];
 
 /**
@@ -38,10 +40,13 @@ export async function openWindow(o: WindowOptions): Promise<ShopWindow> {
   page.setDefaultTimeout(8000);
   const mayOpen = o.mayOpen ?? ((url: URL) => url.protocol === 'https:' && !!storeFor(url)?.retrieval.includes('browser'));
   const rules = new Map<string, string>();
+  let checked = false;
+  page.on('request', (r) => { if (URL.canParse(r.url()) && SILENT_CHECK.test(new URL(r.url()).pathname)) checked = true; });
   const settle = () => page.waitForTimeout(o.settleMs ?? 5000);
   const nameOf = (url: string) => storeFor(new URL(url))?.name ?? 'The shop';
 
   async function visit(url: string): Promise<void> {
+    checked = false;
     const r = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
     const status = r?.status() ?? 0;
     if (status === 429) throw new Refused(`${nameOf(url)} asked to be left alone for a while.`, Number(r?.headers()['retry-after']) || null);
@@ -65,6 +70,7 @@ export async function openWindow(o: WindowOptions): Promise<ShopWindow> {
   }
   /** A check is for a person. It is answered by one, in the window, or not at all. */
   async function person(url: string): Promise<void> {
+    if (checked) throw new Refused(`${nameOf(url)} checked for robots, and no person answered.`);
     const asks = async () => looksLikeBotCheck(await page.content().catch(() => ''));
     if (!(await asks())) return;
     if (o.attended) {

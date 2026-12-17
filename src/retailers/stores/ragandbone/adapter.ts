@@ -83,7 +83,9 @@ const ragAndBone: StoreAdapter = {
       const kind = chest >= 34 ? 'garment_loop' : 'garment_flat';
       const unclear = chest >= 28 && chest < 34;
       const parts = m[2]!.split(/,\s*/).filter((l) => !unclear || !/chest|sweep|waist|hem/i.test(l));
-      charts.push(parseChart(parts.join('\n'), { size, unit: 'in', kind, reliability: 'retailer_product', context: `Garment measurements, size ${size}, in inches` }));
+      // A sleeve of 14 to 20 inches is too long for a tee and too short for an arm: it began at the center of the back.
+      const rows = parts.map((l) => l.replace(/\bsleeve(?: length)?\b(?=\s*:?\s*(?:1[4-9]|20)(?:\.\d+)?\b)/i, 'sleeve from center back'));
+      charts.push(parseChart(rows.join('\n'), { category: categoryFrom(linked?.name ?? '') ?? undefined, size, unit: 'in', kind, reliability: 'retailer_product', context: `Garment measurements, size ${size}, in inches` }));
       notes.push(`The shop measures only size ${size}.${kind === 'garment_loop' ? ' Its chest figure is read as measured around the garment, because a flat width of that size would not fit a person.' : unclear ? ' Its widths could be flat or around the garment, so they were left out.' : ''}`);
     }
     const details = lines(data.featuresAndDetails).join('. ');

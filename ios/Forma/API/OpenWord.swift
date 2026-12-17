@@ -56,6 +56,11 @@ enum Verdict: String, OpenWord {
     case strong, tryFirst = "try_first", skip, insufficient
     static let fallback = Verdict.insufficient
 }
+/// What an answer rests on, the best first.
+enum Basis: String, OpenWord {
+    case measured, partlyMeasured = "partly_measured", sizeChart = "size_chart", label
+    static let fallback = Basis.label
+}
 enum Level: String, OpenWord {
     case high, medium, low
     static let fallback = Level.low

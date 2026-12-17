@@ -1,0 +1,26 @@
+[
+  {"brand": ["Reigning Champ"], "garments": ["knitwear"], "fit": ["standard hoodie"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://reigningchamp.com/products/midweight-terry-standard-hoodie-black", "readAt": "2026-12-17", "says": "The Midweight Terry Standard Hoodie in inches, across. Length from the highest point of the shoulder."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 19.0, "chest": 20.75, "frontLength": 25.5, "sleeveLength": 23.75}},
+    {"size": "S", "is": {"shoulder": 19.5, "chest": 21.75, "frontLength": 26.25, "sleeveLength": 24.25}},
+    {"size": "M", "is": {"shoulder": 20.0, "chest": 22.75, "frontLength": 27.0, "sleeveLength": 24.75}},
+    {"size": "L", "is": {"shoulder": 20.75, "chest": 24.25, "frontLength": 27.75, "sleeveLength": 25.25}},
+    {"size": "XL", "is": {"shoulder": 21.5, "chest": 25.75, "frontLength": 28.5, "sleeveLength": 25.75}},
+    {"size": "XXL", "is": {"shoulder": 22.25, "chest": 27.25, "frontLength": 29.25, "sleeveLength": 26.25}}
+  ]},
+  {"brand": ["Reigning Champ"], "garments": ["knitwear"], "fit": ["hoodie", "sweatshirt", "terry"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://reigningchamp.com/products/midweight-terry-standard-hoodie-black", "readAt": "2026-12-17", "says": "Only the Midweight Terry Standard Hoodie was read. It stands in for the other hoodies and sweatshirts."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XS", "is": {"shoulder": 19.0, "chest": 20.75, "frontLength": 25.5, "sleeveLength": 23.75}},
+    {"size": "S", "is": {"shoulder": 19.5, "chest": 21.75, "frontLength": 26.25, "sleeveLength": 24.25}},
+    {"size": "M", "is": {"shoulder": 20.0, "chest": 22.75, "frontLength": 27.0, "sleeveLength": 24.75}},
+    {"size": "L", "is": {"shoulder": 20.75, "chest": 24.25, "frontLength": 27.75, "sleeveLength": 25.25}},
+    {"size": "XL", "is": {"shoulder": 21.5, "chest": 25.75, "frontLength": 28.5, "sleeveLength": 25.75}},
+    {"size": "XXL", "is": {"shoulder": 22.25, "chest": 27.25, "frontLength": 29.25, "sleeveLength": 26.25}}
+  ]},
+  {"brand": ["Reigning Champ"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://reigningchamp.com/products/midweight-terry-standard-hoodie-black", "readAt": "2026-12-17", "says": "Men's chest of the body in inches, beside the Midweight Terry Standard Hoodie."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [35, 36]}},
+    {"size": "S", "is": {"chest": [37, 38]}},
+    {"size": "M", "is": {"chest": [39, 41]}},
+    {"size": "L", "is": {"chest": [42, 44]}},
+    {"size": "XL", "is": {"chest": [45, 47]}},
+    {"size": "XXL", "is": {"chest": [48, 50]}}
+  ]}
+]

@@ -66,7 +66,7 @@ struct CompareView: View {
 
     private func verdict(_ side: ComparisonSide) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("\(side.product.title) in \(side.size): \(side.analysis.verdict.words)").font(.body.weight(.medium)).foregroundStyle(side.analysis.verdict.color)
+            Text("\(side.product.title) in \(side.size): \(side.analysis.verdictText)").font(.body.weight(.medium)).foregroundStyle(side.analysis.verdict.color(side.analysis.likelihood))
             if !side.analysis.compromise.isEmpty { Text(side.analysis.compromise).font(.subheadline) }
         }
         .fixedSize(horizontal: false, vertical: true)

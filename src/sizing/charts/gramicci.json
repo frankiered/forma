@@ -1,0 +1,23 @@
+[
+  {"brand": ["Gramicci"], "garments": ["trousers", "jeans"], "fit": ["straight fit"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://gramicci.com/products/gramicci-pant-straight-fit", "readAt": "2026-12-17", "says": "The Gramicci Pant Straight Fit in whole inches. The round hip is halved. The waist is elastic and left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"frontRise": 9, "inseam": 30, "hip": 19.5, "legOpening": 9, "thigh": 14}},
+    {"size": "S", "is": {"frontRise": 10, "inseam": 31, "hip": 21.0, "legOpening": 9, "thigh": 14}},
+    {"size": "M", "is": {"frontRise": 10, "inseam": 31, "hip": 22.0, "legOpening": 9, "thigh": 15}},
+    {"size": "L", "is": {"frontRise": 11, "inseam": 32, "hip": 23.0, "legOpening": 10, "thigh": 15}},
+    {"size": "XL", "is": {"frontRise": 11, "inseam": 32, "hip": 24.5, "legOpening": 10, "thigh": 16}}
+  ]},
+  {"brand": ["Gramicci"], "garments": ["trousers", "jeans"], "fit": ["gramicci pant", "g pant"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://gramicci.com/products/gramicci-pant", "readAt": "2026-12-17", "says": "The Gramicci Pant in whole inches. The round hip is halved. The waist is elastic and left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"frontRise": 10, "inseam": 32, "hip": 20.0, "legOpening": 7}},
+    {"size": "S", "is": {"frontRise": 10, "inseam": 32, "hip": 21.0, "legOpening": 8}},
+    {"size": "M", "is": {"frontRise": 10, "inseam": 32, "hip": 22.0, "legOpening": 8}},
+    {"size": "L", "is": {"frontRise": 11, "inseam": 32, "hip": 23.5, "legOpening": 9}},
+    {"size": "XL", "is": {"frontRise": 11, "inseam": 32, "hip": 24.5, "legOpening": 9}}
+  ]},
+  {"brand": ["Gramicci"], "garments": ["trousers", "jeans"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://gramicci.com/products/gramicci-pant", "readAt": "2026-12-17", "says": "From the lowest to the highest of the Gramicci Pant and its Straight Fit in whole inches. The round hip is halved. The waist is elastic and left out."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"frontRise": [9, 10], "inseam": [30, 32], "hip": [19.5, 20.0], "legOpening": [7, 9]}},
+    {"size": "S", "is": {"frontRise": 10, "inseam": [31, 32], "hip": 21.0, "legOpening": [8, 9]}},
+    {"size": "M", "is": {"frontRise": 10, "inseam": [31, 32], "hip": 22.0, "legOpening": [8, 9]}},
+    {"size": "L", "is": {"frontRise": 11, "inseam": 32, "hip": [23.0, 23.5], "legOpening": [9, 10]}},
+    {"size": "XL", "is": {"frontRise": 11, "inseam": 32, "hip": 24.5, "legOpening": [9, 10]}}
+  ]}
+]

@@ -1,0 +1,16 @@
+[
+  {"brand": ["Alex Mill"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.alexmill.com/products/thomas-mason-x-alex-mill-mill-striped-shirt-in-pink-stripe", "readAt": "2026-12-17", "says": "Men's chart on the product page: neck, chest under the arms, natural waist. Unisex pieces are in men's sizes."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["34", "EU 44", "IT 44"], "is": {"neck": [13, 13.5], "chest": [32, 34], "waist": [26, 28], "inseam": [30, 32]}},
+    {"size": "S", "also": ["36", "EU 46", "IT 46"], "is": {"neck": [14, 14.5], "chest": [34, 36], "waist": [29, 31], "inseam": [30, 32]}},
+    {"size": "M", "also": ["38", "EU 48", "IT 48"], "is": {"neck": [15, 15.5], "chest": [37, 40], "waist": [32, 34], "inseam": [30, 32]}},
+    {"size": "L", "also": ["40", "EU 50", "IT 50"], "is": {"neck": [16, 16.5], "chest": [40, 42], "waist": [34, 36], "inseam": [30, 32]}},
+    {"size": "XL", "also": ["42", "EU 52", "IT 52"], "is": {"neck": [17, 17.5], "chest": [42, 44], "waist": [36, 38], "inseam": [30, 32]}}
+  ]},
+  {"brand": ["Alex Mill"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.alexmill.com/products/thomas-mason-x-alex-mill-mill-striped-shirt-in-pink-stripe", "readAt": "2026-12-17", "says": "Men's chart on the product page. Waist at the belly button. XS is 28, M is 32, XL is 36."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["28", "EU 44", "IT 44"], "is": {"waist": [26, 28], "inseam": [30, 32]}},
+    {"size": "S", "also": ["30", "EU 46", "IT 46"], "is": {"waist": [29, 31], "inseam": [30, 32]}},
+    {"size": "M", "also": ["32", "EU 48", "IT 48"], "is": {"waist": [32, 34], "inseam": [30, 32]}},
+    {"size": "L", "also": ["34", "EU 50", "IT 50"], "is": {"waist": [34, 36], "inseam": [30, 32]}},
+    {"size": "XL", "also": ["36", "EU 52", "IT 52"], "is": {"waist": [36, 38], "inseam": [30, 32]}}
+  ]}
+]

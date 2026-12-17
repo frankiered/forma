@@ -1,10 +1,13 @@
 import type { CategoryId } from '@/domain/categories';
 import type { ListedPiece, StoreAdapter, StoreLists } from '@/retailers/contract';
-import { sellerMeasurements } from '@/retailers/resale';
+import { tapeMeasurements } from '@/retailers/resale';
 import { shopifyStore, type ListedProduct, type ShopifyProduct } from '@/retailers/shopify';
 import { compositionFrom, plain, titleCase } from '@/server/import/facts';
-import type { ParsedProduct, ParsedVariant } from '@/server/import/types';
+import type { ParsedVariant } from '@/server/import/types';
 import { FetchProblem, type Net } from '@/server/net/problem';
+import { isLegs, linesOf, readTape, sizeRemarks, styleInseam, tapeChart, type Taped } from './tape';
+
+export { isLegs };
 
 /** What a shop's own fields say about one piece. */
 export interface UsedFacts {
@@ -35,40 +38,48 @@ export interface UsedShop {
   about(product: ListedProduct): UsedFacts | null;
   /** The seller's words about one item may hold its measurements. Off where one product stands for many items. */
   oneOff: boolean;
+  /** For a shop that lays every piece down and measures it: how it does that. */
+  flat?: string;
+  /** Numbers of one piece that stand in its name and not in its words, with what the shop says about them. */
+  named?: { about: string; from(product: ListedProduct, category: CategoryId, size: string): Taped[] };
+  /** Numbers of one piece that only its own page has. */
+  table?(html: string, category: CategoryId, size: string): Taped[];
   /** Pieces asked for at once, 150 unless women's clothes fill half of each collection. */
   limit?: number;
 }
 
 /** Things that shops file under trousers and that nobody means by the word. A "waist overall" is an old name for a pair of pants. */
 export const NOT_LEGS = /\b(bibs?|coveralls?|(?<!waist )overalls?|leggings?|tights|jumpsuits?)\b/i;
-export const isLegs = (category: CategoryId): boolean => category === 'trousers' || category === 'jeans' || category === 'shorts';
 const MEASURES = /\bmeasurements?\b|\b(arm)?pit[- ]to[- ]|\bptp\b|\b(chest|waist|inseam|sleeves?|shoulders?|length|hem)\b\W{0,3}\d/i;
-/** What stands before the seller's own numbers. Those are read from the piece's page, with their unit, and never from a list. */
+export const saysNumbers = (line: string): boolean => MEASURES.test(line);
+/** What stands before the seller's own numbers. Those go into the chart, with their unit, and never into the words. */
 export const beforeMeasures = (text: string): string => text.split(MEASURES, 1)[0]!.trim();
 
 /** Says who a piece is for. Only plural "boys" and "girls", because "Cowboy" and "Matty Boy" are names of designs. */
 export const NOT_FOR_MEN = /\b(wom[ae]n(['’]?s)?|ladies|girls['’]?|boys['’]?|youth|kids['’]?|toddlers?|infants?)\b/i;
 
 const LENGTHS: Record<string, string> = { r: 'Regular', reg: 'Regular', regular: 'Regular', s: 'Short', sht: 'Short', short: 'Short', l: 'Long', long: 'Long', t: 'Tall', tll: 'Tall', tall: 'Tall' };
-const NAMES: Record<string, string> = { SML: 'S', SMALL: 'S', MED: 'M', MEDIUM: 'M', LRG: 'L', LARGE: 'L', XLG: 'XL' };
-const named = (size: string): string => NAMES[size.toUpperCase()] ?? (/^(x{0,4}[sl]|m)$/i.test(size) ? size.toUpperCase() : size.replace(/^W?(\d{2})W?$/i, '$1').replace(/^([2-5])x$/i, '$1XL').slice(0, 20));
+const NAMES: Record<string, string> = { SML: 'S', SMALL: 'S', MED: 'M', MEDIUM: 'M', LRG: 'L', LARGE: 'L', XLG: 'XL', XLARGE: 'XL', 'X-LARGE': 'XL', 'XX-LARGE': 'XXL', '2X-LARGE': '2XL', '3X-LARGE': '3XL', '4X-LARGE': '4XL' };
+/** One size in two languages, or the same one twice: "L/G", "XLARGE/X-GRANDE", "M/M", "48/48". "M/L" is neither. */
+const TWICE = /^(.+?)\s?\/\s?(?:\1|P|G|X{1,2}G|(?:X-?)?(?:PETIT|MOYEN|GRANDE?))$/i;
+const named = (size: string): string => NAMES[size.toUpperCase()] ?? (/^(x{0,4}[sl]|m|[2-6]xl)$/i.test(size) ? size.toUpperCase() : size.replace(/^W?(\d{2})W?$/i, '$1').replace(/^([2-5])x$/i, '$1XL').slice(0, 20));
 /** Second-hand shops write sizes as the label did: "W36-L34", "31  30", "REG L", "34-R", `32" x 30"`, "Estimated M". */
 export function usedSize(label: string): UsedSize {
-  const s = plain(label, 40).replace(/["”″]/g, '').replace(/^estimated (size )?/i, '').replace(/^(\d{2})\.0$/, '$1').trim();
-  if (!s || /^(default title|see |n\/?a$)/i.test(s)) return { size: '' };
-  const legs = /^W?(2\d|[3-5]\d)W?(?:\s*[x×]\s*|\s+|-(?=L))L?([2-4]\d)L?$/i.exec(s);
+  const s = plain(label, 40).replace(/["”″]/g, '').replace(/^estimated (size )?/i, '').replace(/^(\d{2})\.0$/, '$1').replace(TWICE, '$1').replace(/^X([2-5])L$/i, '$1XL').trim();
+  if (!s || /^(default title|see |n\/?a$|nst$)|\bfit$/i.test(s)) return { size: '' };
+  const legs = /^W?(2\d|[3-5]\d)W?(?:\s*[x×]\s*|\s+|[-/](?=L))L?([2-4]\d)L?$/i.exec(s);
   // Shorts have a short inseam: "29  9" is a 29 inch waist.
   const pair = legs ?? /^W?([2-5]\d)\s+(\d|1[0-3])$/i.exec(s);
   if (pair) return { size: pair[1]!, length: pair[2]! };
   const before = /^(reg|tall|tll|sht|short|long)\s+(\S+)$/i.exec(s);
   if (before) return { size: named(before[2]!), length: LENGTHS[before[1]!.toLowerCase()]! };
   // "MR" is a regular medium and "2XR" a regular 2XL. "XS" is a size of its own.
-  const after = /^(.+?)[\s/-]+(tall|short|regular|reg|long)$/i.exec(s) ?? /^(\d{2}|x{0,3}[sl]|m)-([rslt])$/i.exec(s) ?? /^(x{0,3}[sl]|m|[2-5]x)([rst])$/i.exec(s);
+  const after = /^(.+?)[\s/-]+(tall|short|regular|reg|long)$/i.exec(s) ?? /^(\d{2})\s?-?([rslt])$/i.exec(s) ?? /^(x{0,3}[sl]|m)-([rslt])$/i.exec(s) ?? /^(x{0,3}[sl]|m|[2-5]xl?)([rst])$/i.exec(s);
   return after ? { size: named(after[1]!), length: LENGTHS[after[2]!.toLowerCase()]! } : { size: named(s) };
 }
 /** "(32W X 30L)" at the end of a name is the waist and the inseam in inches, as the shop measured them. */
 export function sizeInName(title: string): UsedSize | undefined {
-  const m = /\((\d{2}(?:\.5)?)\s?W(?:\s?X\s?(\d{2}(?:\.5)?)\s?L)?\)/i.exec(title);
+  const m = /\((\d{2}(?:\.5)?)\s?W(?:\s?X\s?(\d{2}(?:\.\d)?)\s?L?)?\)/i.exec(title);
   return m ? { size: m[1]!, ...(m[2] ? { length: m[2] } : {}) } : undefined;
 }
 
@@ -98,6 +109,20 @@ function merged<T extends { colour: string; size: string; length?: string; price
 const MOST_LISTED = 150;
 const MOST_PIECES = 300;
 
+/** Who measures a top lays it down. A waist may be given all the way around, so nothing is said about it. */
+export const sellersWords = (category: CategoryId): string => `Garment measurements in the words of the seller${isLegs(category) ? '' : ', lying flat'}.`;
+const STYLE = 'Garment measurements: the inseam is the one that the style is sold by.';
+
+/** The numbers that came with the list: of this one piece, or else the inseam of the style. */
+function listedChart(o: UsedShop, p: ListedProduct, category: CategoryId, words: string, sizes: string[]): ListedPiece['chart'] {
+  const style = styleInseam(plain(p.title), words, category, sizes);
+  if (!o.oneOff) return tapeChart(style, STYLE, category);
+  const named = o.named?.from(p, category, sizes[0] ?? '') ?? [];
+  if (named.length) return tapeChart(named, o.named!.about, category);
+  const { taped } = readTape(words, category, sizes);
+  return taped.length ? tapeChart([...taped, ...(taped.some((t) => t.name === 'Inseam') ? [] : style)], o.flat ?? sellersWords(category), category) : tapeChart(style, STYLE, category);
+}
+
 function listsOf(o: UsedShop): StoreLists {
   function piece(p: ListedProduct, wanted: CategoryId, currency: string): ListedPiece | null {
     const title = plain(p.title);
@@ -111,15 +136,20 @@ function listsOf(o: UsedShop): StoreLists {
     const type = plain(p.product_type, 60);
     const src = p.images?.[0]?.src ?? '';
     const states = unique([facts.state ?? '', ...left.map((v) => optionOf(p, v, STATE))]);
+    const variants = merged(left.map((v) => ({
+      colour: facts.colour ?? titleCase(optionOf(p, v, COLOUR)), ...sizeOf(p, v, facts),
+      price: Number(v.price) > 0 ? Number(v.price) : null, availability: v.available === true ? 'in_stock' as const : 'unknown' as const,
+    })));
+    const words = linesOf(p.body_html, 6000);
+    const chart = listedChart(o, p, wanted, words, [...new Set(variants.map((v) => v.size))]);
+    const before = beforeMeasures(description);
+    const remarks = sizeRemarks(words);
     return {
       url: `https://${o.at}/products/${p.handle}`, title, brand: facts.brand, category: wanted, imageUrl: src.startsWith('https://') ? src : null, currency,
       ...(facts.condition ? { condition: facts.condition } : {}), ...(composition ? { composition } : {}),
       // A type with a number in it is a stock number.
-      text: [states.length ? `Condition: ${states.join(', ')}` : '', facts.words ?? '', /\d{3}/.test(type) ? '' : type, beforeMeasures(description)].filter(Boolean).join('. ').slice(0, 500),
-      variants: merged(left.map((v) => ({
-        colour: facts.colour ?? titleCase(optionOf(p, v, COLOUR)), ...sizeOf(p, v, facts),
-        price: Number(v.price) > 0 ? Number(v.price) : null, availability: v.available === true ? 'in_stock' as const : 'unknown' as const,
-      }))),
+      text: [states.length ? `Condition: ${states.join(', ')}` : '', facts.words ?? '', /\d{3}/.test(type) ? '' : type, remarks && before.includes(remarks) ? '' : remarks, before].filter(Boolean).join('. ').slice(0, 500),
+      ...(chart ? { chart } : {}), variants,
     };
   }
   return {
@@ -170,8 +200,20 @@ const asListed = (f: ShopifyProduct, url: string): ListedProduct => ({
 });
 export const tagsOf = (p: ListedProduct): string[] => (Array.isArray(p.tags) ? p.tags : (p.tags ?? '').split(',')).map((t) => t.trim());
 
-/** The words are read as those of a top. On trousers a waist is the waistband, and the other names mean something else. */
-const waistband = (all: ParsedProduct['measurements']): ParsedProduct['measurements'] => all.filter((m) => m.field === 'waist').map((m) => ({ ...m, field: 'trouserWaistband' }));
+/** The same numbers on the piece's own page. What the page has in a table comes first, then the words, then the name. */
+function ownMeasurements(o: UsedShop, product: ListedProduct, html: string, category: CategoryId, sizes: string[]): ReturnType<typeof tapeMeasurements> | null {
+  const size = sizes[0] ?? '';
+  const name = plain(product.title);
+  const words = linesOf(product.body_html, 6000);
+  const style = styleInseam(name, words, category, sizes);
+  if (!o.oneOff) return style.length ? tapeMeasurements({ taped: style, bare: [] }, { category }) : null;
+  const table = o.table?.(html, category, size) ?? [];
+  if (table.length) return tapeMeasurements({ taped: table, bare: [] }, { category, flat: true });
+  const tape = readTape(words, category, sizes);
+  if (tape.taped.length) return tapeMeasurements(tape, { category, flat: !!o.flat });
+  const named = o.named?.from(product, category, size) ?? [];
+  return tapeMeasurements({ taped: named.length ? named : style, bare: tape.bare }, { category });
+}
 
 /** A second-hand shop on Shopify. Its public files say what is for sale, and only what the shop itself writes about a piece is repeated. */
 export function usedShop(o: UsedShop): StoreAdapter {
@@ -193,11 +235,11 @@ export function usedShop(o: UsedShop): StoreAdapter {
         return { ...v, colour: facts.colour ?? v.colour, ...(all[i] ? sizeOf(product, all[i], facts) : {}), ...(state ? { note: `Condition: ${state}` } : {}) };
       }));
       const sold = all.length > 0 && all.every((v) => v.available === false);
-      const own = o.oneOff ? sellerMeasurements(plain(file.description, 4000), variants[0]?.size ?? '') : null;
+      const own = ownMeasurements(o, product, sources.find((s) => s.kind !== 'data')?.text ?? '', facts.category, [...new Set(variants.map((v) => v.size))]);
       return {
         ...read, brand: facts.brand, category: facts.category, variants, condition: facts.condition ?? 'unknown', ...(sold ? { sold: true } : {}),
-        notes: [...read.notes.filter((n) => !/type of garment was not clear/.test(n)), ...(states.length ? [`The shop gives the condition as ${states.join(', ')}.`] : []), ...(own ? [`${o.label} sells single used items. The measurements below, if any, are the shop's own words for this item.`, ...own.notes] : [])],
-        ...(own ? { measurements: isLegs(facts.category) ? waistband(own.measurements) : own.measurements, rejected: [...read.rejected, ...own.rejected] } : {}),
+        notes: [...read.notes.filter((n) => !/type of garment was not clear/.test(n)), ...(states.length ? [`The shop gives the condition as ${states.join(', ')}.`] : []), ...(o.oneOff ? [`${o.label} sells single used items. The measurements below, if any, are the shop's own words for this item.`] : []), ...(own?.notes ?? [])],
+        ...(own ? { measurements: own.measurements, rejected: [...read.rejected, ...own.rejected] } : {}),
         evidence: facts.condition ? [...read.evidence, { field: 'condition', value: facts.condition, excerpt: states.join(', ') || 'The shop sells used clothes.', reliability: 'retailer_product' }] : read.evidence,
       };
     },

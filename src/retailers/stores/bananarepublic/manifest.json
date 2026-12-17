@@ -36,9 +36,9 @@
       "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "untested",
-      "note": "The size chart is drawn by a script from a data file and was not read.",
-      "checkedAt": null
+      "status": "unavailable",
+      "note": "The shop's size chart files for shirts, outerwear and pants were read on 2026-12-17. They hold body measurements only, and they are kept with the size charts of the brands. No garment measurements were found.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

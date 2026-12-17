@@ -80,7 +80,7 @@ export function openPageStore({ id, label, host, brand, keep = [], item, conditi
         retailer: id, url, title: linked?.name || meta('og:title'), brand: maker, reference: numberIn(url), composition: linked?.composition || undefined, variants, notes, fetchedAt,
         imageUrl: /^https:\/\//.test(image ?? '') ? image : null, fitText: (linked?.description ?? meta('og:description')).slice(0, 400), ...(condition ? { condition } : {}),
         ...(code ? { styleCode: code, evidence: [{ field: 'styleCode', value: code, excerpt: printed?.[0] ?? `mpn ${code}`, reliability: 'retailer_product' as const }] } : {}),
-      }, text, other ? [] : tableCharts($, sizesOf(variants)));
+      }, text, other ? [] : tableCharts($, sizesOf(variants), linked?.name || meta('og:title')));
     },
   };
 }

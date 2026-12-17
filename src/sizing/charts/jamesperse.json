@@ -1,0 +1,26 @@
+[
+  {"brand": ["James Perse"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.jamesperse.com/products/classic-selvedge-denim-pant-california-sunfade-mrsd1452", "readAt": "2026-12-17", "says": "Sizes refer to body measure and not garment dimensions. If you are in-between sizes, we recommend you order the larger size."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["0", "IT 44", "EU 40"], "is": {"chest": 35, "waist": 28, "hip": 34, "shoulder": 17, "sleeve": 32.5}},
+    {"size": "S", "also": ["1", "IT 46", "EU 42"], "is": {"chest": 37, "waist": 30, "hip": 36, "shoulder": 17.5, "sleeve": 33.25}},
+    {"size": "M", "also": ["2", "IT 48", "EU 44"], "is": {"chest": 39, "waist": 32, "hip": 38, "shoulder": 18, "sleeve": 34}},
+    {"size": "L", "also": ["3", "IT 50", "EU 46"], "is": {"chest": 41, "waist": 34, "hip": 40, "shoulder": 18.5, "sleeve": 34.75}},
+    {"size": "XL", "also": ["4", "IT 52", "EU 48"], "is": {"chest": 43, "waist": 37, "hip": 42, "shoulder": 19, "sleeve": 35.625}},
+    {"size": "XXL", "also": ["5", "IT 54", "EU 50"], "is": {"chest": 45, "waist": 39, "hip": 44, "shoulder": 19.5, "sleeve": 36.5}}
+  ]},
+  {"brand": ["James Perse"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.jamesperse.com/products/classic-selvedge-denim-pant-california-sunfade-mrsd1452", "readAt": "2026-12-17", "says": "Sizes refer to body measure and not garment dimensions. If you are in-between sizes, we recommend you order the larger size. True waist and low hip."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["0", "IT 44", "EU 40"], "is": {"waist": 28, "hip": 34}},
+    {"size": "S", "also": ["1", "IT 46", "EU 42"], "is": {"waist": 30, "hip": 36}},
+    {"size": "M", "also": ["2", "IT 48", "EU 44"], "is": {"waist": 32, "hip": 38}},
+    {"size": "L", "also": ["3", "IT 50", "EU 46"], "is": {"waist": 34, "hip": 40}},
+    {"size": "XL", "also": ["4", "IT 52", "EU 48"], "is": {"waist": 37, "hip": 42}},
+    {"size": "XXL", "also": ["5", "IT 54", "EU 50"], "is": {"waist": 39, "hip": 44}}
+  ]},
+  {"brand": ["James Perse"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.jamesperse.com/products/classic-selvedge-denim-pant-california-sunfade-mrsd1452", "readAt": "2026-12-17", "says": "Sizes refer to body measure and not garment dimensions. If you are in-between sizes, we recommend you order the larger size. True waist and low hip."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"waist": 28, "hip": 34}},
+    {"size": "30", "is": {"waist": 30, "hip": 36}},
+    {"size": "32", "is": {"waist": 32, "hip": 38}},
+    {"size": "33", "is": {"waist": 33, "hip": 39}},
+    {"size": "34", "is": {"waist": 34, "hip": 40}},
+    {"size": "36", "is": {"waist": 36, "hip": 42}}
+  ]}
+]

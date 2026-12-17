@@ -1,0 +1,29 @@
+[
+  {"brand": ["Club Monaco"], "garments": ["tshirt"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.clubmonaco.com/collections/mens-t-shirts/products.json?limit=150", "readAt": "2026-12-17", "says": "The middle of the numbers in 22 descriptions for size M, such as: 28\" length; based on a size M."}, "basis": "sampled", "pieces": 22, "sizes": [
+    {"size": "M", "is": {"frontLength": 28.0}}
+  ]},
+  {"brand": ["Club Monaco"], "garments": ["polo"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.clubmonaco.com/collections/mens-polo-shirts/products.json?limit=150", "readAt": "2026-12-17", "says": "The middle of the numbers in 9 descriptions for size M, such as: 27\" length; based on a size M."}, "basis": "sampled", "pieces": 9, "sizes": [
+    {"size": "M", "is": {"frontLength": 27.0}}
+  ]},
+  {"brand": ["Club Monaco"], "garments": ["shirt"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.clubmonaco.com/collections/mens-shirts/products.json?limit=150", "readAt": "2026-12-17", "says": "The middle of the numbers in 24 descriptions for size M, such as: 29.5\" length; based on a size M."}, "basis": "sampled", "pieces": 24, "sizes": [
+    {"size": "M", "is": {"backLength": 29.5}}
+  ]},
+  {"brand": ["Club Monaco"], "garments": ["knitwear"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.clubmonaco.com/collections/mens-sweaters/products.json?limit=150", "readAt": "2026-12-17", "says": "The middle of the numbers in 12 descriptions for size M, such as: 26½\" length; based on a size M."}, "basis": "sampled", "pieces": 12, "sizes": [
+    {"size": "M", "is": {"frontLength": 26.87}}
+  ]},
+  {"brand": ["Club Monaco"], "garments": ["jacket"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.clubmonaco.com/collections/mens-jackets-coats/products.json?limit=150", "readAt": "2026-12-17", "says": "The middle of the numbers in 3 descriptions for size M, such as: 29\" length; based on a size M."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "M", "is": {"backLength": 30.5}}
+  ]},
+  {"brand": ["Club Monaco"], "garments": ["jacket"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.clubmonaco.com/collections/mens-blazers-suiting/products.json?limit=150", "readAt": "2026-12-17", "says": "The middle of the numbers in 3 descriptions for size 38, such as: 30” length; based on a size 38."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "38", "is": {"backLength": 30.0}}
+  ]},
+  {"brand": ["Club Monaco"], "garments": ["trousers"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.clubmonaco.com/collections/mens-pants/products.json?limit=150", "readAt": "2026-12-17", "says": "The middle of the numbers in 11 descriptions for size 32, such as: 16” leg opening; based on a size 32. The opening is all around there and halved here. The rise stands in 5 of them."}, "basis": "sampled", "pieces": 11, "sizes": [
+    {"size": "32", "is": {"frontRise": 10.25, "legOpening": 6.63}}
+  ]},
+  {"brand": ["Club Monaco"], "garments": ["jeans"], "fit": ["slim"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.clubmonaco.com/collections/mens-denim-jeans/products.json?limit=150", "readAt": "2026-12-17", "says": "The middle of the numbers in 2 descriptions for size 32, such as: 12” leg opening; based on a size 32. The opening is all around there and halved here."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "32", "is": {"legOpening": 6.0}}
+  ]},
+  {"brand": ["Club Monaco"], "garments": ["shorts"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.clubmonaco.com/collections/mens-shorts/products.json?limit=150", "readAt": "2026-12-17", "says": "The middle of the numbers in 15 descriptions for size 32, such as: 21½\" leg opening; based on a size 32. The opening is all around there and halved here."}, "basis": "sampled", "pieces": 15, "sizes": [
+    {"size": "32", "is": {"legOpening": 10.75}}
+  ]}
+]

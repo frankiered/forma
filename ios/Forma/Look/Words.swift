@@ -33,6 +33,28 @@ extension Verdict {
         }
     }
 }
+extension Basis {
+    /// Nobody should take an estimate for a measurement.
+    var words: String {
+        switch self {
+        case .measured: "Measured on this piece"
+        case .partlyMeasured: "Partly measured, the rest estimated"
+        case .sizeChart: "Estimated from a size chart"
+        case .label: "Estimated from the label alone"
+        }
+    }
+}
+extension FieldView {
+    /// The measured number, or else the estimate.
+    var shownCm: Double? { cm ?? estimate?.cm }
+    /// Where the number lies. Without a trial range it is held against what should fit.
+    var placeWords: String? {
+        guard bands.isEmpty, let aim else { return position.words }
+        guard let at = shownCm else { return nil }
+        if at >= aim.min, at <= aim.max { return aim.from == "body" ? "Right for your build" : "Like what you wear" }
+        return at > aim.max ? "More than should fit" : "Less than should fit"
+    }
+}
 extension Availability {
     var words: String {
         switch self {

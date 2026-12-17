@@ -2,8 +2,9 @@ import * as cheerio from 'cheerio';
 import type { CategoryId } from '@/domain/categories';
 import type { ListedPiece, PageSource, StoreAdapter, StoreLists } from '@/retailers/contract';
 import { assemble, onHost, rowsOf, sizesOf } from '@/retailers/shared';
+import { sleevesFromShoulder } from '@/retailers/sleeves';
 import { parseChart, type ChartResult } from '@/server/import/chart';
-import { plain, titleCase } from '@/server/import/facts';
+import { categoryFrom, plain, titleCase } from '@/server/import/facts';
 import type { ParsedVariant } from '@/server/import/types';
 import { FetchProblem } from '@/server/net/problem';
 
@@ -118,23 +119,30 @@ const buckMason: StoreAdapter = {
       variants = colourways(md).flatMap((c) => (sizes.length ? sizes : ['']).map((s) => variant(titleCase(c.name.toLowerCase().replace(title.toLowerCase(), '').trim()), s, c.available ? 'unknown' : 'out_of_stock', c.price, c.available ? 'Open the color to see stock by size.' : '')));
     }
 
+    // The front matter files a piece under a wide group, such as "Outerwear", which the name makes clearer.
+    const kind = kindOf({ name: title, fe_category_name: front('category') });
+    const category = (kind === 'tshirt' || kind === 'knitwear') && /\bpolo\b/i.test(title) ? 'polo' : kind ?? undefined;
     const charts: ChartResult[] = [];
     const notes: string[] = [];
     let line: Line | undefined;
     const raw = sources.find((s) => s.kind === 'data')?.text;
     if (raw) {
       try {
-        const data = JSON.parse(raw) as { path?: string; result?: { data?: { product?: { handle?: string; sizing?: Record<string, unknown>; product_line?: Line & { sizing?: Record<string, unknown> } } } } };
-        const product = data.result?.data?.product;
-        const sizing = product?.sizing ?? product?.product_line?.sizing;
+        interface Sheet { handle?: string; sizing?: Record<string, unknown> }
+        const data = (JSON.parse(raw) as { result?: { data?: { product?: Sheet & { product_line?: Line & Sheet }; productLine?: Line & Sheet } } }).result?.data;
+        // The page of a whole line, with all its colors, holds the same sheet one step higher.
+        const product = data?.product ?? data?.productLine;
+        const sizing = product?.sizing ?? data?.product?.product_line?.sizing;
         if (product?.handle && !new URL(url).pathname.endsWith(`/${product.handle}`)) notes.push('The measurement sheet belonged to another product, so it was ignored.');
+        else if (/\bwomen'?s\b/i.test(String(sizing?.title ?? '')) && !/\bwomen'?s\b/i.test(title)) notes.push('The shop attached the measurement sheet of a women\'s piece, so it was ignored.');
         else {
-          line = product?.product_line;
-          for (const kind of sizing ? (['garment', 'body'] as const) : []) {
-            const html = String(sizing![`sizing_table_${kind}`] ?? '');
+          line = data?.product?.product_line;
+          for (const sheet of sizing ? (['garment', 'body'] as const) : []) {
+            const html = String(sizing![`sizing_table_${sheet}`] ?? '');
             const $ = cheerio.load(html);
             if (!$('table').length) continue;
-            charts.push(parseChart(rowsOf($, 'table'), { context: plain(sizing![`measurement_copy_${kind}`], 600) || `${kind} measurements`, knownSizes: sizesOf(variants), colour, reliability: 'retailer_product' }));
+            const rows = rowsOf($, 'table');
+            charts.push(parseChart(sheet === 'garment' ? sleevesFromShoulder(rows, 'in') : rows, { category: sheet === 'garment' ? category ?? categoryFrom(title) ?? undefined : undefined, context: plain(sizing![`measurement_copy_${sheet}`], 600) || `${sheet} measurements`, knownSizes: sizesOf(variants), colour, reliability: 'retailer_product' }));
           }
         }
       } catch {
@@ -143,9 +151,6 @@ const buckMason: StoreAdapter = {
     }
     const fit = plain(section('Fit'), 400);
     const named = colourOf(line, new URL(url).pathname.split('/').at(-1));
-    // The front matter files a piece under a wide group, such as "Outerwear", which the name makes clearer.
-    const kind = kindOf({ name: title, fe_category_name: front('category') });
-    const category = (kind === 'tshirt' || kind === 'knitwear') && /\bpolo\b/i.test(title) ? 'polo' : kind ?? undefined;
     const product = assemble({
       retailer: 'buckmason', url, title: named.coded ? plain(line!.name) : title, brand: 'Buck Mason', category, country: 'US', currency: 'USD', variants, fetchedAt, notes, composition: fact('Fabric'), fitText: fit,
       imageUrl: /^https:\/\/cdn\.shopify\.com\//.test(front('image')) ? front('image') : null,

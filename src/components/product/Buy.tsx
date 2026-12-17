@@ -8,7 +8,7 @@ import { money, STOCK } from '@/domain/words';
 import type { ShownSaved } from '@/lib/offline/edits';
 import { savePiece, unsavePiece } from '@/lib/offline/saved';
 import type { Pick } from '@/lib/pick';
-import { inSentence, sizeWord, TONE } from '@/lib/verdict';
+import { inSentence, sizeWord, toneOf } from '@/lib/verdict';
 import { readAt } from '@/lib/when';
 import { Checkout } from './Checkout';
 import type { useRefresh } from './useRefresh';
@@ -19,7 +19,7 @@ const draft = (p: Product, pick: Pick): SavedItem => {
   const size = p.analysis.sizes.find((s) => s.size === pick.size);
   const at = new Date().toISOString();
   return {
-    id: '', version: 1, createdAt: at, updatedAt: at, product: { ...p, verdict: p.analysis.verdict, closestSize: p.analysis.closestSize, headline: p.analysis.headline }, size: pick.size, colour: pick.colour, note: '',
+    id: '', version: 1, createdAt: at, updatedAt: at, product: { ...p, verdict: p.analysis.verdict, likelihood: size?.likelihood ?? null, basis: size?.basis ?? null, closestSize: p.analysis.closestSize, headline: p.analysis.headline }, size: pick.size, colour: pick.colour, note: '',
     verdict: size?.verdict ?? 'insufficient', sentence: pick.size === p.analysis.closestSize || !size ? p.analysis.sentence : size.summary, predictedAt: at, offer: null,
   };
 };
@@ -67,7 +67,7 @@ export function Buy({ product: p, pick, saved, onPick, onFresh, refresh, onRead 
           <Choice legend="Size" name="size" value={pick.size} onChange={(s) => onPick({ ...pick, size: s })}
             options={p.sizes.map((s) => ({ value: s, label: s, gone: gone(s), spoken: `${s}, ${inSentence(s)}${s === p.analysis.closestSize ? ', closest to you' : ''}${gone(s) ? ', sold out' : ''}` }))} />
           {unsure && <p className="picked small soft">Pick one to see how it measures.</p>}
-          {size && <p className="picked"><span className={TONE[size.verdict]}>{size.verdictText}.</span> {sizeWord(pick.size)}{pick.size === p.analysis.closestSize ? ', the closest to you' : ''}. <span className={stock === 'in_stock' ? undefined : 'care'}>{STOCK[stock]}.</span></p>}
+          {size && <p className="picked"><span className={toneOf(size.verdict, size.likelihood)}>{size.verdictText}.</span> {sizeWord(pick.size)}{pick.size === p.analysis.closestSize ? ', the closest to you' : ''}. <span className={stock === 'in_stock' ? undefined : 'care'}>{STOCK[stock]}.</span></p>}
         </div>
       )}
       {p.colours.length > 8 && <Select label="Color" value={pick.colour} onChange={(e) => onPick({ ...pick, colour: e.target.value })} options={p.colours.map((c) => [c, c] as const)} />}

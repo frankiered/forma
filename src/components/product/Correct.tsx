@@ -16,7 +16,7 @@ type Rows = Input<'PUT /products/:id/measurements'>['rows'];
 export const STRETCHES = Object.entries(STRETCH) as [string, string][];
 export const HEMS = Object.entries(HEM) as [string, string][];
 export const CUTS = [['standard', 'Standard shoulder'], ['unusual', 'Raglan, dropped or oversized']] as const;
-export const TYPES = CATEGORY_IDS.map((c) => [c, `${CATEGORIES[c].label}${CATEGORIES[c].calibrated ? '' : ', not scored'}`] as const);
+export const TYPES = CATEGORY_IDS.map((c) => [c, `${CATEGORIES[c].label}`] as const);
 
 /** Type numbers straight into a chart of sizes. Only the cells you change are kept. */
 export function NumberGrid({ product: p, unit, onChange }: { product: Product; unit: Unit; onChange: (p: Product) => void }) {

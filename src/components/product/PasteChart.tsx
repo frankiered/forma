@@ -24,7 +24,7 @@ export function PasteChart({ product: p, unit, onChange }: { product: Product; u
   const read = (next: Options) => {
     setOptions(next);
     setSaved(false);
-    void run(async () => setChart(await api('POST /charts/read', { text, options: { ...next, knownSizes: p.sizes } }, {})));
+    void run(async () => setChart(await api('POST /charts/read', { text, options: { ...next, knownSizes: p.sizes, category: p.category } }, {})));
   };
   const asks = (q: Chart['questions'][number]) => chart?.questions.includes(q);
   const usable = chart?.measurements.filter((m) => known.includes(m.field)) ?? [];

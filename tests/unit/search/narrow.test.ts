@@ -6,7 +6,7 @@ let n = 0;
 const rated = (over: Partial<SearchHit> = {}, more: Partial<Omit<Rated, 'hit'>> = {}): Rated => ({
   hit: {
     productId: null, url: `https://shop.example/${++n}`, title: `Piece ${n}`, brand: 'Vince', store: { id: 'vince', name: 'Vince' }, imageUrl: null, composition: '', hemType: 'unknown', condition: 'new', priceFrom: 100, currency: 'USD',
-    colours: ['Navy'], sizesInStock: ['M'], availability: 'in_stock', checkedAt: '2026-01-01T00:00:00Z', match: 'confirmed', notConfirmed: [], verdict: null, closestSize: null, start: null, ...over,
+    colours: ['Navy'], sizesInStock: ['M'], availability: 'in_stock', checkedAt: '2026-01-01T00:00:00Z', match: 'confirmed', notConfirmed: [], verdict: null, closestSize: null, fit: null, ...over,
   },
   sizes: ['M'], mine: false, behind: 0, ...more,
 });
@@ -14,6 +14,17 @@ const view = (over = {}) => searchView.parse(over);
 const shown = (r: ReturnType<typeof narrow>) => r.hits.map((h) => h.title);
 const named = (title: string, over: Partial<SearchHit> = {}, more: Partial<Omit<Rated, 'hit'>> = {}) => rated({ title, ...over }, more);
 
+describe('by fit', () => {
+  const fit = (likelihood: number, verdict: SearchHit['verdict'] = 'try_first'): Partial<SearchHit> => ({ verdict, fit: { size: 'M', likelihood, basis: 'size_chart', text: '', rests: '', why: '', soldOut: false } });
+  const all = [named('May', fit(0.5)), named('Unknown'), named('Likely', fit(0.7)), named('Strong', fit(0.8, 'strong')), named('Likelier', fit(0.9)), named('No', fit(0.1, 'skip')), named('Gone', { ...fit(0.95), availability: 'out_of_stock' }), named('Other', fit(0.95), { behind: 20 })];
+  test('from the likeliest on, a measured match first and another kind of piece last', () =>
+    expect(shown(narrow(all, view({ sort: 'fit' }), 'USD'))).toEqual(['Strong', 'Likelier', 'Likely', 'May', 'No', 'Unknown', 'Gone', 'Other']));
+  test('only what likely fits, with its count', () => {
+    const r = narrow(all, view({ likely: 'true' }), 'USD');
+    expect(shown(r).sort()).toEqual(['Gone', 'Likelier', 'Likely', 'Other', 'Strong']);
+    expect(narrow(all, view(), 'USD').facets.likely).toBe(5);
+  });
+});
 describe('sorting', () => {
   const all = [named('B', { priceFrom: 200, brand: 'Zegna' }), named('C', { priceFrom: null, brand: 'alo' }), named('A', { priceFrom: 80, brand: 'Reiss' }), named('E', { priceFrom: 10, currency: 'EUR', brand: 'Boggi' })];
   test('best keeps the order it came in', () => expect(shown(narrow(all, view(), 'USD'))).toEqual(['B', 'C', 'A', 'E']));

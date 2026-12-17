@@ -1,0 +1,62 @@
+[
+  {"brand": ["AMI Paris", "AMI", "Ami", "AMI Alexandre Mattiussi", "Ami Paris"], "garments": ["tshirt"], "fit": ["ami de coeur t shirt", "ami de coeur tee", "de coeur t shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.amiparis.com/en-us/products/white-cotton-red-ami-de-coeur-t-shirt-bfuts035724100", "readAt": "2026-12-17", "says": "Flat garment sizes in cm on the brand's own product pages. Ami de Coeur tee."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": 47, "sleeveLength": 18, "backLength": 60}},
+    {"size": "XS", "is": {"chest": 49, "sleeveLength": 19, "backLength": 62}},
+    {"size": "S", "is": {"chest": 51, "sleeveLength": 20, "backLength": 64}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 21, "backLength": 66}},
+    {"size": "L", "is": {"chest": 55, "sleeveLength": 22, "backLength": 68}},
+    {"size": "XL", "is": {"chest": 57, "sleeveLength": 23, "backLength": 70}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 59, "sleeveLength": 24, "backLength": 72}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 61, "sleeveLength": 25, "backLength": 74}}
+  ]},
+  {"brand": ["AMI Paris", "AMI", "Ami", "AMI Alexandre Mattiussi", "Ami Paris"], "garments": ["tshirt"], "fit": ["boxy", "oversized"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.amiparis.com/en-us/products/white-cotton-t-shirt-with-ami-de-coeur-tulip-uts418je0260100", "readAt": "2026-12-17", "says": "Flat garment sizes in cm on the brand's own product pages. Boxy tee with the heart."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": 54, "sleeveLength": 25, "backLength": 63.5}},
+    {"size": "XS", "is": {"chest": 56, "sleeveLength": 26, "backLength": 65.5}},
+    {"size": "S", "is": {"chest": 58, "sleeveLength": 27, "backLength": 67.5}},
+    {"size": "M", "is": {"chest": 60, "sleeveLength": 28, "backLength": 69.5}},
+    {"size": "L", "is": {"chest": 62, "sleeveLength": 29, "backLength": 71.5}},
+    {"size": "XL", "is": {"chest": 64, "sleeveLength": 30, "backLength": 73.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66, "sleeveLength": 31, "backLength": 75.5}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 68, "sleeveLength": 32, "backLength": 77.5}}
+  ]},
+  {"brand": ["AMI Paris", "AMI", "Ami", "AMI Alexandre Mattiussi", "Ami Paris"], "garments": ["polo"], "fit": ["ami de coeur polo", "de coeur polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.amiparis.com/en-us/products/black-cotton-ami-de-coeur-polo-shirt-bfupl001760001", "readAt": "2026-12-17", "says": "Flat garment sizes in cm on the brand's own product pages. Ami de Coeur polo."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": 46, "sleeveLength": 16, "backLength": 61.5}},
+    {"size": "XS", "is": {"chest": 48, "sleeveLength": 17, "backLength": 63.5}},
+    {"size": "S", "is": {"chest": 50, "sleeveLength": 19, "backLength": 65.5}},
+    {"size": "M", "is": {"chest": 52, "sleeveLength": 21, "backLength": 67.5}},
+    {"size": "L", "is": {"chest": 54, "sleeveLength": 22, "backLength": 69.5}},
+    {"size": "XL", "is": {"chest": 56, "sleeveLength": 23, "backLength": 71.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 58, "sleeveLength": 24, "backLength": 73.5}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 60, "sleeveLength": 25, "backLength": 75.5}}
+  ]},
+  {"brand": ["AMI Paris", "AMI", "Ami", "AMI Alexandre Mattiussi", "Ami Paris"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.amiparis.com/en-us/products/black-cotton-red-ami-de-coeur-sweatshirt-bfusw035730001", "readAt": "2026-12-17", "says": "Flat garment sizes in cm on the brand's own product pages. Middle of its sweaters and sweatshirts."}, "basis": "sampled", "pieces": 5, "sizes": [
+    {"size": "XXS", "is": {"chest": 50, "sleeveLength": 48}},
+    {"size": "XS", "is": {"chest": 52, "sleeveLength": 50}},
+    {"size": "S", "is": {"chest": 56, "sleeveLength": 52}},
+    {"size": "M", "is": {"chest": 60, "sleeveLength": 55}},
+    {"size": "L", "is": {"chest": 63, "sleeveLength": 57}},
+    {"size": "XL", "is": {"chest": 66, "sleeveLength": 59}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 68, "sleeveLength": 61}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 71}}
+  ]},
+  {"brand": ["AMI Paris", "AMI", "Ami", "AMI Alexandre Mattiussi", "Ami Paris"], "garments": ["knitwear"], "fit": ["ami de coeur sweatshirt", "contrasted ami de coeur sweatshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.amiparis.com/en-us/products/black-cotton-red-ami-de-coeur-sweatshirt-bfusw035730001", "readAt": "2026-12-17", "says": "Flat garment sizes in cm on the brand's own product pages. Sweatshirt with the heart."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": 53.8}},
+    {"size": "XS", "is": {"chest": 54.8}},
+    {"size": "S", "is": {"chest": 55.8}},
+    {"size": "M", "is": {"chest": 56.8}},
+    {"size": "L", "is": {"chest": 58.8}},
+    {"size": "XL", "is": {"chest": 60.8}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62.8}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 64.8}}
+  ]},
+  {"brand": ["AMI Paris", "AMI", "Ami", "AMI Alexandre Mattiussi", "Ami Paris"], "garments": ["shirt"], "fit": ["button down", "ami de coeur shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.amiparis.com/en-us/products/blue-cotton-button-down-ami-de-coeur-shirt-bfush063co0031450", "readAt": "2026-12-17", "says": "Flat garment sizes in cm on the brand's own product pages. Button-down shirt with the heart, classic fit."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XXS", "is": {"chest": 59, "sleeveLength": 63.5, "backLength": 75}},
+    {"size": "XS", "is": {"chest": 60, "sleeveLength": 64.5, "backLength": 75.5}},
+    {"size": "S", "is": {"chest": 61, "sleeveLength": 65.7, "backLength": 76}},
+    {"size": "M", "is": {"chest": 62, "sleeveLength": 67, "backLength": 76.5}},
+    {"size": "L", "is": {"chest": 64, "sleeveLength": 67.7, "backLength": 77}},
+    {"size": "XL", "is": {"chest": 66, "sleeveLength": 68.7, "backLength": 77.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 68, "sleeveLength": 69.7, "backLength": 78}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 68, "sleeveLength": 69.7, "backLength": 78}}
+  ]}
+]

@@ -2,24 +2,26 @@ import { expect, test } from 'vitest';
 import { defaultSettings } from '@/engine/settings';
 import { advice, closestOf, evaluateProduct } from '@/server/services/analysis';
 
-const tee = (over = {}) => ({ sizes: ['M'], resolved: [], category: 'tshirt', stretch: 'low', cut: 'standard', hemType: 'straight', composition: '100% cotton', bodyRanges: [], ...over }) as unknown as Parameters<typeof evaluateProduct>[0];
+const tee = (over = {}) => ({ title: 'Plain piece', brand: 'Nobody Knows', retailer: 'shopbop', fitText: '', condition: 'new', sizes: ['M'], resolved: {}, category: 'tshirt', stretch: 'low', cut: 'standard', hemType: 'straight', composition: '100% cotton', bodyRanges: [], ...over }) as unknown as Parameters<typeof evaluateProduct>[0];
 const context = { settings: defaultSettings, references: [], body: null, labelBody: { chestCm: null, trouserWaistCm: 88.9, neckCm: null }, usualSize: 'M' } as unknown as Parameters<typeof evaluateProduct>[1];
-const say = (p: ReturnType<typeof tee>): ReturnType<typeof advice> => advice(p, evaluateProduct(p, context), null);
+const say = (p: ReturnType<typeof tee>, who = context): ReturnType<typeof advice> => advice(p, evaluateProduct(p, who), null);
 
-test('someone new is told what to do next, in the words of this app', () => {
-  expect(say(tee())).toMatchObject({ headline: 'Set your trial ranges first.', sentence: 'Forma has no widths and lengths to hold this against yet. Add them under Profile, Trial ranges.' });
+const nobody = { settings: defaultSettings, references: [], body: null, labelBody: { chestCm: null, trouserWaistCm: null, neckCm: null }, usualSize: '' } as unknown as Parameters<typeof evaluateProduct>[1];
+
+test('someone about whom nothing is known is told what to do next, in the words of this app', () => {
+  expect(say(tee(), nobody)).toMatchObject({ headline: 'Set your trial ranges first.', verdict: 'insufficient' });
+  expect(say(tee({ category: 'trousers' }), nobody).verdict).toBe('insufficient');
 });
-test('a piece that is never scored does not ask for ranges', () => {
-  const said = say(tee({ category: 'trousers' }));
-  expect(said.headline).toBe('No size advice for this one.');
-  expect(said.sentence).toBe('The fit is only worked out for tees. Compare its numbers with one you own.');
+test('the size someone usually takes is enough for a first answer, which says what it rests on', () => {
+  const said = say(tee());
+  expect(said).toMatchObject({ verdict: 'try_first', headline: expect.stringMatching(/\bmedium\b/) });
+  expect(said.sentence).toMatch(/should be about .* from what M usually means/);
 });
-test('where a label is a measurement itself, it names the size to start with', () => {
-  const pants = tee({ category: 'trousers', sizes: ['33', '34', '35', '36'] });
-  expect(say(pants)).toMatchObject({ headline: 'Start with 35.', sentence: expect.stringMatching(/^Your trouser waist is 35 in/), verdict: 'insufficient' });
-  expect(closestOf(evaluateProduct(pants, context))).toBe('35');
+test('a waist is enough for trousers, and the label is not taken for a measurement', () => {
+  const pants = tee({ category: 'trousers', sizes: ['30', '34', '38'] });
+  expect(say(pants).headline).toMatch(/34/);
+  expect(closestOf(evaluateProduct(pants, context))).toBe('34');
 });
-test('a tee whose cut cannot be scored says so, because someone is deciding whether to buy it', () => {
-  expect(say(tee({ cut: 'unusual' }))).toMatchObject({ headline: 'This cut is not scored.', sentence: expect.stringContaining('needs its own calibration') });
-  expect(say(tee({ stretch: 'high' }))).toMatchObject({ headline: 'This fabric is not scored.' });
+test('an unusual cut or a very stretchy fabric gets an answer too, and never a strong match', () => {
+  for (const over of [{ cut: 'unusual' }, { stretch: 'high' }]) expect(say(tee(over)).verdict).not.toBe('strong');
 });

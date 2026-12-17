@@ -1,0 +1,18 @@
+[
+  {"brand": ["Champion"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.champion.com/pages/mens-clothing-size-guide", "readAt": "2026-12-17", "says": "Men's tops, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [32, 36], "waist": [28, 30]}},
+    {"size": "S", "is": {"chest": [36, 38], "waist": [30, 32]}},
+    {"size": "M", "is": {"chest": [38, 41], "waist": [32, 35]}},
+    {"size": "L", "is": {"chest": [41, 45], "waist": [35, 39]}},
+    {"size": "XL", "is": {"chest": [45, 49], "waist": [39, 44]}},
+    {"size": "2XL", "is": {"chest": [49, 53], "waist": [44, 48]}}
+  ]},
+  {"brand": ["Champion"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.champion.com/pages/mens-clothing-size-guide", "readAt": "2026-12-17", "says": "Men's bottoms, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": [28, 30], "hip": [34, 36]}},
+    {"size": "S", "is": {"waist": [30, 32], "hip": [36, 38]}},
+    {"size": "M", "is": {"waist": [32, 35], "hip": [38, 41]}},
+    {"size": "L", "is": {"waist": [35, 39], "hip": [41, 45]}},
+    {"size": "XL", "is": {"waist": [39, 44], "hip": [45, 48]}},
+    {"size": "2XL", "is": {"waist": [44, 48], "hip": [48, 52]}}
+  ]}
+]

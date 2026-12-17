@@ -142,7 +142,7 @@ const boggi: StoreAdapter = {
     const grid = panel ? chartRows(cheerio.load(panel.text), sleeve) : null;
     if (grid) {
       charts.push(parseChart(grid.rows, {
-        kind: 'garment_flat', ...(grid.unit ? { unit: 'cm' as const } : {}), knownSizes: variants.map((v) => v.size), context: 'Garment measurements for this type of tee, from the size chart page.', reliability: 'retailer_generic',
+        category: categoryFrom(title) ?? undefined, kind: 'garment_flat', ...(grid.unit ? { unit: 'cm' as const } : {}), knownSizes: variants.map((v) => v.size), context: 'Garment measurements for this type of tee, from the size chart page.', reliability: 'retailer_generic',
       }));
     }
     return assemble({

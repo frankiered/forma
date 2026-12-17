@@ -1,7 +1,7 @@
 import type { LabelBody } from '@/domain/labelSize';
 import { evaluateSize } from '@/engine/evaluate';
 import { ENGINE_VERSION } from '@/engine/settings';
-import type { EngineContext, GarmentInput, SizeEvaluation } from '@/engine/types';
+import type { BodyReference, EngineContext, GarmentInput, SizeEvaluation } from '@/engine/types';
 import type { Db } from '../db/db';
 import { camel, insert } from '../db/rows';
 import { listBodies } from './body';
@@ -17,15 +17,22 @@ export interface Prediction {
   result: SizeEvaluation;
 }
 
+const PARTS = ['upperChest', 'naturalWaist', 'navel', 'trouserWaist', 'highHip', 'seat', 'neck', 'shoulderWidthAnatomical', 'sleeve', 'inseam', 'thigh'] as const;
+/** The measured body under the names that the engine uses. What nobody measured stays out, so that nothing looks as if it had been. */
+export const bodyOf = (values: Record<string, number | null>, height: unknown = null): BodyReference => ({
+  fullChestCm: values.fullChest ?? null, ...(typeof height === 'number' && height > 0 ? { heightCm: height } : {}), ...Object.fromEntries(PARTS.flatMap((k) => (values[k] ? [[`${k}Cm`, values[k]]] : []))),
+});
+
 /** What the engine knows about the owner, read once for a whole list. */
 export interface Scoring extends EngineContext { garments: Garment[]; usualSize: string; /** For the labels of garments that are not scored. The engine never sees it. */ labelBody: LabelBody }
 export async function scoring(db: Db): Promise<Scoring> {
   const preferences = await getPreferences(db);
   const garments = await listGarments(db);
-  const { fullChest = null, trouserWaist = null, neck = null } = (await listBodies(db))[0]?.data.values ?? {};
+  const { values = {}, context = {} }: { values?: Record<string, number | null>; context?: Record<string, unknown> } = (await listBodies(db))[0]?.data ?? {};
+  const { fullChest = null, trouserWaist = null, neck = null } = values;
   return {
     references: garments.filter((g) => g.isReference).map(toReference),
-    body: { fullChestCm: fullChest }, labelBody: { chestCm: fullChest, trouserWaistCm: trouserWaist, neckCm: neck },
+    body: bodyOf(values, context.heightCm), labelBody: { chestCm: fullChest, trouserWaistCm: trouserWaist, neckCm: neck },
     settings: (await currentSettings(db)).settings, unit: preferences.unit, preferredHem: preferences.hem, garments, usualSize: preferences.usualSize,
   };
 }
@@ -48,7 +55,8 @@ const canonical = (v: unknown): string =>
 export async function stillCurrent(db: Db, p: Prediction): Promise<boolean> {
   const product = await findProduct(db, p.productId);
   if (!product || !product.sizes.includes(p.size)) return true;
-  const facts = (g: GarmentInput) => canonical({ ...g, conflicts: [...g.conflicts].sort() });
+  // Only what the product itself says. What was worked out gets better by the week, and that changes nothing about the piece.
+  const facts = ({ expected: _expected, fit: _fit, likelyStretch: _likely, advice: _advice, longSleeve: _sleeve, ...g }: GarmentInput) => canonical({ ...g, stretch: product.stretch === 'unknown' ? 'unknown' : g.stretch, conflicts: [...g.conflicts].sort() });
   return facts(sizeInput(product, p.size)) === facts(p.input.garment);
 }
 
@@ -58,7 +66,7 @@ export const titleOf = (p: { brand: string; title: string }): string => (p.brand
 export async function predict(db: Db, productId: string, size: string, colour = ''): Promise<Prediction> {
   const product = await getProduct(db, productId);
   if (!product.sizes.includes(size)) throw new Problem('invalid', `Size ${size} is not listed for this product.`);
-  const { garments: _garments, usualSize: _usual, labelBody: _label, ...context } = await scoring(db);
+  const { garments: _garments, labelBody: _label, ...context } = await scoring(db);
   const garment = sizeInput(product, size);
   const [row] = await insert<Prediction>(db, 'predictions', [{
     productId, productTitle: titleOf(product), size, colour, engineVersion: ENGINE_VERSION, settingsVersion: (await currentSettings(db)).number, input: { garment, context }, result: evaluateSize(garment, context),

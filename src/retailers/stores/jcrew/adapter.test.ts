@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { empty, fitsPage, hollow, listing, page } from './fixture';
+import { chinoPage, empty, fitsPage, hollow, listing, page, washesPage } from './fixture';
 
 const b = 'https://www.jcrew.com';
 const at = '2026-01-02T00:00:00.000Z';
@@ -51,6 +51,21 @@ describe('J.Crew', () => {
     expect(read('sample-tee').title).toBe('Sample Tee');
     expect(read('other-tee')).toMatchObject({ title: '', variants: [] });
   });
+  test('keeps the numbers that the shop gives for one size with that size, and halves the leg opening', () => {
+    const url = `${b}/m/mens/categories/clothing/pants-and-chinos/sample-chino-pant/MP002`;
+    const p = adapter.parse([{ url, text: chinoPage, kind: 'page' }], url, at);
+    expect(p.measurements.map((m) => [m.size, m.field, m.cm, m.method])).toEqual([['32/32', 'frontRise', 27.305, 'flat_retailer'], ['32/32', 'legOpening', 19.685, 'circumference_halved']]);
+    expect(p.fitText).toBe('Straight fit. Sits below waist. Front rise: 10 3/4"; 15 1/2" leg opening (based on size 32/32).');
+  });
+  test('a page for several washes gives the piece of its own address', () => {
+    const read = (slug: string) => {
+      const url = `${b}/m/mens/categories/clothing/pants-and-chinos/${slug}/MP003`;
+      return adapter.parse([{ url, text: washesPage, kind: 'page' }], url, at);
+    };
+    expect(read('sample-chino-pant-in-dark-wash')).toMatchObject({ title: 'Sample chino pant in dark wash' });
+    expect(read('sample-chino-pant-in-dark-wash').variants).toHaveLength(2);
+    expect(read('sample-chino-pant').variants).toEqual([]);
+  });
   const tees = `${b}/plp/mens/categories/clothing/tshirts-and-polos?Npge=1&Nrpp=120`;
   const fresh = `${b}/plp/mens/features/new-arrivals?Npge=1&Nrpp=120`;
   test('lists tees with price, stock by color and picture, joins the tiles of one piece, and leaves out other garments', async () => {
@@ -58,7 +73,7 @@ describe('J.Crew', () => {
     const pieces = await adapter.lists!.read(net, 'tshirt');
     expect(pieces.map((p) => p.title)).toEqual(['Sample tee & friends', 'Sample cotton henley']);
     expect(pieces[0]).toMatchObject({
-      url: `${b}/p/mens/categories/clothing/tshirts-and-polos/t-shirts/xx101/XX101`, brand: 'J.Crew', category: 'tshirt', currency: 'USD', text: 'Classic fit', imageUrl: `${b}/s7-img-facade/XX101_WT0002_m?wid=420&hei=420`,
+      url: `${b}/p/mens/categories/clothing/tshirts-and-polos/t-shirts/xx101/XX101`, brand: 'J.Crew', category: 'tshirt', currency: 'USD', text: '', imageUrl: `${b}/s7-img-facade/XX101_WT0002_m?wid=420&hei=420`,
     });
     expect(pieces[0]!.variants).toEqual([{ colour: 'White', size: '', price: 36.5, availability: 'in_stock' }, { colour: 'Deep Navy', size: '', price: 36.5, availability: 'out_of_stock' }]);
     expect(pieces[0]!.pictures).toEqual([{ colour: 'White', imageUrl: `${b}/s7-img-facade/XX101_WT0002_m?wid=420&hei=420` }, { colour: 'Deep Navy', imageUrl: `${b}/s7-img-facade/XX101_NA6445_m?wid=420&hei=420` }]);

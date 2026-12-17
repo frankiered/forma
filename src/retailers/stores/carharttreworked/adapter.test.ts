@@ -15,7 +15,7 @@ describe('carharttreworked', () => {
   it('tells the garments apart by the shop\'s tags and the name', async () => {
     expect(await titles('trousers')).toEqual(['Test Twill Dungaree', 'Test Waist Overall']);
     expect(await titles('jeans')).toEqual(['Test Double-Front Denim Dungaree', 'Test Five Pocket Jean']);
-    expect(await titles('shorts')).toEqual(['Test Cargo Short']);
+    expect(await titles('shorts')).toEqual(['Test 11" Cargo Short']);
     expect(await titles('shirt')).toEqual(['Test LS Plaid Shirt']);
     expect(await titles('knitwear')).toEqual(['Test Crewneck Sweatshirt']);
     expect(await titles('jacket')).toEqual(['Test Duck Jacket', 'Test Vest | Factory Seconds', 'Test Sherpa-Lined Shirt Jac']);
@@ -30,6 +30,11 @@ describe('carharttreworked', () => {
     expect(await first('jacket')).toEqual({ colour: 'Brown', size: 'L', length: 'Regular', price: 70, availability: 'in_stock' });
     expect(await first('trousers')).toMatchObject({ size: '36', length: '34' });
     expect(await first('shirt')).toMatchObject({ size: 'L', length: 'Tall' });
+  });
+  it('takes the inseam of shorts from the name of the style, and no number for anything else', async () => {
+    const chart = async (g: 'shorts' | 'trousers') => (await carhartt.lists!.read(net, g))[0]!.chart;
+    expect((await chart('shorts'))?.rows).toEqual([['Size', 'Inseam'], ['34', '11 in']]);
+    expect(await chart('trousers')).toBeUndefined();
   });
   it('reads one style from its own page', () => {
     expect(carhartt.parse([{ url: URL_CAR, text: dataFile, kind: 'data' }, { url: URL_CAR, text: page, kind: 'page' }], URL_CAR, at))

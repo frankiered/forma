@@ -37,8 +37,8 @@
     },
     "measurements": {
       "status": "unavailable",
-      "note": "The size guide recommends a size from body weight and height. It has no chest or garment numbers, so nothing is used as a body or garment chart.",
-      "checkedAt": null
+      "note": "Product pages hold only a weight and height table. One page, for a pack of tees, has a body chart (chest, waist, hips), which is kept with the size charts of the brands. The chart for bottoms is a picture. Descriptions name a sleeve or an inseam without a size, so it is not used.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

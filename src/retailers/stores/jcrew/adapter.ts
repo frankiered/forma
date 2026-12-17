@@ -2,6 +2,7 @@ import * as cheerio from 'cheerio';
 import type { CategoryId } from '@/domain/categories';
 import type { ListedPiece, StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost } from '@/retailers/shared';
+import { parseChart, type ChartResult } from '@/server/import/chart';
 import { NOT_A_GARMENT, categoryFrom, plain, titleCase } from '@/server/import/facts';
 import type { ParsedVariant } from '@/server/import/types';
 import { FetchProblem } from '@/server/net/problem';
@@ -9,9 +10,10 @@ import { FetchProblem } from '@/server/net/problem';
 const home = 'https://www.jcrew.com';
 
 interface Sku { colorCode?: string; colorName?: string; sizeCode?: string; size?: string; orderable?: boolean; price?: { amount?: number } }
-interface Item { url?: string; productName?: string; fit?: string; productDescriptionRomance?: string; productDescriptionTech?: string[]; skus?: Record<string, Sku> }
-/** A page for several fits of one piece keeps each fit apart, with its own address. */
-interface Fits extends Item { variationsData?: Record<string, { child?: Record<string, { details?: Item }> }> | null }
+interface Item { url?: string; productName?: string; fit?: string; productDescriptionRomance?: string; productDescriptionTech?: string[]; productDescriptionFit?: string[]; skus?: Record<string, Sku> }
+type Children = Record<string, { details?: Item }>;
+/** A page for several fits or several washes of one piece keeps each apart, with its own address. */
+interface Fits extends Item { child?: Children | null; variationsData?: Record<string, { child?: Children }> | null }
 interface State { props?: { initialState?: { products?: { productsByProductCode?: Record<string, Fits> } } } }
 
 interface Money { amount?: number }
@@ -39,6 +41,18 @@ const SHELVES: Record<string, CategoryId> = {
   't-shirts': 'tshirt', henley: 'tshirt', polos: 'polo', shirts: 'shirt', 'dress-shirts': 'shirt', sweaters: 'knitwear',
   'coats-and-jackets': 'jacket', blazers: 'jacket', 'pants-and-chinos': 'trousers', jeans: 'jeans', shorts: 'shorts',
 };
+/** `Classic` is what the shop calls its ordinary size range beside Tall, and it stands on slim jeans too, so it says nothing about the cut. */
+const cutOf = (fit = ''): string => (/^classic$/i.test(fit.trim()) ? '' : fit.trim().replace(/^(\d+) inch$/i, '$1-inch inseam').replace(/^(?=.)(?!.*inseam)(.*)$/, '$1 fit'));
+/** Trousers give a few of their own numbers for one size: `Front rise: 11"; 15" leg opening (based on size 32/32).` They stay with that size. Widths are written all the way around. */
+function fitChart(words: string[], category: CategoryId | undefined, sizes: string[]): ChartResult[] {
+  const line = words.map((w) => plain(w, 300)).find((w) => /based on (a )?size \d/i.test(w)) ?? '';
+  const size = /based on (?:a )?size (\d{2}(?:\/\d{2})?)/i.exec(line)?.[1];
+  if (!size || !category) return [];
+  const inches = String.raw`(\d+(?:\.\d+)?(?: \d\/\d)?) ?["”″]`;
+  const rows = [['front rise', new RegExp(`front rise:? ${inches}`, 'i')], ['leg opening', new RegExp(`${inches} leg opening`, 'i')]] as const;
+  const found = rows.flatMap(([name, at]) => { const n = at.exec(line)?.[1]; return n ? [[name, `${n} in`] as const] : []; });
+  return found.length ? [parseChart([['Size', ...found.map(([name]) => name)], [size, ...found.map(([, n]) => n)]], { category, context: `Garment measurements, widths as the garment circumference. ${line}`, knownSizes: sizes, reliability: 'retailer_product' })] : [];
+}
 const MOST_LISTED = 150;
 const MOST_PICTURES = 20;
 
@@ -58,7 +72,7 @@ function pieces(html: string, category: CategoryId): ListedPiece[] {
     if (!title || !path || !t.productCode || (categoryFrom(title) ?? shelf) !== category) continue;
     const url = `${home}${path}`;
     // Several tiles, one for each color on show, belong to one piece.
-    const piece = found.get(url) ?? { url, title, brand: 'J.Crew', category, currency: 'USD', imageUrl: null, text: t.extendedSize ? `${plain(t.extendedSize, 40)} fit` : '', variants: [], pictures: [] };
+    const piece = found.get(url) ?? { url, title, brand: 'J.Crew', category, currency: 'USD', imageUrl: null, text: cutOf(plain(t.extendedSize, 40)), variants: [], pictures: [] };
     found.set(url, piece);
     // A price for "select colors" does not say which, so then no price is claimed.
     const price = t.searchPrice && [t.listPrice, t.now, t.familyPrice?.now].some((p) => p?.amount === t.searchPrice) ? t.searchPrice : null;
@@ -93,7 +107,7 @@ const jcrew: StoreAdapter = {
       const state = JSON.parse($('script#__NEXT_DATA__').text() || '{}') as State;
       const { pathname } = new URL(url);
       const held = state.props?.initialState?.products?.productsByProductCode?.[pathname.split('/').filter(Boolean).at(-1) ?? ''];
-      const fits = Object.values(held?.variationsData ?? {}).flatMap((v) => Object.values(v.child ?? {}).map((c) => c.details));
+      const fits = [held, ...Object.values(held?.variationsData ?? {})].flatMap((v) => Object.values(v?.child ?? {}).map((c) => c.details));
       item = fits.find((d) => d?.url === pathname) ?? held ?? {};
     } catch { /* not product data, so nothing is claimed */ }
     const variants: ParsedVariant[] = Object.values(item.skus ?? {}).slice(0, 400).map((s) => {
@@ -105,12 +119,14 @@ const jcrew: StoreAdapter = {
       };
     });
     const title = plain(item.productName);
+    const category = categoryFrom(title) ?? undefined;
     const text = plain(`${(item.productDescriptionTech ?? []).join(' ')} ${cheerio.load(item.productDescriptionRomance ?? '').text()}`, 3000);
-    const notes = title ? ['The shop keeps its size chart in a module that automated reading is not permitted to open, so no size chart was read. Paste one here to use it.'] : [];
+    const charts = fitChart(item.productDescriptionFit ?? [], category, [...new Set(variants.map((v) => v.size).filter(Boolean))]);
+    const notes = title && !charts.length ? ['The shop keeps its size chart in a module that automated reading is not permitted to open, so no size chart was read. Paste one here to use it.'] : [];
     return assemble({
-      retailer: 'jcrew', url, title, brand: 'J.Crew', country: 'US', currency: 'USD', variants, fetchedAt, notes, category: categoryFrom(title) ?? undefined,
-      fitText: item.fit ? `${item.fit} fit` : '',
-    }, text, []);
+      retailer: 'jcrew', url, title, brand: 'J.Crew', country: 'US', currency: 'USD', variants, fetchedAt, notes, category,
+      fitText: plain([cutOf(plain(item.fit, 40)).replace(/(?<=.)$/, '.'), ...(item.productDescriptionFit ?? [])].join(' '), 400),
+    }, text, charts);
   },
   lists: {
     categories: Object.keys(LISTS) as CategoryId[],

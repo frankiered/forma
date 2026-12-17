@@ -1,0 +1,66 @@
+[
+  {"brand": ["Wax London", "WAX LONDON"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://waxlondon.com/products/didcot-black-and-beige-abstract-applique-short-sleeve-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its shirts."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"chest": 54, "shoulder": 45.1}},
+    {"size": "S", "is": {"chest": 56.5, "shoulder": 46.3}},
+    {"size": "M", "is": {"chest": 59, "shoulder": 47.5}},
+    {"size": "L", "is": {"chest": 61.5, "shoulder": 48.7}},
+    {"size": "XL", "is": {"chest": 64, "shoulder": 49.9}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66.5, "shoulder": 51.1}}
+  ]},
+  {"brand": ["Wax London", "WAX LONDON"], "garments": ["shirt"], "fit": ["shelly"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://waxlondon.com/products/shelly-navy-and-multicolour-seersucker-flannel-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Shelly shirt."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 54, "shoulder": 45.1, "sleeveLength": 63.5}},
+    {"size": "S", "is": {"chest": 56.5, "shoulder": 46.3, "sleeveLength": 64}},
+    {"size": "M", "is": {"chest": 59, "shoulder": 47.5, "sleeveLength": 64.5}},
+    {"size": "L", "is": {"chest": 61.5, "shoulder": 48.7, "sleeveLength": 65}},
+    {"size": "XL", "is": {"chest": 64, "shoulder": 49.9, "sleeveLength": 65.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66.5, "shoulder": 51.1, "sleeveLength": 66}}
+  ]},
+  {"brand": ["Wax London", "WAX LONDON"], "garments": ["shirt"], "fit": ["didcot"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://waxlondon.com/products/didcot-black-and-beige-abstract-applique-short-sleeve-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Didcot shirt, short sleeves."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 52.7, "shoulder": 45.6, "sleeveLength": 26}},
+    {"size": "S", "is": {"chest": 55.2, "shoulder": 46.8, "sleeveLength": 26.5}},
+    {"size": "M", "is": {"chest": 57.7, "shoulder": 48, "sleeveLength": 27}},
+    {"size": "L", "is": {"chest": 60.2, "shoulder": 49.2, "sleeveLength": 27.5}},
+    {"size": "XL", "is": {"chest": 62.7, "shoulder": 50.4, "sleeveLength": 28}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 65.5, "shoulder": 51.6, "sleeveLength": 28.5}}
+  ]},
+  {"brand": ["Wax London", "WAX LONDON"], "garments": ["jacket", "shirt"], "fit": ["whiting"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://waxlondon.com/products/whiting-teal-and-orange-drawn-check-overshirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Whiting overshirt."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 52, "shoulder": 44.3, "sleeveLength": 64}},
+    {"size": "S", "is": {"chest": 54.5, "shoulder": 45.5, "sleeveLength": 64.5}},
+    {"size": "M", "is": {"chest": 57, "shoulder": 46.7, "sleeveLength": 65}},
+    {"size": "L", "is": {"chest": 59.5, "shoulder": 47.9, "sleeveLength": 65.5}},
+    {"size": "XL", "is": {"chest": 62, "shoulder": 49.1, "sleeveLength": 66}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 64.5, "shoulder": 50.3, "sleeveLength": 66.5}}
+  ]},
+  {"brand": ["Wax London", "WAX LONDON"], "garments": ["knitwear"], "fit": ["wilde"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://waxlondon.com/products/wilde-grey-and-teal-space-dye-wool-crewneck", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Wilde jumper."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 54, "shoulder": 47.1, "sleeveLength": 59, "frontLength": 65}},
+    {"size": "S", "is": {"chest": 56.5, "shoulder": 48.3, "sleeveLength": 59.5, "frontLength": 66.5}},
+    {"size": "M", "is": {"chest": 59, "shoulder": 49.5, "sleeveLength": 60, "frontLength": 68}},
+    {"size": "L", "is": {"chest": 61.5, "shoulder": 50.7, "sleeveLength": 60.5, "frontLength": 69.5}},
+    {"size": "XL", "is": {"chest": 64, "shoulder": 51.9, "sleeveLength": 61, "frontLength": 72}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66.5, "shoulder": 53.1, "sleeveLength": 61.5, "frontLength": 74.5}}
+  ]},
+  {"brand": ["Wax London", "WAX LONDON"], "garments": ["trousers"], "fit": ["tyne"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://waxlondon.com/products/tyne-black-cotton-tencel-loose-fit-trousers", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Tyne trousers, loose."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 33.5, "thigh": 32.1, "legOpening": 18.7, "inseam": 75.5}},
+    {"size": "30", "is": {"trouserWaistband": 36, "thigh": 33.3, "legOpening": 19.2, "inseam": 75.5}},
+    {"size": "32", "is": {"trouserWaistband": 38.5, "thigh": 34.5, "legOpening": 19.7, "inseam": 75.5}},
+    {"size": "34", "is": {"trouserWaistband": 41, "thigh": 35.7, "legOpening": 20.2, "inseam": 75.5}},
+    {"size": "36", "is": {"trouserWaistband": 43.5, "thigh": 36.9, "legOpening": 20.7, "inseam": 75.5}},
+    {"size": "38", "is": {"trouserWaistband": 46, "thigh": 38.1, "legOpening": 21.2, "inseam": 75.5}}
+  ]},
+  {"brand": ["Wax London", "WAX LONDON"], "garments": ["shorts"], "fit": ["kurt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://waxlondon.com/products/kurt-navy-organic-cotton-twill-shorts", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Kurt shorts."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 34, "thigh": 33.6, "legOpening": 29.9, "inseam": 18.5}},
+    {"size": "30", "is": {"trouserWaistband": 36.5, "thigh": 34.8, "legOpening": 30.7, "inseam": 18.5}},
+    {"size": "32", "is": {"trouserWaistband": 39, "thigh": 36, "legOpening": 31.5, "inseam": 18.5}},
+    {"size": "34", "is": {"trouserWaistband": 41.5, "thigh": 37.2, "legOpening": 32.3, "inseam": 18.5}},
+    {"size": "36", "is": {"trouserWaistband": 44, "thigh": 38.4, "legOpening": 33.1, "inseam": 18.5}},
+    {"size": "38", "is": {"trouserWaistband": 46.5, "thigh": 39.6, "legOpening": 33.9, "inseam": 18.5}}
+  ]},
+  {"brand": ["Wax London", "WAX LONDON"], "garments": ["jeans"], "fit": ["russell", "straight fit"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://waxlondon.com/products/russell-mid-blue-straight-fit-denim-jeans", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Straight fit jeans."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 38, "thigh": 30.6, "legOpening": 20, "inseam": 76}},
+    {"size": "30", "is": {"trouserWaistband": 40.5, "thigh": 31.8, "legOpening": 20.5, "inseam": 76}},
+    {"size": "32", "is": {"trouserWaistband": 43, "thigh": 33, "legOpening": 21, "inseam": 76}},
+    {"size": "34", "is": {"trouserWaistband": 45.5, "thigh": 34.2, "legOpening": 21.5, "inseam": 76}},
+    {"size": "36", "is": {"trouserWaistband": 48, "thigh": 35.4, "legOpening": 22, "inseam": 76}},
+    {"size": "38", "is": {"trouserWaistband": 50.5, "thigh": 36.6, "legOpening": 22.5, "inseam": 76}}
+  ]}
+]

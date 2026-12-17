@@ -1,0 +1,43 @@
+[
+  {"brand": ["Volcom"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.volcom.com/pages/size-guides", "readAt": "2026-12-17", "says": "Men's tops, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [32, 34], "neck": 14, "shoulder": 16.75, "sleeve": [30, 31.5]}},
+    {"size": "S", "is": {"chest": [34, 36], "neck": [14, 14.5], "shoulder": 17.5, "sleeve": [32, 33]}},
+    {"size": "M", "is": {"chest": [38, 40], "neck": [15, 15.5], "shoulder": 18.25, "sleeve": [33.5, 34.5]}},
+    {"size": "L", "is": {"chest": [42, 44], "neck": [16, 16.5], "shoulder": 19, "sleeve": [35, 36]}},
+    {"size": "XL", "is": {"chest": [44, 46], "neck": [17, 17.5], "shoulder": 19.75, "sleeve": [36, 37]}},
+    {"size": "XXL", "is": {"chest": [46, 48], "neck": [18, 18.5], "shoulder": 20.5, "sleeve": [36, 37]}}
+  ]},
+  {"brand": ["Volcom"], "garments": ["trousers", "jeans"], "of": "body", "unit": "in", "source": {"url": "https://www.volcom.com/pages/size-guides", "readAt": "2026-12-17", "says": "Men's pants by waist number, body in inches. The inches for the waist of 44 are misprinted and left out."}, "basis": "published", "sizes": [
+    {"size": "27", "is": {"waist": 27, "hip": [33, 34]}},
+    {"size": "28", "is": {"waist": 28, "hip": [34, 35]}},
+    {"size": "29", "is": {"waist": 29, "hip": [35, 36]}},
+    {"size": "30", "is": {"waist": 30, "hip": [36, 37]}},
+    {"size": "31", "is": {"waist": 31, "hip": [37, 38]}},
+    {"size": "32", "is": {"waist": 32, "hip": [38, 39]}},
+    {"size": "33", "is": {"waist": 33, "hip": [39, 40]}},
+    {"size": "34", "is": {"waist": 34, "hip": [40, 41]}},
+    {"size": "36", "is": {"waist": 36, "hip": [41, 42]}},
+    {"size": "38", "is": {"waist": 38, "hip": [42, 43]}},
+    {"size": "40", "is": {"waist": 40, "hip": [43, 44]}},
+    {"size": "42", "is": {"waist": 42, "hip": [44, 45]}},
+    {"size": "44", "is": {"hip": [46, 48]}},
+    {"size": "46", "is": {"waist": 46, "hip": [48, 50]}}
+  ]},
+  {"brand": ["Volcom"], "garments": ["shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.volcom.com/pages/size-chart-mens-shorts", "readAt": "2026-12-17", "says": "Men's shorts by waist number, body in inches."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"waist": 26, "hip": [32, 33]}},
+    {"size": "27", "is": {"waist": 27, "hip": [33, 34]}},
+    {"size": "28", "is": {"waist": 28, "hip": [34, 35]}},
+    {"size": "29", "is": {"waist": 29, "hip": [35, 36]}},
+    {"size": "30", "is": {"waist": 30, "hip": [36, 37]}},
+    {"size": "31", "is": {"waist": 31, "hip": [37, 38]}},
+    {"size": "32", "is": {"waist": 32, "hip": [38, 39]}},
+    {"size": "33", "is": {"waist": 33, "hip": [39, 40]}},
+    {"size": "34", "is": {"waist": 34, "hip": [40, 41]}},
+    {"size": "36", "is": {"waist": 36, "hip": [41, 42]}},
+    {"size": "38", "is": {"waist": 38, "hip": [42, 43]}},
+    {"size": "40", "is": {"waist": 40, "hip": [43, 44]}},
+    {"size": "42", "is": {"waist": 42, "hip": [44, 45]}},
+    {"size": "44", "is": {"waist": 44, "hip": [46, 48]}},
+    {"size": "46", "is": {"waist": 46, "hip": [48, 50]}}
+  ]}
+]

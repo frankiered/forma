@@ -1,7 +1,35 @@
-import type { FabricGroup, HemType, Landmark, Level, Method, Region, Reliability, Stretch, Unit, Verdict } from '@/engine/types';
+import { LIKELY, MAYBE } from '@/engine/say';
+import type { Basis, FabricGroup, HemType, Landmark, Level, Method, Region, Reliability, Stretch, Unit, Verdict } from '@/engine/types';
 import { formatNumber } from '@/engine/units';
 
 export const VERDICT: Record<Verdict, string> = { strong: 'Strong match', try_first: 'Try it first', skip: 'Skip', insufficient: 'Not enough data' };
+/** What an answer rests on. Nobody should take an estimate for a measurement. */
+export const BASIS: Record<Basis, string> = { measured: 'Measured on this piece', partly_measured: 'Partly measured, the rest estimated', size_chart: 'Estimated from a size chart', label: 'Estimated from the label alone' };
+/** The answer in two words. It stays in words, because a percentage would promise more than an estimate knows. */
+export const answer = (verdict: Verdict, likelihood: number | null): string =>
+  verdict !== 'try_first' || likelihood === null ? VERDICT[verdict] : likelihood >= LIKELY ? 'Likely fits' : likelihood >= MAYBE ? 'May fit' : 'Long shot';
+
+const SIZES: Record<string, string> = { XXS: 'Extra extra small', XS: 'Extra small', S: 'Small', M: 'Medium', L: 'Large', XL: 'Extra large', XXL: 'Extra extra large' };
+/** `M Short` is "Medium short", `M or L` is "Medium or large", and a number stays "Size 34". */
+export function sizeWord(size: string): string {
+  const several = size.trim().split(/ or /i);
+  if (several.length > 1) {
+    const words = several.map((s) => SIZES[s.toUpperCase()]);
+    return words.every((w) => w) ? words.map((w, i) => (i ? w!.toLowerCase() : w!)).join(' or ') : `Size ${size}`;
+  }
+  const [letters = '', ...cut] = size.trim().split(/\s+/);
+  const word = SIZES[letters.toUpperCase()];
+  return word ? [word, ...cut.map((c) => c.toLowerCase())].join(' ') : `Size ${size}`;
+}
+/** The same inside a sentence. Letters that are not words stay as the shop writes them. */
+export const inSentence = (size: string): string => `${sizeWord(size)[0]!.toLowerCase()}${sizeWord(size).slice(1)}`;
+/** The whole answer for a piece in a list: `Medium likely fits.` */
+export function fitLine(verdict: Verdict, likelihood: number, size: string, soldOut: boolean): string {
+  const but = soldOut ? ', but is sold out' : '';
+  if (verdict === 'skip') return 'Unlikely to fit.';
+  if (verdict === 'strong') return `Strong match in ${inSentence(size)}${but}.`;
+  return `${sizeWord(size)} ${likelihood >= LIKELY ? 'likely fits' : likelihood >= MAYBE ? 'may fit' : 'is a long shot'}${but}.`;
+}
 export const TONE: Record<Verdict, string> = { strong: 'good', try_first: 'warn', skip: 'bad', insufficient: 'quiet' };
 export const STOCK = { in_stock: 'In stock', out_of_stock: 'Sold out', unknown: 'Not confirmed' } as const;
 export const DECISION = { ordered: 'Ordered', kept: 'Kept', returned: 'Returned', tried_in_store: 'Tried in store' } as const;
@@ -15,6 +43,7 @@ export const RELIABILITY: Record<Reliability, string> = { owner_measured: 'Your 
 /** A risk in two or three words, for tables. The full sentence is shown with the size. */
 export const RISK: Record<string, string> = {
   chest_tight: 'Chest tight', shoulder_narrow: 'Shoulder narrow', waist_untested: 'Midsection narrower than tested', ride_up: 'May ride up', opening_untested: 'Sleeve opening narrow',
+  waistband_tight: 'Waistband tight', hip_tight: 'Hip tight', thigh_tight: 'Thigh tight', neck_tight: 'Collar tight',
 };
 export const FILTER: Record<string, string> = { brand: 'brand', fabric: 'fabric', hem: 'hem', colour: 'color', size: 'size', price: 'price', stock: 'stock', condition: 'new or used', store: 'store', garment: 'type of garment' };
 

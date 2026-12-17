@@ -17,6 +17,24 @@ const LONG = ['frontLength', 'sleeveLength'];
 export const VERDICT = { strong: 'Strong match', try_first: 'Try it first', skip: 'Skip', insufficient: 'Not enough data' };
 const round = (n) => Math.round(n * 10) / 10;
 
+/** What should fit the invented person, for everything that is not a tee. */
+const AIMS = {
+  trousers: { trouserWaistband: [41.5, 43.5], hip: [52, 56], thigh: [29, 33], frontRise: [27, 31], inseam: [76, 80] },
+  shirt: { shoulder: [45, 47], chest: [55, 58], waist: [51, 55], backLength: [72, 76], sleeveLength: [63, 66] },
+  knitwear: { shoulder: [43, 46], chest: [51, 54], hem: [47, 51], frontLength: [65, 69], sleeveLength: [63, 67] },
+  polo: { shoulder: [43, 46], chest: [51, 54], waist: [47, 50], frontLength: [66, 70], sleeveLength: [20, 23] },
+};
+const answerOf = (verdict, likelihood) => (verdict !== 'try_first' ? VERDICT[verdict] : likelihood >= 0.6 ? 'Likely fits' : likelihood >= 0.4 ? 'May fit' : 'Long shot');
+/** What an answer in a list says. Kept in step with `fitLine` in src/domain/words.ts by the contract test. */
+export const RESTS = { measured: 'Measured on this piece.', partly_measured: 'Partly measured, the rest estimated.', size_chart: 'Estimated from a size chart.', label: 'Estimated from the label alone.' };
+export function fitOf(verdict, likelihood, basis, size, soldOut = false, why = '') {
+  if (likelihood === null || !size) return null;
+  const word = { XS: 'Extra small', S: 'Small', M: 'Medium', L: 'Large', XL: 'Extra large' }[size] ?? `Size ${size}`;
+  const but = soldOut ? ', but is sold out' : '';
+  const text = verdict === 'skip' ? 'Unlikely to fit.' : verdict === 'strong' ? `Strong match in ${word[0].toLowerCase()}${word.slice(1)}${but}.` : `${word} ${likelihood >= 0.6 ? 'likely fits' : likelihood >= 0.4 ? 'may fit' : 'is a long shot'}${but}.`;
+  return { size, likelihood, basis, text, rests: RESTS[basis], why, soldOut };
+}
+
 const positionOf = (cm, bands) => {
   if (!bands.length) return 'not_scored';
   if (cm === null) return 'unknown';
@@ -27,6 +45,7 @@ const positionOf = (cm, bands) => {
 };
 
 const NO_RANGES = 'Forma has no widths and lengths to hold this against yet. Add them under Profile, Trial ranges.';
+const scoresAnything = (product, settings) => (product.category === 'tshirt' ? !!settings.bands.low : !!AIMS[product.category] && !!settings.bands.low);
 const scores = (product, settings) => product.category === 'tshirt' && !!settings.bands.low;
 
 function analyseSize(product, size, settings, tee) {
@@ -38,15 +57,22 @@ function analyseSize(product, size, settings, tee) {
     const bands = SCORED.includes(key) ? groups.map((fabric) => ({ fabric, ...settings.bands[fabric][key] })) : [];
     const own = tee?.measurements.find((x) => x.field === key) ?? null;
     const comparable = m?.landmark !== 'different';
+    const range = calibrated ? bands[0] && [bands[0].min, bands[0].max] : AIMS[product.category]?.[key];
+    const step = product.sizes.indexOf(size) - (product.sizes.length - 1) / 2;
+    // Where nobody measured, a typical piece: in the middle of the range in the middle size, and a little off it.
+    const estimate = m || !range || !scoresAnything(product, settings) ? null : { cm: round((range[0] + range[1]) / 2 + 0.5 + step * 1.5), sd: 1.6, why: `the size chart of ${product.brand || 'the brand'}` };
+    const at = m?.cm ?? estimate?.cm ?? null;
     return {
-      field: key, label, cm: m?.cm ?? null, bands, position: positionOf(m?.cm ?? null, bands), ownedCm: own?.cm ?? null,
+      field: key, label, cm: m?.cm ?? null, bands, ownedCm: own?.cm ?? null, estimate, aim: range && at !== null ? { min: range[0], max: range[1], from: calibrated ? 'trial_ranges' : 'body' } : null,
+      position: bands.length || !range || at === null ? positionOf(m?.cm ?? null, bands) : at > range[1] ? 'above' : at < range[0] ? 'below' : 'within',
       differenceCm: m && own && comparable ? round(m.cm - own.cm) : null, comparable, landmark: m?.landmark ?? null,
     };
   });
   const scored = fields.filter((f) => f.bands.length);
   const known = scored.filter((f) => f.cm !== null);
   const weight = (list) => list.reduce((sum, f) => sum + settings.weights[f.field], 0);
-  const coverage = scored.length ? Math.round((weight(known) / weight(scored)) * 100) : 0;
+  const aimed = fields.filter((f) => f.aim);
+  const coverage = scored.length ? Math.round((weight(known) / weight(scored)) * 100) : aimed.length ? Math.round((aimed.filter((f) => f.cm !== null).length / aimed.length) * 100) : 0;
   const gap = (f, b = f.bands[0]) => round(Math.max(b.min - f.cm, f.cm - b.max, 0));
   const points = known.reduce((sum, f) => sum + settings.weights[f.field] * Math.max(0, 100 - (25 * gap(f)) / settings.scales[f.field]), 0);
   const enough = calibrated && coverage >= settings.minCoverage;
@@ -59,7 +85,12 @@ function analyseSize(product, size, settings, tee) {
     ...(out.some((f) => f.field === 'waist' && word(f) === 'narrower') ? [{ code: 'waist_untested', severity: 'caution', text: 'Midsection is narrower than any tee you have worn comfortably. Low confidence until you sit and reach in it.' }] : []),
     ...(fields.find((f) => f.field === 'armhole')?.cm > 24 ? [{ code: 'armhole_deep', severity: 'note', text: 'Armhole is deeper than any you have worn, so raising your arms may lift the hem.' }] : []),
   ];
-  const verdict = score === null ? 'insufficient' : tight && gap(tight) >= 2 ? 'skip' : score >= settings.strongScore && product.stretch !== 'unknown' && !risks.length ? 'strong' : score >= settings.tryFirstScore ? 'try_first' : 'skip';
+  const judged = fields.filter((f) => f.aim);
+  const far = judged.reduce((sum, f) => { const at = f.cm ?? f.estimate.cm; return sum + Math.max(f.aim.min - at, at - f.aim.max, 0); }, 0) / (judged.length || 1);
+  const likelihood = !judged.length ? null : Math.max(0.05, Math.round((score !== null ? score / 100 : 0.75 - 0.22 * far) * 100) / 100);
+  const numbers = judged.filter((f) => f.cm !== null).length;
+  const basis = likelihood === null ? null : numbers === 0 ? 'size_chart' : numbers / judged.length >= 0.7 ? 'measured' : 'partly_measured';
+  const verdict = score === null ? (likelihood === null ? 'insufficient' : likelihood < 0.2 ? 'skip' : 'try_first') : tight && gap(tight) >= 2 ? 'skip' : score >= settings.strongScore && product.stretch !== 'unknown' && !risks.length ? 'strong' : score >= settings.tryFirstScore ? 'try_first' : 'skip';
   const missing = scored.filter((f) => f.cm === null).map((f) => `${f.label} is not published.`);
   if (product.stretch === 'unknown') missing.push('Stretch is not confirmed. Composition alone does not settle it.');
   if (product.hemType === 'unknown') missing.push('Hem shape is not stated.');
@@ -72,10 +103,10 @@ function analyseSize(product, size, settings, tee) {
   if (product.hemType === 'curved') shape.push('Curved hem. How deep the curve drops is not published.');
   const level = missing.length > 3 ? 'low' : missing.length ? 'medium' : 'high';
   return {
-    size, verdict, verdictText: VERDICT[verdict], score, scoreRange: null, coverage, silhouette: waist && hem ? 'resolved' : 'unresolved',
-    withheldBecause: score === null ? (calibrated ? 'Too few measurements are published to give a score.' : 'Only tees are scored. This piece is kept for reference.') : null,
+    size, verdict, verdictText: answerOf(verdict, likelihood), likelihood, basis, score, scoreRange: null, coverage, silhouette: waist && hem ? 'resolved' : 'unresolved',
+    withheldBecause: score === null ? (calibrated ? 'Too few measurements are published to give a score.' : null) : null,
     summary: { strong: 'Strong match on paper. Keep the tags on until you have moved in it.', try_first: 'Worth trying, not worth assuming.', skip: 'Leave it.', insufficient: 'Not enough is published to call it.' }[verdict],
-    compromise: out.length ? `${out[0].label} is ${gap(out[0])} cm ${word(out[0])} than your trial range.` : known.length >= 4 ? 'Nothing measured falls outside your trial ranges.' : 'Not enough is published to name one.',
+    compromise: out.length ? `${out[0].label} is ${gap(out[0])} cm ${word(out[0])} than your trial range.` : known.length >= 4 ? 'Nothing measured falls outside your trial ranges.' : aimed.length ? 'Nothing known falls far outside what should fit you.' : 'Not enough is published to name one.',
     reasons: known.filter((f) => f.position === 'within').slice(0, 3).map((f) => `${f.label} is inside your trial range.`),
     evidence: { level, reasons: missing.length ? ['Some numbers are missing.'] : ['Numbers for this exact piece, measured flat.'] },
     confidence: { level: level === 'high' ? 'medium' : 'low', reasons: ['You have rated only a few tees in a comparable fabric.'] },
@@ -92,17 +123,17 @@ export function analyse(product, settings, garments, teeId, words) {
   const tees = garments.filter((g) => g.category === product.category && g.isReference);
   const tee = garments.find((g) => g.id === teeId) ?? tees.find((g) => g.stretch === product.stretch) ?? tees[0] ?? null;
   const sizes = product.sizes.map((s) => analyseSize(product, s, settings, tee));
-  const best = [...sizes].sort((a, b) => ORDER.indexOf(a.verdict) - ORDER.indexOf(b.verdict) || (b.score ?? 0) - (a.score ?? 0))[0];
-  const calibrated = scores(product, settings);
+  const best = [...sizes].sort((a, b) => ORDER.indexOf(a.verdict) - ORDER.indexOf(b.verdict) || (b.likelihood ?? 0) - (a.likelihood ?? 0))[0];
+  const calibrated = scoresAnything(product, settings);
   const fresh = product.category === 'tshirt' && !calibrated;
   const verdict = best?.verdict ?? 'insufficient';
   const named = best && (SIZE_WORD[best.size] ?? best.size);
   const headline = fresh ? 'Set your trial ranges first.' : words?.headline ?? { strong: `Take the ${named}`, try_first: `Try the ${named} first`, skip: 'Leave it', insufficient: calibrated ? 'Not enough is published' : 'No size advice for this one' }[verdict];
-  const sentence = fresh ? NO_RANGES : words?.sentence ?? (verdict === 'insufficient' ? `${headline}. ${calibrated ? 'Ask the shop for flat widths, or paste a size chart.' : 'Only tees are scored so far.'}` : `${headline}. ${best.compromise}`);
+  const sentence = fresh ? NO_RANGES : words?.sentence ?? (verdict === 'insufficient' ? `${headline}. ${calibrated ? 'Ask the shop for flat widths, or paste a size chart.' : 'Forma knows no sizes for it.'}` : `${headline}. ${best.compromise}`);
   const missing = best?.missing ?? [];
   return {
     calibrated, engineVersion: 'stub', closestSize: verdict === 'insufficient' ? null : best.size, provisional: verdict !== 'strong', goodBuy: verdict === 'strong' && product.availability === 'in_stock',
-    headline, sentence, verdict, sizes, notes: best && missing.length ? ['The closest size is provisional until the missing numbers are known.'] : [], unranked: sizes.filter((s) => s.score === null).map((s) => s.size),
+    headline, sentence, verdict, sizes, between: null, notes: best && missing.length ? ['The closest size is provisional until the missing numbers are known.'] : [], unranked: sizes.filter((s) => s.score === null).map((s) => s.size),
     bodyGuidance: product.bodyRanges?.length ? 'The shop suggests a medium for your chest. That is a label, not a fit.' : null,
     settle: missing.slice(0, 2).map((m) => m.replace(' is not published.', '')), owned: tee && { garmentId: tee.id, label: `${tee.brand} ${tee.name}` },
     questionForShop: `Hello, could you measure the ${product.title}${best ? ` in size ${best.size}` : ''} for me? I need flat widths, seam to seam: the body 20 cm below the underarm, the hem, and the front length from the high shoulder. Does the fabric stretch? Thank you.`,

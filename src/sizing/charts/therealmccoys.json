@@ -1,0 +1,118 @@
+[
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/military-tee-crew-8_140-navy", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Middle of its tees."}, "basis": "sampled", "pieces": 5, "sizes": [
+    {"size": "S", "is": {"chest": 48, "sleeveLength": 20, "frontLength": 63, "shoulder": 41.5}},
+    {"size": "M", "is": {"chest": 52, "sleeveLength": 21, "frontLength": 66.5, "shoulder": 43}},
+    {"size": "L", "is": {"chest": 55, "sleeveLength": 22, "frontLength": 69.5, "shoulder": 46}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 23, "frontLength": 72, "shoulder": 50.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62.5, "sleeveLength": 24, "frontLength": 75.5, "shoulder": 52}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["tshirt"], "fit": ["summer thermal", "thermal tee"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/summer-thermal-tee_140-navy", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Summer thermal tee."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 54.5, "sleeveLength": 62.5}},
+    {"size": "M", "is": {"chest": 57, "sleeveLength": 65}},
+    {"size": "L", "is": {"chest": 60, "sleeveLength": 67.5}},
+    {"size": "XL", "is": {"chest": 62, "sleeveLength": 69.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 64, "sleeveLength": 72.5}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/hooded-sweatshirt-y-_-silver-gray", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Middle of its sweatshirts."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "S", "is": {"chest": 55.8, "frontLength": 60.2}},
+    {"size": "M", "is": {"chest": 58, "sleeveLength": 59, "frontLength": 63.2}},
+    {"size": "L", "is": {"chest": 60.5, "sleeveLength": 61.5, "frontLength": 65}},
+    {"size": "XL", "is": {"chest": 63.5, "sleeveLength": 63.5, "frontLength": 68.2}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["knitwear"], "fit": ["loopwheel raglan", "raglan sweatshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/9-oz-loopwheel-raglan-sweatshirt_orange", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. 9 oz. loopwheel raglan sweatshirt."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 55, "frontLength": 60}},
+    {"size": "M", "is": {"chest": 56.5, "frontLength": 63}},
+    {"size": "L", "is": {"chest": 59.5, "frontLength": 65}},
+    {"size": "XL", "is": {"chest": 62, "frontLength": 68.5}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["knitwear"], "fit": ["ball park"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/12oz-crewneck-sweatshirt-black", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. 12 oz. Ball Park sweatshirt."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 56.5, "sleeveLength": 58, "frontLength": 62, "shoulder": 47}},
+    {"size": "M", "is": {"chest": 60, "sleeveLength": 59, "frontLength": 64, "shoulder": 48.5}},
+    {"size": "L", "is": {"chest": 61.5, "sleeveLength": 62, "frontLength": 66.5, "shoulder": 50}},
+    {"size": "XL", "is": {"chest": 65, "sleeveLength": 63.5, "frontLength": 69.5, "shoulder": 52}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66, "sleeveLength": 66, "frontLength": 72, "shoulder": 53.5}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/8hu-check-flannel-shirt", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Middle of its work shirts. The size is the neck in inches."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "14", "is": {"chest": 55.8, "sleeveLength": 59.8, "shoulder": 47}},
+    {"size": "15", "is": {"chest": 58, "sleeveLength": 61.5, "shoulder": 48.8}},
+    {"size": "16", "is": {"chest": 60.5, "sleeveLength": 63.2, "shoulder": 50.5}},
+    {"size": "17", "is": {"chest": 63, "sleeveLength": 64.8, "shoulder": 52.2}},
+    {"size": "18", "is": {"chest": 66, "sleeveLength": 66, "shoulder": 54}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["shirt"], "fit": ["8hu"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/8hu-check-flannel-shirt", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Middle of two 8HU work shirts."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "14", "is": {"chest": 55.2, "sleeveLength": 60, "shoulder": 47}},
+    {"size": "15", "is": {"chest": 57.5, "sleeveLength": 62, "shoulder": 48.8}},
+    {"size": "16", "is": {"chest": 59.5, "sleeveLength": 63.8, "shoulder": 50.5}},
+    {"size": "17", "is": {"chest": 62.2, "sleeveLength": 65, "shoulder": 52.2}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/m-65-field-coat-black-short-black", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Middle of its jackets in letter sizes."}, "basis": "sampled", "pieces": 5, "sizes": [
+    {"size": "S", "is": {"chest": 56, "sleeveLength": 59, "shoulder": 47.5}},
+    {"size": "M", "is": {"chest": 58.5, "sleeveLength": 60, "shoulder": 49.5}},
+    {"size": "L", "is": {"chest": 62, "sleeveLength": 62, "shoulder": 51}},
+    {"size": "XL", "is": {"chest": 64, "sleeveLength": 64, "shoulder": 53}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 65.8, "sleeveLength": 66.2, "shoulder": 53.8}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/type-a-2-roughwear-27752", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Middle of four jackets in chest sizes: A-1, A-2, Wabash chore coat, Lot 906J."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "36", "is": {"chest": 52.2, "sleeveLength": 61.5, "shoulder": 43.8}},
+    {"size": "38", "is": {"chest": 54.8, "sleeveLength": 62.8, "shoulder": 45.5}},
+    {"size": "40", "is": {"chest": 57, "sleeveLength": 64.2, "shoulder": 47.5}},
+    {"size": "42", "is": {"chest": 59.8, "sleeveLength": 66.2, "shoulder": 49.2}},
+    {"size": "44", "is": {"chest": 61, "sleeveLength": 67, "shoulder": 50}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["jacket"], "fit": ["type a 2"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/type-a-2-roughwear-27752", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Type A-2 flight jacket, Rough Wear contract."}, "basis": "published", "sizes": [
+    {"size": "36", "is": {"chest": 50.5, "sleeveLength": 59.5, "shoulder": 42}},
+    {"size": "38", "is": {"chest": 54, "sleeveLength": 61.5, "shoulder": 45}},
+    {"size": "40", "is": {"chest": 55.5, "sleeveLength": 62.5, "shoulder": 46.5}},
+    {"size": "42", "is": {"chest": 59, "sleeveLength": 64.5, "shoulder": 49}},
+    {"size": "44", "is": {"chest": 61, "sleeveLength": 65.5, "shoulder": 50}},
+    {"size": "46", "is": {"chest": 63.5, "sleeveLength": 66, "shoulder": 52}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["jacket"], "fit": ["type a 1"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/type-a-1-real-mccoy-mfg-co-_seal-brown", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Type A-1 flight jacket."}, "basis": "published", "sizes": [
+    {"size": "36", "is": {"chest": 48, "sleeveLength": 62, "shoulder": 44}},
+    {"size": "38", "is": {"chest": 52, "sleeveLength": 62.5, "shoulder": 46}},
+    {"size": "40", "is": {"chest": 55, "sleeveLength": 65, "shoulder": 48}},
+    {"size": "42", "is": {"chest": 56, "sleeveLength": 67, "shoulder": 49.5}},
+    {"size": "44", "is": {"chest": 58, "sleeveLength": 68, "shoulder": 53}},
+    {"size": "46", "is": {"chest": 62, "sleeveLength": 68}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["trousers", "jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/trousers-mens-cotton-sateen", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Middle of its trousers and jeans. The size is the waist in inches."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "30", "is": {"trouserWaistband": 38.5, "frontRise": 30, "inseam": 82.5, "legOpening": 22.5}},
+    {"size": "32", "is": {"trouserWaistband": 41.5, "frontRise": 31.5, "inseam": 85, "legOpening": 23}},
+    {"size": "33", "is": {"trouserWaistband": 43, "frontRise": 32, "inseam": 87, "legOpening": 23}},
+    {"size": "34", "is": {"trouserWaistband": 44.5, "frontRise": 32.5, "inseam": 89, "legOpening": 24}},
+    {"size": "36", "is": {"trouserWaistband": 47, "frontRise": 33, "inseam": 90, "legOpening": 24.5}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["jeans", "trousers"], "fit": ["001xx", "lot 001xx"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/lot-001xx-light-wash_141-indigo", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Lot 001XX jeans."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39, "frontRise": 29, "inseam": 86.5, "legOpening": 21}},
+    {"size": "29", "is": {"trouserWaistband": 39.5, "frontRise": 30, "inseam": 87, "legOpening": 21.5}},
+    {"size": "30", "is": {"trouserWaistband": 40, "frontRise": 30.5, "inseam": 88.5, "legOpening": 22}},
+    {"size": "31", "is": {"trouserWaistband": 41, "frontRise": 31, "inseam": 89.5, "legOpening": 22.5}},
+    {"size": "32", "is": {"trouserWaistband": 42, "frontRise": 31.5, "inseam": 91, "legOpening": 23}},
+    {"size": "33", "is": {"trouserWaistband": 43, "frontRise": 31.5, "inseam": 92.5, "legOpening": 23}},
+    {"size": "34", "is": {"trouserWaistband": 44.5, "frontRise": 32.5, "inseam": 92.5, "legOpening": 24}},
+    {"size": "36", "is": {"trouserWaistband": 47, "frontRise": 32.5, "inseam": 96, "legOpening": 24.5}},
+    {"size": "38", "is": {"trouserWaistband": 48, "frontRise": 35, "inseam": 98.5, "legOpening": 25}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["shorts"], "fit": ["military shorts", "khaki chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/military-shorts-khaki-chino_040-khaki", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Military shorts in khaki chino. One style."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"frontRise": 28, "inseam": 21.5, "legOpening": 27.5}},
+    {"size": "29", "is": {"trouserWaistband": 37, "frontRise": 29, "inseam": 22, "legOpening": 28}},
+    {"size": "30", "is": {"trouserWaistband": 38, "frontRise": 29.5, "inseam": 22.5, "legOpening": 29}},
+    {"size": "31", "is": {"trouserWaistband": 39.5, "frontRise": 30, "inseam": 23, "legOpening": 29.5}},
+    {"size": "32", "is": {"trouserWaistband": 40.5, "frontRise": 30.5, "inseam": 23.5, "legOpening": 30.5}},
+    {"size": "33", "is": {"trouserWaistband": 42, "frontRise": 31, "inseam": 23.5, "legOpening": 31}},
+    {"size": "34", "is": {"trouserWaistband": 43, "frontRise": 31.5, "inseam": 24, "legOpening": 32}},
+    {"size": "36", "is": {"trouserWaistband": 46, "frontRise": 32.5, "inseam": 25, "legOpening": 33.5}},
+    {"size": "38", "is": {"trouserWaistband": 48.5, "frontRise": 33.5, "inseam": 26, "legOpening": 35}}
+  ]},
+  {"brand": ["The Real McCoy's", "The Real McCoys", "Real McCoys", "Real McCoy's", "REAL MCCOYS", "THE REAL McCOY'S"], "garments": ["shorts"], "fit": ["lot 920", "920"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.therealmccoys.com/products/lot-920-denim-shorts_141-indigo", "readAt": "2026-12-17", "says": "Flat measurements on the maker's own product pages, cm. Lot 920 denim shorts. One style."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 38, "frontRise": 30.5, "inseam": 27, "legOpening": 28}},
+    {"size": "29", "is": {"trouserWaistband": 39, "frontRise": 31.5, "inseam": 27, "legOpening": 28}},
+    {"size": "30", "is": {"trouserWaistband": 40.5, "frontRise": 32, "inseam": 28, "legOpening": 29}},
+    {"size": "31", "is": {"trouserWaistband": 41.5, "frontRise": 32.5, "inseam": 29, "legOpening": 29}},
+    {"size": "32", "is": {"trouserWaistband": 42.5, "frontRise": 33, "inseam": 29.5, "legOpening": 29.5}},
+    {"size": "33", "is": {"trouserWaistband": 43.5, "frontRise": 33.5, "inseam": 29.5, "legOpening": 30}},
+    {"size": "34", "is": {"trouserWaistband": 45.5, "frontRise": 34.5, "inseam": 30.5, "legOpening": 30}},
+    {"size": "36", "is": {"trouserWaistband": 48.5, "frontRise": 36, "inseam": 31.5, "legOpening": 31}},
+    {"size": "38", "is": {"trouserWaistband": 51, "frontRise": 36.5, "inseam": 32, "legOpening": 32}}
+  ]}
+]

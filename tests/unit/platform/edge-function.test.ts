@@ -390,6 +390,11 @@ describe('searching', () => {
       expect((await ask({ refresh: ['trousers'], turn: 40 })).status).toBe(400);
       expect((await ask({ refresh: ['trousers'], turn: '1' })).status).toBe(400);
     });
+    test('goes on with the pages that were never opened, and ends when there are none', async () => {
+      for (const pages of [{ turn: 60, without: [] }, { turn: -1, without: [] }, { turn: 0 }, 'all', { turn: 0, without: [], more: 1 }]) expect((await ask({ pages })).status).toBe(400);
+      expect((await ask({ pages: { turn: 0, without: ['marrkt', 'shopbop', 'endclothing'] } })).status).toBe(202);
+      await Promise.all(pending());
+    });
     test('refuses anything that is not a garment', async () => {
       for (const refresh of [[], ['hats'], 'tshirt', { a: 1 }, Array(20).fill('tshirt')]) expect((await ask({ refresh })).status).toBe(400);
     });

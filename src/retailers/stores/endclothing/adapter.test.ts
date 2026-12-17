@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import type { CategoryId } from '@/domain/categories';
 import type { Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { conversionPage, listing, productJs, productPage } from './fixture';
+import { conversionPage, guidePage, listing, productJs, productPage } from './fixture';
 
 const url = 'https://www.endclothing.com/en-us/products/testmaker-heavy-t-shirt-tm001-blk';
 const at = '2026-01-02T00:00:00.000Z';
@@ -33,6 +33,33 @@ describe('END. Clothing', () => {
     expect(p.measurements).toEqual([]);
     expect(p.notes.join(' ')).not.toMatch(/inches or centimeters/);
     expect(p.notes.join(' ')).toMatch(/converts size labels/);
+  });
+  const guided = (rows: string[][], file = productJs) => adapter.parse([{ url, text: file, kind: 'data' }, { url, text: guidePage(...rows), kind: 'page' }], url, at);
+  const cm = (p: ReturnType<typeof guided>, size: string) => Object.fromEntries(p.measurements.filter((m) => m.size === size).map((m) => [m.field, Math.round(m.cm * 10) / 10]));
+  test('reads a size guide of the garment, also without a unit and with the sizes at the top', () => {
+    const down = guided([['', 'Shoulder', 'Chest', 'Sleeve', 'Back'], ['S', '21', '22', '8', '25'], ['M', '22', '24', '8.5', '26'], ['XL', '25', '27', '9', '28']]);
+    expect(cm(down, 'Medium')).toEqual({ shoulder: 55.9, chest: 61, sleeveLength: 21.6, backLength: 66 });
+    expect([...new Set(down.measurements.map((m) => m.size))]).toEqual(['Small', 'Medium']);
+    expect(down.bodyRanges).toEqual([]);
+    expect(cm(guided([['', 'Small', 'Medium'], ['Shoulder', '21', '22'], ['Chest', '22', '24']]), 'Medium')).toEqual({ shoulder: 55.9, chest: 61 });
+  });
+  test('reads a size guide of the body once, where it stands in inches and in centimeters', () => {
+    const p = guided([['', 'Chest "', 'Chest CM', 'Waist CM'], ['Small', '36-38', '91-96', '76-81'], ['Medium', '38-40', '96-102', '81-86']]);
+    expect(p.measurements).toEqual([]);
+    expect(p.bodyRanges.filter((b) => b.size === 'Medium').map((b) => [b.measure, b.minCm, b.maxCm])).toEqual([['chest', 96, 102], ['waist', 81, 86]]);
+  });
+  test('takes nothing from sizes of other countries, or from a range over several styles', () => {
+    for (const rows of [[['', 'UK Chest', 'UK Waist', 'Eu/It', 'FR', 'JP'], ['Medium', '38', '34', '48', '40', '3']], [['', 'Chest CM', 'Length CM'], ['Medium', '62 - 64', '71 - 74'], ['Large', '63 - 65', '75 - 76']]]) {
+      const p = guided(rows);
+      expect([p.measurements, p.bodyRanges]).toEqual([[], []]);
+    }
+  });
+  test('halves the hip of trousers and leaves the hem as it lies', () => {
+    const file = productJs.replaceAll('Testmaker Heavy T-Shirt', 'Testmaker Core Pant').replace('T-Shirts', 'Trousers');
+    const p = guided([['', 'Asia/UK', 'Waist CM', 'Hip Circumference CM', 'Front Rise CM', 'Inseam CM', 'Hem Width CM'], ['Small', 'M', '70-94', '107', '25.5', '82', '20'], ['Medium', 'L', '76-100', '113', '26.5', '82', '21']], file);
+    expect(cm(p, 'Medium')).toEqual({ hip: 56.5, frontRise: 26.5, inseam: 82, legOpening: 21 });
+    // A waist of 43 cm for a 32 is half of a garment, never a body.
+    expect(guided([['', 'IT', 'Waist "', 'Waist CM'], ['Small', '46', '16-17', '40.5-42'], ['Medium', '48', '17-18', '43-44.5']], file).bodyRanges).toEqual([]);
   });
   test('lists men\'s pieces by the shop\'s own groups and not by the name of the maker', async () => {
     const calls: string[] = [];

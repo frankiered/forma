@@ -36,9 +36,9 @@
       "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "unavailable",
-      "note": "The product page and the product file carry no size table or garment measurements (no table and no size guide text in the page HTML).",
-      "checkedAt": "2026-12-16"
+      "status": "partial",
+      "note": "One size per piece. The description names a length, an inseam, a leg opening or a front rise \"based on a size M\" (or 32, or 38), and this is kept for that size only. 136 of 149 listed pieces had at least one number on 2026-12-17, and the lists carry them too. No size table: the size guide is an app, and its data came back empty.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

@@ -1,0 +1,32 @@
+[
+  {"brand": ["Cuts", "Cuts Clothing"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.cutsclothing.com/products/riviera-knit-button-up-black", "readAt": "2026-12-17", "says": "Men's Tops. Layers, outerwear, sweatshirts and button ups show the same numbers."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": [36, 38], "waist": [28, 30]}},
+    {"size": "M", "is": {"chest": [38, 40], "waist": [31, 32]}},
+    {"size": "L", "is": {"chest": [40, 42], "waist": [33, 34]}},
+    {"size": "XL", "is": {"chest": [42, 44], "waist": [35, 36]}},
+    {"size": "XXL", "is": {"chest": [44, 46], "waist": [37, 38]}}
+  ]},
+  {"brand": ["Cuts", "Cuts Clothing"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.cutsclothing.com/products/soho-trouser-clay", "readAt": "2026-12-17", "says": "Men's Trousers, with the denim size beside each size. Designed to fit a 32\" length. Bottoms and shorts show the same numbers."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["28"], "is": {"waist": [26, 28], "hip": [34, 36]}},
+    {"size": "S", "also": ["30"], "is": {"waist": [28, 31], "hip": [36, 38]}},
+    {"size": "M", "also": ["32"], "is": {"waist": [31, 33], "hip": [38, 40]}},
+    {"size": "L", "also": ["34"], "is": {"waist": [33, 35], "hip": [40, 42]}},
+    {"size": "XL", "also": ["36"], "is": {"waist": [35, 38], "hip": [42, 44]}},
+    {"size": "XXL", "also": ["38"], "is": {"waist": [38, 41], "hip": [44, 46]}}
+  ]},
+  {"brand": ["Cuts", "Cuts Clothing"], "garments": ["shirt"], "fit": ["Riviera Knit Button Up"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.cutsclothing.com/products/riviera-knit-button-up-black", "readAt": "2026-12-17", "says": "Signature-Fit, with a length for each size. Fits true to size. We recommend sizing down for a tighter fit."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"backLength": 28}},
+    {"size": "M", "is": {"backLength": 28.5}},
+    {"size": "L", "is": {"backLength": 29}},
+    {"size": "XL", "is": {"backLength": 29.5}},
+    {"size": "XXL", "is": {"backLength": 30}}
+  ]},
+  {"brand": ["Cuts", "Cuts Clothing"], "garments": ["shorts"], "fit": ["AO Short"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.cutsclothing.com/products/ao-short-urban-chic", "readAt": "2026-12-17", "says": "Slim Fit, 7\" Inseam. Inseam (inches) 26: 6 1/2, 28: 7, 30: 7, 32: 7 1/2, 34: 8, 36: 8 1/2."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"inseam": 6.5}},
+    {"size": "28", "is": {"inseam": 7}},
+    {"size": "30", "is": {"inseam": 7}},
+    {"size": "32", "is": {"inseam": 7.5}},
+    {"size": "34", "is": {"inseam": 8}},
+    {"size": "36", "is": {"inseam": 8.5}}
+  ]}
+]

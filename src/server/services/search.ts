@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { z } from 'zod';
 import { searchFilters, searchView, type Job, type SearchHit, type SearchState } from '@/contract/v1';
-import { closestIn, labelSize } from '@/domain/labelSize';
-import { list } from '@/domain/words';
+import { BASIS, fitLine, list } from '@/domain/words';
 import { STORE_MANIFESTS, storeById } from '@/retailers';
 import type { StoreManifest } from '@/retailers/contract';
 import type { Db } from '../db/db';
@@ -16,12 +15,14 @@ import { narrow, type Rated } from '../search/narrow';
 import { planSearch, type SearchPlan } from '../search/plan';
 import { forStores, requestMessages, withFilters, type ShoppingQuery } from '../search/query';
 import { factsOf, hitFrom, oncePerPiece, rankHits, searchHits } from '../search/rank';
+import { readSize } from '../search/size';
 import { closestOf, evaluateProduct, storeOf, type Evaluated } from './analysis';
+import { usualSizes } from './expect';
 import { checkLimits, getJob, jobView, queueImport, untaken, type JobRow } from './jobs';
 import { scoring, type Scoring } from './predictions';
 import type { SearchWork } from './ports';
 import { gone } from './problem';
-import { listProducts, resolveSizes, sizeName, type Product } from './products';
+import { listProducts, resolveSizes, sizeName, type Product, type Wearable } from './products';
 import { searchResult } from './results';
 import { getPreferences } from './settings';
 
@@ -42,17 +43,47 @@ export const asParsed = (p: Product): ParsedProduct => ({
   variants: p.variants.map((v) => ({ colour: v.colour, size: v.size, length: v.length || undefined, price: v.price, currency: v.currency, availability: v.availability, note: v.note, url: v.sourceUrl, gtin: v.gtin || undefined, colourCode: v.colourCode || undefined })),
   measurements: p.measurements, bodyRanges: p.bodyRanges,
 });
-/** Scores a page that is not saved, with the same rules as one that is. */
-function score(p: ParsedProduct, ctx: Scoring): { verdict: SearchHit['verdict']; closestSize: string | null } {
+/** What the engine needs of a page that is not saved. A piece on the shelf stays in memory, and so does what was worked out about it, because that is the same for everybody. */
+const wearables = new WeakMap<ParsedProduct, Wearable>();
+export function wearable(p: ParsedProduct): Wearable {
+  const before = wearables.get(p);
+  if (before) return before;
   const measurements = p.measurements.map((m, i) => ({ ...m, id: String(i), origin: 'import' as const, chosen: false, sourceUrl: p.url, country: p.country, fetchedAt: p.fetchedAt }));
-  const e = evaluateProduct({ ...p, stretch: 'unknown', ...resolveSizes({ ...p, measurements }) }, ctx);
-  return verdictOf(e);
+  const known = resolveSizes({ ...p, measurements });
+  // A used piece is one garment in one size. Where nobody names it, every answer would be a guess.
+  const sizes = known.sizes.length || p.condition === 'used' ? [] : usualSizes(p);
+  const now: Wearable = { ...p, category: p.category, stretch: 'unknown', condition: p.condition, ...known, ...(sizes.length ? { sizes, assumed: true as const } : {}) };
+  wearables.set(p, now);
+  return now;
 }
-/** A garment that is never scored, or whose numbers nobody has read yet, has no verdict at all. That is not the same as too few numbers. */
-const verdictOf = (e: Evaluated): { verdict: SearchHit['verdict']; closestSize: string | null } => {
-  const about = e.bySize.get(e.focus ?? '');
-  return { verdict: about?.calibrated ? about.verdict : null, closestSize: closestOf(e) };
-};
+
+/** `34` for two lengths of one waist, `34x32` for one of them, `M or L` for two that are as good as equal. */
+function readable(sizes: string[]): string {
+  const read = sizes.map(readSize);
+  const name = (s: string, r: (typeof read)[number]) => (r.second ? `${[r.system, r.size].filter(Boolean).join(' ')}x${r.second}` : s);
+  const waists = new Set(read.map((r) => `${r.system ?? ''}${r.size}`));
+  if (sizes.length > 1 && waists.size === 1 && read.every((r) => r.second)) return [read[0]!.system, read[0]!.size].filter(Boolean).join(' ');
+  return sizes.map((s, i) => name(s, read[i]!)).join(' or ');
+}
+type Call = Pick<SearchHit, 'verdict' | 'closestSize' | 'fit'> & { /** The sizes to try, as the store writes them. */ yours: string[] };
+/** The answer for one piece. Where nothing can be said there is no verdict at all, and that is not the same as a bad one. */
+export function callOf(e: Evaluated, inStock: string[]): Call {
+  const yours = e.ranking.between?.sizes ?? (e.ranking.closest ? [e.ranking.closest] : (e.label?.sizes ?? []));
+  const about = e.of(e.focus);
+  const [likelihood, why] = e.label ? [e.label.likelihood, e.label.sentence] : [about?.likelihood ?? null, about?.verdictReasons[0] ?? ''];
+  const soldOut = inStock.length > 0 && yours.length > 0 && !yours.some((s) => inStock.includes(s));
+  // A size that the list does not name may be missing at the store, so it is advice and nothing to pick.
+  const listed = e.assumed ? { yours: [], closestSize: null } : { yours, closestSize: closestOf(e) };
+  if (likelihood === null || !yours.length) return { ...listed, verdict: null, fit: null };
+  const [verdict, basis, size] = e.label ? ['try_first' as const, 'label' as const, e.label.spoken] : [about!.verdict, about!.basis ?? 'label', readable(yours)];
+  return { ...listed, verdict, fit: { size, likelihood, basis, text: fitLine(verdict, likelihood, size, soldOut), rests: `${BASIS[basis]}.`, why, soldOut } };
+}
+const inStockOf = (p: ParsedProduct): string[] => p.variants.filter((v) => v.availability === 'in_stock').map(sizeName).filter(Boolean);
+/** Judges a page that is not saved, with the same rules as one that is. */
+function score(p: ParsedProduct, ctx: Scoring): Omit<Call, 'yours'> {
+  const { yours: _yours, ...call } = callOf(evaluateProduct(wearable(p), ctx), inStockOf(p));
+  return call;
+}
 
 function savedHits(products: Product[], query: ShoppingQuery, ctx: Scoring, likedBrands: string[]): Rated[] {
   const sizes = new Map(products.map((p) => [p.id, sizesOffered(asParsed(p))]));
@@ -60,10 +91,11 @@ function savedHits(products: Product[], query: ShoppingQuery, ctx: Scoring, like
     const parsed = asParsed(p);
     const match = matchFilters({ ...factsOf(parsed), category: p.category }, query);
     if (match.status === 'excluded') return [];
-    const e = evaluateProduct(p, ctx);
+    const sizesInStock = [...new Set(inStockOf(parsed))];
+    const { yours: _yours, ...call } = callOf(evaluateProduct(p, ctx), sizesInStock);
     return [{
       ...hitFrom(parsed, match), url: p.canonicalUrl ?? '', store: storeOf(p.retailer, p.canonicalUrl), checkedAt: p.fetchedAt, productId: p.id,
-      sizesInStock: [...new Set(p.variants.filter((v) => v.availability === 'in_stock').map(sizeName).filter(Boolean))], ...verdictOf(e),
+      sizesInStock, ...call,
     }];
   }), { likedBrands });
   return hits.map((hit) => ({ hit, sizes: sizes.get(hit.productId!) ?? [], mine: inMySize(hit, ctx), behind: 0 }));
@@ -107,13 +139,11 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
     // What the store does not say is not confirmed. An unnamed fabric is in the list of filters already.
     const unsaid = lacks(p).filter((w) => !query.composition.includes(w));
     const match: Match = unsaid.length ? { ...p.match, status: 'possible', unknown: [...p.match.unknown, ...unsaid] } : p.match;
-    // Most pieces have no measurements yet, so there is nothing to score.
-    const advice = product.measurements.length ? null : labelSize({ ...product, sizes: [...new Set(product.variants.map(sizeName).filter(Boolean))] }, ctx.labelBody, ctx.usualSize);
-    const hit = { ...hitFrom(product, match), ...(product.measurements.length ? score(product, ctx) : { verdict: null, closestSize: closestIn(advice) }) };
-    const yours = advice?.sizes ?? product.variants.map(sizeName).filter((s) => s.toLowerCase() === ctx.usualSize.trim().toLowerCase());
-    const soldOut = hit.sizesInStock.length > 0 && yours.length > 0 && !yours.some((s) => hit.sizesInStock.includes(s));
+    const plain = hitFrom(product, match);
+    const { yours, ...call } = callOf(evaluateProduct(wearable(p.kept), ctx), plain.sizesInStock);
+    const hit: SearchHit = { ...plain, ...call };
     const mine = yours.length > 0 ? yours.some((s) => hit.sizesInStock.includes(s)) : inMySize(hit, ctx);
-    return { ...p, mine, hit: { ...hit, start: advice && hit.availability !== 'out_of_stock' ? { size: advice.spoken, soldOut } : null }, gone: hit.availability === 'out_of_stock' ? 5 : soldOut ? 3 : 0 };
+    return { ...p, mine, hit, gone: hit.availability === 'out_of_stock' ? 5 : call.fit?.soldOut ? 3 : 0 };
   });
   // A word that tells kinds apart counts 20, one that only describes counts 2. What nobody can buy goes behind a piece that lacks a description.
   const behind = new Map(rated.map((p) => [p.product.url, missing(p) * 2 + p.gone + beyond(query, p.hit)]));
@@ -122,7 +152,7 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
 
   const byUrl = new Map(rated.map((p) => [p.product.url, p]));
   const opened = new Map<string, number>();
-  const toOpen = (query.category === 'tshirt' ? hits.slice(0, CLOSER_LOOK) : []).filter((h) => {
+  const toOpen = hits.slice(0, CLOSER_LOOK).filter((h) => {
     const n = opened.get(h.store?.id ?? '') ?? 0;
     if (byUrl.get(h.url)!.opened || n >= MOST_OPENED_PER_STORE || h.availability === 'out_of_stock' || !measured(storeById(h.store?.id ?? ''))) return false;
     opened.set(h.store!.id, n + 1);
@@ -208,7 +238,7 @@ async function viewOf(db: Db, job: Job, row: Row | null, partial: unknown = null
   const isSaved = (h: SearchHit) => !!h.productId && savedOnes.has(h.productId);
   return {
     job, understood: understood(row.query), saved: hits.filter(isSaved),
-    live: (view.sort === 'best' ? hits.filter((h) => !isSaved(h)) : hits).map((h) => ({ ...h, store: h.store ?? storeOf('', h.url), productId: h.productId ?? ids.get(h.url) ?? null, start: h.start ?? null })),
+    live: (view.sort === 'best' ? hits.filter((h) => !isSaved(h)) : hits).map((h) => ({ ...h, store: h.store ?? storeOf('', h.url), productId: h.productId ?? ids.get(h.url) ?? null, fit: h.fit ?? null })),
     unverified: web.unverified.map((u) => ({ ...u, store: storeOf('', u.url) })), openAtStore: plan.openAtStore, messages: [...new Set([...requestMessages(row.query), ...plan.messages, ...known.messages, ...web.messages])], ...rest,
   };
 }

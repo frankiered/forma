@@ -1,0 +1,8 @@
+[
+  {"brand": ["Homme Plissé Issey Miyake", "Homme Plisse Issey Miyake", "HOMME PLISSÉ ISSEY MIYAKE", "Homme Plisse", "Homme Plissé"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket", "trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://us.isseymiyake.com/products/hp66-jf153", "readAt": "2026-12-17", "says": "HOMME PLISSÉ ISSEY MIYAKE MEN, how to measure size: height, bust, waist and hip for 1 to 4."}, "basis": "published", "sizes": [
+    {"size": "1", "is": {"height": 171, "chest": 88, "waist": 74, "hip": 90}},
+    {"size": "2", "is": {"height": [172, 177], "chest": 92, "waist": 78, "hip": 94}},
+    {"size": "3", "is": {"height": [178, 183], "chest": 96, "waist": 82, "hip": 98}},
+    {"size": "4", "is": {"height": [184, 189], "chest": 100, "waist": 86, "hip": 102}}
+  ]}
+]

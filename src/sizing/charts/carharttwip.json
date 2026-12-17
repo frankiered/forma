@@ -1,0 +1,209 @@
+[
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["trousers", "jeans"], "fit": ["aaron"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/aaron-pant-blue-stone-washed-448", "readAt": "2026-12-17", "says": "Aaron Pant in cm, \"relaxed tapered fit\". The waist is printed all the way around and is halved here."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"trouserWaistband": 36.85, "thigh": 28.7, "inseam": 78.0, "legOpening": 19.1, "frontRise": 28.2}},
+    {"size": "27", "is": {"trouserWaistband": 38.1, "thigh": 29.5, "inseam": 78.0, "legOpening": 19.6, "frontRise": 28.7}},
+    {"size": "28", "is": {"trouserWaistband": 39.35, "thigh": 30.2, "inseam": 78.0, "legOpening": 20.1, "frontRise": 29.5}},
+    {"size": "29", "is": {"trouserWaistband": 40.65, "thigh": 31.2, "inseam": 78.0, "legOpening": 20.6, "frontRise": 30.0}},
+    {"size": "30", "is": {"trouserWaistband": 41.9, "thigh": 32.0, "inseam": 78.0, "legOpening": 21.1, "frontRise": 30.7}},
+    {"size": "31", "is": {"trouserWaistband": 43.2, "thigh": 32.8, "inseam": 78.0, "legOpening": 21.6, "frontRise": 31.2}},
+    {"size": "32", "is": {"trouserWaistband": 44.45, "thigh": 33.5, "inseam": 78.0, "legOpening": 22.1, "frontRise": 32.0}},
+    {"size": "33", "is": {"trouserWaistband": 45.7, "thigh": 34.3, "inseam": 78.0, "legOpening": 22.6, "frontRise": 32.8}},
+    {"size": "34", "is": {"trouserWaistband": 47.0, "thigh": 35.1, "inseam": 78.0, "legOpening": 22.9, "frontRise": 33.3}},
+    {"size": "36", "is": {"trouserWaistband": 49.55, "thigh": 36.3, "inseam": 78.0, "legOpening": 23.9, "frontRise": 34.0}},
+    {"size": "38", "is": {"trouserWaistband": 52.05, "thigh": 37.6, "inseam": 78.0, "legOpening": 24.6, "frontRise": 34.8}},
+    {"size": "40", "is": {"trouserWaistband": 54.6, "thigh": 38.9, "inseam": 78.0, "legOpening": 25.4, "frontRise": 35.6}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["trousers", "jeans"], "fit": ["brandon"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/brandon-pant-black-rinsed-57", "readAt": "2026-12-17", "says": "Brandon Pant in cm, \"loose straight fit, low crotch\". The waist is printed all the way around and is halved here."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 39.0, "thigh": 35.1, "inseam": 71.9, "legOpening": 23.1, "frontRise": 34.0}},
+    {"size": "S", "is": {"trouserWaistband": 42.05, "thigh": 36.6, "inseam": 71.9, "legOpening": 23.9, "frontRise": 35.6}},
+    {"size": "M", "is": {"trouserWaistband": 44.95, "thigh": 38.1, "inseam": 71.9, "legOpening": 24.4, "frontRise": 37.1}},
+    {"size": "L", "is": {"trouserWaistband": 48.0, "thigh": 39.6, "inseam": 71.9, "legOpening": 25.1, "frontRise": 38.6}},
+    {"size": "XL", "is": {"trouserWaistband": 51.05, "thigh": 40.9, "inseam": 71.9, "legOpening": 25.9, "frontRise": 39.9}},
+    {"size": "XXL", "is": {"trouserWaistband": 54.0, "thigh": 42.4, "inseam": 71.9, "legOpening": 26.7, "frontRise": 41.4}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["trousers", "jeans"], "fit": ["landon"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/landon-pant-raven-rinsed-1334", "readAt": "2026-12-17", "says": "Landon Pant in cm, \"loose tapered fit\". The waist is printed all the way around and is halved here."}, "basis": "published", "sizes": [
+    {"size": "25", "is": {"trouserWaistband": 35.55, "thigh": 30.0, "inseam": 78.0, "legOpening": 20.1, "frontRise": 29.5}},
+    {"size": "26", "is": {"trouserWaistband": 36.85, "thigh": 30.7, "inseam": 78.0, "legOpening": 20.6, "frontRise": 30.2}},
+    {"size": "27", "is": {"trouserWaistband": 38.1, "thigh": 31.5, "inseam": 78.0, "legOpening": 21.1, "frontRise": 30.7}},
+    {"size": "28", "is": {"trouserWaistband": 39.35, "thigh": 32.3, "inseam": 78.0, "legOpening": 21.6, "frontRise": 31.5}},
+    {"size": "29", "is": {"trouserWaistband": 40.65, "thigh": 33.0, "inseam": 78.0, "legOpening": 22.1, "frontRise": 32.0}},
+    {"size": "30", "is": {"trouserWaistband": 41.9, "thigh": 34.0, "inseam": 78.0, "legOpening": 22.6, "frontRise": 32.8}},
+    {"size": "31", "is": {"trouserWaistband": 43.2, "thigh": 34.8, "inseam": 78.0, "legOpening": 23.1, "frontRise": 33.3}},
+    {"size": "32", "is": {"trouserWaistband": 44.45, "thigh": 35.6, "inseam": 78.0, "legOpening": 23.6, "frontRise": 34.0}},
+    {"size": "33", "is": {"trouserWaistband": 45.7, "thigh": 36.3, "inseam": 78.0, "legOpening": 23.9, "frontRise": 34.5}},
+    {"size": "34", "is": {"trouserWaistband": 47.0, "thigh": 37.1, "inseam": 78.0, "legOpening": 24.4, "frontRise": 35.3}},
+    {"size": "36", "is": {"trouserWaistband": 49.55, "thigh": 38.4, "inseam": 78.0, "legOpening": 25.1, "frontRise": 36.1}},
+    {"size": "38", "is": {"trouserWaistband": 52.05, "thigh": 39.6, "inseam": 78.0, "legOpening": 26.2, "frontRise": 36.8}},
+    {"size": "40", "is": {"trouserWaistband": 54.6, "thigh": 40.9, "inseam": 78.0, "legOpening": 26.9, "frontRise": 37.6}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["trousers", "jeans"], "fit": ["newel"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/newel-pant-black-one-wash-895", "readAt": "2026-12-17", "says": "Newel Pant in cm, \"relaxed tapered fit\". The waist is printed all the way around and is halved here."}, "basis": "published", "sizes": [
+    {"size": "25", "is": {"trouserWaistband": 36.6, "thigh": 28.4, "inseam": 74.9, "legOpening": 14.7, "frontRise": 24.6}},
+    {"size": "26", "is": {"trouserWaistband": 37.85, "thigh": 29.2, "inseam": 74.9, "legOpening": 15.2, "frontRise": 25.4}},
+    {"size": "27", "is": {"trouserWaistband": 39.1, "thigh": 30.0, "inseam": 74.9, "legOpening": 15.5, "frontRise": 25.9}},
+    {"size": "28", "is": {"trouserWaistband": 40.4, "thigh": 30.7, "inseam": 74.9, "legOpening": 16.0, "frontRise": 26.7}},
+    {"size": "29", "is": {"trouserWaistband": 41.65, "thigh": 31.8, "inseam": 74.9, "legOpening": 16.5, "frontRise": 27.2}},
+    {"size": "30", "is": {"trouserWaistband": 42.95, "thigh": 32.5, "inseam": 74.9, "legOpening": 17.0, "frontRise": 27.9}},
+    {"size": "31", "is": {"trouserWaistband": 44.2, "thigh": 33.3, "inseam": 74.9, "legOpening": 17.5, "frontRise": 28.4}},
+    {"size": "32", "is": {"trouserWaistband": 45.45, "thigh": 34.0, "inseam": 74.9, "legOpening": 18.0, "frontRise": 29.2}},
+    {"size": "33", "is": {"trouserWaistband": 46.75, "thigh": 34.8, "inseam": 74.9, "legOpening": 18.5, "frontRise": 29.7}},
+    {"size": "34", "is": {"trouserWaistband": 48.0, "thigh": 35.6, "inseam": 74.9, "legOpening": 19.1, "frontRise": 30.5}},
+    {"size": "36", "is": {"trouserWaistband": 50.55, "thigh": 36.8, "inseam": 74.9, "legOpening": 19.8, "frontRise": 31.2}},
+    {"size": "38", "is": {"trouserWaistband": 53.1, "thigh": 38.1, "inseam": 74.9, "legOpening": 20.6, "frontRise": 32.0}},
+    {"size": "40", "is": {"trouserWaistband": 55.65, "thigh": 39.4, "inseam": 74.9, "legOpening": 21.3, "frontRise": 32.8}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["trousers", "jeans"], "fit": ["single knee"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/single-knee-pant-black-marble-used-wash-637", "readAt": "2026-12-17", "says": "Single Knee Pant in cm, \"relaxed straight fit, length 32\". The waist is printed all the way around and is halved here."}, "basis": "published", "sizes": [
+    {"size": "25", "is": {"trouserWaistband": 35.3, "thigh": 30.5, "inseam": 80.0, "legOpening": 20.6, "frontRise": 30.0}},
+    {"size": "26", "is": {"trouserWaistband": 36.6, "thigh": 31.2, "inseam": 80.0, "legOpening": 20.8, "frontRise": 30.7}},
+    {"size": "27", "is": {"trouserWaistband": 37.85, "thigh": 32.0, "inseam": 80.0, "legOpening": 21.1, "frontRise": 31.2}},
+    {"size": "28", "is": {"trouserWaistband": 39.1, "thigh": 32.8, "inseam": 80.0, "legOpening": 21.1, "frontRise": 32.0}},
+    {"size": "29", "is": {"trouserWaistband": 40.4, "thigh": 33.5, "inseam": 80.0, "legOpening": 21.3, "frontRise": 32.5}},
+    {"size": "30", "is": {"trouserWaistband": 41.65, "thigh": 34.5, "inseam": 80.0, "legOpening": 21.6, "frontRise": 33.3}},
+    {"size": "31", "is": {"trouserWaistband": 42.95, "thigh": 35.3, "inseam": 80.0, "legOpening": 21.8, "frontRise": 33.8}},
+    {"size": "32", "is": {"trouserWaistband": 44.2, "thigh": 36.1, "inseam": 80.0, "legOpening": 22.1, "frontRise": 34.5}},
+    {"size": "33", "is": {"trouserWaistband": 45.45, "thigh": 36.8, "inseam": 80.0, "legOpening": 22.1, "frontRise": 35.1}},
+    {"size": "34", "is": {"trouserWaistband": 46.75, "thigh": 37.6, "inseam": 80.0, "legOpening": 22.4, "frontRise": 35.8}},
+    {"size": "36", "is": {"trouserWaistband": 49.3, "thigh": 38.9, "inseam": 80.0, "legOpening": 22.9, "frontRise": 36.6}},
+    {"size": "38", "is": {"trouserWaistband": 51.8, "thigh": 40.1, "inseam": 80.0, "legOpening": 23.1, "frontRise": 37.3}},
+    {"size": "40", "is": {"trouserWaistband": 54.35, "thigh": 41.4, "inseam": 80.0, "legOpening": 23.6, "frontRise": 38.1}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["trousers", "jeans"], "fit": ["double knee"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/double-knee-pant-black-rinsed-1313", "readAt": "2026-12-17", "says": "Double Knee Pant in cm, \"relaxed straight fit, length 32\". The waist is printed all the way around and is halved here."}, "basis": "published", "sizes": [
+    {"size": "25", "is": {"trouserWaistband": 35.3, "thigh": 30.5, "inseam": 80.0, "legOpening": 20.6, "frontRise": 30.0}},
+    {"size": "26", "is": {"trouserWaistband": 36.6, "thigh": 31.2, "inseam": 80.0, "legOpening": 20.8, "frontRise": 30.7}},
+    {"size": "27", "is": {"trouserWaistband": 37.85, "thigh": 32.0, "inseam": 80.0, "legOpening": 21.1, "frontRise": 31.2}},
+    {"size": "28", "is": {"trouserWaistband": 39.1, "thigh": 32.8, "inseam": 80.0, "legOpening": 21.1, "frontRise": 32.0}},
+    {"size": "29", "is": {"trouserWaistband": 40.4, "thigh": 33.5, "inseam": 80.0, "legOpening": 21.3, "frontRise": 32.5}},
+    {"size": "30", "is": {"trouserWaistband": 41.65, "thigh": 34.5, "inseam": 80.0, "legOpening": 21.6, "frontRise": 33.3}},
+    {"size": "31", "is": {"trouserWaistband": 42.95, "thigh": 35.3, "inseam": 80.0, "legOpening": 21.8, "frontRise": 33.8}},
+    {"size": "32", "is": {"trouserWaistband": 44.2, "thigh": 36.1, "inseam": 80.0, "legOpening": 22.1, "frontRise": 34.5}},
+    {"size": "33", "is": {"trouserWaistband": 45.45, "thigh": 36.8, "inseam": 80.0, "legOpening": 22.1, "frontRise": 35.1}},
+    {"size": "34", "is": {"trouserWaistband": 46.75, "thigh": 37.6, "inseam": 80.0, "legOpening": 22.4, "frontRise": 35.8}},
+    {"size": "36", "is": {"trouserWaistband": 49.3, "thigh": 38.9, "inseam": 80.0, "legOpening": 22.9, "frontRise": 36.6}},
+    {"size": "38", "is": {"trouserWaistband": 51.8, "thigh": 40.1, "inseam": 80.0, "legOpening": 23.1, "frontRise": 37.3}},
+    {"size": "40", "is": {"trouserWaistband": 54.35, "thigh": 41.4, "legOpening": 23.6, "frontRise": 38.1}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["trousers", "jeans"], "fit": ["flint"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/flint-pant-black-garment-dyed-62", "readAt": "2026-12-17", "says": "Flint Pant in cm, \"regular tapered fit, drawcord\". The waist is printed all the way around and is halved here."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 35.05, "thigh": 32.0, "inseam": 71.9, "legOpening": 18.5, "frontRise": 28.2}},
+    {"size": "S", "is": {"trouserWaistband": 37.95, "thigh": 33.5, "inseam": 71.9, "legOpening": 19.3, "frontRise": 29.7}},
+    {"size": "M", "is": {"trouserWaistband": 41.0, "thigh": 35.1, "inseam": 73.9, "legOpening": 20.1, "frontRise": 31.2}},
+    {"size": "L", "is": {"trouserWaistband": 43.95, "thigh": 36.6, "inseam": 73.9, "legOpening": 20.8, "frontRise": 32.8}},
+    {"size": "XL", "is": {"trouserWaistband": 47.0, "thigh": 38.1, "inseam": 75.9, "legOpening": 21.6, "frontRise": 34.3}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["trousers", "jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/aaron-pant-blue-stone-washed-448", "readAt": "2026-12-17", "says": "From the lowest to the highest of Aaron, Landon, Newel, Single Knee and Double Knee Pant, in cm, laid flat."}, "basis": "sampled", "pieces": 5, "sizes": [
+    {"size": "26", "is": {"trouserWaistband": [36.6, 37.85], "thigh": [28.7, 31.2], "inseam": [74.9, 80.0], "legOpening": [15.2, 20.8], "frontRise": [25.4, 30.7]}},
+    {"size": "27", "is": {"trouserWaistband": [37.85, 39.1], "thigh": [29.5, 32.0], "inseam": [74.9, 80.0], "legOpening": [15.5, 21.1], "frontRise": [25.9, 31.2]}},
+    {"size": "28", "is": {"trouserWaistband": [39.1, 40.4], "thigh": [30.2, 32.8], "inseam": [74.9, 80.0], "legOpening": [16.0, 21.6], "frontRise": [26.7, 32.0]}},
+    {"size": "29", "is": {"trouserWaistband": [40.4, 41.65], "thigh": [31.2, 33.5], "inseam": [74.9, 80.0], "legOpening": [16.5, 22.1], "frontRise": [27.2, 32.5]}},
+    {"size": "30", "is": {"trouserWaistband": [41.65, 42.95], "thigh": [32.0, 34.5], "inseam": [74.9, 80.0], "legOpening": [17.0, 22.6], "frontRise": [27.9, 33.3]}},
+    {"size": "31", "is": {"trouserWaistband": [42.95, 44.2], "thigh": [32.8, 35.3], "inseam": [74.9, 80.0], "legOpening": [17.5, 23.1], "frontRise": [28.4, 33.8]}},
+    {"size": "32", "is": {"trouserWaistband": [44.2, 45.45], "thigh": [33.5, 36.1], "inseam": [74.9, 80.0], "legOpening": [18.0, 23.6], "frontRise": [29.2, 34.5]}},
+    {"size": "33", "is": {"trouserWaistband": [45.45, 46.75], "thigh": [34.3, 36.8], "inseam": [74.9, 80.0], "legOpening": [18.5, 23.9], "frontRise": [29.7, 35.1]}},
+    {"size": "34", "is": {"trouserWaistband": [46.75, 48.0], "thigh": [35.1, 37.6], "inseam": [74.9, 80.0], "legOpening": [19.1, 24.4], "frontRise": [30.5, 35.8]}},
+    {"size": "36", "is": {"trouserWaistband": [49.3, 50.55], "thigh": [36.3, 38.9], "inseam": [74.9, 80.0], "legOpening": [19.8, 25.1], "frontRise": [31.2, 36.6]}},
+    {"size": "38", "is": {"trouserWaistband": [51.8, 53.1], "thigh": [37.6, 40.1], "inseam": [74.9, 80.0], "legOpening": [20.6, 26.2], "frontRise": [32.0, 37.3]}},
+    {"size": "40", "is": {"trouserWaistband": [54.35, 55.65], "thigh": [38.9, 41.4], "inseam": [74.9, 80.0], "legOpening": [21.3, 26.9], "frontRise": [32.8, 38.1]}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["tshirt"], "fit": ["american script", "chase"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/s-s-american-script-t-shirt-ash-heather-40", "readAt": "2026-12-17", "says": "S/S American Script T-Shirt, \"loose fit\". The S/S Chase T-Shirt has the same numbers, in cm, laid flat. Length from the center of the neck at the back."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50.5, "shoulder": 42.9, "hem": 50.5, "sleeveLength": 18.5, "backLength": 68.6}},
+    {"size": "S", "is": {"chest": 53.6, "shoulder": 45.5, "hem": 53.6, "sleeveLength": 19.6, "backLength": 70.6}},
+    {"size": "M", "is": {"chest": 56.4, "shoulder": 48.0, "hem": 56.4, "sleeveLength": 20.6, "backLength": 72.4}},
+    {"size": "L", "is": {"chest": 59.4, "shoulder": 50.5, "hem": 59.4, "sleeveLength": 21.6, "backLength": 74.4}},
+    {"size": "XL", "is": {"chest": 62.5, "shoulder": 53.1, "hem": 62.5, "sleeveLength": 22.6, "backLength": 77.5}},
+    {"size": "XXL", "is": {"chest": 65.5, "shoulder": 55.6, "hem": 65.5, "sleeveLength": 23.6, "backLength": 80.5}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["tshirt"], "fit": ["pocket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/s-s-pocket-t-shirt-black-282", "readAt": "2026-12-17", "says": "S/S Pocket T-Shirt, \"regular fit\", in cm, laid flat. Length from the center of the neck at the back."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 47.5, "shoulder": 39.1, "hem": 47.5, "sleeveLength": 21.6, "backLength": 66.5}},
+    {"size": "S", "is": {"chest": 50.5, "shoulder": 41.4, "hem": 50.5, "sleeveLength": 22.6, "backLength": 68.6}},
+    {"size": "M", "is": {"chest": 53.6, "shoulder": 43.9, "hem": 53.6, "sleeveLength": 23.6, "backLength": 70.6}},
+    {"size": "L", "is": {"chest": 56.4, "shoulder": 46.5, "hem": 56.4, "sleeveLength": 24.4, "backLength": 72.4}},
+    {"size": "XL", "is": {"chest": 59.4, "shoulder": 49.0, "hem": 59.4, "sleeveLength": 25.4, "backLength": 75.4}},
+    {"size": "XXL", "is": {"chest": 62.5, "shoulder": 51.6, "hem": 62.5, "sleeveLength": 26.4, "backLength": 78.5}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/s-s-american-script-t-shirt-ash-heather-40", "readAt": "2026-12-17", "says": "From the lowest to the highest of the American Script, Chase and Pocket T-Shirt, in cm, laid flat. Length from the center of the neck at the back."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"chest": [47.5, 50.5], "shoulder": [39.1, 42.9], "hem": [47.5, 50.5], "sleeveLength": [18.5, 21.6], "backLength": [66.5, 68.6]}},
+    {"size": "S", "is": {"chest": [50.5, 53.6], "shoulder": [41.4, 45.5], "hem": [50.5, 53.6], "sleeveLength": [19.6, 22.6], "backLength": [68.6, 70.6]}},
+    {"size": "M", "is": {"chest": [53.6, 56.4], "shoulder": [43.9, 48.0], "hem": [53.6, 56.4], "sleeveLength": [20.6, 23.6], "backLength": [70.6, 72.4]}},
+    {"size": "L", "is": {"chest": [56.4, 59.4], "shoulder": [46.5, 50.5], "hem": [56.4, 59.4], "sleeveLength": [21.6, 24.4], "backLength": [72.4, 74.4]}},
+    {"size": "XL", "is": {"chest": [59.4, 62.5], "shoulder": [49.0, 53.1], "hem": [59.4, 62.5], "sleeveLength": [22.6, 25.4], "backLength": [75.4, 77.5]}},
+    {"size": "XXL", "is": {"chest": [62.5, 65.5], "shoulder": [51.6, 55.6], "hem": [62.5, 65.5], "sleeveLength": [23.6, 26.4], "backLength": [78.5, 80.5]}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["shirt"], "fit": ["madison cord", "madison corduroy"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/l-s-madison-cord-shirt-raven-952", "readAt": "2026-12-17", "says": "L/S Madison Cord Shirt, \"regular fit\", in cm, laid flat. Length from the center of the neck at the back."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50.0, "shoulder": 39.6, "hem": 50.0, "sleeveLength": 63.0, "backLength": 71.9}},
+    {"size": "S", "is": {"chest": 53.1, "shoulder": 41.9, "hem": 53.1, "sleeveLength": 64.0, "backLength": 73.9}},
+    {"size": "M", "is": {"chest": 55.9, "shoulder": 44.5, "hem": 55.9, "sleeveLength": 65.0, "backLength": 75.9}},
+    {"size": "L", "is": {"chest": 58.9, "shoulder": 47.0, "hem": 58.9, "sleeveLength": 66.0, "backLength": 78.0}},
+    {"size": "XL", "is": {"chest": 62.0, "shoulder": 49.5, "hem": 62.0, "sleeveLength": 67.1, "backLength": 81.0}},
+    {"size": "XXL", "is": {"chest": 65.0, "shoulder": 52.1, "hem": 65.0, "sleeveLength": 68.1, "backLength": 84.1}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["shirt"], "fit": ["og madison"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/l-s-og-madison-shirt-black-138", "readAt": "2026-12-17", "says": "L/S OG Madison Shirt, \"loose fit\", in cm, laid flat. Length from the center of the neck at the back."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 55.1, "shoulder": 43.4, "hem": 55.1, "sleeveLength": 61.0, "backLength": 71.9}},
+    {"size": "S", "is": {"chest": 57.9, "shoulder": 46.0, "hem": 57.9, "sleeveLength": 62.0, "backLength": 73.9}},
+    {"size": "M", "is": {"chest": 61.0, "shoulder": 48.5, "hem": 61.0, "sleeveLength": 63.0, "backLength": 75.9}},
+    {"size": "L", "is": {"chest": 64.0, "shoulder": 51.1, "hem": 64.0, "sleeveLength": 64.0, "backLength": 78.0}},
+    {"size": "XL", "is": {"chest": 67.1, "shoulder": 53.6, "hem": 67.1, "sleeveLength": 65.0, "backLength": 81.0}},
+    {"size": "XXL", "is": {"chest": 70.1, "shoulder": 55.9, "hem": 70.1, "sleeveLength": 66.0, "backLength": 84.1}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/l-s-madison-cord-shirt-raven-952", "readAt": "2026-12-17", "says": "From the lowest to the highest of the Madison Cord and the OG Madison Shirt, in cm, laid flat. Length from the center of the neck at the back."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"chest": [50.0, 55.1], "shoulder": [39.6, 43.4], "hem": [50.0, 55.1], "sleeveLength": [61.0, 63.0], "backLength": 71.9}},
+    {"size": "S", "is": {"chest": [53.1, 57.9], "shoulder": [41.9, 46.0], "hem": [53.1, 57.9], "sleeveLength": [62.0, 64.0], "backLength": 73.9}},
+    {"size": "M", "is": {"chest": [55.9, 61.0], "shoulder": [44.5, 48.5], "hem": [55.9, 61.0], "sleeveLength": [63.0, 65.0], "backLength": 75.9}},
+    {"size": "L", "is": {"chest": [58.9, 64.0], "shoulder": [47.0, 51.1], "hem": [58.9, 64.0], "sleeveLength": [64.0, 66.0], "backLength": 78.0}},
+    {"size": "XL", "is": {"chest": [62.0, 67.1], "shoulder": [49.5, 53.6], "hem": [62.0, 67.1], "sleeveLength": [65.0, 67.1], "backLength": 81.0}},
+    {"size": "XXL", "is": {"chest": [65.0, 70.1], "shoulder": [52.1, 55.9], "hem": [65.0, 70.1], "sleeveLength": [66.0, 68.1], "backLength": 84.1}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["jacket"], "fit": ["detroit"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/detroit-jacket-black-black-rigid-2193", "readAt": "2026-12-17", "says": "Detroit Jacket, \"regular fit\", a size up is advised for layers, in cm, laid flat. Length from the center of the neck at the back."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 53.1, "shoulder": 39.9, "hem": 51.1, "sleeveLength": 64.5, "backLength": 64.0}},
+    {"size": "S", "is": {"chest": 55.9, "shoulder": 42.4, "hem": 54.1, "sleeveLength": 65.5, "backLength": 66.0}},
+    {"size": "M", "is": {"chest": 58.9, "shoulder": 45.0, "hem": 56.9, "sleeveLength": 66.5, "backLength": 68.1}},
+    {"size": "L", "is": {"chest": 62.0, "shoulder": 47.5, "hem": 59.9, "sleeveLength": 67.6, "backLength": 70.1}},
+    {"size": "XL", "is": {"chest": 65.0, "shoulder": 50.0, "hem": 63.0, "sleeveLength": 68.6, "backLength": 72.9}},
+    {"size": "XXL", "is": {"chest": 68.1, "shoulder": 52.6, "hem": 66.0, "sleeveLength": 69.6, "backLength": 75.9}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["jacket"], "fit": ["og detroit"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/og-detroit-jacket-black-black-marble-dark-worn-34", "readAt": "2026-12-17", "says": "OG Detroit Jacket, \"Runs large\", in cm, laid flat. Length from the center of the neck at the back."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 57.4, "shoulder": 43.4, "hem": 49.5, "sleeveLength": 59.9, "backLength": 63.0}},
+    {"size": "S", "is": {"chest": 60.5, "shoulder": 46.0, "hem": 52.6, "sleeveLength": 61.0, "backLength": 65.0}},
+    {"size": "M", "is": {"chest": 63.5, "shoulder": 48.5, "hem": 55.6, "sleeveLength": 62.0, "backLength": 67.1}},
+    {"size": "L", "is": {"chest": 66.5, "shoulder": 51.1, "hem": 58.4, "sleeveLength": 63.0, "backLength": 69.1}},
+    {"size": "XL", "is": {"chest": 69.6, "shoulder": 53.6, "hem": 61.5, "sleeveLength": 64.0, "backLength": 71.9}},
+    {"size": "XXL", "is": {"chest": 72.4, "shoulder": 55.9, "hem": 64.5, "sleeveLength": 65.0, "backLength": 74.9}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["jacket"], "fit": ["og active"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/og-active-jacket-black-rigid-31", "readAt": "2026-12-17", "says": "OG Active Jacket, \"original loose fit\", in cm, laid flat. Length from the center of the neck at the back."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 61.0, "shoulder": 47.0, "hem": 47.0, "sleeveLength": 63.0, "backLength": 68.1}},
+    {"size": "S", "is": {"chest": 64.0, "shoulder": 49.5, "hem": 50.0, "sleeveLength": 64.0, "backLength": 70.1}},
+    {"size": "M", "is": {"chest": 67.1, "shoulder": 52.1, "hem": 53.1, "sleeveLength": 65.0, "backLength": 71.9}},
+    {"size": "L", "is": {"chest": 70.1, "shoulder": 54.6, "hem": 55.9, "sleeveLength": 66.0, "backLength": 73.9}},
+    {"size": "XL", "is": {"chest": 72.9, "shoulder": 56.9, "hem": 58.9, "sleeveLength": 67.1, "backLength": 77.0}},
+    {"size": "XXL", "is": {"chest": 75.9, "shoulder": 59.4, "hem": 62.0, "sleeveLength": 68.1, "backLength": 80.0}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/detroit-jacket-black-black-rigid-2193", "readAt": "2026-12-17", "says": "From the lowest to the highest of the Detroit, OG Detroit and OG Active Jacket, in cm, laid flat. Length from the center of the neck at the back."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"chest": [53.1, 61.0], "shoulder": [39.9, 47.0], "hem": [47.0, 51.1], "sleeveLength": [59.9, 64.5], "backLength": [63.0, 68.1]}},
+    {"size": "S", "is": {"chest": [55.9, 64.0], "shoulder": [42.4, 49.5], "hem": [50.0, 54.1], "sleeveLength": [61.0, 65.5], "backLength": [65.0, 70.1]}},
+    {"size": "M", "is": {"chest": [58.9, 67.1], "shoulder": [45.0, 52.1], "hem": [53.1, 56.9], "sleeveLength": [62.0, 66.5], "backLength": [67.1, 71.9]}},
+    {"size": "L", "is": {"chest": [62.0, 70.1], "shoulder": [47.5, 54.6], "hem": [55.9, 59.9], "sleeveLength": [63.0, 67.6], "backLength": [69.1, 73.9]}},
+    {"size": "XL", "is": {"chest": [65.0, 72.9], "shoulder": [50.0, 56.9], "hem": [58.9, 63.0], "sleeveLength": [64.0, 68.6], "backLength": [71.9, 77.0]}},
+    {"size": "XXL", "is": {"chest": [68.1, 75.9], "shoulder": [52.6, 59.4], "hem": [62.0, 66.0], "sleeveLength": [65.0, 69.6], "backLength": [74.9, 80.0]}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["knitwear"], "fit": ["chase"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/chase-sweat-black-gold-85", "readAt": "2026-12-17", "says": "Chase Sweat in cm, laid flat, \"regular fit\". Its sleeve starts at the neck and is left out. The Hooded Chase Jacket has the same chest."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50.0, "hem": 41.9}},
+    {"size": "S", "is": {"chest": 53.1, "hem": 45.0}},
+    {"size": "M", "is": {"chest": 55.9, "hem": 48.0}},
+    {"size": "L", "is": {"chest": 58.9, "hem": 51.1}},
+    {"size": "XL", "is": {"chest": 62.0, "hem": 54.1}},
+    {"size": "XXL", "is": {"chest": 65.0}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["knitwear"], "fit": ["american script"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/american-script-sweatshirt-black-1292", "readAt": "2026-12-17", "says": "American Script Sweatshirt in cm, laid flat, \"loose fit\"."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 55.1, "shoulder": 45.0, "hem": 43.9, "sleeveLength": 62.0}},
+    {"size": "S", "is": {"chest": 57.9, "shoulder": 47.5, "hem": 47.0, "sleeveLength": 63.0}},
+    {"size": "M", "is": {"chest": 61.0, "shoulder": 50.0, "hem": 50.0, "sleeveLength": 64.0}},
+    {"size": "L", "is": {"chest": 64.0, "shoulder": 52.6, "hem": 53.1, "sleeveLength": 65.0}},
+    {"size": "XL", "is": {"chest": 67.1, "shoulder": 55.1, "hem": 55.9, "sleeveLength": 66.0}},
+    {"size": "XXL", "is": {"chest": 70.1, "shoulder": 57.4, "hem": 58.9, "sleeveLength": 67.1}}
+  ]},
+  {"brand": ["Carhartt WIP", "Carhartt Work In Progress"], "garments": ["knitwear"], "fit": ["sweat", "sweatshirt", "hooded"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.carhartt-wip.com/en-us/products/american-script-sweatshirt-black-1292", "readAt": "2026-12-17", "says": "From the lowest to the highest chest of the Chase Sweat, Hooded Chase Jacket and American Script Sweatshirt, in cm, laid flat."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"chest": [50.0, 55.1]}},
+    {"size": "S", "is": {"chest": [53.0, 57.9]}},
+    {"size": "M", "is": {"chest": [55.9, 61.0]}},
+    {"size": "L", "is": {"chest": [58.9, 64.0]}},
+    {"size": "XL", "is": {"chest": [62.0, 67.1]}},
+    {"size": "XXL", "is": {"chest": [65.0, 70.1]}}
+  ]}
+]

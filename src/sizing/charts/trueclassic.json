@@ -1,0 +1,20 @@
+[
+  {"brand": ["True Classic", "True Classic Tees"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.trueclassictees.com/pages/curved-hem-2-pack", "readAt": "2026-12-17", "says": "Compare your measurements with this chart. (On product pages: between sizes? Size up for relaxed, down for fitted.)"}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 37, "waist": 30, "hip": 37}},
+    {"size": "M", "is": {"chest": 40, "waist": 33, "hip": 40}},
+    {"size": "L", "is": {"chest": 43, "waist": 36, "hip": 43}},
+    {"size": "XL", "is": {"chest": 47, "waist": 40, "hip": 47}},
+    {"size": "2XL", "is": {"chest": 51, "waist": 44, "hip": 51}},
+    {"size": "3XL", "is": {"chest": 55, "waist": 48, "hip": 55}},
+    {"size": "4XL", "is": {"chest": 59, "waist": 52, "hip": 59}}
+  ]},
+  {"brand": ["True Classic", "True Classic Tees"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.trueclassictees.com/pages/curved-hem-2-pack", "readAt": "2026-12-17", "says": "Compare your measurements with this chart. It stands on a page for tees. The chart for bottoms is a picture and was not read."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"waist": 30, "hip": 37}},
+    {"size": "M", "is": {"waist": 33, "hip": 40}},
+    {"size": "L", "is": {"waist": 36, "hip": 43}},
+    {"size": "XL", "is": {"waist": 40, "hip": 47}},
+    {"size": "2XL", "is": {"waist": 44, "hip": 51}},
+    {"size": "3XL", "is": {"waist": 48, "hip": 55}},
+    {"size": "4XL", "is": {"waist": 52, "hip": 59}}
+  ]}
+]

@@ -1,0 +1,50 @@
+[
+  {"brand": ["Represent", "REPRESENT"], "garments": ["knitwear"], "fit": ["boxy", "boxy hoodie", "oversized"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://row.representclo.com/pages/sizechart-inm413-initial-boxy-oversized-hoodie", "readAt": "2026-12-17", "says": "The brand's own \"Size Chart\" page, cm, width across. Two boxy hoodies, very wide on purpose."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XXS", "is": {"chest": 69, "sleeveLength": 59, "frontLength": 62.5}},
+    {"size": "XS", "is": {"chest": 70.2, "sleeveLength": 59, "frontLength": 63}},
+    {"size": "S", "is": {"chest": 71.5, "sleeveLength": 59, "frontLength": 63.5}},
+    {"size": "M", "is": {"chest": 74, "sleeveLength": 59, "frontLength": 64.5}},
+    {"size": "L", "is": {"chest": 77, "sleeveLength": 59, "frontLength": 66}},
+    {"size": "XL", "is": {"chest": 80, "sleeveLength": 59, "frontLength": 67.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 83, "sleeveLength": 59, "frontLength": 69}}
+  ]},
+  {"brand": ["Represent", "REPRESENT"], "garments": ["tshirt"], "fit": ["boxy", "oversized", "initial"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://representclo.com/pages/sizechart-inm4740-initial-oversized-boxy-t-shirt", "readAt": "2026-12-17", "says": "The brand's own \"Size Chart\" page, cm, width across. Initial oversized boxy tee."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 60.2, "sleeveLength": 21.2, "frontLength": 69}},
+    {"size": "S", "is": {"chest": 61.5, "sleeveLength": 21.8, "frontLength": 69.5}},
+    {"size": "M", "is": {"chest": 64, "sleeveLength": 22.2, "frontLength": 70.5}},
+    {"size": "L", "is": {"chest": 67, "sleeveLength": 23, "frontLength": 72}},
+    {"size": "XL", "is": {"chest": 70, "sleeveLength": 23.8, "frontLength": 73.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 71, "sleeveLength": 24.5, "frontLength": 75}}
+  ]},
+  {"brand": ["Represent", "REPRESENT"], "garments": ["tshirt"], "fit": ["owners club"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://representclo.com/products/represent-owners-club-t-shirt-flat-white", "readAt": "2026-12-17", "says": "The brand's own \"Size Chart\" page, cm, width across. Owners Club tee, the signature oversized tee."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"sleeveLength": 18.8, "frontLength": 71, "chest": 54.5}},
+    {"size": "XS", "is": {"sleeveLength": 20.2, "frontLength": 71.5, "chest": 55.8}},
+    {"size": "S", "is": {"sleeveLength": 20.8, "frontLength": 72, "chest": 57}},
+    {"size": "M", "is": {"sleeveLength": 21.2, "frontLength": 73, "chest": 59.5}},
+    {"size": "L", "is": {"sleeveLength": 22, "frontLength": 74.5, "chest": 62.5}},
+    {"size": "XL", "is": {"sleeveLength": 22.8, "frontLength": 76, "chest": 65.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"sleeveLength": 23.5, "frontLength": 77.5, "chest": 68.5}}
+  ]},
+  {"brand": ["Represent", "REPRESENT"], "garments": ["jeans"], "fit": ["baggy"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://row.representclo.com/pages/sizechart-mb6004-01-r3-baggy-denim", "readAt": "2026-12-17", "says": "The brand's own \"Size Chart\" page, cm, width across. R3 baggy denim."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 37, "frontRise": 31, "inseam": 80, "legOpening": 22}},
+    {"size": "29", "is": {"trouserWaistband": 38.2, "frontRise": 31.5, "inseam": 80, "legOpening": 22.5}},
+    {"size": "30", "is": {"trouserWaistband": 39.5, "frontRise": 32, "inseam": 80, "legOpening": 23}},
+    {"size": "31", "is": {"trouserWaistband": 40.8, "frontRise": 32.5, "inseam": 80, "legOpening": 23.5}},
+    {"size": "32", "is": {"trouserWaistband": 42, "frontRise": 33, "inseam": 80, "legOpening": 24}},
+    {"size": "33", "is": {"trouserWaistband": 43.5, "frontRise": 33.8, "inseam": 80, "legOpening": 24.7}},
+    {"size": "34", "is": {"trouserWaistband": 45, "frontRise": 34.5, "inseam": 80, "legOpening": 25.4}},
+    {"size": "36", "is": {"trouserWaistband": 48, "frontRise": 36, "inseam": 80, "legOpening": 26.6}},
+    {"size": "38", "is": {"trouserWaistband": 51, "frontRise": 37.5, "inseam": 80, "legOpening": 27.8}}
+  ]},
+  {"brand": ["Represent", "REPRESENT"], "garments": ["jeans"], "fit": ["r1", "essential denim", "slim"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://row.representclo.com/pages/denim-fit-guide", "readAt": "2026-12-17", "says": "The brand's own \"Size Chart\" page, cm, width across. R1 denim, slim."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 35, "frontRise": 28, "inseam": 78.5, "legOpening": 15}},
+    {"size": "29", "is": {"trouserWaistband": 36.2, "frontRise": 28.5, "inseam": 78.5, "legOpening": 15.2}},
+    {"size": "30", "is": {"trouserWaistband": 37.5, "frontRise": 29, "inseam": 78.5, "legOpening": 15.5}},
+    {"size": "31", "is": {"trouserWaistband": 38.8, "frontRise": 29.5, "inseam": 78.5, "legOpening": 15.8}},
+    {"size": "32", "is": {"trouserWaistband": 40, "frontRise": 30, "inseam": 78.5, "legOpening": 16}},
+    {"size": "33", "is": {"trouserWaistband": 41.5, "frontRise": 30.8, "inseam": 78.5, "legOpening": 16.5}},
+    {"size": "34", "is": {"trouserWaistband": 43, "frontRise": 31.5, "inseam": 78.5, "legOpening": 17}},
+    {"size": "36", "is": {"trouserWaistband": 46, "frontRise": 33, "inseam": 78.5, "legOpening": 17.7}},
+    {"size": "38", "is": {"trouserWaistband": 49, "frontRise": 34.5, "inseam": 78.5, "legOpening": 18.4}}
+  ]}
+]

@@ -11,9 +11,10 @@ final class NarrowingTests: XCTestCase {
         narrowing.stores = ["zara", "vince"]
         narrowing.highest = "80"
         narrowing.mySize = true
+        narrowing.likely = true
         narrowing.limit = 120
-        XCTAssertEqual(narrowing.query, ["sort": "price_up", "condition": "used", "stores": "zara|vince", "max": "80", "mySize": "true", "limit": "120"])
-        XCTAssertEqual(narrowing.count, 5)
+        XCTAssertEqual(narrowing.query, ["sort": "price_up", "condition": "used", "stores": "zara|vince", "max": "80", "mySize": "true", "likely": "true", "limit": "120"])
+        XCTAssertEqual(narrowing.count, 6)
         XCTAssertEqual(narrowing.cleared.query, ["sort": "price_up"])
     }
 

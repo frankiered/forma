@@ -1,0 +1,198 @@
+[
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-tshirt-regular-noos.html", "readAt": "2026-12-17", "says": "T-shirt, regular: body length, half chest, half waist, shoulder width, short sleeve. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"frontLength": [65, 68], "chest": [49, 51], "waist": [47, 49], "shoulder": [40, 42], "sleeveLength": [20.5, 22]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"frontLength": [67, 70], "chest": [51, 53], "waist": [49, 51], "shoulder": [42, 44], "sleeveLength": [21, 22.5]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"frontLength": [69, 72], "chest": [53, 55], "waist": [51, 53], "shoulder": [44, 46], "sleeveLength": [21.5, 23]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"frontLength": [71, 74], "chest": [56, 58], "waist": [54, 56], "shoulder": [47, 49], "sleeveLength": [22, 23.5]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"frontLength": [75, 78], "chest": [59, 61], "waist": [57, 59], "shoulder": [50, 52], "sleeveLength": [22.5, 24]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"frontLength": [77, 80], "chest": [63, 65], "waist": [61, 63], "shoulder": [54, 56], "sleeveLength": [23.5, 25]}},
+    {"size": "XXXL", "also": ["EU 60", "IT 60", "US 50", "3XL"], "is": {"frontLength": [79, 82], "chest": [67, 69], "waist": [65, 67], "shoulder": [58, 60], "sleeveLength": [24.5, 26]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["tshirt"], "fit": ["Long-sleeved", "Long Sleeved", "Long Sleeve"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/tshirt-long.html", "readAt": "2026-12-17", "says": "T-shirt, long sleeves: half chest, half waist, shoulders, sleeve from the uppermost seam. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"frontLength": [65, 68], "chest": [48, 50], "waist": [46, 48], "shoulder": [39, 41], "sleeveLength": [59, 65]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"frontLength": [67, 70], "chest": [50, 52], "waist": [48, 50], "shoulder": [41, 43], "sleeveLength": [61, 66]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"frontLength": [69, 72], "chest": [52, 54], "waist": [50, 52], "shoulder": [43, 45], "sleeveLength": [63, 67]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"frontLength": [71, 74], "chest": [55, 57], "waist": [53, 55], "shoulder": [46, 48], "sleeveLength": [65, 68]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"frontLength": [75, 78], "chest": [58, 60], "waist": [56, 58], "shoulder": [49, 51], "sleeveLength": [67, 70]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"frontLength": [77, 80], "chest": [62, 64], "waist": [60, 62], "shoulder": [53, 55], "sleeveLength": [68, 73]}},
+    {"size": "XXXL", "also": ["EU 60", "IT 60", "US 50", "3XL"], "is": {"frontLength": [79, 82], "chest": [66, 68], "waist": [64, 66], "shoulder": [57, 59], "sleeveLength": [69, 76]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["polo"], "fit": ["Long-sleeved", "Long Sleeved", "Long Sleeve"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/polo_long.html", "readAt": "2026-12-17", "says": "Polo, long sleeves: half chest, half waist, shoulders, sleeve from the uppermost seam. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"frontLength": [67, 68], "chest": [46.5, 50], "waist": [43.5, 46], "shoulder": [37, 41.2], "sleeveLength": [62, 63]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"frontLength": [69, 70], "chest": [49.5, 52], "waist": [46.5, 49], "shoulder": [40, 43], "sleeveLength": [63, 64]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"frontLength": [71, 72], "chest": [52.5, 55], "waist": [50.5, 52], "shoulder": [43, 46], "sleeveLength": [64, 65]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"frontLength": [73, 74], "chest": [55.5, 58], "waist": [52.5, 55], "shoulder": [45.7, 49], "sleeveLength": [65, 66]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"frontLength": [75, 76], "chest": [58.5, 62], "waist": [55.5, 59], "shoulder": [47.2, 53], "sleeveLength": [66, 67]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"frontLength": [77, 78], "chest": [62, 66], "waist": [60, 63], "shoulder": [49.7, 54], "sleeveLength": [67, 68]}},
+    {"size": "XXXL", "also": ["EU 60", "IT 60", "US 50", "3XL"], "is": {"frontLength": [79, 80], "chest": [67, 70], "waist": [64, 67], "shoulder": [55, 61], "sleeveLength": [67.5, 69]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/polo_long.html", "readAt": "2026-12-17", "says": "Polo, read on the chart for long sleeves and shown without the sleeve, as others may have short ones. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"frontLength": [67, 68], "chest": [46.5, 50], "waist": [43.5, 46], "shoulder": [37, 41.2]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"frontLength": [69, 70], "chest": [49.5, 52], "waist": [46.5, 49], "shoulder": [40, 43]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"frontLength": [71, 72], "chest": [52.5, 55], "waist": [50.5, 52], "shoulder": [43, 46]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"frontLength": [73, 74], "chest": [55.5, 58], "waist": [52.5, 55], "shoulder": [45.7, 49]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"frontLength": [75, 76], "chest": [58.5, 62], "waist": [55.5, 59], "shoulder": [47.2, 53]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"frontLength": [77, 78], "chest": [62, 66], "waist": [60, 63], "shoulder": [49.7, 54]}},
+    {"size": "XXXL", "also": ["EU 60", "IT 60", "US 50", "3XL"], "is": {"frontLength": [79, 80], "chest": [67, 70], "waist": [64, 67], "shoulder": [55, 61]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-sweaters-regular.html", "readAt": "2026-12-17", "says": "Sweaters, regular: body length from the highest shoulder point, half chest, shoulders, sleeve. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"frontLength": [65, 67], "chest": [51, 53], "shoulder": [41, 43], "sleeveLength": [62, 64]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"frontLength": [67, 69], "chest": [53, 55], "shoulder": [43, 45], "sleeveLength": [63, 65]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"frontLength": [69, 71], "chest": [55, 57], "shoulder": [45, 47], "sleeveLength": [64, 66]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"frontLength": [71, 73], "chest": [58, 59], "shoulder": [48, 50], "sleeveLength": [65, 67]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"frontLength": [73, 75], "chest": [61, 63], "shoulder": [51, 53], "sleeveLength": [66, 68]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"frontLength": [75, 77], "chest": [64, 66], "shoulder": [54, 56], "sleeveLength": [67, 69]}},
+    {"size": "XXXL", "also": ["EU 60", "IT 60", "US 50", "3XL"], "is": {"frontLength": [77, 79], "chest": [67, 69], "shoulder": [57, 59], "sleeveLength": [68, 70]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-casual-shirt-reglularfit.html", "readAt": "2026-12-17", "says": "Casual shirts, regular fit: collar, chest seam to seam, sleeve, mid-back length. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["37"], "is": {"neck": [36, 37], "chest": [51, 53], "sleeveLength": [64, 65], "backLength": [74, 75]}},
+    {"size": "S", "also": ["38"], "is": {"neck": [37, 38], "chest": [52, 54], "sleeveLength": [65, 66], "backLength": [75, 76]}},
+    {"size": "M", "also": ["39", "40", "39/40"], "is": {"neck": [39, 40], "chest": [55, 57], "sleeveLength": [66, 67], "backLength": [77, 78]}},
+    {"size": "L", "also": ["41", "42", "41/42"], "is": {"neck": [41, 42], "chest": [59, 61], "sleeveLength": [67, 68], "backLength": [79, 80]}},
+    {"size": "XL", "also": ["43", "44", "43/44"], "is": {"neck": [43, 44], "chest": [63, 65], "sleeveLength": [69, 70], "backLength": [81, 82]}},
+    {"size": "XXL", "also": ["45", "46", "45/46", "2XL"], "is": {"neck": [45, 46], "chest": [67, 69], "sleeveLength": [70, 71], "backLength": [82, 83]}},
+    {"size": "XXXL", "also": ["47", "48", "47/48", "3XL"], "is": {"neck": [47, 48], "chest": [71, 73], "sleeveLength": [71, 72], "backLength": [83, 84]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["shirt"], "fit": ["Slim Fit", "slim"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-casual-shirt-slimfit.html", "readAt": "2026-12-17", "says": "Casual shirts, slim fit: collar, chest seam to seam, sleeve, mid-back length. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["37"], "is": {"neck": [36, 37], "chest": [48, 50], "sleeveLength": [64, 65], "backLength": [72, 73]}},
+    {"size": "S", "also": ["38"], "is": {"neck": [37, 38], "chest": [50, 52], "sleeveLength": [64.5, 65.5], "backLength": [74, 75]}},
+    {"size": "M", "also": ["39", "40", "39/40"], "is": {"neck": [39, 40], "chest": [53, 55], "sleeveLength": [65, 66], "backLength": [76, 77]}},
+    {"size": "L", "also": ["41", "42", "41/42"], "is": {"neck": [41, 42], "chest": [56, 58], "sleeveLength": [65.5, 66.5], "backLength": [78, 79]}},
+    {"size": "XL", "also": ["43", "44", "43/44"], "is": {"neck": [43, 44], "chest": [59, 61], "sleeveLength": [66.5, 67.5], "backLength": [80, 81]}},
+    {"size": "XXL", "also": ["45", "46", "45/46", "2XL"], "is": {"neck": [44, 45], "chest": [63, 65], "sleeveLength": [67, 68], "backLength": [82, 83]}},
+    {"size": "XXXL", "also": ["47", "48", "47/48", "3XL"], "is": {"neck": [46, 47], "chest": [67, 69], "sleeveLength": [67.5, 68.5], "backLength": [83, 84]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["shirt"], "fit": ["Overshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/overshirt.html", "readAt": "2026-12-17", "says": "Overshirt: collar, chest seam to seam, sleeve, mid-back length. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["37"], "is": {"neck": [37, 38], "chest": [51, 53], "sleeveLength": [63, 64], "backLength": [71, 72]}},
+    {"size": "S", "also": ["38"], "is": {"neck": [38, 39], "chest": [52, 54], "sleeveLength": [64, 65], "backLength": [73, 74]}},
+    {"size": "M", "also": ["39", "40", "39/40"], "is": {"neck": [39, 40], "chest": [55, 57], "sleeveLength": [64.5, 65.5], "backLength": [75, 76]}},
+    {"size": "L", "also": ["41", "42", "41/42"], "is": {"neck": [41, 42], "chest": [58, 61], "sleeveLength": [65, 66], "backLength": [77, 78]}},
+    {"size": "XL", "also": ["43", "44", "43/44"], "is": {"neck": [42, 43], "chest": [61, 63], "sleeveLength": [66, 67], "backLength": [79, 80]}},
+    {"size": "XXL", "also": ["45", "46", "45/46", "2XL"], "is": {"neck": [44, 45], "chest": [65, 67], "sleeveLength": [67, 68], "backLength": [81, 82]}},
+    {"size": "XXXL", "also": ["47", "48", "47/48", "3XL"], "is": {"neck": [46, 47], "chest": [69, 71], "sleeveLength": [69, 70], "backLength": [83, 84]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["shirt"], "fit": ["Business Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/business-shirt.html", "readAt": "2026-12-17", "says": "Business shirts, regular: 1/2 chest, sleeve length and back length for each collar size. The shop does not say which shirts are business shirts."}, "basis": "published", "sizes": [
+    {"size": "37", "is": {"chest": 51, "sleeveLength": 65.3, "backLength": 77.5}},
+    {"size": "38", "is": {"chest": 53, "sleeveLength": 65.8, "backLength": 78}},
+    {"size": "39", "is": {"chest": 55, "sleeveLength": 66.3, "backLength": 79.5}},
+    {"size": "40", "is": {"chest": 57, "sleeveLength": 66.8, "backLength": 80}},
+    {"size": "41", "is": {"chest": 59, "sleeveLength": 67.3, "backLength": 80.5}},
+    {"size": "42", "is": {"chest": 61, "sleeveLength": 67.8, "backLength": 81}},
+    {"size": "43", "is": {"chest": 63, "sleeveLength": 68.3, "backLength": 81.5}},
+    {"size": "44", "is": {"chest": 65, "sleeveLength": 68.8, "backLength": 82}},
+    {"size": "45", "is": {"chest": 67, "sleeveLength": 69.3, "backLength": 82.5}},
+    {"size": "46", "is": {"chest": 69, "sleeveLength": 69.8, "backLength": 83}},
+    {"size": "47", "is": {"chest": 71, "sleeveLength": 70.3, "backLength": 83.5}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["shirt"], "fit": ["Slim Fit Business Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/business-shirt.html", "readAt": "2026-12-17", "says": "Business shirts, slim: 1/2 chest, sleeve length and back length for each collar size. The shop does not say which shirts are business shirts."}, "basis": "published", "sizes": [
+    {"size": "37", "is": {"chest": 50, "sleeveLength": 65.9, "backLength": 76.7}},
+    {"size": "38", "is": {"chest": 51.5, "sleeveLength": 66.2, "backLength": 77.6}},
+    {"size": "39", "is": {"chest": 53, "sleeveLength": 66.5, "backLength": 78.6}},
+    {"size": "40", "is": {"chest": 54.5, "sleeveLength": 66.8, "backLength": 79.5}},
+    {"size": "41", "is": {"chest": 56, "sleeveLength": 67.1, "backLength": 80.5}},
+    {"size": "42", "is": {"chest": 57.5, "sleeveLength": 67.4, "backLength": 81.4}},
+    {"size": "43", "is": {"chest": 59, "sleeveLength": 67.7, "backLength": 82.4}},
+    {"size": "44", "is": {"chest": 60.5, "sleeveLength": 68, "backLength": 83.3}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["shirt"], "fit": ["Extra Slim Fit", "Extra Slim"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/business-shirt.html", "readAt": "2026-12-17", "says": "Business shirts, extra slim: 1/2 chest, sleeve length and back length for each collar size. The shop does not say which shirts are business shirts."}, "basis": "published", "sizes": [
+    {"size": "37", "is": {"chest": 47.5, "sleeveLength": 65.3, "backLength": 75.2}},
+    {"size": "38", "is": {"chest": 49, "sleeveLength": 65.6, "backLength": 76.1}},
+    {"size": "39", "is": {"chest": 50.5, "sleeveLength": 65.9, "backLength": 77.1}},
+    {"size": "40", "is": {"chest": 52, "sleeveLength": 66.2, "backLength": 78}},
+    {"size": "41", "is": {"chest": 53.5, "sleeveLength": 66.5, "backLength": 79}},
+    {"size": "42", "is": {"chest": 55, "sleeveLength": 66.8, "backLength": 79.9}},
+    {"size": "43", "is": {"chest": 56.5, "sleeveLength": 67.1, "backLength": 80.8}},
+    {"size": "44", "is": {"chest": 58, "sleeveLength": 67.4, "backLength": 81.7}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["jacket"], "fit": ["Shacket", "Shirt Jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-link.html", "readAt": "2026-12-17", "says": "Link shirt jacket: mid-back length, shoulders, half waist under the first button, sleeve. No chest. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"backLength": [69.5, 71.5], "shoulder": [45.5, 47.5], "waist": [50, 52], "sleeveLength": [60.5, 62.5]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"backLength": [72, 74], "shoulder": [47.5, 49.5], "waist": [51, 53], "sleeveLength": [61, 63]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"backLength": [74, 76], "shoulder": [49, 51], "waist": [54, 56], "sleeveLength": [62, 64]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"backLength": [76, 78], "shoulder": [50.5, 52.5], "waist": [57, 59], "sleeveLength": [64, 66]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"backLength": [78, 80], "shoulder": [52, 54], "waist": [61, 63], "sleeveLength": [66, 68]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"backLength": [80, 82], "shoulder": [53.5, 55.5], "waist": [65, 67], "sleeveLength": [67, 69]}},
+    {"size": "XXXL", "also": ["EU 60", "IT 60", "US 50", "3XL"], "is": {"backLength": [81, 83], "shoulder": [55, 57], "waist": [69, 71], "sleeveLength": [68, 70]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["jacket"], "fit": ["Gilet", "Vest"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-zurs.html", "readAt": "2026-12-17", "says": "Casual vests: half waist at the narrowest, shoulders, mid-back length. No chest. Each number is a range. Between two sizes the shop says to take the larger one."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"waist": [49.5, 51.5], "shoulder": [41, 43], "backLength": [64.6, 66.5]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"waist": [51.5, 53.5], "shoulder": [42, 44], "backLength": [66.5, 68.5]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"waist": [53.5, 55.5], "shoulder": [43, 45], "backLength": [68.5, 69.5]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"waist": [56.5, 58.5], "shoulder": [44.5, 46.5], "backLength": [70.5, 72.5]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"waist": [59.5, 61.5], "shoulder": [46, 48], "backLength": [72.5, 74.5]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"waist": [63, 65], "shoulder": [47.7, 49.7], "backLength": [74.5, 76.5]}},
+    {"size": "XXXL", "also": ["EU 60", "IT 60", "US 50", "3XL"], "is": {"waist": [66.5, 68.5], "shoulder": [49.4, 51.4], "backLength": [76.5, 78.5]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["jacket"], "fit": ["Block"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-block.html", "readAt": "2026-12-17", "says": "Model Block: half waist at the narrowest, shoulders, mid-back length, sleeve. No chest. The page does not say what kind of jacket it is."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"waist": [53, 55], "shoulder": [44, 46], "backLength": [69, 71], "sleeveLength": [64, 66]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"waist": [55, 57], "shoulder": [45, 47], "backLength": [71, 73], "sleeveLength": [65, 67]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"waist": [57, 59], "shoulder": [46, 48], "backLength": [73, 75], "sleeveLength": [66, 68]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"waist": [60, 62], "shoulder": [47.7, 49.7], "backLength": [75, 77], "sleeveLength": [67.5, 69.5]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"waist": [63, 65], "shoulder": [49.4, 51.4], "backLength": [77, 79], "sleeveLength": [69, 71]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"waist": [66, 68], "shoulder": [51.1, 53.1], "backLength": [79, 81], "sleeveLength": [70, 72]}},
+    {"size": "XXXL", "also": ["EU 60", "IT 60", "US 50", "3XL"], "is": {"waist": [69, 71], "shoulder": [52.8, 54.8], "backLength": [81, 83], "sleeveLength": [71, 73]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["jacket"], "fit": ["Corso"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-corso.html", "readAt": "2026-12-17", "says": "Model Corso: half waist at the narrowest, shoulders, mid-back length, sleeve. No chest. The page does not say what kind of jacket it is."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"waist": [48.5, 50.5], "shoulder": [44.5, 46.5], "backLength": [80, 82], "sleeveLength": [64.5, 66.5]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"waist": [50.5, 52.5], "shoulder": [45.5, 47.5], "backLength": [82, 84], "sleeveLength": [65.5, 67.5]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"waist": [52.5, 54.5], "shoulder": [46.5, 48.5], "backLength": [84, 86], "sleeveLength": [66.5, 68.5]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"waist": [55.5, 57.5], "shoulder": [48.2, 50.2], "backLength": [86, 88], "sleeveLength": [68.5, 70.5]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"waist": [58.5, 60.5], "shoulder": [49.9, 51.9], "backLength": [88, 90], "sleeveLength": [70.5, 72.5]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"waist": [61.5, 63.5], "shoulder": [51.6, 53.6], "backLength": [91, 93], "sleeveLength": [71.5, 73.5]}},
+    {"size": "XXXL", "also": ["EU 60", "IT 60", "US 50", "3XL"], "is": {"waist": [64.5, 66.5], "shoulder": [53.3, 55.3], "backLength": [94, 96], "sleeveLength": [72.5, 74.5]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["jacket"], "fit": ["Copenhagen"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-copenhagen.html", "readAt": "2026-12-17", "says": "Model Copenhagen: half waist at the narrowest, shoulders, mid-back length, sleeve. No chest. The page does not say what kind of jacket it is. XXXL is misprinted."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44", "IT 44", "US 34"], "is": {"waist": [51, 54], "shoulder": [44, 46], "backLength": [87, 91], "sleeveLength": [63, 64]}},
+    {"size": "S", "also": ["EU 46", "IT 46", "US 36"], "is": {"waist": [53, 56], "shoulder": [45, 47], "backLength": [89, 93], "sleeveLength": [64, 66]}},
+    {"size": "M", "also": ["EU 48", "IT 48", "US 38"], "is": {"waist": [55, 58], "shoulder": [46, 48], "backLength": [91, 95], "sleeveLength": [65, 67]}},
+    {"size": "L", "also": ["EU 50", "IT 50", "US 40"], "is": {"waist": [58, 61], "shoulder": [47.7, 49.7], "backLength": [93, 97], "sleeveLength": [67, 69]}},
+    {"size": "XL", "also": ["EU 54", "IT 54", "US 44"], "is": {"waist": [64, 67], "shoulder": [49.5, 51.4], "backLength": [96, 100], "sleeveLength": [69.5, 71.5]}},
+    {"size": "XXL", "also": ["EU 56", "IT 56", "US 46", "2XL"], "is": {"waist": [67, 70], "shoulder": [51.1, 53.1], "backLength": [99, 103], "sleeveLength": [70.5, 72.5]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-ale.html", "readAt": "2026-12-17", "says": "Jeans Ale, the chart that the jeans page links to: half waist for each EU size, with the US size. Each number is a range."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["30", "XS", "EU 44", "IT 44"], "is": {"trouserWaistband": [40.6, 42.6]}},
+    {"size": "46", "also": ["31", "S", "EU 46", "IT 46"], "is": {"trouserWaistband": [41.9, 43.9]}},
+    {"size": "48", "also": ["32", "33", "32/33", "M", "EU 48", "IT 48"], "is": {"trouserWaistband": [43.2, 45.2]}},
+    {"size": "50", "also": ["34", "L", "EU 50", "IT 50"], "is": {"trouserWaistband": [45.8, 47.8]}},
+    {"size": "52", "also": ["36", "L/XL", "EU 52", "IT 52"], "is": {"trouserWaistband": [48.4, 50.4]}},
+    {"size": "54", "also": ["38", "XL", "EU 54", "IT 54"], "is": {"trouserWaistband": [51, 53]}},
+    {"size": "56", "also": ["40", "XXL", "EU 56", "IT 56"], "is": {"trouserWaistband": [53.6, 55.6]}},
+    {"size": "58", "also": ["42", "XXL/3XL", "EU 58", "IT 58"], "is": {"trouserWaistband": [56.2, 58.2]}},
+    {"size": "60", "also": ["3XL", "EU 60", "IT 60"], "is": {"trouserWaistband": [58.8, 60.8]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-justin.html", "readAt": "2026-12-17", "says": "Trousers Justin, the chart that the trousers page links to: half waist and an inseam of 82 for each US size. The header says inches, the numbers are centimeters."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": [37.1, 39.1], "inseam": 82}},
+    {"size": "29", "is": {"trouserWaistband": [38.1, 40.1], "inseam": 82}},
+    {"size": "30", "also": ["EU 44", "IT 44"], "is": {"trouserWaistband": [39.1, 41.1], "inseam": 82}},
+    {"size": "31", "also": ["EU 46", "IT 46", "46"], "is": {"trouserWaistband": [40.4, 42.4], "inseam": 82}},
+    {"size": "32", "also": ["EU 48", "IT 48", "48"], "is": {"trouserWaistband": [41.7, 43.7], "inseam": 82}},
+    {"size": "33", "is": {"trouserWaistband": [43, 45], "inseam": 82}},
+    {"size": "34", "also": ["EU 50", "IT 50", "50"], "is": {"trouserWaistband": [44.3, 46.3], "inseam": 82}},
+    {"size": "35", "is": {"trouserWaistband": [45.6, 47.6], "inseam": 82}},
+    {"size": "36", "also": ["EU 52", "IT 52", "52"], "is": {"trouserWaistband": [46.9, 48.9], "inseam": 82}},
+    {"size": "38", "also": ["EU 54", "IT 54", "54"], "is": {"trouserWaistband": [49.5, 51.5], "inseam": 82}},
+    {"size": "40", "also": ["EU 56", "IT 56", "56"], "is": {"trouserWaistband": [52.1, 54.1], "inseam": 82}},
+    {"size": "42", "also": ["EU 58", "IT 58", "58"], "is": {"trouserWaistband": [54.7, 56.7], "inseam": 82}},
+    {"size": "44", "is": {"trouserWaistband": [57.3, 59.3], "inseam": 82}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["trousers"], "fit": ["Joggers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.boggi.com/en_US/size-chart-joggers.html", "readAt": "2026-12-17", "says": "Joggers: half waist, which with an elastic band is its width at rest. Each number is a range."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": [34, 37.5]}},
+    {"size": "S", "is": {"trouserWaistband": [36, 39.5]}},
+    {"size": "M", "is": {"trouserWaistband": [38, 41.5]}},
+    {"size": "L", "is": {"trouserWaistband": [40, 44]}},
+    {"size": "XL", "is": {"trouserWaistband": [42, 46.5]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": [44, 49]}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"trouserWaistband": [46, 51.5]}}
+  ]},
+  {"brand": ["Boggi Milano", "Boggi"], "garments": ["jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.boggi.com/en_US/size-clothing.html", "readAt": "2026-12-17", "says": "Men's clothing: the UK/US chest size in inches for each Italian size, from the shop's conversion table."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "US 34"], "is": {"chest": 34}},
+    {"size": "46", "also": ["IT 46", "EU 46", "US 36"], "is": {"chest": 36}},
+    {"size": "48", "also": ["IT 48", "EU 48", "US 38"], "is": {"chest": 38}},
+    {"size": "50", "also": ["IT 50", "EU 50", "US 40"], "is": {"chest": 40}},
+    {"size": "52", "also": ["IT 52", "EU 52", "US 42"], "is": {"chest": 42}},
+    {"size": "54", "also": ["IT 54", "EU 54", "US 44"], "is": {"chest": 44}},
+    {"size": "56", "also": ["IT 56", "EU 56", "US 46"], "is": {"chest": 46}},
+    {"size": "58", "also": ["IT 58", "EU 58", "US 48"], "is": {"chest": 48}},
+    {"size": "60", "also": ["IT 60", "EU 60", "US 50"], "is": {"chest": 50}},
+    {"size": "62", "also": ["IT 62", "EU 62", "US 52"], "is": {"chest": 52}}
+  ]}
+]

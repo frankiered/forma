@@ -23,7 +23,7 @@ It needs Node 20.8, `npm ci`, Google Chrome, and a screen: on a server, stay sig
 ## What it never does
 
 - It never signs in, buys, fills a bag, or agrees to cookies.
-- It does not hide that a program drives it, and it does not answer a check for robots. If you are there, you have three minutes to answer it yourself. If not, the store is left alone for a day, and so it is after any other refusal. `%LOCALAPPDATA%\forma-home\pauses.json` holds until when.
+- It does not hide that a program drives it, and it does not answer a check for robots. Some of these checks run in the background, and Chrome passes them without anybody noticing. The reader notices, and treats that as a refusal too. If you are there, you have three minutes to answer it yourself. If not, the store is left alone for a day, and so it is after any other refusal. `%LOCALAPPDATA%\forma-home\pauses.json` holds until when.
 - It opens only stores whose record in `src/retailers/stores` allows `browser`, and only pages that the store's robots.txt allows. The owner asked for these two stores and no others.
 
 ## Its key

@@ -1,11 +1,11 @@
 import * as cheerio from 'cheerio';
-import type { CategoryId } from '@/domain/categories';
+import { categoryField, type CategoryId } from '@/domain/categories';
 import type { ListedPiece, StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost, rowsOf, visibleText } from '@/retailers/shared';
-import { parseChart } from '@/server/import/chart';
+import { parseChart, type ChartResult } from '@/server/import/chart';
 import { NOT_A_GARMENT, categoryFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
-import type { ParsedVariant } from '@/server/import/types';
+import type { ParsedMeasurement, ParsedVariant } from '@/server/import/types';
 import { FetchProblem } from '@/server/net/problem';
 
 interface Hydrated { colors?: { name?: string; inStock?: boolean; sizeSins?: string[] }[]; sizes?: { name?: string; sizeSins?: string[] }[] }
@@ -91,6 +91,56 @@ function pieces(html: string, category: CategoryId, own: boolean): ListedPiece[]
   });
 }
 
+const IN = 2.54;
+/**
+ * What the shop measures on the one size it has in its studio: "Measurements from size M", then "Chest: 44in / 112cm". Widths go all the way around,
+ * but a few pages give them as the piece lies flat (RAILS: "Chest: 22.75in"). Nobody has a chest of 75 cm or less all the way around, and no leg opens
+ * less than 22 cm around, so the number itself says which of the two it is.
+ */
+const MEASURED: Record<string, { field: string; flatUpTo?: number }> = {
+  chest: { field: 'chest', flatUpTo: 75 }, waist: { field: 'trouserWaistband', flatUpTo: 60 }, hip: { field: 'hip', flatUpTo: 70 }, 'leg opening': { field: 'legOpening', flatUpTo: 22 },
+  length: { field: 'frontLength' }, sleeve: { field: 'sleeveLength' }, rise: { field: 'frontRise' }, inseam: { field: 'inseam' },
+};
+const LEGS: CategoryId[] = ['trousers', 'jeans', 'shorts'];
+/** Longer than any sleeve from the shoulder, so it starts at the center of the back. Most makers here are measured that way, and a few are not. */
+const FROM_THE_BACK = 73;
+function oneSize($: cheerio.CheerioAPI, category: CategoryId | null, sold: string[]): ParsedMeasurement[] {
+  const block = $('dt').filter((_, el) => /^Measurements from size /i.test($(el).text().trim())).first();
+  const size = sold.find((s) => s.toLowerCase() === block.text().trim().replace(/^Measurements from size /i, '').toLowerCase());
+  if (!size) return [];
+  return block.next('dd').find('span').toArray().flatMap((el): ParsedMeasurement[] => {
+    const text = $(el).text().trim();
+    const [, label, inches] = /^([a-z ]{3,20}):\s*(\d{1,3}(?:\.\d+)?)\s?in\b/i.exec(text) ?? [];
+    const known = MEASURED[label?.toLowerCase() ?? ''];
+    const leg = LEGS.includes(category as CategoryId);
+    if (!known || !inches || (label!.toLowerCase() === 'waist' && !leg)) return [];
+    const full = Number(inches) * IN;
+    const around = known.flatUpTo !== undefined && full > known.flatUpTo;
+    // A shirt and a jacket have one length here, the one at the back.
+    const field = known.field === 'frontLength' && category && !categoryField(category, 'frontLength') ? 'backLength' : known.field;
+    return [{
+      size, field, cm: Math.round((around ? full / 2 : full) * 100) / 100, originalValue: Number(inches), originalUnit: 'in', method: around ? 'circumference_halved' : 'flat_retailer',
+      landmark: known.field === 'frontLength' ? 'unknown' : known.field === 'sleeveLength' && full > FROM_THE_BACK ? 'different' : 'similar', reliability: 'retailer_product', excerpt: `Size ${size}, ${text}`,
+    }];
+  });
+}
+/**
+ * The maker's own size table, which does not say whom or what it measures. "M is a chest of 38 to 40" is a body, and so is a table where a 31 has a waist
+ * of 31. One number an inch or two above the size can be the waistband: FRAME heads such a table "Product Measurements" in its own shop. That one is left out.
+ */
+function makersTable($: cheerio.CheerioAPI, brand: string, sold: string[]): ChartResult[] {
+  const table = $('table[data-testid="brand-measurement-table"]').first();
+  if (!table.length) return [];
+  // Turned on its side, so that sizes such as 31 stand in a row of sizes and not among numbers.
+  const [head, ...rows] = rowsOf($, table[0]!);
+  const kept = rows.filter((r) => sold.some((s) => s.toLowerCase() === r[0]?.toLowerCase()));
+  // "31 is for a waist of 31" only says the label again.
+  const columns = (head ?? []).map((label, i) => ({ label, cells: kept.map((r) => r[i] ?? '') })).slice(1);
+  const told = columns.filter((c) => !kept.every((r, i) => r[0] === c.cells[i]));
+  const body = told.length < columns.length || columns.some((c) => /^(chest|waist)/i.test(c.label) && c.cells.some((x) => /\d\s*[-–]\s*\d/.test(x)));
+  return kept.length && told.length && body ? [parseChart([['', ...kept.map((r) => r[0]!)], ...told.map((c) => [c.label, ...c.cells])], { context: `${brand} size guide`, knownSizes: sold, reliability: 'retailer_generic', kind: 'body' })] : [];
+}
+
 const shopbop: StoreAdapter = {
   id: 'shopbop', label: 'Shopbop', matches: onHost('shopbop.com'),
   canonical: (url) => `https://${url.host}${url.pathname}`,
@@ -111,15 +161,19 @@ const shopbop: StoreAdapter = {
       const sizes = (colour?.sizeSins ?? []).map((sin) => names.get(sin)).filter((s): s is string => !!s);
       if (!colour || !sizes.length) return [v];
       const stock = colour.inStock === false ? 'out_of_stock' : 'unknown';
-      return sizes.map((size) => ({ ...v, size, availability: stock, note: stock === 'unknown' ? 'The shop lists stock by color, not by size.' : '' }));
+      return sizes.map((size) => ({ ...v, ...sized(size), availability: stock, note: stock === 'unknown' ? 'The shop lists stock by color, not by size.' : '' }));
     });
-    const table = $('table[data-testid="brand-measurement-table"]').first();
     const brand = linked?.brand ?? '';
-    const charts = table.length ? [parseChart(rowsOf($, table[0]!), { context: `${brand} size guide`, knownSizes: [...names.values()], reliability: 'retailer_generic' })] : [];
+    const sold = [...new Set(names.values())];
+    const category = categoryFrom(linked?.name ?? '');
+    const label = (name: string) => { const s: { size: string; length?: string } = sized(name); return s.length ? `${s.size} ${s.length}` : s.size; };
+    const measured = oneSize($, category, sold).map((m) => ({ ...m, size: label(m.size) }));
+    const charts = [...(measured.length ? [{ measurements: measured, bodyRanges: [], rejected: [], questions: [] }] : []), ...makersTable($, brand, sold)];
+    const fit = plain($('[data-testid="fit-info-fit"]').first().text(), 200);
     const text = lines.join('\n');
     const shell = lines.find((l) => /^Shell:\s*\d/i.test(l))?.replace(/^Shell:\s*/i, '');
     return assemble({
-      retailer: 'shopbop', url, title: linked?.name ?? '', brand, variants, fetchedAt, imageUrl: linked?.image ?? null, fitText: linked?.description.slice(0, 400) ?? '',
+      retailer: 'shopbop', url, title: linked?.name ?? '', brand, variants, fetchedAt, imageUrl: linked?.image ?? null, fitText: [fit, linked?.description ?? ''].filter(Boolean).join(' ').slice(0, 400),
       reference: /\/vp\/v=1\/(\d+)\.htm/.exec(url)?.[1] ?? '', styleCode: afterLabel(/^Style #$/) || undefined, composition: shell,
     }, text, charts);
   },

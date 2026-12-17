@@ -1,7 +1,8 @@
 import type { CategoryId } from '@/domain/categories';
 import type { ListedPiece, StoreLists } from '@/retailers/contract';
 import { withoutQuery } from '@/retailers/shared';
-import { NOT_FOR_MEN, NOT_LEGS, beforeMeasures, isLegs, usedSize, type UsedSize } from '@/retailers/used/shop';
+import { NOT_FOR_MEN, NOT_LEGS, beforeMeasures, isLegs, sellersWords, usedSize, type UsedSize } from '@/retailers/used/shop';
+import { linesOf, readTape, sizeRemarks, tapeChart } from '@/retailers/used/tape';
 import { categoryFrom, compositionFrom, plain } from '@/server/import/facts';
 import { FetchProblem } from '@/server/net/problem';
 
@@ -70,11 +71,16 @@ function piece(t: Tile, wanted: CategoryId, address: string | undefined): Listed
   const colour = (t.colors ?? []).map((c) => plain(c.name, 30)).filter(Boolean).join(' / ');
   // Sellers name themselves and print measurements and search words below what they say about the piece.
   const about = beforeMeasures(description).split(/\bkeywords?\b|\btags?:|#/i, 1)[0]!.replace(/\S*@\S+/g, ' ').replace(/\s+/g, ' ').trim();
+  const variants = left.map((q) => ({ colour, ...sizeOf(plain(q.size_obj?.display ?? q.size_id, 40), title), price: price > 0 ? price : null, availability: 'in_stock' as const }));
+  // The whole description comes with the list, so the seller's own tape needs no second request.
+  const words = linesOf(t.description, 3000);
+  const chart = tapeChart(readTape(words, wanted, [...new Set(variants.map((v) => v.size))]).taped, sellersWords(wanted), wanted);
+  const remarks = sizeRemarks(words.replace(/\S*@\S+/g, ' '));
   return {
     url: address, title, brand: plain(t.brand, 80), category: wanted, imageUrl: picture.startsWith('https://') ? picture : null, currency: plain(t.price_amount?.currency_code, 3),
     ...(state === undefined ? {} : { condition: t.condition === 'nwt' ? 'new' as const : 'used' as const }), ...(composition ? { composition } : {}),
-    text: [state ? `Condition: ${state}` : '', t.catalog?.category_feature_objs?.[0]?.display ?? '', about.slice(0, 300)].filter(Boolean).join('. '),
-    variants: left.map((q) => ({ colour, ...sizeOf(plain(q.size_obj?.display ?? q.size_id, 40), title), price: price > 0 ? price : null, availability: 'in_stock' as const })),
+    text: [state ? `Condition: ${state}` : '', t.catalog?.category_feature_objs?.[0]?.display ?? '', remarks && about.slice(0, 300).includes(remarks) ? '' : remarks, about.slice(0, 300)].filter(Boolean).join('. '),
+    ...(chart ? { chart } : {}), variants,
   };
 }
 

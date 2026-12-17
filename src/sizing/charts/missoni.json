@@ -1,0 +1,22 @@
+[
+  {"brand": ["Missoni"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket", "trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://www.missoni.com/en-me/size-guide.html", "readAt": "2026-12-17", "says": "Men's sizes, measured directly on the body. Waist at its narrowest point."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44"], "is": {"chest": 92, "waist": 75, "hip": 91}},
+    {"size": "46", "also": ["IT 46", "EU 46"], "is": {"chest": 96, "waist": 79, "hip": 95}},
+    {"size": "48", "also": ["IT 48", "EU 48"], "is": {"chest": 100, "waist": 83, "hip": 99}},
+    {"size": "50", "also": ["IT 50", "EU 50"], "is": {"chest": 104, "waist": 87, "hip": 103}},
+    {"size": "52", "also": ["IT 52", "EU 52"], "is": {"chest": 108, "waist": 91, "hip": 107}},
+    {"size": "54", "also": ["IT 54", "EU 54"], "is": {"chest": 112, "waist": 95, "hip": 111}},
+    {"size": "56", "also": ["IT 56", "EU 56"], "is": {"chest": 116, "waist": 99, "hip": 115}},
+    {"size": "58", "also": ["IT 58", "EU 58"], "is": {"chest": 120, "waist": 103, "hip": 119}}
+  ]},
+  {"brand": ["Missoni"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket", "trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://www.missoni.com/en-me/size-guide.html", "readAt": "2026-12-17", "says": "Men's sizes, measured directly on the body. Waist at its narrowest point."}, "basis": "published", "sizes": [
+    {"size": "XXS", "also": ["2XS"], "is": {"chest": 88, "waist": 71, "hip": 87}},
+    {"size": "XS", "is": {"chest": 92, "waist": 75, "hip": 91}},
+    {"size": "S", "is": {"chest": 96, "waist": 79, "hip": 95}},
+    {"size": "M", "is": {"chest": 100, "waist": 83, "hip": 99}},
+    {"size": "L", "is": {"chest": 106, "waist": 89, "hip": 105}},
+    {"size": "XL", "is": {"chest": 112, "waist": 95, "hip": 111}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 118, "waist": 101, "hip": 117}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 124, "waist": 107, "hip": 123}}
+  ]}
+]

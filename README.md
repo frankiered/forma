@@ -10,7 +10,8 @@ It runs as a website that can be put on a phone's Home Screen, and as a native i
 |---|---|
 | `src/app`, `src/components` | The website |
 | `src/app/api/v1`, `src/server` | The API that the website and the iPhone app share. Every call is listed in [docs/API.md](docs/API.md) |
-| `src/engine`, `src/domain` | Fit scoring, size advice, garments and units. No network, no database |
+| `src/engine`, `src/domain` | Fit scoring, garments and units. No network, no database |
+| `src/sizing` | What brands' sizes measure, for pieces that nobody measured. See [docs/SIZING.md](docs/SIZING.md) |
 | `src/retailers` | One folder for each of the 62 stores, used markets included. What works at each one is in [RETAILER-COVERAGE.md](RETAILER-COVERAGE.md) |
 | `supabase` | Database, access rules, and the function that reads pages |
 | `ios` | The iPhone app and its share extension. See [ios/README.md](ios/README.md) |

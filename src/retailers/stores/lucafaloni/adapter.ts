@@ -64,7 +64,7 @@ function compositionOf(flightText: string): string {
 }
 
 /** The size guide that the product names, as rows ready for the chart reader. */
-function guideChart(text: string, groupId: string, sizes: string[]): ChartResult | null {
+function guideChart(text: string, groupId: string, sizes: string[], title: string): ChartResult | null {
   const named = [...text.matchAll(/"product_size_guide":(\[[^\]]*\]),"productSku":"([^"]+)"/g)];
   const mine = named.find((m) => m[2] === groupId) ?? (named.length === 1 ? named[0] : undefined);
   let uid = '';
@@ -81,11 +81,12 @@ function guideChart(text: string, groupId: string, sizes: string[]): ChartResult
   const size = (s: string) => (s.split('\n')[0] ?? '').trim().replace(/^([2-5])XL$/i, (_, n: string) => `${'X'.repeat(Number(n))}L`.toUpperCase());
   const rows = [['', ...cells(table.thead).slice(1).map(size)], ...(Array.isArray(table.tbody) ? table.tbody : []).map((r) => {
     const [label = '', ...values] = cells(r);
-    return [plain(label.replace(/^\d+\s*\n/, ''), 60), ...values.map((v) => plain(v, 12))];
+    // Its drawing takes the length on the back, from the collar.
+    return [plain(label.replace(/^\d+\s*\n/, ''), 60).replace(/^length$/i, 'Back length'), ...values.map((v) => plain(v, 12))];
   })];
   const notes = Array.isArray(guide.descriptions) ? JSON.stringify(guide.descriptions).match(/"text":"([^"]*)"/g)?.map((t) => t.slice(8, -1)).join(' ') ?? '' : '';
   // The table is the shop's centimeter table, and its notes say each number is a width across the flat garment.
-  return parseChart(rows, { kind: 'garment_flat', unit: 'cm', knownSizes: sizes, context: `Garment measurements. ${plain(notes, 400)}`, reliability: 'retailer_generic' });
+  return parseChart(rows, { category: categoryFrom(title) ?? undefined, kind: 'garment_flat', unit: 'cm', knownSizes: sizes, context: `Garment measurements. ${plain(notes, 400)}`, reliability: 'retailer_generic' });
 }
 
 const stockOf = (v: unknown): Availability => (v === 'yes' ? 'in_stock' : v === 'no' ? 'out_of_stock' : 'unknown');
@@ -164,9 +165,10 @@ const lucaFaloni: StoreAdapter = {
     const composition = compositionOf(text);
     const description = plain(item.description ?? group?.description, 2000);
     const images = (Array.isArray(item.image) ? item.image : [item.image]).filter((i): i is string => typeof i === 'string' && i.startsWith('https://')).slice(0, 12);
-    const chart = guideChart(text, groupId, variants.map((v) => v.size).filter(Boolean));
+    const title = plain(item.name ?? group?.name);
+    const chart = guideChart(text, groupId, variants.map((v) => v.size).filter(Boolean), title);
     return assemble({
-      retailer: 'lucafaloni', url, title: plain(item.name ?? group?.name), brand: plain(isNode(item.brand) ? item.brand.name : item.brand, 80) || 'Luca Faloni', country: 'US', currency, variants, fetchedAt,
+      retailer: 'lucafaloni', url, title, brand: plain(isNode(item.brand) ? item.brand.name : item.brand, 80) || 'Luca Faloni', country: 'US', currency, variants, fetchedAt,
       composition: composition || undefined, images, imageUrl: images[0] ?? null, fitText: description.slice(0, 400),
     // Fibre shares in the loose sentences are left out: "85% extra-long cotton and 15% cashmere" must not read as 15% cashmere.
     }, `${description.replace(/\d{1,3}(?:\.\d)?\s?%/g, '')}. ${[...text.matchAll(/(?:<|\\u003c)li(?:>|\\u003e)([^<\\]{3,200}?)(?:<|\\u003c)\/li/g)].map((m) => m[1]!.replace(/\d{1,3}\s?%/g, '')).join('. ')}`, chart ? [chart] : []);

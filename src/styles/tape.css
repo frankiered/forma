@@ -55,6 +55,12 @@
   stroke-width: 2;
 }
 
+.tape .guess {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
 .tape .own {
   fill: var(--paper);
   stroke: var(--ink);

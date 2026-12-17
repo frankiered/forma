@@ -48,27 +48,27 @@ export const CATALOG = {
   },
   'curved-hem-tee': {
     title: 'Curved hem tee, worn once', brand: 'Demo Goods', shop: 'secondo', composition: 'Cotton', stretch: 'unknown', hemType: 'curved', colours: ['Grey'], price: 24, pictures: ['grey-tee'], fitText: '', country: '', condition: 'used', seller: 'An invented seller',
-    words: { headline: 'Not enough is published', sentence: 'Not enough is published. Ask the seller for the midsection and the hem before you decide.' }, sizes: ['M'], sold: [],
+    words: { headline: 'The medium comes closest', sentence: 'The medium comes closest. Nobody has measured the midsection or the hem, so ask the seller before you decide.' }, sizes: ['M'], sold: [],
     cm: { chest: [52], frontLength: [67] },
   },
   'camel-rib-sweater': {
     title: 'Ribbed wool sweater', brand: 'Fixture Mill', shop: 'finta', category: 'knitwear', composition: '100% merino wool', stretch: 'medium', hemType: 'straight', colours: ['Camel'], price: 145, pictures: ['camel-knit'], fitText: 'Fitted rib, ends at the hip.', country: 'Italy', sizes: ['S', 'M', 'L'], sold: [],
-    words: { headline: 'No size advice for this one', sentence: 'No size advice for this one. Sweaters are not scored yet, but the chest matches the one you wear.' },
+    words: { headline: 'Try the medium first', sentence: 'Try the medium first. The chest matches the one you wear.' },
     cm: { shoulder: [42, 44, 46], chest: [49, 52, 55], waist: [46, 49, 52], frontLength: [64, 66, 68], sleeveLength: [62, 64, 66] },
   },
   'striped-knit-polo': {
     title: 'Striped knit polo', brand: 'Demo Goods', shop: 'prova', category: 'polo', composition: '70% cotton, 30% linen', stretch: 'low', hemType: 'split', colours: ['Ecru and navy'], price: 89, pictures: ['stripe-polo'], fitText: 'Open knit for warm days.', country: 'Italy', sizes: ALPHA, sold: ['S'],
-    words: { headline: 'No size advice for this one', sentence: 'No size advice for this one. Polos are not scored yet, so read the numbers against a tee you own.' },
+    words: { headline: 'Try the medium first', sentence: 'Try the medium first. It should sit close to the tees you wear.' },
     cm: { shoulder: [42, 44, 46, 48], chest: [50, 53, 56, 59], frontLength: [65, 67, 69, 71] },
   },
   'pleated-trousers': {
     title: 'Pleated cotton trousers', brand: 'Fixture Mill', shop: 'finta', category: 'trousers', composition: '98% cotton, 2% elastane', stretch: 'low', hemType: 'unknown', colours: ['Stone'], price: 120, pictures: ['stone-trousers'], fitText: 'Two pleats, tapered leg.', country: 'Italy', sizes: ['46', '48', '50'], sold: [],
-    words: { headline: 'Start with 48', sentence: 'Start with 48. Your trouser waist is 83 cm, which is about 48.7 on a European label. Brands differ, so check before you order.' },
+    words: { headline: 'Try the 48 first', sentence: 'Try the 48 first. The waistband leaves about a centimeter of room, and the hip should sit as you like it.' },
     cm: { trouserWaistband: [40, 42, 44], thigh: [31, 32, 33], frontRise: [28, 28.5, 29], inseam: [76, 77, 78], legOpening: [17, 17.5, 18] },
   },
   'washed-overshirt': {
     title: 'Washed twill overshirt', brand: 'Sample House', shop: 'prova', category: 'shirt', composition: '100% cotton', stretch: 'none', hemType: 'curved', colours: ['Pale blue'], price: 110, pictures: ['blue-shirt'], fitText: 'Wear it open over a tee.', country: 'Portugal', sizes: ['S', 'M', 'L'], sold: ['L'],
-    words: { headline: 'No size advice for this one', sentence: 'No size advice for this one. Shirts are not scored yet, so treat the size as a guess.' },
+    words: { headline: 'Try the medium first', sentence: 'Try the medium first. The shoulder is right for your build, and the chest leaves room for a tee.' },
     cm: { shoulder: [44, 46, 48], chest: [54, 57, 60], backLength: [72, 74, 76], sleeveLength: [63, 64.5, 66] },
   },
   'pima-tee': {

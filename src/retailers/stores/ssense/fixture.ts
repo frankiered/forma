@@ -23,6 +23,11 @@ const ld = {
   description: 'Cotton jersey T-shirt.\r\n\r\nSupplier color: Navy', image: 'https://img.ssensemedia.com/images/999001X00000_1/testmaker-navy-crewneck-t-shirt.jpg',
 };
 
+/** The same page for another garment, with the names of what was measured on it. */
+export const measured = (name: string, sizes: Record<string, Record<string, number>>) => product.replaceAll('Navy Crewneck T-shirt', name).replace(JSON.stringify(productPayload), () => JSON.stringify(productPayload.replace(JSON.stringify(variants), () => JSON.stringify(Object.entries(sizes).map(([size, cm], i) => ({
+  stock: 1, sku: `999001X0000${i}`, gtin: null, size: { id: 40 + i, name: size }, measurements: Object.entries(cm).map(([metricName, n]) => ({ metricName, cm: n, inch: 0 })),
+}))))));
+
 export const product = `<html><head><title>Testmaker - Navy Crewneck T-shirt</title></head><body>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <h1>Testmaker<br/>Navy Crewneck T-shirt</h1>

@@ -2,18 +2,35 @@ import type { CheerioAPI } from 'cheerio';
 import type { CategoryId } from '@/domain/categories';
 import { shopifyStore, type ShopifyProduct } from '@/retailers/shopify';
 import type { StoreAdapter } from '@/retailers/contract';
+import { sleevesFromShoulder } from '@/retailers/sleeves';
 import { parseChart } from '@/server/import/chart';
 import { categoryFrom } from '@/server/import/facts';
 
+/** A pair of trousers can have one table for all its fits, side by side: `SLIM FIT | Waist | ... | // | STRAIGHT FIT | Waist | ...`. Each part begins with its own sizes. */
+function partOf(rows: string[][], title: string): string[][] {
+  const head = rows[0]!;
+  const starts = head.flatMap((h, i) => (/^[a-z]+ fit$/i.test(h) ? [i] : []));
+  if (starts.length < 2) return [['Size', ...head.slice(1)], ...rows.slice(1)];
+  const start = starts.find((i) => new RegExp(`\\b${head[i]!.split(' ')[0]!}\\b`, 'i').test(title));
+  if (start === undefined) return [];
+  const gap = head.indexOf('//', start);
+  const part = rows.map((r) => r.slice(start, gap < 0 ? undefined : gap));
+  // Several inseams stand side by side there, one for each leg length. Which one it is depends on the length that is bought.
+  const keep = part[0]!.map((h) => !/inseam \S/i.test(h));
+  return part.map((r, y) => r.filter((_, i) => keep[i]).map((c, i) => (i > 0 ? c : y === 0 ? 'Size' : c.replace(/\W+$/, ''))));
+}
 /** The size guide holds a body table and a garment table, each with an inches and a centimeters block. Only inches are read. */
-function guideCharts($: CheerioAPI, sizes: string[]) {
+function guideCharts($: CheerioAPI, sizes: string[], title: string, category: CategoryId | undefined) {
   const read = (kind: 'size-guide' | 'garment') => {
     const table = $(`table[data-table="${kind}"]`).first();
     const head = table.find('thead tr').first().find('th').toArray().map((c) => $(c).text().replace(/\s+/g, ' ').trim());
     const body = table.find('tbody[data-measurements="inches"] tr').toArray().map((tr) => $(tr).find('td').toArray().map((c) => $(c).text().replace(/\s+/g, ' ').trim()));
     if (!head.length || !body.length) return [];
-    const context = kind === 'garment' ? 'Garment measurements, in inches' : 'Body measurements, in inches';
-    return [parseChart([head, ...body], { context, knownSizes: sizes, reliability: 'retailer_product' })];
+    if (kind === 'size-guide') return [parseChart([head, ...body], { context: 'Body measurements, in inches', knownSizes: sizes, reliability: 'retailer_product' })];
+    // `Bottom Opening` is the hem, and on a long shirt sleeve `Sleeve Opening` is the cuff.
+    const own = (h: string) => h.replace(/^garment: /i, '').replace(/^bottom opening/i, 'Hem').replace(/^sleeve opening/i, category === 'shirt' && !/short[- ]sleeve/i.test(title) ? 'Cuff' : 'Sleeve opening');
+    const rows = sleevesFromShoulder(partOf([head, ...body], title), 'in');
+    return rows.length ? [parseChart([rows[0]!.map(own), ...rows.slice(1)], { category, context: 'Garment measurements, in inches', knownSizes: sizes, reliability: 'retailer_product' })] : [];
   };
   return [...read('size-guide'), ...read('garment')];
 }
@@ -46,7 +63,7 @@ const tagsOf = (tags: string[] | string | undefined): string[] => (typeof tags =
 const base = shopifyStore({
   id: 'everlane', label: 'Everlane', host: 'everlane.com', brand: 'Everlane',
   colourFrom: (p) => colourOf(p.title),
-  charts: ($, sizes) => guideCharts($, sizes),
+  charts: ($, sizes, p) => guideCharts($, sizes, p.title ?? '', kindOf(p.title, p.type, tagsOf(p.tags)) ?? undefined),
   lists: {
     at: 'www.everlane.com', currency: 'USD',
     collections: {

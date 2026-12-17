@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import type { CategoryId } from '@/domain/categories';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { collection, file, page } from './fixture';
+import { chinoPage, collection, file, page, shirtPage } from './fixture';
 
 const at = '2026-01-02T00:00:00.000Z';
 const address = 'https://www.everlane.com/products/sample-organic-crew-chalk';
@@ -33,6 +33,20 @@ describe('Everlane', () => {
     expect(chest).toMatchObject({ originalValue: 41, originalUnit: 'in', cm: 52.07 });
     expect(p.measurements.some((m) => m.size === 'M' && (m.originalValue === 38 || m.originalValue === 40))).toBe(false);
     expect(p.category).toBe('tshirt');
+  });
+  test('reads the part of a table that is about the fit in the title, and leaves out inseams that depend on the leg length', () => {
+    const read = (fit: string) => {
+      const product = { ...(JSON.parse(file) as object), title: `The Sample Chino | Navy | ${fit}`, type: 'Bottoms', tags: ['male', 'subcategory: pants'], variants: ['31', '32'].map((option1, id) => ({ id, option1, price: 3400, available: true })) };
+      return adapter.parse([{ url: address, text: JSON.stringify(product), kind: 'data' }, { url: address, text: chinoPage, kind: 'page' }], address, at).measurements.map((m) => [m.size, m.field, m.cm]);
+    };
+    expect(read('Slim')).toEqual([['31', 'trouserWaistband', 41.91], ['32', 'trouserWaistband', 43.18], ['31', 'legOpening', 17.145], ['32', 'legOpening', 17.4625]]);
+    expect(read('Athletic')).toEqual([['31', 'trouserWaistband', 41.91], ['31', 'legOpening', 18.0975]]);
+    expect(read('Relaxed')).toEqual([]);
+  });
+  test('reads the hem and the cuff of a shirt, and its sleeve from the shoulder', () => {
+    const product = JSON.stringify({ ...(JSON.parse(file) as object), title: 'The Sample Shirt | White', type: 'Woven Tops', tags: ['male', 'subcategory: casual shirts'] });
+    const p = adapter.parse([{ url: address, text: product, kind: 'data' }, { url: address, text: shirtPage, kind: 'page' }], address, at);
+    expect(Object.fromEntries(p.measurements.map((m) => [m.field, m.cm]))).toEqual({ backLength: 73.66, shoulder: 45.72, chest: 55.88, hem: 53.34, sleeveLength: 63.5, cuff: 11.43 });
   });
   test('names the color and the garment when the title carries a fit and a color called after a coat', () => {
     const chino = JSON.stringify({ ...(JSON.parse(file) as object), title: 'The Sample Chino | Trench Coat Khaki | Slim', type: 'Bottoms', tags: ['male', 'subcategory: pants'] });

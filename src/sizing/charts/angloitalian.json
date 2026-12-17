@@ -1,0 +1,57 @@
+[
+  {"brand": ["Anglo Italian"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://angloitalian.com/products/tailored-trouser-brown-flannel-2", "readAt": "2026-12-17", "says": "The brand's own chart on the product page, cm, garment lying flat. Middle of the tailored trousers. Rise with the 4 cm waistband added."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "44", "is": {"trouserWaistband": 39, "hip": 50.5, "frontRise": 29, "legOpening": 19}},
+    {"size": "46", "is": {"trouserWaistband": 41, "hip": 52.5, "frontRise": 30, "legOpening": 19}},
+    {"size": "48", "is": {"trouserWaistband": 43, "hip": 54.5, "frontRise": 30.5, "legOpening": 19.5}},
+    {"size": "50", "is": {"trouserWaistband": 45, "hip": 56.5, "frontRise": 31, "legOpening": 20}},
+    {"size": "52", "is": {"trouserWaistband": 47, "hip": 59, "frontRise": 31.5, "legOpening": 20.5}},
+    {"size": "54", "is": {"trouserWaistband": 49, "hip": 61, "frontRise": 32, "legOpening": 21}},
+    {"size": "56", "is": {"trouserWaistband": 51, "hip": 62.5, "frontRise": 33, "legOpening": 21.5}}
+  ]},
+  {"brand": ["Anglo Italian"], "garments": ["jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://angloitalian.com/products/5-pocket-garment-dye-bark", "readAt": "2026-12-17", "says": "The brand's own chart on the product page, cm, garment lying flat. The 5-pocket has one chart for all cloths."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 36.8, "hip": 49.8, "thigh": 29.8, "legOpening": 18.8, "frontRise": 29.5, "inseam": 77.5}},
+    {"size": "29", "is": {"trouserWaistband": 38, "hip": 51, "thigh": 30.5, "legOpening": 19, "frontRise": 30, "inseam": 77.5}},
+    {"size": "30", "is": {"trouserWaistband": 39.2, "hip": 52.2, "thigh": 31, "legOpening": 19.2, "frontRise": 30.5, "inseam": 77.5}},
+    {"size": "31", "is": {"trouserWaistband": 40.5, "hip": 53.5, "thigh": 31.8, "legOpening": 19.5, "frontRise": 31, "inseam": 77.5}},
+    {"size": "32", "is": {"trouserWaistband": 41.8, "hip": 54.8, "thigh": 32.5, "legOpening": 20, "frontRise": 31.5, "inseam": 77.5}},
+    {"size": "33", "is": {"trouserWaistband": 43, "hip": 56, "thigh": 33, "legOpening": 20.2, "frontRise": 32, "inseam": 77.5}},
+    {"size": "34", "is": {"trouserWaistband": 44.2, "hip": 57.2, "thigh": 33.5, "legOpening": 20.5, "frontRise": 32.5, "inseam": 77.5}},
+    {"size": "35", "is": {"trouserWaistband": 45.5, "hip": 58.5, "thigh": 34.2, "legOpening": 20.8, "frontRise": 33, "inseam": 77.5}},
+    {"size": "36", "is": {"trouserWaistband": 46.8, "hip": 59.8, "thigh": 35, "legOpening": 21, "frontRise": 33.5, "inseam": 77.5}},
+    {"size": "37", "is": {"trouserWaistband": 48, "hip": 61, "thigh": 35.5, "legOpening": 21.5, "frontRise": 34, "inseam": 77.5}},
+    {"size": "38", "is": {"trouserWaistband": 49.2, "hip": 62.2, "thigh": 36.2, "legOpening": 21.8, "frontRise": 34.5, "inseam": 77.5}}
+  ]},
+  {"brand": ["Anglo Italian"], "garments": ["polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://angloitalian.com/products/raglan-polo-shetland-forest-melange", "readAt": "2026-12-17", "says": "The brand's own chart on the product page, cm, garment lying flat. Raglan polo."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 51, "frontLength": 63}},
+    {"size": "M", "is": {"chest": 53, "frontLength": 65}},
+    {"size": "L", "is": {"chest": 55, "frontLength": 66}},
+    {"size": "XL", "is": {"chest": 57, "frontLength": 67}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 59, "frontLength": 68}}
+  ]},
+  {"brand": ["Anglo Italian"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://angloitalian.com/products/crewneck-shetland-navy-grey-stripe", "readAt": "2026-12-17", "says": "The brand's own chart on the product page, cm, garment lying flat. Shetland crewneck."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 51, "frontLength": 64, "sleeveLength": 61, "shoulder": 40}},
+    {"size": "S", "is": {"chest": 53, "frontLength": 65, "sleeveLength": 62, "shoulder": 41}},
+    {"size": "M", "is": {"chest": 55, "frontLength": 66, "sleeveLength": 63, "shoulder": 42}},
+    {"size": "L", "is": {"chest": 57, "frontLength": 67, "sleeveLength": 64, "shoulder": 43}},
+    {"size": "XL", "is": {"chest": 59, "frontLength": 68, "sleeveLength": 65, "shoulder": 44}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 61, "frontLength": 69, "sleeveLength": 66, "shoulder": 45}}
+  ]},
+  {"brand": ["Anglo Italian"], "garments": ["jacket"], "fit": ["creek", "blouson"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://angloitalian.com/products/creek-jacket-waxed-cotton-olive", "readAt": "2026-12-17", "says": "The brand's own chart on the product page, cm, garment lying flat. Creek jacket, cropped blouson. One style."}, "basis": "published", "sizes": [
+    {"size": "44", "is": {"chest": 57, "sleeveLength": 58.5}},
+    {"size": "46", "is": {"chest": 59, "sleeveLength": 59.5}},
+    {"size": "48", "is": {"chest": 61, "sleeveLength": 60.5}},
+    {"size": "50", "is": {"chest": 63, "sleeveLength": 61.5}},
+    {"size": "52", "is": {"chest": 65, "sleeveLength": 62.5}},
+    {"size": "54", "is": {"chest": 67, "sleeveLength": 63.5}},
+    {"size": "56", "is": {"chest": 69, "sleeveLength": 64.5}}
+  ]},
+  {"brand": ["Anglo Italian"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://angloitalian.com/products/sport-jacket-wool-black-white-tickweave-teal-overcheck", "readAt": "2026-12-17", "says": "The brand's own chart on the product page, cm, garment lying flat. Tailored sport jacket. Sleeves are sold unfinished."}, "basis": "published", "sizes": [
+    {"size": "44", "is": {"shoulder": 42, "waist": 47, "chest": 52}},
+    {"size": "46", "is": {"shoulder": 43, "waist": 49, "chest": 53.5}},
+    {"size": "48", "is": {"shoulder": 44, "waist": 51, "chest": 55.5}},
+    {"size": "50", "is": {"shoulder": 45, "waist": 53, "chest": 57}},
+    {"size": "52", "is": {"shoulder": 46, "waist": 55, "chest": 59}},
+    {"size": "54", "is": {"shoulder": 47, "waist": 57, "chest": 61.5}},
+    {"size": "56", "is": {"shoulder": 48, "waist": 59, "chest": 63}}
+  ]}
+]

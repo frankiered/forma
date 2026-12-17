@@ -37,12 +37,14 @@
     },
     "measurements": {
       "status": "partial",
-      "note": "The maker's size table became body ranges, on both pages. No flat garment chart was seen.",
-      "checkedAt": "2026-12-16"
+      "note": "Each of 16 men's pieces read on 2026-12-17 gives the garment in one size (\"Measurements from size M\"): chest, length and sleeve, or rise, inseam and leg opening. Chest and leg opening go around and are halved, and a sleeve from the center of the back is kept apart. The maker's size table is read as a body only where it surely is one: 8 of 16.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [
     "The maker (brand) is kept apart from the shop. \"Style #\" on the page is stored as styleCode; the number in the address goes in reference.",
-    "Reads the hydration JSON as data only, never runs it."
+    "Reads the hydration JSON as data only, never runs it.",
+    "A maker's table with one number an inch or two above the size (FRAME, PAIGE, rag & bone jeans) can be the waistband and is left out. So is Theory, which gives one chest for each size and no range.",
+    "What the model measures is never stored. The lists carry no measurements, so each piece needs its own page of 1.1 to 1.6 MB."
   ]
 }

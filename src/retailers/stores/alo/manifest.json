@@ -38,8 +38,8 @@
     },
     "measurements": {
       "status": "unavailable",
-      "note": "The size guide is loaded by a script chunk and is not in the page or product file. Review fit-model text is not used. No garment or body numbers were taken.",
-      "checkedAt": "2026-12-16"
+      "note": "The size guide is loaded by a script from another service and is not in the page or the product file. Looked at again on 2026-12-17 on five pages, with no table on any. Descriptions name an inseam for many shorts but no size for it. Review text is not used.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

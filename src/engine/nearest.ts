@@ -1,5 +1,6 @@
-import { comparableFields, coverageOf, fabricGroup, isComparable } from './score';
-import { FIELDS, type EngineSettings, type FieldDifference, type GarmentInput, type NearestResult, type ReferenceGarment } from './types';
+import { fabricGroup, isComparable, isLongSleeved } from './score';
+import { vitalFields, weightsOf } from './settings';
+import { FIELDS, type EngineSettings, type FieldDifference, type GarmentField, type GarmentInput, type NearestResult, type ReferenceGarment } from './types';
 import { tidy } from './units';
 
 /** Flat difference per field, a minus b. Unknown or differently measured pairs stay null. */
@@ -12,25 +13,30 @@ export function differences(a: GarmentInput, b: GarmentInput): FieldDifference[]
   });
 }
 
-/** Closest owned tee by weighted, scaled absolute difference over the fields both have. */
+/** Closest owned piece of the same kind by weighted, scaled absolute difference over the fields both have. Estimates are no part of it, and a long sleeve is not held against a short one. */
 export function nearestReference(g: GarmentInput, references: ReferenceGarment[], settings: EngineSettings): NearestResult | null {
-  const mine = comparableFields(g);
+  const weights = Object.entries(weightsOf(g.category, settings)) as [GarmentField, number][];
+  const mine = weights.filter(([f]) => isComparable(g, f));
+  const long = isLongSleeved(g);
+  if (!mine.length || !references.length) return null;
+  const all = weights.reduce((a, [, w]) => a + w, 0);
+  const scales: Partial<Record<GarmentField, number>> = settings.scales;
   const group = fabricGroup(g.stretch);
   const candidates = references
     .filter((r) => r.id !== g.id && r.category === g.category)
     .map((r) => {
-      const shared = mine.filter((f) => isComparable(r, f));
-      const weight = shared.reduce((a, f) => a + settings.weights[f], 0);
-      const total = shared.reduce((a, f) => a + (settings.weights[f] * Math.abs(g.measurements[f]!.cm - r.measurements[f]!.cm)) / settings.scales[f], 0);
-      return { r, shared, distance: weight ? tidy(total / weight) : Infinity };
+      const shared = mine.filter(([f]) => isComparable(r, f) && ((f !== 'sleeveLength' && f !== 'sleeveOpening') || isLongSleeved(r) === long));
+      const weight = shared.reduce((a, [, w]) => a + w, 0);
+      const total = shared.reduce((a, [f, w]) => a + (w * Math.abs(g.measurements[f]!.cm - r.measurements[f]!.cm)) / (scales[f] ?? 1), 0);
+      return { r, shared: shared.map(([f]) => f), weight, distance: weight ? tidy(total / weight) : Infinity };
     })
     .filter((c) => Number.isFinite(c.distance))
     .sort((a, b) => a.distance - b.distance);
   const best = candidates[0];
   if (!best) return null;
 
-  const sharedCoverage = coverageOf(best.shared, settings);
-  const enough = sharedCoverage >= settings.minCoverage && best.shared.includes('chest') && best.shared.includes('shoulder');
+  const sharedCoverage = tidy((100 * best.weight) / all);
+  const enough = sharedCoverage >= settings.minCoverage && vitalFields(g.category).every((f) => best.shared.includes(f) || (f === 'shoulder' && g.cut === 'unusual'));
   return {
     id: best.r.id,
     label: best.r.label,

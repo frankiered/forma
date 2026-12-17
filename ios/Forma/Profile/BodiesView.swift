@@ -96,6 +96,7 @@ private struct BodyEditor: View {
 
     private static let knownValues = [
         "neck", "upperChest", "fullChest", "underChest", "naturalWaist", "navel", "trouserWaist", "highHip", "seat", "shoulderCircumference", "shoulderWidthAnatomical", "acrossBack", "acrossFront",
+        "sleeve", "thigh", "inseam",
     ]
     private static let knownPairs = ["bicepsRelaxed", "bicepsFlexed", "forearms", "wrists", "elbows"]
     private static let knownContext: [(key: String, label: String)] = [

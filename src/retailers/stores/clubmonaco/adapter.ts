@@ -1,7 +1,8 @@
 import * as cheerio from 'cheerio';
 import type { CategoryId } from '@/domain/categories';
-import type { StoreAdapter } from '@/retailers/contract';
+import type { ListedPiece, StoreAdapter } from '@/retailers/contract';
 import { shopifyStore, type ListedProduct, type ShopifyProduct } from '@/retailers/shopify';
+import { parseChart } from '@/server/import/chart';
 import { categoryFrom, plain, titleCase } from '@/server/import/facts';
 
 /** Tags name the color by its group ("Blue") and often once more closely ("Navy"). The closer name wins. */
@@ -28,6 +29,24 @@ function kindOf({ title = '', product_type = '' }: ListedProduct): CategoryId | 
   return categoryFrom(title) ?? (/\bcrew(neck)?\b/i.test(title) ? 'knitwear' : /\bhenley\b/i.test(title) ? 'tshirt' : TYPES[product_type.toLowerCase()] ?? null);
 }
 
+/**
+ * The description gives the garment's own numbers for one size: `Slim fit with a 31" inseam, 13.75" leg opening; based on a size 32`.
+ * They stay with that size, because the shop says nothing about the others. Leg openings and knees are written all the way around.
+ */
+function chartOf(p: ListedProduct): ListedPiece['chart'] {
+  const html = p.body_html ?? '';
+  const end = html.search(/based on an? (size )?\w/i);
+  if (end < 0) return undefined;
+  const words = plain(html.slice(Math.max(0, html.lastIndexOf('with a', end), end - 300), end + 60), 400);
+  const found = /^(.*?)[\s;:,]*based on an? (?:size )?(\w{1,4})\b/i.exec(words.slice(Math.max(0, words.search(/with an? .*based on/i))));
+  if (!found) return undefined;
+  const size = sized<{ size: string; length?: string }>({ size: found[2]!.toUpperCase() }).size;
+  if (!p.variants?.some((v) => sized<{ size: string; length?: string }>({ size: v.option1 ?? '' }).size === size)) return undefined;
+  const numbers = [...found[1]!.matchAll(/(\d+(?:\.\d+)?(?:\s+\d\/\d|\s*[¼½¾⅛⅜⅝⅞])?)\s*["”″]?\s*([a-z][a-z -]*)/gi)].map((m) => [m[2]!.trim(), m[1]!] as const);
+  if (!numbers.length) return undefined;
+  return { rows: [['Size', ...numbers.map(([name]) => name[0]!.toUpperCase() + name.slice(1))], [size, ...numbers.map(([, n]) => `${n} in`)]], about: `Garment measurements, for one size, and widths as the garment circumference. The shop writes: ${found[0]}` };
+}
+
 const shop = shopifyStore({
   id: 'clubmonaco', label: 'Club Monaco', host: 'clubmonaco.com', brand: 'Club Monaco',
   colourFrom: (p) => taggedColour([p.tags ?? []].flat()),
@@ -41,6 +60,7 @@ const shop = shopifyStore({
     // Style numbers of men's clothes start with 795 and those of women's with 295. A women's coat was seen in the men's list.
     only: (p) => /-795\d{6}(-|$)/.test(p.handle ?? '') && kindOf(p) !== null,
     kind: kindOf,
+    chart: chartOf,
   },
 });
 
@@ -69,10 +89,13 @@ const clubMonaco: StoreAdapter = {
     try { file = JSON.parse(sources.find((s) => s.kind === 'data')?.text ?? '{}') as ShopifyProduct; } catch { /* no product file */ }
     const page = sources.find((s) => s.kind === 'page');
     const colour = page ? pageColour(page.text) : '';
+    const category = kindOf({ title: file.title, product_type: file.type }) ?? product.category;
+    const told = chartOf({ body_html: file.description, variants: file.variants as ListedProduct['variants'] });
+    const own = told ? parseChart(told.rows, { category, context: told.about, reliability: 'retailer_product' }).measurements : [];
     const label = (size: string) => { const s = sized<{ size: string; length?: string }>({ size }); return s.length ? `${s.size} ${s.length}` : s.size; };
     return {
-      ...product, category: kindOf({ title: file.title, product_type: file.type }) ?? product.category, variants: product.variants.map((v) => sized(colour ? { ...v, colour } : v)),
-      measurements: product.measurements.map((m) => ({ ...m, size: label(m.size) })), bodyRanges: product.bodyRanges.map((b) => ({ ...b, size: label(b.size) })),
+      ...product, category, variants: product.variants.map((v) => sized(colour ? { ...v, colour } : v)),
+      measurements: product.measurements.length ? product.measurements.map((m) => ({ ...m, size: label(m.size) })) : own, bodyRanges: product.bodyRanges.map((b) => ({ ...b, size: label(b.size) })),
     };
   },
 };

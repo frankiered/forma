@@ -40,6 +40,11 @@ extension Verdict {
     }
 }
 
+extension Verdict {
+    /// Where the numbers were estimated, a likely fit is good news too.
+    func color(_ likelihood: Double?) -> Color { self == .tryFirst && (likelihood ?? 0) >= 0.6 ? .olive : color }
+}
+
 extension Font {
     private static let hasBodoni = UIFont(name: "BodoniSvtyTwoITCTT-Book", size: 20) != nil
 

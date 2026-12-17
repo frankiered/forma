@@ -11,9 +11,10 @@ export const sizesOf = (variants: ParsedVariant[]) => [...new Set(variants.map((
 /** Fills in what every shop has in common, with the sentence each fact came from. */
 export function assemble(base: Pick<ParsedProduct, 'retailer' | 'url' | 'title' | 'brand' | 'fetchedAt' | 'variants'> & Partial<ParsedProduct>, text: string, charts: ChartResult[], source: Reliability = 'retailer_product'): ParsedProduct {
   const composition = base.composition || compositionFrom(text);
-  const hemType = base.hemType ?? hemFrom(text);
-  const cut = base.cut ?? cutFrom(`${base.title}. ${text}`);
   const category = base.category ?? categoryFrom(base.title);
+  // A jacket's side vents and the hem of a trouser leg are not the hem of a tee.
+  const hemType = base.hemType ?? (['jacket', 'trousers', 'jeans', 'shorts'].includes(category ?? '') ? 'unknown' : hemFrom(text));
+  const cut = base.cut ?? cutFrom(`${base.title}. ${text}`);
   const evidence: ParsedEvidence[] = [...(base.evidence ?? [])];
   const add = (field: string, value: string, excerpt: string) => {
     if (value && !evidence.some((e) => e.field === field)) evidence.push({ field, value, excerpt: excerpt || value, reliability: source });
@@ -56,14 +57,15 @@ export function visibleText($: CheerioAPI): string {
   return lines.join('\n');
 }
 
-/** Reads every size table on a page. A chart that says it covers a whole range never counts as this product's own. */
-export function tableCharts($: CheerioAPI, knownSizes: string[]): ChartResult[] {
+/** Reads every size table on a page, as one of the garment that the title names. A chart that says it covers a whole range never counts as this product's own. */
+export function tableCharts($: CheerioAPI, knownSizes: string[], title: string): ChartResult[] {
+  const category = categoryFrom(title) ?? undefined;
   return $('table').toArray().slice(0, 12).map((table) => {
     const before: string[] = [$(table).find('caption').text()];
     for (let el = $(table).prev(); el.length && before.length < 4 && !el.is('table'); el = el.prev()) before.push(el.text());
     if (before.length === 1) before.push($(table).parent().prevAll('h1,h2,h3,h4,p').first().text());
     const context = plain(before.join('. '), 600);
     const wide = /size guide|size chart|how our|all (our )?(t-?shirts|tees|tops|styles)/i.test(context) && !/this (product|item|garment|tee)/i.test(context);
-    return parseChart(rowsOf($, table), { context, knownSizes, reliability: wide ? 'retailer_generic' : 'retailer_product' });
+    return parseChart(rowsOf($, table), { category, context, knownSizes, reliability: wide ? 'retailer_generic' : 'retailer_product' });
   });
 }

@@ -1,0 +1,18 @@
+[
+  {"brand": ["Marine Layer"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.marinelayer.com/pages/size-charts", "readAt": "2026-12-17", "says": "Men's tops. Marge is between Medium and Large, Larger between Large and X Large."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": [36, 37]}},
+    {"size": "M", "is": {"chest": [38, 39]}},
+    {"size": "Marge", "also": ["M/L"], "is": {"chest": [39, 40]}},
+    {"size": "L", "is": {"chest": [41, 42]}},
+    {"size": "Larger", "also": ["L/XL"], "is": {"chest": [42, 43]}},
+    {"size": "XL", "is": {"chest": [44, 46]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [47, 49]}}
+  ]},
+  {"brand": ["Marine Layer"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.marinelayer.com/pages/size-charts", "readAt": "2026-12-17", "says": "Men's bottoms."}, "basis": "published", "sizes": [
+    {"size": "S", "also": ["29", "30", "31"], "is": {"trouserWaist": [29, 31]}},
+    {"size": "M", "also": ["32", "33", "34"], "is": {"trouserWaist": [32, 34]}},
+    {"size": "L", "also": ["35", "36", "37"], "is": {"trouserWaist": [35, 37]}},
+    {"size": "XL", "also": ["38", "40"], "is": {"trouserWaist": [38, 40]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaist": [41, 43]}}
+  ]}
+]

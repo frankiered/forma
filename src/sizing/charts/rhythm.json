@@ -1,0 +1,48 @@
+[
+  {"brand": ["Rhythm"], "garments": ["shorts"], "of": "body", "unit": "cm", "source": {"url": "https://rhythmlivin.com/blogs/size-guide/size-guide-mens-trunks", "readAt": "2026-12-17", "says": "Men's trunks by waist number, natural waist in cm."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"waist": 76.5}},
+    {"size": "30", "is": {"waist": 81.9}},
+    {"size": "32", "is": {"waist": 87}},
+    {"size": "33", "is": {"waist": 89.5}},
+    {"size": "34", "is": {"waist": 92.1}},
+    {"size": "36", "is": {"waist": 97.2}}
+  ]},
+  {"brand": ["Rhythm"], "garments": ["shirt", "polo", "knitwear"], "of": "body", "unit": "cm", "source": {"url": "https://rhythmlivin.com/blogs/size-guide/size-guide-mens-tops", "readAt": "2026-12-17", "says": "Men's tops, the body's chest in cm."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 86.5}},
+    {"size": "S", "is": {"chest": 91.0}},
+    {"size": "M", "is": {"chest": 96.5}},
+    {"size": "L", "is": {"chest": 101.0}},
+    {"size": "XL", "is": {"chest": 106.5}},
+    {"size": "XXL", "is": {"chest": 111.5}}
+  ]},
+  {"brand": ["Rhythm"], "garments": ["jacket"], "of": "body", "unit": "cm", "source": {"url": "https://au.rhythmlivin.com/pages/size-guide-mens-jackets", "readAt": "2026-12-17", "says": "Men's jackets, the body's chest in cm."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 91.0}},
+    {"size": "M", "is": {"chest": 96.5}},
+    {"size": "L", "is": {"chest": 101.0}},
+    {"size": "XL", "is": {"chest": 106.5}},
+    {"size": "XXL", "is": {"chest": 111.5}}
+  ]},
+  {"brand": ["Rhythm"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://rhythmlivin.com/blogs/size-guide/size-guide-mens-knitwear", "readAt": "2026-12-17", "says": "Men's knitwear in cm, across. \"Length\" is left out, because the page does not say from where it is measured."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 52.2, "shoulder": 41.9}},
+    {"size": "M", "is": {"chest": 54.6, "shoulder": 43.2}},
+    {"size": "L", "is": {"chest": 57.2, "shoulder": 44.5}},
+    {"size": "XL", "is": {"chest": 59.7, "shoulder": 45.7}},
+    {"size": "XXL", "is": {"chest": 61.0, "shoulder": 47.0}}
+  ]},
+  {"brand": ["Rhythm"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://rhythmlivin.com/blogs/size-guide/size-guide-mens-t-shirt", "readAt": "2026-12-17", "says": "\"Relaxed Fit T-shirts\" in cm, across. \"Vintage T-shirts\" have the same chest and shoulder. \"Length\" is left out, because the page does not say from where it is measured."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 52.5, "shoulder": 44.5}},
+    {"size": "S", "is": {"chest": 54.5, "shoulder": 46.0}},
+    {"size": "M", "is": {"chest": 56.5, "shoulder": 47.5}},
+    {"size": "L", "is": {"chest": 58.5, "shoulder": 49.0}},
+    {"size": "XL", "is": {"chest": 60.5, "shoulder": 50.5}},
+    {"size": "XXL", "is": {"chest": 63.5, "shoulder": 53.0}}
+  ]},
+  {"brand": ["Rhythm"], "garments": ["tshirt"], "fit": ["band"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://rhythmlivin.com/blogs/size-guide/size-guide-mens-t-shirt", "readAt": "2026-12-17", "says": "\"Band T-shirts\", cropped, in cm, across. \"Length\" is left out, because the page does not say from where it is measured."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50.5, "shoulder": 46.5}},
+    {"size": "S", "is": {"chest": 52.5, "shoulder": 48.0}},
+    {"size": "M", "is": {"chest": 54.5, "shoulder": 49.5}},
+    {"size": "L", "is": {"chest": 56.5, "shoulder": 51.0}},
+    {"size": "XL", "is": {"chest": 58.5, "shoulder": 52.53}},
+    {"size": "XXL", "is": {"chest": 60.5, "shoulder": 54.0}}
+  ]}
+]

@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import type { ListedPiece, StoreAdapter, WindowLists } from '@/retailers/contract';
 import { assemble, onHost, rowsOf, sizesOf, withoutQuery } from '@/retailers/shared';
 import { parseChart } from '@/server/import/chart';
-import { plain, titleCase } from '@/server/import/facts';
+import { categoryFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
 import { answersOf, garmentOf } from '@/retailers/window';
 
@@ -86,13 +86,14 @@ const zara: StoreAdapter = {
     const $ = cheerio.load(sources[0]?.text ?? '');
     const linked = linkedProduct($, url);
     const variants = linked?.variants ?? [];
+    const title = linked?.name || plain($('h1').first().text());
     const charts = $('table[class*="measure-size-guide"]').toArray().map((table) => {
       const guide = $(table).closest('[class*="size-guide"]:has(h1), .zrc-size-guide').first();
       const unit = /^cm$/i.test($('#size-guide-unit-cm[aria-current="true"]').text().trim()) ? 'cm' : $('#size-guide-unit-in[aria-current="true"]').length ? 'in' : undefined;
-      return parseChart(rowsOf($, table), { unit, context: guide.find('h1,p').toArray().map((e) => $(e).text()).join('. '), knownSizes: sizesOf(variants), reliability: 'retailer_product' });
+      return parseChart(rowsOf($, table), { category: categoryFrom(title) ?? undefined, unit, context: guide.find('h1,p').toArray().map((e) => $(e).text()).join('. '), knownSizes: sizesOf(variants), reliability: 'retailer_product' });
     });
     const notes = charts.some((c) => c.measurements.length) ? [] : ['The size guide was not open on this page, so there are no garment measurements. Open the size guide on the page and read it again.'];
-    return assemble({ retailer: 'zara', notes, url, title: linked?.name || plain($('h1').first().text()), brand: linked?.brand || 'Zara', composition: linked?.composition, imageUrl: linked?.image ?? null, variants, fetchedAt, fitText: linked?.description ?? '' }, linked?.description ?? '', charts);
+    return assemble({ retailer: 'zara', notes, url, title, brand: linked?.brand || 'Zara', composition: linked?.composition, imageUrl: linked?.image ?? null, variants, fetchedAt, fitText: linked?.description ?? '' }, linked?.description ?? '', charts);
   },
 };
 

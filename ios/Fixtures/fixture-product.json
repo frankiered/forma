@@ -815,7 +815,13 @@
       "ownedCm": 42,
       "differenceCm": -1,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 42,
+       "max": 43.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "chest",
@@ -832,7 +838,13 @@
       "ownedCm": 52,
       "differenceCm": -3.5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 50,
+       "max": 52,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "waist",
@@ -849,7 +861,13 @@
       "ownedCm": 49.5,
       "differenceCm": -5.5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 44.5,
+       "max": 47,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "hem",
@@ -866,7 +884,13 @@
       "ownedCm": 48.5,
       "differenceCm": -4,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 45.5,
+       "max": 47,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "frontLength",
@@ -883,7 +907,13 @@
       "ownedCm": 64,
       "differenceCm": 2,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 63,
+       "max": 66,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "sleeveLength",
@@ -900,7 +930,13 @@
       "ownedCm": 18,
       "differenceCm": 1.5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 20,
+       "max": 21.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "sleeveOpening",
@@ -917,7 +953,13 @@
       "ownedCm": 17.5,
       "differenceCm": -0.5,
       "comparable": false,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 17.5,
+       "max": 18.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "collar",
@@ -934,7 +976,17 @@
       "ownedCm": 21,
       "differenceCm": null,
       "comparable": true,
-      "landmark": null
+      "landmark": null,
+      "estimate": {
+       "cm": 22.0,
+       "sd": 1.8,
+       "why": "the size chart of the brand"
+      },
+      "aim": {
+       "min": 20.5,
+       "max": 21.5,
+       "from": "trial_ranges"
+      }
      }
     ],
     "risks": [
@@ -950,7 +1002,9 @@
     "missing": [
      "Collar"
     ],
-    "alterations": []
+    "alterations": [],
+    "likelihood": 0.12,
+    "basis": "size_chart"
    },
    {
     "size": "M",
@@ -1000,7 +1054,13 @@
       "ownedCm": 42,
       "differenceCm": 0.5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 42,
+       "max": 43.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "chest",
@@ -1017,7 +1077,13 @@
       "ownedCm": 52,
       "differenceCm": -1,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 50,
+       "max": 52,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "waist",
@@ -1034,7 +1100,13 @@
       "ownedCm": 49.5,
       "differenceCm": -3,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 44.5,
+       "max": 47,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "hem",
@@ -1051,7 +1123,13 @@
       "ownedCm": 48.5,
       "differenceCm": -2,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 45.5,
+       "max": 47,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "frontLength",
@@ -1068,7 +1146,13 @@
       "ownedCm": 64,
       "differenceCm": 4,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 63,
+       "max": 66,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "sleeveLength",
@@ -1085,7 +1169,13 @@
       "ownedCm": 18,
       "differenceCm": 2.5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 20,
+       "max": 21.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "sleeveOpening",
@@ -1102,7 +1192,13 @@
       "ownedCm": 17.5,
       "differenceCm": 0.5,
       "comparable": false,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 17.5,
+       "max": 18.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "collar",
@@ -1119,7 +1215,17 @@
       "ownedCm": 21,
       "differenceCm": null,
       "comparable": true,
-      "landmark": null
+      "landmark": null,
+      "estimate": {
+       "cm": 22.0,
+       "sd": 1.8,
+       "why": "the size chart of the brand"
+      },
+      "aim": {
+       "min": 20.5,
+       "max": 21.5,
+       "from": "trial_ranges"
+      }
      }
     ],
     "risks": [
@@ -1137,12 +1243,14 @@
     ],
     "alterations": [
      "Take up the hem by two centimeters."
-    ]
+    ],
+    "likelihood": 0.9,
+    "basis": "measured"
    },
    {
     "size": "L",
     "verdict": "try_first",
-    "verdictText": "Try it first",
+    "verdictText": "Likely fits",
     "summary": "Try the large before you keep it. The sides stand away from you.",
     "compromise": "More room to move, less shape at the waist.",
     "reasons": [
@@ -1190,7 +1298,13 @@
       "ownedCm": 42,
       "differenceCm": 2.5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 42,
+       "max": 43.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "chest",
@@ -1207,7 +1321,13 @@
       "ownedCm": 52,
       "differenceCm": 2,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 50,
+       "max": 52,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "waist",
@@ -1224,7 +1344,13 @@
       "ownedCm": 49.5,
       "differenceCm": 0,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 44.5,
+       "max": 47,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "hem",
@@ -1241,7 +1367,13 @@
       "ownedCm": 48.5,
       "differenceCm": 1,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 45.5,
+       "max": 47,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "frontLength",
@@ -1258,7 +1390,13 @@
       "ownedCm": 64,
       "differenceCm": 6,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 63,
+       "max": 66,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "sleeveLength",
@@ -1275,7 +1413,13 @@
       "ownedCm": 18,
       "differenceCm": 3.5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 20,
+       "max": 21.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "sleeveOpening",
@@ -1292,7 +1436,13 @@
       "ownedCm": 17.5,
       "differenceCm": 1.5,
       "comparable": false,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 17.5,
+       "max": 18.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "collar",
@@ -1309,7 +1459,17 @@
       "ownedCm": 21,
       "differenceCm": null,
       "comparable": true,
-      "landmark": null
+      "landmark": null,
+      "estimate": {
+       "cm": 22.0,
+       "sd": 1.8,
+       "why": "the size chart of the brand"
+      },
+      "aim": {
+       "min": 20.5,
+       "max": 21.5,
+       "from": "trial_ranges"
+      }
      }
     ],
     "risks": [],
@@ -1319,7 +1479,9 @@
     "missing": [
      "Collar"
     ],
-    "alterations": []
+    "alterations": [],
+    "likelihood": 0.66,
+    "basis": "size_chart"
    },
    {
     "size": "XL",
@@ -1369,7 +1531,13 @@
       "ownedCm": 42,
       "differenceCm": 4.5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 42,
+       "max": 43.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "chest",
@@ -1386,7 +1554,13 @@
       "ownedCm": 52,
       "differenceCm": 5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 50,
+       "max": 52,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "waist",
@@ -1403,7 +1577,13 @@
       "ownedCm": 49.5,
       "differenceCm": 3,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 44.5,
+       "max": 47,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "hem",
@@ -1420,7 +1600,13 @@
       "ownedCm": 48.5,
       "differenceCm": 4,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 45.5,
+       "max": 47,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "frontLength",
@@ -1437,7 +1623,13 @@
       "ownedCm": 64,
       "differenceCm": 8,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 63,
+       "max": 66,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "sleeveLength",
@@ -1454,7 +1646,13 @@
       "ownedCm": 18,
       "differenceCm": 4.5,
       "comparable": true,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 20,
+       "max": 21.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "sleeveOpening",
@@ -1471,7 +1669,13 @@
       "ownedCm": 17.5,
       "differenceCm": 2.5,
       "comparable": false,
-      "landmark": "similar"
+      "landmark": "similar",
+      "estimate": null,
+      "aim": {
+       "min": 17.5,
+       "max": 18.5,
+       "from": "trial_ranges"
+      }
      },
      {
       "field": "collar",
@@ -1488,7 +1692,17 @@
       "ownedCm": 21,
       "differenceCm": null,
       "comparable": true,
-      "landmark": null
+      "landmark": null,
+      "estimate": {
+       "cm": 22.0,
+       "sd": 1.8,
+       "why": "the size chart of the brand"
+      },
+      "aim": {
+       "min": 20.5,
+       "max": 21.5,
+       "from": "trial_ranges"
+      }
      }
     ],
     "risks": [],
@@ -1498,7 +1712,9 @@
     "missing": [
      "Collar"
     ],
-    "alterations": []
+    "alterations": [],
+    "likelihood": 0.12,
+    "basis": "size_chart"
    }
   ],
   "notes": [],
@@ -1509,6 +1725,7 @@
   "owned": {
    "garmentId": "00000000-0000-4000-8000-000300000001",
    "label": "Alpha Cotton Tee"
-  }
+  },
+  "between": null
  }
 }

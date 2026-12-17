@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { listing, page } from './fixture';
+import { jeansPage, listing, measured, page } from './fixture';
 
 const url = 'https://www.shopbop.com/test-crew-tee-acme/vp/v=1/1500000001.htm';
 const at = '2026-01-02T00:00:00.000Z';
@@ -29,6 +29,30 @@ describe('Shopbop', () => {
     const p = parse(page());
     expect(p.measurements).toEqual([]);
     expect(p.bodyRanges.some((b) => b.size === 'M' && b.measure === 'chest')).toBe(true);
+  });
+  test('reads the one size that the shop measured, with widths halved and a sleeve from the back kept apart', () => {
+    const p = parse(page(measured('M', ['Length: 29.5in / 75cm', 'Sleeve: 35.5in / 90cm', 'Chest: 44in / 112cm'], 'Cut slim. For a relaxed fit, please size up.')));
+    expect(p.measurements.map((m) => [m.size, m.field, m.cm, m.method, m.landmark])).toEqual([['M', 'frontLength', 74.93, 'flat_retailer', 'unknown'], ['M', 'sleeveLength', 90.17, 'flat_retailer', 'different'], ['M', 'chest', 55.88, 'circumference_halved', 'similar']]);
+    expect(p.measurements[2]).toMatchObject({ originalValue: 44, originalUnit: 'in', excerpt: 'Size M, Chest: 44in / 112cm' });
+    expect(p.fitText).toMatch(/^Cut slim\. For a relaxed fit, please size up\. A soft/);
+    expect(p.bodyRanges.some((b) => b.size === 'M')).toBe(true);
+  });
+  test('leaves a chest alone that can only be flat, and a size that is not sold', () => {
+    const flat = parse(page(measured('M', ['Sleeve: 24in / 61cm', 'Chest: 22.75in / 58cm'])));
+    expect(flat.measurements.map((m) => [m.field, m.cm, m.method, m.landmark])).toEqual([['sleeveLength', 60.96, 'flat_retailer', 'similar'], ['chest', 57.79, 'flat_retailer', 'similar']]);
+    expect(parse(page(measured('XS', ['Chest: 40in / 102cm']))).measurements).toEqual([]);
+  });
+  test('reads jeans by the inch, and the table of the maker only where it is surely a body', () => {
+    const lines = ['Rise: 9.75in / 25cm', 'Inseam: 32in / 81cm', 'Leg opening: 14in / 36cm', 'Outseam: 41in / 104cm'];
+    const p = parse(jeansPage([['Brand Size (US)', 'Waist (in)', 'Hip (in)'], ['29', '29', '38'], ['30', '30', '39'], ['31', '31', '40']], lines));
+    expect(p.measurements.map((m) => [m.size, m.field, m.cm])).toEqual([['31', 'frontRise', 24.77], ['31', 'inseam', 81.28], ['31', 'legOpening', 17.78]]);
+    expect(p.bodyRanges.map((b) => [b.size, b.measure, b.minCm])).toEqual([['30', 'hip', 99.06], ['31', 'hip', 101.6]]);
+    expect(p.variants.filter((v) => v.colour === 'Ink').map((v) => [v.size, v.length])).toEqual([['30', undefined], ['31', undefined], ['32', '34']]);
+    // A waist of 32 for a 31 can be the man or the waistband.
+    const unclear = parse(jeansPage([['Brand Size (US)', 'Waist (in)', 'Thigh Circumference (in)'], ['30', '32', '21.5 - 23.5'], ['31', '33', '22 - 24']], lines));
+    expect([unclear.bodyRanges, unclear.measurements.filter((m) => /waist|hip/i.test(m.field))]).toEqual([[], []]);
+    // A table that gives a waist of 31 for a 31 says nothing new.
+    expect(parse(jeansPage([['Brand Size (US)', 'Waist (in)'], ['30', '30'], ['31', '31']], lines)).bodyRanges).toEqual([]);
   });
   test('falls back to schema.org alone when the hydration data is missing', () => {
     const p = parse(page().replace(/<script>window\.addEventListener[\s\S]*?<\/script>/, ''));

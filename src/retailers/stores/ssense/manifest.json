@@ -37,15 +37,15 @@
     },
     "measurements": {
       "status": "partial",
-      "note": "Per-size chest, length, shoulder and sleeve length read in cm (20 values for 5 sizes). The page does not say whether chest is flat or doubled, and gives no landmark for length.",
-      "checkedAt": "2026-12-16"
+      "note": "Chest, length, shoulder and sleeve in cm for every size, seen on 5 tops of 5 makers. Other names, such as those on trousers, go through the same reader, but no page of trousers was read: the shop refused the reader on 2026-12-17.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [
     "robots.txt allows product and men's listing pages, but disallows search queries (?q=), so no search address is used.",
     "Reads schema.org data plus the page's Next.js data chunks, which carry stock, barcode and garment measurements per size.",
     "Maker (brand) and the shop's own product code are kept apart. The shop code is stored as reference, never as styleCode: the page does not give a maker style code.",
-    "Garment sheet labels chest, length, shoulder and sleeve length in cm without saying flat or doubled. Values are plausible flat widths, so they are read as flat, which is the shop's unstated convention.",
-    "Model size and body measurements on the page are ignored."
+    "Model size and body measurements on the page are ignored.",
+    "Widths lie flat. The page does not say so. Chests of 45 to 68 cm fit nobody all the way around, and a mfpen tee here has the chest, shoulder and sleeve that another shop states as \"flat chest width\", within 1.5 cm. The length was 2 to 5 cm shorter here, so where it starts stays unknown."
   ]
 }

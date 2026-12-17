@@ -1,0 +1,20 @@
+[
+  {"brand": ["Frescobol Carioca"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://frescobolcarioca.com/products/jardim-merino-wool-knitted-crew-neck-ls-sweater", "readAt": "2026-12-17", "says": "Size guide on the product page: chest, waist, hip and the height it suits. Taller than this, size up."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["34", "44", "EU 44", "IT 44"], "is": {"chest": [85, 89], "waist": [71, 76], "hip": [84, 88]}},
+    {"size": "S", "also": ["36", "46", "EU 46", "IT 46"], "is": {"chest": [90, 94], "waist": [75, 79], "hip": [89, 93]}},
+    {"size": "M", "also": ["38", "48", "EU 48", "IT 48"], "is": {"chest": [95, 99], "waist": [80, 84], "hip": [94, 98]}},
+    {"size": "L", "also": ["40", "50", "EU 50", "IT 50"], "is": {"chest": [100, 104], "waist": [85, 89], "hip": [99, 103]}},
+    {"size": "XL", "also": ["42", "52", "EU 52", "IT 52"], "is": {"chest": [105, 109], "waist": [90, 94], "hip": [104, 108]}},
+    {"size": "XXL", "also": ["56", "EU 56", "IT 56", "2XL"], "is": {"chest": [110, 114], "waist": [95, 99], "hip": [109, 113]}},
+    {"size": "XXXL", "also": ["58", "EU 58", "IT 58", "3XL"], "is": {"chest": [115, 119], "waist": [100, 104], "hip": [114, 118]}}
+  ]},
+  {"brand": ["Frescobol Carioca"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://frescobolcarioca.com/products/affonso-tailored-linen-suit-trousers-1", "readAt": "2026-12-17", "says": "Size guide on the product page: waist and hip. UK/US 32 is M and EU 48."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["28", "44", "EU 44", "IT 44"], "is": {"trouserWaist": [71, 76], "hip": [84, 88]}},
+    {"size": "S", "also": ["30", "46", "EU 46", "IT 46"], "is": {"trouserWaist": [75, 79], "hip": [89, 93]}},
+    {"size": "M", "also": ["32", "48", "EU 48", "IT 48"], "is": {"trouserWaist": [80, 84], "hip": [94, 98]}},
+    {"size": "L", "also": ["34", "50", "EU 50", "IT 50"], "is": {"trouserWaist": [85, 89], "hip": [99, 103]}},
+    {"size": "XL", "also": ["36", "52", "EU 52", "IT 52"], "is": {"trouserWaist": [90, 94], "hip": [104, 108]}},
+    {"size": "XXL", "also": ["38", "56", "EU 56", "IT 56", "2XL"], "is": {"trouserWaist": [95, 99], "hip": [109, 113]}},
+    {"size": "XXXL", "also": ["40", "58", "EU 58", "IT 58", "3XL"], "is": {"trouserWaist": [100, 104], "hip": [114, 118]}}
+  ]}
+]

@@ -1,0 +1,11 @@
+[
+  {"brand": ["rag & bone"], "stores": ["shopbop"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.shopbop.com/classic-textured-knit-henley-rag/vp/v=1/1547377572.htm", "readAt": "2026-12-17", "says": "rag & bone Size Guide on a henley: Chest, Waist and Hip in inches, ranges."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": [33, 34], "waist": [26, 27], "hip": [33, 34]}},
+    {"size": "XS", "is": {"chest": [35, 36], "waist": [28, 29], "hip": [35, 36]}},
+    {"size": "S", "is": {"chest": [37, 38], "waist": [30, 31], "hip": [37, 38]}},
+    {"size": "M", "is": {"chest": [39, 40], "waist": [32, 33], "hip": [39, 40]}},
+    {"size": "L", "is": {"chest": [42, 43], "waist": [35, 36], "hip": [42, 43]}},
+    {"size": "XL", "is": {"chest": [45, 46], "waist": [38, 39], "hip": [45, 46]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [48, 49], "waist": [41, 42], "hip": [48, 49]}}
+  ]}
+]

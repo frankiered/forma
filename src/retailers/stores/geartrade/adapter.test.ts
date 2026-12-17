@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import geartrade from './adapter';
-import { URL_GT, dataFile, jackets, page, pants } from './fixture';
+import { URL_GT, dataFile, jackets, page, pants, shorts, tees } from './fixture';
 
 const at = '2026-12-17T00:00:00Z';
 const answer = (url: string, text: string) => ({ url, status: 200, contentType: 'application/json', text, bytes: new Uint8Array(), fetchedAt: at });
-const net: Net = { get: async (url) => answer(url, url.includes('/mens-jackets/') ? jackets : url.includes('/mens-casual-pants/') ? pants : '{"products":[]}') };
+const net: Net = { get: async (url) => answer(url, url.includes('/mens-jackets/') ? jackets : url.includes('/mens-casual-pants/') ? pants : url.includes('/mens-t-shirts') ? tees : url.includes('/mens-shorts/') ? shorts : '{"products":[]}') };
 
 describe('geartrade', () => {
   it('owns its host', () => {
@@ -31,6 +31,21 @@ describe('geartrade', () => {
     expect(more, 'jeans among the casual pants').toEqual([]);
     expect(tour!.variants[0]).toMatchObject({ size: '32', length: '30' });
     expect(odd!.variants[0]!.size).toBe('');
+  });
+  it('puts the fit and the faults of the piece before the advertisement, and says when the size is a guess', async () => {
+    expect((await geartrade.lists!.read(net, 'tshirt'))[0]!.text).toMatch(/^Condition: Good\. Men's T-Shirts - Short Sleeve\. Relaxed fit\. Light pilling\. 100% cotton\. Short sleeve\. Words of an advertisement/);
+    expect((await geartrade.lists!.read(net, 'jacket'))[0]!.text).toMatch(/The shop estimated the size/);
+  });
+  it('brings the numbers of this piece as a chart, and not those of another size', async () => {
+    const [tee, other] = await geartrade.lists!.read(net, 'tshirt');
+    expect(tee!.chart!.rows).toEqual([['Size', 'Pit to pit', 'Back length'], ['L', '21 in', '28 1/4 in']]);
+    expect(tee!.chart!.about).toMatch(/lying flat/);
+    expect(other).not.toHaveProperty('chart');
+  });
+  it('finds the size of a piece without a label among the facts, and the inseam in the name of the shorts', async () => {
+    const [guessed, named] = await geartrade.lists!.read(net, 'shorts');
+    expect(guessed).toMatchObject({ variants: [{ size: '36' }], chart: { rows: [['Size', 'Inseam'], ['36', '9 in']] } });
+    expect(named).toMatchObject({ variants: [{ size: 'M' }], chart: { rows: [['Size', 'Inseam'], ['M', '7 in']] } });
   });
   it('goes on when one collection is gone, and asks nothing more after a refusal', async () => {
     const asked: string[] = [];

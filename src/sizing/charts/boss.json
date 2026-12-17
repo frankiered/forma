@@ -1,0 +1,61 @@
+[
+  {"brand": ["BOSS", "Hugo Boss", "BOSS Hugo Boss", "Boss"], "garments": ["shirt"], "fit": ["slim"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.hugoboss.com/id/en/size-charts/menswear-shirts/size-chart_BOSS_m2.html", "readAt": "2026-12-17", "says": "Menswear Shirts. Chest and waist are given for each fit, so they are the shirt, all the way around. Slim fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["36"], "is": {"chest": [96, 98], "waist": [90, 92], "sleeveLength": 65}},
+    {"size": "S", "also": ["37", "38"], "is": {"chest": [100, 102], "waist": [96, 98], "sleeveLength": 65}},
+    {"size": "M", "also": ["39", "40"], "is": {"chest": [106, 108], "waist": [102, 104], "sleeveLength": 66}},
+    {"size": "L", "also": ["41", "42"], "is": {"chest": [112, 114], "waist": [108, 110], "sleeveLength": 66}},
+    {"size": "XL", "also": ["43", "44"], "is": {"chest": [118, 120], "waist": [114, 116], "sleeveLength": 67}},
+    {"size": "XXL", "also": ["45", "46", "2XL"], "is": {"chest": [124, 126], "waist": [120, 122], "sleeveLength": 67}},
+    {"size": "XXXL", "also": ["47", "48", "3XL"], "is": {"chest": [130, 132], "waist": [126, 128], "sleeveLength": 68}}
+  ]},
+  {"brand": ["BOSS", "Hugo Boss", "BOSS Hugo Boss", "Boss"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.hugoboss.com/id/en/size-charts/menswear-shirts/size-chart_BOSS_m2.html", "readAt": "2026-12-17", "says": "Menswear Shirts. Chest and waist are given for each fit, so they are the shirt, all the way around. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["36"], "is": {"chest": [101, 103], "waist": [94, 96], "sleeveLength": 65}},
+    {"size": "S", "also": ["37", "38"], "is": {"chest": [107, 109], "waist": [100, 102], "sleeveLength": 65}},
+    {"size": "M", "also": ["39", "40"], "is": {"chest": [113, 115], "waist": [106, 108], "sleeveLength": 66}},
+    {"size": "L", "also": ["41", "42"], "is": {"chest": [119, 121], "waist": [112, 114], "sleeveLength": 66}},
+    {"size": "XL", "also": ["43", "44"], "is": {"chest": [125, 127], "waist": [120, 122], "sleeveLength": 67}},
+    {"size": "XXL", "also": ["45", "46", "2XL"], "is": {"chest": [131, 133], "waist": [128, 130], "sleeveLength": 67}},
+    {"size": "XXXL", "also": ["47", "48", "3XL"], "is": {"chest": [138, 140], "waist": [140, 142], "sleeveLength": 68}}
+  ]},
+  {"brand": ["BOSS", "Hugo Boss", "BOSS Hugo Boss", "Boss"], "garments": ["shirt"], "fit": ["slim"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.hugoboss.com/id/en/size-charts/menswear-shirts/size-chart_BOSS_m2.html", "readAt": "2026-12-17", "says": "Menswear Shirts. Chest and waist are given for each fit, so they are the shirt, all the way around. Slim fit, collar sizes."}, "basis": "published", "sizes": [
+    {"size": "36", "also": ["UK 14", "US 14"], "is": {"chest": [96, 98], "waist": [90, 92], "sleeveLength": 65}},
+    {"size": "37", "also": ["UK 14.5", "US 14.5"], "is": {"chest": [100, 102], "waist": [96, 98], "sleeveLength": 65}},
+    {"size": "38", "also": ["UK 15", "US 15"], "is": {"chest": [100, 102], "waist": [96, 98], "sleeveLength": 65}},
+    {"size": "39", "also": ["UK 15.5", "US 15.5"], "is": {"chest": [106, 108], "waist": [102, 104], "sleeveLength": 66}},
+    {"size": "40", "also": ["UK 15.7", "US 15.7"], "is": {"chest": [106, 108], "waist": [102, 104], "sleeveLength": 66}},
+    {"size": "41", "also": ["UK 16", "US 16"], "is": {"chest": [112, 114], "waist": [108, 110], "sleeveLength": 66}},
+    {"size": "42", "also": ["UK 16.5", "US 16.5"], "is": {"chest": [112, 114], "waist": [108, 110], "sleeveLength": 66}},
+    {"size": "43", "also": ["UK 17", "US 17"], "is": {"chest": [118, 120], "waist": [114, 116], "sleeveLength": 67}},
+    {"size": "44", "also": ["UK 17.5", "US 17.5"], "is": {"chest": [118, 120], "waist": [114, 116], "sleeveLength": 67}},
+    {"size": "45", "also": ["UK 17.75", "US 17.75"], "is": {"chest": [124, 126], "waist": [120, 122], "sleeveLength": 67}},
+    {"size": "46", "also": ["UK 18", "US 18"], "is": {"chest": [124, 126], "waist": [120, 122], "sleeveLength": 67}},
+    {"size": "47", "also": ["UK 18.5", "US 18.5"], "is": {"chest": [130, 132], "waist": [126, 128], "sleeveLength": 68}},
+    {"size": "48", "also": ["UK 19", "US 19"], "is": {"chest": [130, 132], "waist": [126, 128], "sleeveLength": 68}}
+  ]},
+  {"brand": ["BOSS", "Hugo Boss", "BOSS Hugo Boss", "Boss"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://www.hugoboss.com/id/en/size-charts/menswear-shirts/size-chart_BOSS_m2.html", "readAt": "2026-12-17", "says": "Menswear Shirts. Chest and waist are given for each fit, so they are the shirt, all the way around. Regular fit, collar sizes."}, "basis": "published", "sizes": [
+    {"size": "36", "also": ["UK 14", "US 14"], "is": {"chest": [101, 103], "waist": [94, 96], "sleeveLength": 65}},
+    {"size": "37", "also": ["UK 14.5", "US 14.5"], "is": {"chest": [107, 109], "waist": [100, 102], "sleeveLength": 65}},
+    {"size": "38", "also": ["UK 15", "US 15"], "is": {"chest": [107, 109], "waist": [100, 102], "sleeveLength": 65}},
+    {"size": "39", "also": ["UK 15.5", "US 15.5"], "is": {"chest": [113, 115], "waist": [106, 108], "sleeveLength": 66}},
+    {"size": "40", "also": ["UK 15.7", "US 15.7"], "is": {"chest": [113, 115], "waist": [106, 108], "sleeveLength": 66}},
+    {"size": "41", "also": ["UK 16", "US 16"], "is": {"chest": [119, 121], "waist": [112, 114], "sleeveLength": 66}},
+    {"size": "42", "also": ["UK 16.5", "US 16.5"], "is": {"chest": [119, 121], "waist": [112, 114], "sleeveLength": 66}},
+    {"size": "43", "also": ["UK 17", "US 17"], "is": {"chest": [125, 127], "waist": [120, 122], "sleeveLength": 67}},
+    {"size": "44", "also": ["UK 17.5", "US 17.5"], "is": {"chest": [125, 127], "waist": [120, 122], "sleeveLength": 67}},
+    {"size": "45", "also": ["UK 17.75", "US 17.75"], "is": {"chest": [131, 133], "waist": [128, 130], "sleeveLength": 67}},
+    {"size": "46", "also": ["UK 18", "US 18"], "is": {"chest": [131, 133], "waist": [128, 130], "sleeveLength": 67}},
+    {"size": "47", "also": ["UK 18.5", "US 18.5"], "is": {"chest": [138, 140], "waist": [140, 142], "sleeveLength": 68}},
+    {"size": "48", "also": ["UK 19", "US 19"], "is": {"chest": [138, 140], "waist": [140, 142], "sleeveLength": 68}}
+  ]},
+  {"brand": ["BOSS", "Hugo Boss", "BOSS Hugo Boss", "Boss"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.hugoboss.com/uk/size-charts/menswear-outerwear/size-chart_BOSS_m9.html", "readAt": "2026-12-17", "says": "Menswear Outerwear. \"Chest Width\" and \"Waist Width\", half the way around."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["XS", "EU 44", "US 34R"], "is": {"chest": [55, 57], "waist": [52, 54]}},
+    {"size": "46", "also": ["S", "EU 46", "US 36R"], "is": {"chest": [57, 59], "waist": [54, 56]}},
+    {"size": "48", "also": ["M", "EU 48", "US 38R"], "is": {"chest": [59, 61], "waist": [56, 58]}},
+    {"size": "50", "also": ["L", "EU 50", "US 40R"], "is": {"chest": [61, 63], "waist": [58, 60]}},
+    {"size": "52", "also": ["XL", "EU 52", "US 42R"], "is": {"chest": [63, 65], "waist": [60, 62]}},
+    {"size": "54", "also": ["XXL", "2XL", "EU 54", "US 44R"], "is": {"chest": [65, 67], "waist": [62, 65]}},
+    {"size": "56", "also": ["XXXL", "3XL", "EU 56", "US 46R"], "is": {"chest": [67, 70], "waist": [65, 69]}},
+    {"size": "58", "also": ["EU 58", "US 48R"], "is": {"chest": [70, 73], "waist": [69, 75]}},
+    {"size": "60", "also": ["4XL", "EU 60", "US 50R"], "is": {"chest": [73, 76], "waist": [75, 81]}}
+  ]}
+]

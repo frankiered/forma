@@ -1,0 +1,104 @@
+[
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-black-smoke-sunfaded-slub-t-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its tees, cut wide."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "S", "is": {"shoulder": 54, "chest": 57.1, "backLength": 64.1}},
+    {"size": "M", "is": {"shoulder": 56.5, "chest": 61, "backLength": 66.7}},
+    {"size": "L", "is": {"shoulder": 60.3, "chest": 63.5, "backLength": 68.5}},
+    {"size": "XL", "is": {"shoulder": 62.9, "chest": 68.6, "backLength": 71.7}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 65.4, "chest": 70.6, "backLength": 73.7}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["tshirt"], "fit": ["uniform t shirt", "uniform tee"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-pigment-black-uniform-t-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Uniform tee."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"shoulder": 54, "chest": 55.4, "sleeveLength": 20.8, "backLength": 64.1}},
+    {"size": "M", "is": {"shoulder": 56.5, "chest": 59.1, "sleeveLength": 20.8, "backLength": 66.7}},
+    {"size": "L", "is": {"shoulder": 60.3, "chest": 63, "sleeveLength": 22, "backLength": 69.2}},
+    {"size": "XL", "is": {"shoulder": 62.9, "chest": 66.8, "sleeveLength": 23.2, "backLength": 71.8}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 65.4, "chest": 70.6, "sleeveLength": 24.4, "backLength": 76}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["tshirt"], "fit": ["slub t shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-black-smoke-sunfaded-slub-t-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Slub tee."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 44, "chest": 54.5, "sleeveLength": 21.5, "backLength": 58.5}},
+    {"size": "S", "is": {"shoulder": 47, "chest": 58.5, "sleeveLength": 23, "backLength": 61}},
+    {"size": "M", "is": {"shoulder": 49.5, "chest": 62, "sleeveLength": 24, "backLength": 63.5}},
+    {"size": "L", "is": {"shoulder": 52.5, "chest": 66, "sleeveLength": 25.5, "backLength": 66}},
+    {"size": "XL", "is": {"shoulder": 56, "chest": 70, "sleeveLength": 26.5, "backLength": 68}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 59, "chest": 73.5, "sleeveLength": 28, "backLength": 70.5}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-concrete-grey-sunfaded-hoody", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its hoodies, cut wide."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "S", "is": {"shoulder": 62.2, "chest": 58.4, "sleeveLength": 55.9}},
+    {"size": "M", "is": {"shoulder": 66, "chest": 61, "sleeveLength": 58.4}},
+    {"size": "L", "is": {"shoulder": 68.6, "chest": 64.8, "sleeveLength": 61}},
+    {"size": "XL", "is": {"shoulder": 73.7, "chest": 68.6, "sleeveLength": 62.2}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 74.5, "chest": 70.2, "sleeveLength": 64}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["knitwear"], "fit": ["design studio"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-pigment-stone-design-studio-hoody", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Design Studio hoody, oversized."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"shoulder": 62.2, "chest": 58.4, "sleeveLength": 55.9}},
+    {"size": "M", "is": {"shoulder": 66, "chest": 61, "sleeveLength": 58.4}},
+    {"size": "L", "is": {"shoulder": 68.6, "chest": 64.8, "sleeveLength": 61}},
+    {"size": "XL", "is": {"shoulder": 73.7, "chest": 68.6, "sleeveLength": 62.2}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 74.5, "chest": 70.2, "sleeveLength": 64}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["polo", "knitwear"], "fit": ["rugby"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-400-gsm-pigment-black-dyed-rugby", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. 400 gsm rugby."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"shoulder": 58.5, "chest": 59.5, "sleeveLength": 55}},
+    {"size": "M", "is": {"shoulder": 61, "chest": 63.5, "sleeveLength": 56.5}},
+    {"size": "L", "is": {"shoulder": 63.5, "chest": 67.5, "sleeveLength": 58}},
+    {"size": "XL", "is": {"shoulder": 66, "chest": 71, "sleeveLength": 59}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 68.5, "chest": 75, "sleeveLength": 60.5}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-bleach-wash-denim-box-overshirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its jackets."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "S", "is": {"shoulder": 59.5, "chest": 62, "sleeveLength": 55.5, "backLength": 64}},
+    {"size": "M", "is": {"shoulder": 61.5, "chest": 66, "sleeveLength": 57, "backLength": 66.5}},
+    {"size": "L", "is": {"shoulder": 63.5, "chest": 70, "sleeveLength": 58.5, "backLength": 69}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["jacket"], "fit": ["track jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-pressed-wool-track-jacket", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Track jacket, wool."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"shoulder": 61, "chest": 59.5, "sleeveLength": 53.5, "backLength": 63.5}},
+    {"size": "M", "is": {"shoulder": 62, "chest": 63.5, "sleeveLength": 54.5, "backLength": 65}},
+    {"size": "L", "is": {"shoulder": 63.5, "chest": 67.5, "sleeveLength": 56, "backLength": 66}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["jacket", "shirt"], "fit": ["box overshirt", "denim overshirt", "overshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-bleach-wash-denim-box-overshirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Denim box overshirt."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"shoulder": 59.5, "chest": 62, "sleeveLength": 55.5, "backLength": 64}},
+    {"size": "M", "is": {"shoulder": 61.5, "chest": 66, "sleeveLength": 57, "backLength": 66.5}},
+    {"size": "L", "is": {"shoulder": 63.5, "chest": 70, "sleeveLength": 58.5, "backLength": 69}},
+    {"size": "XL", "is": {"shoulder": 65.5, "chest": 74, "sleeveLength": 60, "backLength": 71.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 67.5, "chest": 78, "sleeveLength": 61.5, "backLength": 74}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-black-smoke-sunfaded-wide-leg-jogger", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its joggers and trousers."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "S", "is": {"trouserWaistband": 37.8, "inseam": 70.5, "legOpening": 27.5}},
+    {"size": "M", "is": {"trouserWaistband": 40.1, "inseam": 72.3, "legOpening": 27.5}},
+    {"size": "L", "is": {"trouserWaistband": 42.3, "inseam": 73.7, "legOpening": 27.5}},
+    {"size": "XL", "is": {"trouserWaistband": 44.4, "inseam": 74.8, "legOpening": 27.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 46.2, "inseam": 75.2, "legOpening": 27.5}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["trousers"], "fit": ["wide leg jogger", "wide leg joggers", "wide leg sweatpants"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-black-smoke-sunfaded-wide-leg-jogger", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Wide leg jogger."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 30.5, "inseam": 71, "legOpening": 27.5}},
+    {"size": "S", "is": {"trouserWaistband": 33, "inseam": 72.5, "legOpening": 28.5}},
+    {"size": "M", "is": {"trouserWaistband": 35.5, "inseam": 73.5, "legOpening": 29}},
+    {"size": "L", "is": {"trouserWaistband": 38, "inseam": 75, "legOpening": 30}},
+    {"size": "XL", "is": {"trouserWaistband": 40.5, "inseam": 76, "legOpening": 31}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["trousers"], "fit": ["uniform joggers", "uniform jogger"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-pigment-black-uniform-joggers", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Uniform joggers."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"trouserWaistband": 38.1, "inseam": 69.8}},
+    {"size": "M", "is": {"trouserWaistband": 40.6, "inseam": 71.1, "legOpening": 14}},
+    {"size": "L", "is": {"trouserWaistband": 43.2, "inseam": 72.4, "legOpening": 15.2}},
+    {"size": "XL", "is": {"trouserWaistband": 45.7, "inseam": 73.7, "legOpening": 16.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 46.2, "inseam": 75.2, "legOpening": 17.6}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["trousers"], "fit": ["track pants", "track pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-black-v3-shell-track-pants", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. V3 shell track pants."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"trouserWaistband": 38.1, "inseam": 71.1, "legOpening": 15.2}},
+    {"size": "M", "is": {"trouserWaistband": 40.6, "inseam": 73.7, "legOpening": 16.5}},
+    {"size": "L", "is": {"trouserWaistband": 43.2, "inseam": 77.5, "legOpening": 17.8}},
+    {"size": "XL", "is": {"trouserWaistband": 45.7, "inseam": 78.7, "legOpening": 19.1}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 46.2, "inseam": 80.4, "legOpening": 20.1}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["jeans"], "fit": ["classic jean", "classic jeans", "classic straight"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-bleach-wash-denim-classic-jean", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Classic straight jean. One style."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"trouserWaistband": 38, "inseam": 79, "legOpening": 21}},
+    {"size": "M", "is": {"trouserWaistband": 40.5, "inseam": 81.5, "legOpening": 22}},
+    {"size": "L", "is": {"trouserWaistband": 43, "inseam": 84, "legOpening": 23}},
+    {"size": "XL", "is": {"trouserWaistband": 45.5, "inseam": 86.5, "legOpening": 24}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 48, "inseam": 88, "legOpening": 25}}
+  ]},
+  {"brand": ["MKI", "MKI Miyuki Zoku", "MKI MIYUKI-ZOKU"], "garments": ["shorts"], "fit": ["uniform sweat shorts", "uniform shorts", "sweat shorts"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.mkistore.co.uk/products/mki-pigment-black-uniform-shorts", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Uniform shorts."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"trouserWaistband": 38.1, "inseam": 16.5, "legOpening": 29.2}},
+    {"size": "M", "is": {"trouserWaistband": 40.6, "inseam": 17.8, "legOpening": 31.8}},
+    {"size": "L", "is": {"trouserWaistband": 43.2, "inseam": 19.1, "legOpening": 34.3}},
+    {"size": "XL", "is": {"trouserWaistband": 45.7, "inseam": 20.3, "legOpening": 35.6}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 46.2, "inseam": 21.4, "legOpening": 37.5}}
+  ]}
+]

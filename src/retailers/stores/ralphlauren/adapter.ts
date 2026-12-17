@@ -21,7 +21,7 @@ const ralphlauren: StoreAdapter = {
     return assemble({
       retailer: 'ralphlauren', url, title, brand: linked?.brand || (linked ? 'Ralph Lauren' : ''), variants, fetchedAt, composition: linked?.composition || undefined,
       fitText: plain(fit.replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\bfit\b/i, 'Fit'), 100), imageUrl: linked?.image ?? null,
-    }, linked?.description ?? '', tableCharts($, sizesOf(variants)));
+    }, linked?.description ?? '', tableCharts($, sizesOf(variants), title));
   },
 };
 

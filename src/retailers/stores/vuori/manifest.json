@@ -38,8 +38,8 @@
     },
     "measurements": {
       "status": "partial",
-      "note": "Only a men's body chart (chest, inches and cm) for the whole range, stored in bodyRanges as retailer_generic. No garment measurements are published. The '29 in body length' fit note is not used as a measurement.",
-      "checkedAt": "2026-12-16"
+      "note": "Body charts only: chest for all tops, and waist and hips for bottoms by letter and by number. They are kept with the size charts of the brands. No garment measurements are published. The \"29 in body length\" fit note is not used as a measurement.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

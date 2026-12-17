@@ -1,0 +1,37 @@
+[
+  {"brand": ["Satisfy"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://satisfyrunning.com/products/mothtech-t-shirt-63", "readAt": "2026-12-17", "says": "\"Your Body Measurements\" in cm."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [83, 89], "waist": [70, 74], "hip": [83, 88]}},
+    {"size": "S", "is": {"chest": [89, 94], "waist": [74, 79], "hip": [87, 92]}},
+    {"size": "M", "is": {"chest": [94, 99], "waist": [79, 84], "hip": [92, 97]}},
+    {"size": "L", "is": {"chest": [99, 104], "waist": [84, 89], "hip": [97, 102]}},
+    {"size": "XL", "is": {"chest": [104, 109], "waist": [89, 94], "hip": [102, 107]}}
+  ]},
+  {"brand": ["Satisfy"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://satisfyrunning.com/products/space-o-5-shorts-1", "readAt": "2026-12-17", "says": "\"Your Body Measurements\" in cm."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": [70, 74], "hip": [83, 88]}},
+    {"size": "S", "is": {"waist": [74, 79], "hip": [88, 93]}},
+    {"size": "M", "is": {"waist": [79, 84], "hip": [93, 98]}},
+    {"size": "L", "is": {"waist": [84, 89], "hip": [98, 104]}},
+    {"size": "XL", "is": {"waist": [89, 94], "hip": [104, 109]}}
+  ]},
+  {"brand": ["Satisfy"], "garments": ["tshirt", "shirt"], "fit": ["mothtech", "moth tech"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://satisfyrunning.com/products/mothtech-t-shirt-63", "readAt": "2026-12-17", "says": "The MothTech tee in cm, across, \"Regular fit\". Its sleeve does not start at the shoulder seam and is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50}},
+    {"size": "S", "is": {"chest": 52}},
+    {"size": "M", "is": {"chest": 54}},
+    {"size": "L", "is": {"chest": 57}},
+    {"size": "XL", "is": {"chest": 61}}
+  ]},
+  {"brand": ["Satisfy"], "garments": ["knitwear"], "fit": ["fuzzfleece"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://satisfyrunning.com/products/fuzzfleece-ad-hoodie-phantom-men", "readAt": "2026-12-17", "says": "The FuzzFleece AD Hoodie in cm, across, \"Regular fit, cut to layer easily\". Its sleeve starts at the neck and is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50}},
+    {"size": "S", "is": {"chest": 52}},
+    {"size": "M", "is": {"chest": 54}},
+    {"size": "L", "is": {"chest": 57}},
+    {"size": "XL", "is": {"chest": 61}}
+  ]},
+  {"brand": ["Satisfy"], "garments": ["shorts"], "fit": ["space o 5"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://satisfyrunning.com/products/space-o-5-shorts-1", "readAt": "2026-12-17", "says": "The Space-O 5 in Shorts in cm, across, shell inseam."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 34, "hip": 52, "inseam": 11.7}},
+    {"size": "S", "is": {"trouserWaistband": 36, "hip": 54, "inseam": 12.2}},
+    {"size": "M", "is": {"trouserWaistband": 38, "hip": 56, "inseam": 12.7}},
+    {"size": "L", "is": {"trouserWaistband": 41, "hip": 59, "inseam": 13.5}},
+    {"size": "XL", "is": {"trouserWaistband": 45, "hip": 63, "inseam": 14.7}}
+  ]}
+]

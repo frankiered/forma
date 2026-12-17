@@ -13,6 +13,9 @@ const pages: Record<string, (hit: number) => { status?: number; body: string; he
   '/inside': () => ({ body: '<h1>Shirts</h1><script>window.list = {"pieces":1}</script>' }),
   '/list': () => ({ body: '{"ok":true}' }),
   '/check': () => ({ body: '<title>Just a moment...</title><div id="challenge-running"></div><div class="cf-challenge">Checking your browser before accessing</div>' }),
+  // Chrome answers this one by itself within a moment, and no person ever sees it.
+  '/silent': (hit) => ({ body: hit === 1 ? '<p>One moment</p><script>fetch("/_sec/verify?provider=interstitial", { method: "POST" }).then(() => location.reload())</script>' : '<h1>Coats</h1><script>fetch("/list?page=1")</script>' }),
+  '/_sec/verify': () => ({ body: '{}' }),
   '/denied': () => ({ status: 403, body: 'no' }),
   '/busy': () => ({ status: 429, body: 'slow down', headers: { 'retry-after': '120' } }),
   '/gone': () => ({ status: 404, body: 'gone' }),
@@ -57,7 +60,7 @@ test('the reader at home does not wait where the page holds its list', async () 
   expect(seen.answers).toEqual([]);
 });
 test('the reader at home takes no for an answer', async () => {
-  for (const path of ['/check', '/denied', '/private']) await expect(shop.section(`${base}${path}`, lists), path).rejects.toBeInstanceOf(Refused);
+  for (const path of ['/check', '/silent', '/denied', '/private']) await expect(shop.section(`${base}${path}`, lists), path).rejects.toBeInstanceOf(Refused);
   expect(asked).not.toContain('/private');
   await expect(shop.section(`${base}/busy`, lists)).rejects.toMatchObject({ retryAfterSeconds: 120 });
   await expect(shop.section(`${base}/gone`, lists)).rejects.toThrow('That page is gone.');

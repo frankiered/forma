@@ -41,7 +41,8 @@ function listed(html: string, wanted: CategoryId): ListedPiece[] {
 }
 
 interface Sku { stock?: number; sku?: string; gtin?: string | null; size?: { name?: string }; measurements?: { metricName?: string; cm?: number }[] }
-const LABELS: Record<string, string> = { chest: 'Chest', length: 'Length', shoulder: 'Shoulder', sleeve_length: 'Sleeve length' };
+/** `sleeve_length` in words. The shop names what it measured, and the chart reader knows which of those this garment has. */
+const inWords = (name: string) => { const words = name.replace(/_/g, ' ').trim().toLowerCase(); return words.charAt(0).toUpperCase() + words.slice(1); };
 
 /** The page ships its data as Next.js flight chunks: JSON strings pushed onto `self.__next_f`. */
 function flight($: cheerio.CheerioAPI): string {
@@ -103,11 +104,12 @@ const ssense: StoreAdapter = {
       }))
       : (linked?.variants ?? []).map((v) => ({ ...v, colour: v.colour || colour }));
 
-    const labels = Object.keys(LABELS).filter((k) => skus.some((s) => s.measurements?.some((m) => m.metricName === k && typeof m.cm === 'number')));
+    const measured = new Set(skus.flatMap((s) => (s.measurements ?? []).filter((m) => typeof m.cm === 'number' && /^[a-z_ ]{3,30}$/i.test(m.metricName ?? '')).map((m) => m.metricName!)));
     const charts: ChartResult[] = [];
-    if (labels.length) {
-      const grid = [['', ...skus.map((s) => s.size!.name!)], ...labels.map((k) => [LABELS[k]!, ...skus.map((s) => String(s.measurements?.find((m) => m.metricName === k)?.cm ?? ''))])];
-      charts.push(parseChart(grid, { context: 'Garment measurements in cm', knownSizes: skus.map((s) => s.size!.name!), reliability: 'retailer_product' }));
+    if (measured.size) {
+      const grid = [['', ...skus.map((s) => s.size!.name!)], ...[...measured].map((k) => [inWords(k), ...skus.map((s) => String(s.measurements?.find((m) => m.metricName === k)?.cm ?? ''))])];
+      // Widths lie flat. The shop does not say so, but its chests of 45 to 68 cm fit nobody all the way around, and one tee was found with the same numbers as "flat chest width" at another shop.
+      charts.push(parseChart(grid, { context: 'Garment measurements in cm', knownSizes: skus.map((s) => s.size!.name!), reliability: 'retailer_product', category: categoryFrom(linked?.name ?? '') ?? undefined }));
     }
     const notes = /"sizeWorn"/.test(payload) ? ['The page also gives the model\'s size and body measurements. Those describe the model, not the garment, and were not used.'] : [];
     const made = /"countryOrigin":\{"nameByLanguage":\{"en":"([^"]{1,60})"/.exec(payload)?.[1];

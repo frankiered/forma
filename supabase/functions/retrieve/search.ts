@@ -20,7 +20,7 @@ const MOST_PAGES = 8;
 /** One small piece of work. Each gets a request of its own, because the platform gives a request 2 s of processor time and 256 MB. */
 export type Part = { list: { store: string; garment: CategoryId } } | { pages: string[] } | { words: NonNullable<SearchWork['words']> };
 /** `about` says in a few words what a store sent when nothing could be read. It is for the person who looks after Forma. */
-export type PartResult = SearchJobResult & { kept: number; about?: string };
+export type PartResult = SearchJobResult & { kept: number; about?: string; /** The store said no, so its other pages stay closed too. */ refused?: boolean };
 const nothing = (): PartResult => ({ products: [], unverified: [], messages: [], kept: 0 });
 
 async function readList(store: string, garment: CategoryId, net: Net, catalog: Catalog): Promise<PartResult> {
@@ -56,6 +56,8 @@ async function readList(store: string, garment: CategoryId, net: Net, catalog: C
   return out;
 }
 
+/** A no of the store, and not only of one page. */
+const NO = ['blocked', 'robots', 'rate_limited', 'needs_page'];
 /** Whole products from their own pages. They are kept for everyone, so the next search knows how they fit. */
 async function readPages(urls: string[], net: Net, catalog: Catalog): Promise<PartResult> {
   const out = nothing();
@@ -65,6 +67,7 @@ async function readPages(urls: string[], net: Net, catalog: Catalog): Promise<Pa
     const product: PageResult['product'] | null = r.ok ? { ...r.result.product, evidence: [], rejected: [] } : null;
     await catalog.savePage(url, product);
     if (product) out.kept++;
+    if (!r.ok && NO.includes(r.code)) return { ...out, refused: true };
   }
   return out;
 }
@@ -93,7 +96,7 @@ export const doPart = (part: Part, o: { net: Net; catalog: Catalog; providers: S
 
 const nameOf = (id: string): string => storeById(id)?.name ?? id;
 /** Pages of one store go together, so that no two requests visit it at the same time. */
-function byStore(urls: string[]): string[][] {
+export function byStore(urls: string[]): string[][] {
   const groups = new Map<string, string[]>();
   for (const url of urls) {
     const id = URL.canParse(url) ? storeFor(new URL(url))?.id : undefined;

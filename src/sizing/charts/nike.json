@@ -1,0 +1,40 @@
+[
+  {"brand": ["Nike", "Nike Swim", "Nike Golf", "The Nike Tee", "Jordan", "Air Jordan"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.nike.com/size-fit/mens_tops_alpha", "readAt": "2026-12-17", "says": "Men's tops, body in inches. Tall sizes have the same chest, waist and hip."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": [28.1, 31.5], "waist": [22.5, 25.5], "hip": [28.5, 31.5]}},
+    {"size": "XS", "is": {"chest": [31.5, 35], "waist": [25.5, 29], "hip": [31.5, 35]}},
+    {"size": "S", "is": {"chest": [35, 37.5], "waist": [29, 32], "hip": [35, 37.5]}},
+    {"size": "M", "is": {"chest": [37.5, 41], "waist": [32, 35], "hip": [37.5, 41]}},
+    {"size": "L", "is": {"chest": [41, 44], "waist": [35, 38], "hip": [41, 44]}},
+    {"size": "XL", "is": {"chest": [44, 48.5], "waist": [38, 43], "hip": [44, 47]}},
+    {"size": "XXL", "is": {"chest": [48.5, 53.5], "waist": [43, 47.5], "hip": [47, 50.5]}},
+    {"size": "3XL", "is": {"chest": [53.5, 58], "waist": [47.5, 52.5], "hip": [50.5, 53.5]}},
+    {"size": "4XL", "is": {"chest": [58, 63], "waist": [52.5, 57], "hip": [53.5, 58.5]}}
+  ]},
+  {"brand": ["Nike", "Nike Swim", "Nike Golf", "The Nike Tee", "Jordan", "Air Jordan"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.nike.com/size-fit/mens_bottoms_alpha", "readAt": "2026-12-17", "says": "Men's bottoms by letter, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"waist": [22.5, 25.5], "hip": [28.5, 31.5]}},
+    {"size": "XS", "is": {"waist": [25.5, 29], "hip": [31.5, 35]}},
+    {"size": "S", "is": {"waist": [29, 32], "hip": [35, 37.5]}},
+    {"size": "M", "is": {"waist": [32, 35], "hip": [37.5, 41]}},
+    {"size": "L", "is": {"waist": [35, 38], "hip": [41, 44]}},
+    {"size": "XL", "is": {"waist": [38, 43], "hip": [44, 47]}},
+    {"size": "XXL", "is": {"waist": [43, 47.5], "hip": [47, 50.5]}},
+    {"size": "3XL", "is": {"waist": [47.5, 52.5], "hip": [50.5, 53.5]}},
+    {"size": "4XL", "is": {"waist": [52.5, 57], "hip": [53.5, 58.5]}}
+  ]},
+  {"brand": ["Nike", "Nike Swim", "Nike Golf", "The Nike Tee", "Jordan", "Air Jordan"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.nike.com/size-fit/mens-bottoms-numeric", "readAt": "2026-12-17", "says": "Men's bottoms by waist number, body in inches."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"waist": 27.5, "hip": 33.5}},
+    {"size": "28", "is": {"waist": 29.5, "hip": 35.5}},
+    {"size": "30", "is": {"waist": 31.5, "hip": 37.5}},
+    {"size": "32", "is": {"waist": 33.5, "hip": 39.5}},
+    {"size": "34", "is": {"waist": 35.5, "hip": 41.5}},
+    {"size": "35", "is": {"waist": 36.5, "hip": 42.5}},
+    {"size": "36", "is": {"waist": 37.5, "hip": 43.5}},
+    {"size": "37", "is": {"waist": 38.5, "hip": 44.5}},
+    {"size": "38", "is": {"waist": 39.5, "hip": 45.5}},
+    {"size": "40", "is": {"waist": 41.5, "hip": 47.5}},
+    {"size": "42", "is": {"waist": 43.5, "hip": 49.5}},
+    {"size": "44", "is": {"waist": 45.5, "hip": 51.5}},
+    {"size": "46", "is": {"waist": 47.5, "hip": 53.5}},
+    {"size": "48", "is": {"waist": 49.5, "hip": 55.5}}
+  ]}
+]

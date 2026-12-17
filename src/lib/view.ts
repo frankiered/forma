@@ -34,6 +34,7 @@ export function picks(view: View, facets: SearchState['facets'], currency: strin
   const list = (key: Lists, name = (label: string) => label) => parts(view[key]).map((v) => drop(name(facets[key].find((f) => same(f.value, v))?.label ?? v), { [key]: flip(view[key], v) || undefined }));
   return [
     ...(view.condition && view.condition !== 'any' ? [drop(view.condition === 'used' ? 'Used' : 'New', { condition: undefined })] : []),
+    ...(view.likely === 'true' ? [drop('Likely fits me', { likely: undefined })] : []),
     ...(view.mySize === 'true' ? [drop('In stock in my size', { mySize: undefined })] : []), ...(view.inStock === 'true' ? [drop('In stock', { inStock: undefined })] : []),
     ...(view.min ? [drop(`From ${whole(view.min, currency)}`, { min: undefined })] : []), ...(view.max ? [drop(`Up to ${whole(view.max, currency)}`, { max: undefined })] : []),
     ...list('sizes', (l) => `Size ${l}`), ...list('colours'), ...list('brands'), ...list('stores'),

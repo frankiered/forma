@@ -15,6 +15,8 @@ export interface Catalog {
   savePage(url: string, product: PageResult['product'] | null): Promise<boolean>;
   /** Stores whose list of this garment was read in the last hours, or tried just now. */
   recent(garment: string, hours: number): Promise<string[]>;
+  /** The next pages of these stores that are worth opening, at most so many of each. */
+  nextPages(stores: string[], each: number): Promise<string[]>;
 }
 /** The functions in supabase/migrations/20261216000300_jobs.sql. Nothing else of the database can be reached from here. */
 export interface Queue {
@@ -83,6 +85,7 @@ export function createQueue(base: string, key: string, request: typeof fetch = (
     saveList: (store, garment, rows, message = '') => twice('save_list', { p_store: store, p_garment: garment, p_pieces: rows, p_message: message }),
     savePage: (url, product) => twice('save_page', { p_url: url, p_page: product }),
     recent: (garment, hours) => once('recent_lists', { p_garment: garment, p_hours: hours }),
+    nextPages: (stores, each) => once('next_pages', { p_stores: stores, p_each: each }),
   };
   return queue;
 }

@@ -71,6 +71,9 @@ private struct NarrowSheet: View {
             options: [(value: "any", words: "New and used"), (value: "new", words: "New"), (value: "used", words: "Used")],
             help: facets.conditions.isEmpty ? nil : facets.conditions.map { "\($0.count) \($0.label.lowercased())" }.joined(separator: ", ")
         )
+        if facets.likely > 0 || search.narrowing.likely {
+            Switch(label: "Likely fits me (\(facets.likely))", isOn: Binding { search.narrowing.likely } set: { isOn in search.change { $0.likely = isOn } })
+        }
         if facets.mySize > 0 || search.narrowing.mySize {
             Switch(label: "In stock in my size (\(facets.mySize))", isOn: Binding { search.narrowing.mySize } set: { isOn in search.change { $0.mySize = isOn } })
         }

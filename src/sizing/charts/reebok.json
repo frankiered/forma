@@ -1,0 +1,21 @@
+[
+  {"brand": ["Reebok"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.reebok.com/pages/mens-clothing-size-guide", "readAt": "2026-12-17", "says": "Men's tops, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [32, 35], "waist": [28, 30.5], "hip": [32, 34.5]}},
+    {"size": "S", "is": {"chest": [35, 38], "waist": [30.5, 33], "hip": [34.5, 37.5]}},
+    {"size": "M", "is": {"chest": [38, 41], "waist": [33, 36], "hip": [37.5, 40.5]}},
+    {"size": "L", "is": {"chest": [41, 44.5], "waist": [36, 40], "hip": [40.5, 44]}},
+    {"size": "XL", "is": {"chest": [44.5, 49], "waist": [40, 44.5], "hip": [44, 47.5]}},
+    {"size": "2XL", "is": {"chest": [49, 53.5], "waist": [44.5, 49.5], "hip": [47.5, 51]}},
+    {"size": "3XL", "is": {"chest": [53.5, 58], "waist": [49.5, 54.5], "hip": [51, 55]}},
+    {"size": "4XL", "is": {"chest": [58, 62.5], "waist": [54.5, 59.5], "hip": [55, 59]}}
+  ]},
+  {"brand": ["Reebok"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.reebok.com/pages/mens-clothing-size-guide", "readAt": "2026-12-17", "says": "Men's bottoms, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": [27, 29], "hip": [32, 34]}},
+    {"size": "S", "is": {"waist": [30, 32], "hip": [35, 37]}},
+    {"size": "M", "is": {"waist": [32, 35], "hip": [37, 40]}},
+    {"size": "L", "is": {"waist": [35, 39], "hip": [40, 44]}},
+    {"size": "XL", "is": {"waist": [39, 43], "hip": [44, 48]}},
+    {"size": "2XL", "is": {"waist": [43, 47], "hip": [48, 51]}},
+    {"size": "3XL", "is": {"waist": [48, 53], "hip": [51, 56]}}
+  ]}
+]

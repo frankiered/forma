@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import outnet from './adapter';
-import { URL_OUTNET, listed, page, section } from './fixture';
+import { URL_OUTNET, advised, listed, page, section } from './fixture';
 
 const at = '2026-12-16T00:00:00Z';
 const parse = (html: string) => outnet.parse([{ url: URL_OUTNET, text: html, kind: 'page' }], URL_OUTNET, at);
@@ -45,6 +45,17 @@ describe('theoutnet', () => {
     expect(p.measurements).toEqual([]);
     expect(p.bodyRanges).toEqual([]);
     expect(p.composition).toBe('');
+  });
+  it('reads the advice on the fit in English and leaves the model out', () => {
+    const advice = 'Fits small to size, take one size larger than normal\nDesigned for a regular fit\nModel is 185cm/ 6\'1" and is wearing a Medium';
+    expect(parse(advised(page(), ['Das Model ist 185 cm groß und trägt die Größe Medium.', advice])).fitText).toBe('Fits small to size, take one size larger than normal. Designed for a regular fit');
+    expect(parse(advised(page(), ['Model is 185cm and is wearing a Medium'])).fitText).toBe('');
+    expect(parse(page()).fitText).toBe('');
+  });
+  it('names the last size of a piece, whose address does not', () => {
+    const last = page('Lot', [['L', 'InStock']]);
+    expect(parse(advised(last, ['Designed for a regular fit'])).variants.map((v) => [v.size, v.availability])).toEqual([['L', 'in_stock']]);
+    expect(parse(last).variants.map((v) => v.size)).toEqual(['']);
   });
   const jeans = 'https://theoutnet.com/en-us/men/clothing/jeans?filter.available=true';
   it('lists a piece with its maker, sizes, stock and color, and leaves another garment out', async () => {

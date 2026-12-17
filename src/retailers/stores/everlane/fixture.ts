@@ -16,6 +16,9 @@ export const page = `<html><head><script>Shopify.currency = {"active":"USD","rat
 ${table('size-guide', ['US Alpha Size', 'Chest', 'Neck'], [['S', ' 35 - 37"', ' 14.5"'], ['M', ' 38 - 40"', ' 15"'], ['L', ' 41 - 43"', ' 15.5"']], [['S', '88.9 - 94.0', '36.8'], ['M', '96.5 - 101.6', '38.1'], ['L', '104.1 - 109.2', '39.4']])}
 ${table('garment', ['POINT OF MEASURE', 'Garment: Length', 'Garment: Chest'], [['S', ' 27 3/4"', ' 38"'], ['M', ' 28 1/2"', ' 41"'], ['L', ' 29 1/4"', ' 44"']], [['S', '70.5', '96.5'], ['M', '72.4', '104.1'], ['L', '74.3', '111.8']])}
 </body></html>`;
+/** The garment table of a pair of trousers with two fits side by side, and that of a shirt whose sleeve starts at the center back. */
+export const chinoPage = `<html><body>${table('garment', ['SLIM FIT', 'Garment: Waist', 'Garment: Leg Opening', '//', 'ATHLETIC FIT', 'Garment: Waist', 'Garment: Leg Opening', 'Garment: Inseam SHORT', 'Garment: Inseam TALL'], [['31', '33"', '13 1/2"', '"', '30"', '32"', '14"', '30"', '34"'], ['32', '34"', '13 3/4"', '"', '31"', '33"', '14 1/4"', '30"', '34"']], [])}</body></html>`;
+export const shirtPage = `<html><body>${table('garment', ['Measurements', 'Body Length', 'Garment: Across Shoulder', 'Chest Circumference', 'Bottom Opening Circumference', 'Sleeve Length', 'Sleeve Opening Circumference'], [['M', '29"', '18"', '44"', '42"', '34"', '9"']], [])}</body></html>`;
 
 const piece = (handle: string, title: string, type: string, tags: string[], options: string[], variants: [string, string | null, boolean][]) => ({
   handle, title, product_type: type, vendor: 'Everlane', tags, body_html: '<p>Invented. 100% cotton.</p>', images: [{ src: `https://cdn.shopify.com/s/files/${handle}.jpg` }],

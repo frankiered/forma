@@ -1,0 +1,265 @@
+[
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-field-jacket-in-fawn-wool-fleece", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its jackets and overshirts."}, "basis": "sampled", "pieces": 32, "sizes": [
+    {"size": "XS", "is": {"backLength": 67.2, "chest": 54.5, "sleeveLength": 59.2, "shoulder": 44}},
+    {"size": "S", "is": {"backLength": 69.2, "chest": 57, "sleeveLength": 60.8, "shoulder": 46}},
+    {"size": "M", "is": {"backLength": 71.2, "chest": 59.5, "sleeveLength": 62.2, "shoulder": 48}},
+    {"size": "L", "is": {"backLength": 73.2, "chest": 62, "sleeveLength": 63.8, "shoulder": 50}},
+    {"size": "XL", "is": {"backLength": 75.2, "chest": 64.5, "sleeveLength": 65.2, "shoulder": 52}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 77.2, "chest": 67, "sleeveLength": 66.8, "shoulder": 54}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 79.2, "chest": 69.5, "sleeveLength": 68.2, "shoulder": 56}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["jacket"], "fit": ["field jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-field-jacket-in-fawn-wool-fleece", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Field jacket."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"backLength": 66.5, "chest": 54.5, "sleeveLength": 61.8, "shoulder": 40.5}},
+    {"size": "S", "is": {"backLength": 68.5, "chest": 57, "sleeveLength": 63.2, "shoulder": 42.5}},
+    {"size": "M", "is": {"backLength": 70.5, "chest": 59.5, "sleeveLength": 64.8, "shoulder": 44.5}},
+    {"size": "L", "is": {"backLength": 72.5, "chest": 62, "sleeveLength": 66.2, "shoulder": 46.5}},
+    {"size": "XL", "is": {"backLength": 74.5, "chest": 64.5, "sleeveLength": 67.8, "shoulder": 48.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 76.5, "chest": 67, "sleeveLength": 69.2, "shoulder": 50.5}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 78.5, "chest": 69.5, "sleeveLength": 70.8, "shoulder": 52.5}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["jacket"], "fit": ["bakers", "bakers chore jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/olive-linen-slub-weave-bakers-jacket", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Bakers jacket."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 69, "chest": 50.5, "sleeveLength": 61.5, "shoulder": 42}},
+    {"size": "S", "is": {"backLength": 71, "chest": 53, "sleeveLength": 63, "shoulder": 44}},
+    {"size": "M", "is": {"backLength": 73, "chest": 55.5, "sleeveLength": 64.5, "shoulder": 46}},
+    {"size": "L", "is": {"backLength": 75, "chest": 58, "sleeveLength": 66, "shoulder": 48}},
+    {"size": "XL", "is": {"backLength": 77, "chest": 60.5, "sleeveLength": 67.5, "shoulder": 50}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 79, "chest": 63, "sleeveLength": 69, "shoulder": 52}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 81, "chest": 65.5, "sleeveLength": 70.5, "shoulder": 54}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["jacket"], "fit": ["two button", "three button"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/licorice-summer-canvas-two-button-jacket", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Two and three button jackets."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"backLength": 71.5, "chest": 53, "sleeveLength": 61.5, "shoulder": 42}},
+    {"size": "S", "is": {"backLength": 73.5, "chest": 55.5, "sleeveLength": 63.2, "shoulder": 44}},
+    {"size": "M", "is": {"backLength": 75.5, "chest": 58, "sleeveLength": 64.5, "shoulder": 46}},
+    {"size": "L", "is": {"backLength": 77.5, "chest": 60.5, "sleeveLength": 66, "shoulder": 48}},
+    {"size": "XL", "is": {"backLength": 79.5, "chest": 63, "sleeveLength": 67.5, "shoulder": 50}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 81.5, "chest": 65.5, "sleeveLength": 69, "shoulder": 52}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 83.5, "chest": 68, "sleeveLength": 70.5, "shoulder": 54}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["jacket"], "fit": ["barra"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/grey-brown-wales-glen-check-barra-jacket", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Barra jacket."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 71.5, "chest": 53, "sleeveLength": 61.5, "shoulder": 42}},
+    {"size": "S", "is": {"backLength": 73.5, "chest": 55.5, "sleeveLength": 63, "shoulder": 44}},
+    {"size": "M", "is": {"backLength": 75.5, "chest": 58, "sleeveLength": 64.5, "shoulder": 46}},
+    {"size": "L", "is": {"backLength": 77.5, "chest": 60.5, "sleeveLength": 66, "shoulder": 48}},
+    {"size": "XL", "is": {"backLength": 79.5, "chest": 63, "sleeveLength": 67.5, "shoulder": 50}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 81.5, "chest": 65.5, "sleeveLength": 69, "shoulder": 52}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 83.5, "chest": 68, "sleeveLength": 70.5, "shoulder": 54}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["jacket", "shirt"], "fit": ["tech overshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-tech-overshirt-in-sand-recycled-poly-tech-2", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Tech overshirt, short sleeves."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 67.5, "chest": 53.5, "sleeveLength": 25, "shoulder": 44}},
+    {"size": "S", "is": {"backLength": 69.5, "chest": 56, "sleeveLength": 26, "shoulder": 46}},
+    {"size": "M", "is": {"backLength": 71.5, "chest": 58.5, "sleeveLength": 27, "shoulder": 48}},
+    {"size": "L", "is": {"backLength": 73.5, "chest": 61, "sleeveLength": 28, "shoulder": 50}},
+    {"size": "XL", "is": {"backLength": 75.5, "chest": 63.5, "sleeveLength": 29, "shoulder": 52}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 77.5, "chest": 66, "sleeveLength": 30, "shoulder": 54}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 79.5, "chest": 68.5, "sleeveLength": 31, "shoulder": 56}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["jacket", "shirt"], "fit": ["travail"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-travail-overshirt-in-lemon-linen-cotton-shirting", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Travail overshirt, oversized."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 70.5, "chest": 56.5, "sleeveLength": 58.5, "shoulder": 45}},
+    {"size": "S", "is": {"backLength": 72.5, "chest": 59, "sleeveLength": 60, "shoulder": 47}},
+    {"size": "M", "is": {"backLength": 74.5, "chest": 61.5, "sleeveLength": 61.5, "shoulder": 49}},
+    {"size": "L", "is": {"backLength": 76.5, "chest": 64, "sleeveLength": 63, "shoulder": 51}},
+    {"size": "XL", "is": {"backLength": 78.5, "chest": 66.5, "sleeveLength": 64.5, "shoulder": 53}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 80.5, "chest": 69, "sleeveLength": 66, "shoulder": 55}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 82.5, "chest": 71.5, "sleeveLength": 67.5, "shoulder": 57}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/white-jungle-toile-poplin-camp-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its shirts."}, "basis": "sampled", "pieces": 18, "sizes": [
+    {"size": "XS", "is": {"backLength": 68.5, "chest": 52.5, "shoulder": 44, "sleeveLength": 60.5}},
+    {"size": "S", "is": {"backLength": 70.5, "chest": 55, "shoulder": 46, "sleeveLength": 62}},
+    {"size": "M", "is": {"backLength": 72.5, "chest": 57.5, "shoulder": 48, "sleeveLength": 63.5}},
+    {"size": "L", "is": {"backLength": 74.5, "chest": 60, "shoulder": 50, "sleeveLength": 65}},
+    {"size": "XL", "is": {"backLength": 76.5, "chest": 62.5, "shoulder": 52, "sleeveLength": 66.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 78.5, "chest": 65, "shoulder": 54, "sleeveLength": 68}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 80.5, "chest": 67.5, "shoulder": 56, "sleeveLength": 69.5}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["shirt"], "fit": ["short sleeve"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/white-jungle-toile-poplin-camp-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its short-sleeved shirts."}, "basis": "sampled", "pieces": 11, "sizes": [
+    {"size": "XS", "is": {"backLength": 67, "chest": 52, "sleeveLength": 24.5, "shoulder": 44}},
+    {"size": "S", "is": {"backLength": 69, "chest": 54.5, "sleeveLength": 25.5, "shoulder": 46}},
+    {"size": "M", "is": {"backLength": 71, "chest": 57, "sleeveLength": 26.5, "shoulder": 48}},
+    {"size": "L", "is": {"backLength": 73, "chest": 59.5, "sleeveLength": 27.5, "shoulder": 50}},
+    {"size": "XL", "is": {"backLength": 75, "chest": 62, "sleeveLength": 28.5, "shoulder": 52}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 77, "chest": 64.5, "sleeveLength": 29.5, "shoulder": 54}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 79, "chest": 67, "sleeveLength": 30.5, "shoulder": 56}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["shirt"], "fit": ["road shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-road-shirt-in-olive-dobby-check", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Road shirt, short sleeves."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"backLength": 66, "chest": 51, "sleeveLength": 24, "shoulder": 42}},
+    {"size": "S", "is": {"backLength": 68, "chest": 53.5, "sleeveLength": 25, "shoulder": 44}},
+    {"size": "M", "is": {"backLength": 70, "chest": 56, "sleeveLength": 26, "shoulder": 46}},
+    {"size": "L", "is": {"backLength": 72, "chest": 58.5, "sleeveLength": 27, "shoulder": 48}},
+    {"size": "XL", "is": {"backLength": 74, "chest": 61, "sleeveLength": 28, "shoulder": 50}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 76, "chest": 63.5, "sleeveLength": 29, "shoulder": 52}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 78, "chest": 66, "sleeveLength": 30, "shoulder": 54}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["shirt"], "fit": ["utility shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-utility-ss-shirt-in-grey-end-on-end-cotton", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Utility shirt, loose."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 68, "chest": 53.5, "sleeveLength": 25, "shoulder": 44}},
+    {"size": "S", "is": {"backLength": 70, "chest": 56, "sleeveLength": 26, "shoulder": 46}},
+    {"size": "M", "is": {"backLength": 72, "chest": 58.5, "sleeveLength": 27, "shoulder": 48}},
+    {"size": "L", "is": {"backLength": 74, "chest": 61, "sleeveLength": 28, "shoulder": 50}},
+    {"size": "XL", "is": {"backLength": 76, "chest": 63.5, "sleeveLength": 29, "shoulder": 52}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 78, "chest": 66, "sleeveLength": 30, "shoulder": 54}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 80, "chest": 68.5, "sleeveLength": 31, "shoulder": 56}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["shirt"], "fit": ["lucky"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/white-seersucker-double-lucky-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Lucky shirt, loose."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 70, "chest": 53.5, "sleeveLength": 60.5, "shoulder": 44}},
+    {"size": "S", "is": {"backLength": 72, "chest": 56, "sleeveLength": 62, "shoulder": 46}},
+    {"size": "M", "is": {"backLength": 74, "chest": 58.5, "sleeveLength": 63.5, "shoulder": 48}},
+    {"size": "L", "is": {"backLength": 76, "chest": 61, "sleeveLength": 65, "shoulder": 50}},
+    {"size": "XL", "is": {"backLength": 78, "chest": 63.5, "sleeveLength": 66.5, "shoulder": 52}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 80, "chest": 66, "sleeveLength": 68, "shoulder": 54}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 82, "chest": 68.5, "sleeveLength": 69.5, "shoulder": 56}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["shirt"], "fit": ["work shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-work-shirt-in-camel-mitla-weave", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Work shirt."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 72, "chest": 50.5, "sleeveLength": 60.5, "shoulder": 42}},
+    {"size": "S", "is": {"backLength": 74, "chest": 53, "sleeveLength": 62, "shoulder": 44}},
+    {"size": "M", "is": {"backLength": 76, "chest": 55.5, "sleeveLength": 63.5, "shoulder": 46}},
+    {"size": "L", "is": {"backLength": 78, "chest": 58, "sleeveLength": 65, "shoulder": 48}},
+    {"size": "XL", "is": {"backLength": 80, "chest": 60.5, "sleeveLength": 66.5, "shoulder": 50}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 82, "chest": 63, "sleeveLength": 68, "shoulder": 52}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 84, "chest": 65.5, "sleeveLength": 69.5, "shoulder": 54}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["shirt"], "fit": ["garage"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-garage-shirt-in-grey-end-on-end-cotton", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Garage shirt."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 70, "chest": 51, "sleeveLength": 60.5, "shoulder": 42}},
+    {"size": "S", "is": {"backLength": 72, "chest": 53.5, "sleeveLength": 62, "shoulder": 44}},
+    {"size": "M", "is": {"backLength": 74, "chest": 56, "sleeveLength": 63.5, "shoulder": 46}},
+    {"size": "L", "is": {"backLength": 76, "chest": 58.5, "sleeveLength": 65, "shoulder": 48}},
+    {"size": "XL", "is": {"backLength": 78, "chest": 61, "sleeveLength": 66.5, "shoulder": 50}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 80, "chest": 63.5, "sleeveLength": 68, "shoulder": 52}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 82, "chest": 66, "sleeveLength": 69.5, "shoulder": 54}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["shirt"], "fit": ["square pocket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/green-seersucker-square-pocket-shirt", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Square Pocket shirt, loose."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 72, "chest": 53.5, "sleeveLength": 58.5, "shoulder": 44}},
+    {"size": "S", "is": {"backLength": 74, "chest": 56, "sleeveLength": 60, "shoulder": 46}},
+    {"size": "M", "is": {"backLength": 76, "chest": 58.5, "sleeveLength": 61.5, "shoulder": 48}},
+    {"size": "L", "is": {"backLength": 78, "chest": 61, "sleeveLength": 63, "shoulder": 50}},
+    {"size": "XL", "is": {"backLength": 80, "chest": 63.5, "sleeveLength": 64.5, "shoulder": 52}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 82, "chest": 66, "sleeveLength": 66, "shoulder": 54}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 84, "chest": 68.5, "sleeveLength": 67.5, "shoulder": 56}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-newlyn-polo-tee-in-navy-mud-mitla-print-jersey", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its polos."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XS", "is": {"backLength": 65.2, "chest": 52, "sleeveLength": 21.5, "shoulder": 41}},
+    {"size": "S", "is": {"backLength": 67.2, "chest": 54.5, "sleeveLength": 22.5, "shoulder": 43}},
+    {"size": "M", "is": {"backLength": 69.2, "chest": 57, "sleeveLength": 23.5, "shoulder": 45}},
+    {"size": "L", "is": {"backLength": 71.2, "chest": 59.5, "sleeveLength": 24.5, "shoulder": 47}},
+    {"size": "XL", "is": {"backLength": 73.2, "chest": 61.8, "sleeveLength": 25.5, "shoulder": 49}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 75.2, "chest": 64, "sleeveLength": 26.5, "shoulder": 51}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 77.2, "chest": 66.2, "sleeveLength": 27.5, "shoulder": 53}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["polo"], "fit": ["newlyn"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-newlyn-polo-tee-in-navy-mud-mitla-print-jersey", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Newlyn polo."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"backLength": 64.2, "chest": 53.2, "sleeveLength": 21.5}},
+    {"size": "S", "is": {"backLength": 66.2, "chest": 55.5, "sleeveLength": 22.5}},
+    {"size": "M", "is": {"backLength": 68.2, "chest": 57.8, "sleeveLength": 23.5}},
+    {"size": "L", "is": {"backLength": 70.2, "chest": 60, "sleeveLength": 24.5}},
+    {"size": "XL", "is": {"backLength": 72.2, "chest": 62.2, "sleeveLength": 25.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 74.2, "chest": 64.5, "sleeveLength": 26.5}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 76.2, "chest": 66.8, "sleeveLength": 27.5}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["polo"], "fit": ["vacation polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/ecru-piquet-vacation-polo", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Vacation polo."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 64.5, "chest": 49, "sleeveLength": 21, "shoulder": 39}},
+    {"size": "S", "is": {"backLength": 66.5, "chest": 51.5, "sleeveLength": 22, "shoulder": 41}},
+    {"size": "M", "is": {"backLength": 68.5, "chest": 54, "sleeveLength": 23, "shoulder": 43}},
+    {"size": "L", "is": {"backLength": 70.5, "chest": 56.5, "sleeveLength": 24, "shoulder": 45}},
+    {"size": "XL", "is": {"backLength": 72.5, "chest": 59, "sleeveLength": 25, "shoulder": 47}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 74.5, "chest": 61.5, "sleeveLength": 26, "shoulder": 49}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 76.5, "chest": 64, "sleeveLength": 27, "shoulder": 51}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-x-masterpiece-print-tee-in-black-single-jersey-mpxuw", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Its relaxed tee; three prints with one table."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"backLength": 66, "chest": 51, "sleeveLength": 21, "shoulder": 42}},
+    {"size": "S", "is": {"backLength": 68, "chest": 53.5, "sleeveLength": 22, "shoulder": 44}},
+    {"size": "M", "is": {"backLength": 70, "chest": 56, "sleeveLength": 23, "shoulder": 46}},
+    {"size": "L", "is": {"backLength": 72, "chest": 58.5, "sleeveLength": 24, "shoulder": 48}},
+    {"size": "XL", "is": {"backLength": 74, "chest": 61, "sleeveLength": 25, "shoulder": 50}},
+    {"size": "XXL", "also": ["2XL"], "is": {"backLength": 76, "chest": 63.5, "sleeveLength": 26, "shoulder": 52}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"backLength": 78, "chest": 66, "sleeveLength": 27, "shoulder": 54}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/olive-wool-fleece-cardigan", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its cardigans and sweatshirts."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XS", "is": {"chest": 51.2}},
+    {"size": "S", "is": {"chest": 53.8}},
+    {"size": "M", "is": {"chest": 56.2}},
+    {"size": "L", "is": {"chest": 58.8, "sleeveLength": 64}},
+    {"size": "XL", "is": {"chest": 61.2, "sleeveLength": 65.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 63.8, "sleeveLength": 67}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 66.2, "sleeveLength": 68.5}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["trousers", "jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-fatigue-pant-in-sand-twill", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its trousers. The size is the waist in inches."}, "basis": "sampled", "pieces": 10, "sizes": [
+    {"size": "26", "is": {"trouserWaistband": 32, "thigh": 35, "legOpening": 18, "frontRise": 29}},
+    {"size": "28", "is": {"trouserWaistband": 34.5, "thigh": 35, "legOpening": 18, "frontRise": 30}},
+    {"size": "29", "is": {"trouserWaistband": 37.5, "thigh": 35, "legOpening": 18, "frontRise": 31.8}},
+    {"size": "30", "is": {"trouserWaistband": 37.5, "thigh": 36, "legOpening": 18.5, "frontRise": 31.8}},
+    {"size": "31", "is": {"trouserWaistband": 40, "thigh": 36, "legOpening": 18.8, "frontRise": 32.8}},
+    {"size": "32", "is": {"trouserWaistband": 40, "thigh": 37.5, "legOpening": 19.5, "frontRise": 32.8}},
+    {"size": "33", "is": {"trouserWaistband": 42.5, "thigh": 37.5, "legOpening": 19.8, "frontRise": 33.8}},
+    {"size": "34", "is": {"trouserWaistband": 42.5, "thigh": 39, "legOpening": 20.5, "frontRise": 33.8}},
+    {"size": "36", "is": {"trouserWaistband": 44.5, "thigh": 40.5, "legOpening": 21.5, "frontRise": 34}},
+    {"size": "38", "is": {"trouserWaistband": 47, "thigh": 42, "legOpening": 22.5, "frontRise": 35}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["trousers"], "fit": ["fatigue"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-fatigue-pant-in-sand-twill", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Fatigue pant."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 38.5, "thigh": 32.5, "legOpening": 18, "frontRise": 32.5}},
+    {"size": "29", "is": {"trouserWaistband": 39.8, "thigh": 33.2, "legOpening": 18.5, "frontRise": 33}},
+    {"size": "30", "is": {"trouserWaistband": 41, "thigh": 34, "legOpening": 19, "frontRise": 33.5}},
+    {"size": "31", "is": {"trouserWaistband": 42.2, "thigh": 34.8, "legOpening": 19.5, "frontRise": 34}},
+    {"size": "32", "is": {"trouserWaistband": 43.5, "thigh": 35.5, "legOpening": 20, "frontRise": 34.5}},
+    {"size": "33", "is": {"trouserWaistband": 44.8, "thigh": 36.2, "legOpening": 20.5, "frontRise": 35}},
+    {"size": "34", "is": {"trouserWaistband": 46, "thigh": 37, "legOpening": 21, "frontRise": 35.5}},
+    {"size": "36", "is": {"trouserWaistband": 48.5, "thigh": 38.5, "legOpening": 22, "frontRise": 36.5}},
+    {"size": "38", "is": {"trouserWaistband": 51, "thigh": 40, "legOpening": 23, "frontRise": 37.5}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["trousers"], "fit": ["duke"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-duke-pant-in-indigo-hickory-stripe-denim", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Duke pant, wide leg."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"trouserWaistband": 36, "thigh": 35, "legOpening": 23, "frontRise": 29}},
+    {"size": "28", "is": {"trouserWaistband": 38.5, "thigh": 36.5, "legOpening": 23, "frontRise": 30}},
+    {"size": "30", "is": {"trouserWaistband": 41, "thigh": 38, "legOpening": 23, "frontRise": 31}},
+    {"size": "32", "is": {"trouserWaistband": 43.5, "thigh": 39.5, "legOpening": 24, "frontRise": 32}},
+    {"size": "34", "is": {"trouserWaistband": 46, "thigh": 41, "legOpening": 25, "frontRise": 33}},
+    {"size": "36", "is": {"trouserWaistband": 48.5, "thigh": 42.5, "legOpening": 26, "frontRise": 34}},
+    {"size": "38", "is": {"trouserWaistband": 51, "thigh": 44, "legOpening": 27, "frontRise": 35}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["trousers"], "fit": ["military chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-military-chino-in-khaki-linen-slub-weave", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Military chino, loose."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"trouserWaistband": 36, "thigh": 30.5, "legOpening": 17.5, "frontRise": 31}},
+    {"size": "28", "is": {"trouserWaistband": 38.5, "thigh": 32, "legOpening": 17.5, "frontRise": 32}},
+    {"size": "30", "is": {"trouserWaistband": 41, "thigh": 33.5, "legOpening": 17.5, "frontRise": 33}},
+    {"size": "32", "is": {"trouserWaistband": 43.5, "thigh": 35, "legOpening": 18.5, "frontRise": 34}},
+    {"size": "34", "is": {"trouserWaistband": 46, "thigh": 36.5, "legOpening": 19.5, "frontRise": 35}},
+    {"size": "36", "is": {"trouserWaistband": 48.5, "thigh": 38, "legOpening": 20.5, "frontRise": 36}},
+    {"size": "38", "is": {"trouserWaistband": 51, "thigh": 39.5, "legOpening": 21.5, "frontRise": 37}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["trousers", "jeans"], "fit": ["oxford pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-oxford-pant-in-indigo-reworked-jean-cloth", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Oxford pant, wide leg."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "26", "is": {"trouserWaistband": 32.6, "thigh": 37.4, "legOpening": 22, "frontRise": 29}},
+    {"size": "28", "is": {"trouserWaistband": 34.5, "thigh": 38.5, "legOpening": 22, "frontRise": 30}},
+    {"size": "30", "is": {"trouserWaistband": 37, "thigh": 40, "legOpening": 22, "frontRise": 31}},
+    {"size": "32", "is": {"trouserWaistband": 39.5, "thigh": 41.5, "legOpening": 23, "frontRise": 32}},
+    {"size": "34", "is": {"trouserWaistband": 42, "thigh": 43, "legOpening": 24, "frontRise": 33}},
+    {"size": "36", "is": {"trouserWaistband": 44.5, "thigh": 44.5, "legOpening": 25, "frontRise": 34}},
+    {"size": "38", "is": {"trouserWaistband": 47, "thigh": 46, "legOpening": 26, "frontRise": 35}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["trousers"], "fit": ["aston"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-aston-pant-in-stone-twill", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Aston pant."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"trouserWaistband": 35.5, "thigh": 27.5, "legOpening": 16, "frontRise": 25.5}},
+    {"size": "28", "is": {"trouserWaistband": 38, "thigh": 29, "legOpening": 17, "frontRise": 26.5}},
+    {"size": "29", "is": {"trouserWaistband": 39.2, "thigh": 29.8, "legOpening": 17.5, "frontRise": 27}},
+    {"size": "30", "is": {"trouserWaistband": 40.5, "thigh": 30.5, "legOpening": 18, "frontRise": 27.5}},
+    {"size": "31", "is": {"trouserWaistband": 41.8, "thigh": 31.2, "legOpening": 18.5, "frontRise": 28}},
+    {"size": "32", "is": {"trouserWaistband": 43, "thigh": 32, "legOpening": 19, "frontRise": 28.5}},
+    {"size": "33", "is": {"trouserWaistband": 44.2, "thigh": 32.8, "legOpening": 19.5, "frontRise": 29}},
+    {"size": "34", "is": {"trouserWaistband": 45.5, "thigh": 33.5, "legOpening": 20, "frontRise": 29.5}},
+    {"size": "36", "is": {"trouserWaistband": 48, "thigh": 35, "legOpening": 21, "frontRise": 30.5}},
+    {"size": "38", "is": {"trouserWaistband": 50.5, "thigh": 36.5, "legOpening": 22, "frontRise": 31.5}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["trousers"], "fit": ["pleated track"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-pleated-track-pant-in-stone-twill", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Pleated track pant."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "26", "is": {"trouserWaistband": 32, "thigh": 37, "legOpening": 17, "frontRise": 29}},
+    {"size": "28", "is": {"trouserWaistband": 34.5, "thigh": 38.5, "legOpening": 17.5, "frontRise": 30}},
+    {"size": "29", "is": {"trouserWaistband": 35.8, "thigh": 39.2, "legOpening": 17.5, "frontRise": 30.5}},
+    {"size": "30", "is": {"trouserWaistband": 37, "thigh": 40, "legOpening": 18, "frontRise": 31}},
+    {"size": "31", "is": {"trouserWaistband": 38.2, "thigh": 40.8, "legOpening": 18.5, "frontRise": 31.5}},
+    {"size": "32", "is": {"trouserWaistband": 39.5, "thigh": 41.5, "legOpening": 19, "frontRise": 32}},
+    {"size": "33", "is": {"trouserWaistband": 40.8, "thigh": 42.2, "legOpening": 19.5, "frontRise": 32.5}},
+    {"size": "34", "is": {"trouserWaistband": 42, "thigh": 43, "legOpening": 20, "frontRise": 33}},
+    {"size": "36", "is": {"trouserWaistband": 44.5, "thigh": 44.5, "legOpening": 21, "frontRise": 34}},
+    {"size": "38", "is": {"trouserWaistband": 47, "thigh": 46, "legOpening": 22, "frontRise": 35}}
+  ]},
+  {"brand": ["Universal Works", "UNIVERSAL WORKS"], "garments": ["shorts"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://universalworks.com/products/universal-works-alva-short-in-indigo-reworked-jean-cloth", "readAt": "2026-12-17", "says": "The maker's own size table on its product pages, cm, lying flat. Middle of its shorts."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "26", "is": {"trouserWaistband": 32, "thigh": 33.6, "legOpening": 28, "frontRise": 27.5}},
+    {"size": "28", "is": {"trouserWaistband": 34.5, "thigh": 33.6, "legOpening": 28, "frontRise": 30}},
+    {"size": "30", "is": {"trouserWaistband": 37, "thigh": 34, "legOpening": 29, "frontRise": 31}},
+    {"size": "32", "is": {"trouserWaistband": 39.5, "thigh": 35.5, "legOpening": 30, "frontRise": 32}},
+    {"size": "34", "is": {"trouserWaistband": 42, "thigh": 37, "legOpening": 31, "frontRise": 33}},
+    {"size": "36", "is": {"trouserWaistband": 44.5, "thigh": 38.5, "legOpening": 32, "frontRise": 34}},
+    {"size": "38", "is": {"trouserWaistband": 47, "thigh": 40, "legOpening": 33, "frontRise": 35}}
+  ]}
+]

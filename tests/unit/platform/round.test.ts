@@ -2,13 +2,13 @@ import { describe, expect, test, vi } from 'vitest';
 import type { CategoryId } from '@/domain/categories';
 import { storesWithLists } from '@/server/search/catalog';
 import type { Catalog } from '../../../supabase/functions/retrieve/jobs';
-import { MOST_A_TURN, refresh, type Rounds } from '../../../supabase/functions/retrieve/run';
+import { MOST_A_TURN, MOST_PAGE_TURNS, readOn, refresh, type Rounds } from '../../../supabase/functions/retrieve/run';
 import type { Part, PartResult } from '../../../supabase/functions/retrieve/search';
 
 const good: PartResult = { products: [], unverified: [], messages: [], kept: 3 };
 /** Ten stores are due, whatever else is added to the registry. */
 const ten = async (garment: string) => storesWithLists(garment as CategoryId).slice(10);
-const catalog = (recent: Catalog['recent'] = ten): Catalog => ({ saveList: async () => 0, savePage: async () => true, recent });
+const catalog = (recent: Catalog['recent'] = ten): Catalog => ({ saveList: async () => 0, savePage: async () => true, recent, nextPages: async () => [] });
 function round(over: { recent?: Catalog['recent']; part?: (p: Part) => Promise<PartResult>; untilMs?: number } = {}) {
   const next = vi.fn(async (_: CategoryId[]) => undefined);
   const part = vi.fn(over.part ?? (async () => good));
@@ -84,5 +84,47 @@ describe('the daily round', () => {
     const r = round({ recent: async () => { throw new Error('no answer'); } });
     await r.run(['polo']).catch(() => undefined);
     expect(r.next).not.toHaveBeenCalled();
+  });
+});
+
+describe('the pages after the lists', () => {
+  const at = (store: string, n: number) => `https://www.${store}.com/${{ shopbop: 'sample-tee/vp/v=1/', marrkt: 'products/sample-' }[store]}${n}.htm`;
+  const shelf = (urls: string[]): Catalog => ({ ...catalog(), nextPages: vi.fn(async () => urls) });
+  const pagesOf = (p: Part) => (p as { pages: string[] }).pages;
+  test('opens a few pages of each store, one store in one part, and hands the next minute on', async () => {
+    const next = vi.fn(async () => undefined);
+    const read: string[][] = [];
+    const c = shelf([at('shopbop', 1), at('shopbop', 2), at('marrkt', 1)]);
+    const said = await readOn(3, [], c, { part: async (p) => { read.push(pagesOf(p)); return { ...good, kept: pagesOf(p).length }; }, next, turnMs: 0 });
+    expect(read).toEqual([[at('shopbop', 1), at('shopbop', 2)], [at('marrkt', 1)]]);
+    expect(next).toHaveBeenCalledWith(4, []);
+    expect(said).toBe('3 of 3 pages');
+  });
+  test('a store that says no is left alone for the rest of the round', async () => {
+    const next = vi.fn(async () => undefined);
+    const c = shelf([at('shopbop', 1), at('marrkt', 1)]);
+    await readOn(0, ['ssense'], c, { part: async (p) => (pagesOf(p)[0]!.includes('shopbop') ? { ...good, kept: 0, refused: true } : good), next, turnMs: 0 });
+    expect(next).toHaveBeenCalledWith(1, ['ssense', 'shopbop']);
+    const asked = vi.mocked(c.nextPages).mock.calls[0]![0];
+    expect(asked).not.toContain('ssense');
+  });
+  test('ends when nothing is left to open, and never goes on for ever', async () => {
+    const next = vi.fn(async () => undefined);
+    await readOn(0, [], shelf([]), { part: async () => good, next, turnMs: 0 });
+    await readOn(MOST_PAGE_TURNS - 1, [], shelf([at('marrkt', 1)]), { part: async () => good, next, turnMs: 0 });
+    expect(next).not.toHaveBeenCalled();
+  });
+  test('a part that breaks costs only its own pages', async () => {
+    const next = vi.fn(async () => undefined);
+    await readOn(0, [], shelf([at('shopbop', 1), at('marrkt', 1)]), { part: async (p) => { if (pagesOf(p)[0]!.includes('shopbop')) throw new Error('stopped'); return good; }, next, turnMs: 0 });
+    expect(next).toHaveBeenCalledWith(1, []);
+  });
+  test('follows the last garment of the daily round', async () => {
+    const pages = vi.fn(async () => undefined);
+    const next = vi.fn(async () => undefined);
+    await refresh(['polo', 'shirt'], catalog(), { part: async () => good, next, pages, turnMs: 0 });
+    expect(pages).not.toHaveBeenCalled();
+    await refresh(['shirt'], catalog(), { part: async () => good, next, pages, turnMs: 0 });
+    expect(pages).toHaveBeenCalledOnce();
   });
 });

@@ -1,0 +1,26 @@
+[
+  {"brand": ["Taylor Stitch"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.taylorstitch.com/products/jack-in-indigo-basketweave-check-2610", "readAt": "2026-12-17", "says": "Body chest in inches. The garment chart of the same page prints 38 beside S and 40 beside M."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["36"], "is": {"chest": 36}},
+    {"size": "S", "also": ["38"], "is": {"chest": 38}},
+    {"size": "M", "also": ["40"], "is": {"chest": 40}},
+    {"size": "L", "also": ["42"], "is": {"chest": 42}},
+    {"size": "XL", "also": ["44"], "is": {"chest": 44}},
+    {"size": "XXL", "also": ["46"], "is": {"chest": 46}}
+  ]},
+  {"brand": ["Taylor Stitch"], "garments": ["shirt"], "fit": ["jack"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.taylorstitch.com/products/jack-in-indigo-basketweave-check-2610", "readAt": "2026-12-17", "says": "The Jack shirt in inches, all the way around. Its chest is 4 in more than the body's for S and M. The sleeve starts at the center of the back and is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["36"], "is": {"chest": 40, "neck": 15, "shoulder": 17.25, "backLength": 28.875}},
+    {"size": "S", "also": ["38"], "is": {"chest": 42, "neck": 15.5, "shoulder": 18, "backLength": 29.625}},
+    {"size": "M", "also": ["40"], "is": {"chest": 44, "neck": 16, "shoulder": 18.75, "backLength": 30.375}},
+    {"size": "L", "also": ["42"], "is": {"chest": 46, "neck": 16.5, "shoulder": 19.5, "backLength": 31.125}},
+    {"size": "XL", "also": ["44"], "is": {"chest": 49, "neck": 17, "shoulder": 20.5, "backLength": 31.875}},
+    {"size": "XXL", "also": ["46"], "is": {"chest": 52, "neck": 17.5, "shoulder": 21.5, "backLength": 32.875}}
+  ]},
+  {"brand": ["Taylor Stitch"], "garments": ["jacket"], "fit": ["ojai"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.taylorstitch.com/products/ojai-jacket-in-organic-charcoal-foundation-twill-2310", "readAt": "2026-12-17", "says": "The Ojai Jacket in inches, all the way around. The sleeve starts at the center of the back and is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["36"], "is": {"chest": 41, "shoulder": 17.25, "backLength": 27.625}},
+    {"size": "S", "also": ["38"], "is": {"chest": 43, "shoulder": 18, "backLength": 28.125}},
+    {"size": "M", "also": ["40"], "is": {"chest": 45, "shoulder": 18.75, "backLength": 28.625}},
+    {"size": "L", "also": ["42"], "is": {"chest": 47, "shoulder": 19.5, "backLength": 29.125}},
+    {"size": "XL", "also": ["44"], "is": {"chest": 50, "shoulder": 20.5, "backLength": 29.625}},
+    {"size": "XXL", "also": ["46"], "is": {"chest": 53, "shoulder": 21.5, "backLength": 30.375}}
+  ]}
+]

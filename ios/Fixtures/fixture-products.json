@@ -24,7 +24,9 @@
    "stale": false,
    "verdict": "strong",
    "closestSize": "M",
-   "headline": "Take the medium."
+   "headline": "Take the medium.",
+   "likelihood": 0.9,
+   "basis": "measured"
   },
   {
    "id": "00000000-0000-4000-8000-000100000002",
@@ -50,7 +52,9 @@
    "stale": false,
    "verdict": "try_first",
    "closestSize": "M",
-   "headline": "Try the medium first."
+   "headline": "Try the medium first.",
+   "likelihood": 0.66,
+   "basis": "size_chart"
   },
   {
    "id": "00000000-0000-4000-8000-000100000003",
@@ -76,7 +80,9 @@
    "stale": true,
    "verdict": "skip",
    "closestSize": null,
-   "headline": "Leave this one."
+   "headline": "Leave this one.",
+   "likelihood": 0.12,
+   "basis": "size_chart"
   }
  ]
 }

@@ -35,7 +35,8 @@ export function hemFrom(text: string): HemType {
   return found.length === 1 ? found[0]![0] : 'unknown';
 }
 
-export const UNUSUAL_CUT = /\b(raglan|drop(ped)?[ -]shoulders?|oversized|boxy|cropped|long[ -]sleeved?|l\/s|sleeveless|tank|muscle tee)\b/i;
+/** No shoulder seam where a tape expects one, or no sleeve. How wide or short a piece is cut is read in `src/sizing/words.ts`. */
+export const UNUSUAL_CUT = /\b(raglan|drop(ped)?[ -]shoulders?|dolman|batwing|sleeveless|tank( top)?|muscle tee)\b/i;
 export const cutFrom = (text: string): Cut => (UNUSUAL_CUT.test(text) ? 'unusual' : 'standard');
 
 /** Words that may stand between the percentage and the fiber. A fixed list, because "100% of our cotton is organic" is not a fabric. */
@@ -66,7 +67,7 @@ export function gtinFrom(value: unknown): string | undefined {
 // In order, because names overlap: a "shirt jacket" is a jacket, a "knit polo" is a polo, a "denim jacket" is not a pair of jeans.
 const KINDS: [CategoryId, RegExp][] = [
   ['jacket', /\b(jackets?|blazers?|(over|pea|top|rain|trench|car|sport|great)?coats?|bombers?|parkas?|puffers?|anoraks?|windbreakers?|gilets?|truckers?|shackets?)\b/i],
-  ['polo', /\bpolos?\b/i], ['jeans', /\bjeans?\b|\bdenim (pants?|trousers?)\b/i], ['shorts', /\b(shorts|trunks)\b|\bshort\b(?![ -]sleeve)/i],
+  ['polo', /\bpolos?\b/i], ['jeans', /\bjeans?\b|\bdenim (pants?|trousers?)\b/i], ['shorts', /\b(shorts|trunks|jorts)\b|\bshort\b(?![ -]sleeve)/i],
   ['trousers', /\b(trousers?|pants?|chinos?|slacks|(sweat|track)pants?|joggers?|khakis|cargos|corduroys)\b/i], ['tshirt', /\bt[- ]?shirts?\b|\btees?\b/i],
   ['knitwear', /\b(sweaters?|jumpers?|cardigans?|knits?|knitwear|hood(y|ies?)|sweatshirts?|pullovers?|turtlenecks?|roll[- ]?necks?|(quarter|half|full)[- ]zips?)\b/i],
   ['shirt', /\b(over)?shirts?\b|\bflannels?\b|\bbutton[- ]?(downs?|ups?)\b/i],

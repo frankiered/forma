@@ -1,0 +1,22 @@
+[
+  {"brand": ["Simms"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.simmsfishing.com/pages/mens-size-chart", "readAt": "2026-12-17", "says": "Men's tops, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [33, 35], "neck": [13.5, 14], "sleeve": [32, 33]}},
+    {"size": "S", "is": {"chest": [36, 38], "neck": [15.5, 16], "sleeve": [33, 34]}},
+    {"size": "M", "is": {"chest": [39, 41], "neck": [16, 16.5], "sleeve": [34, 35]}},
+    {"size": "L", "is": {"chest": [42, 45], "neck": [16.5, 17], "sleeve": [35, 36]}},
+    {"size": "XL", "is": {"chest": [46, 48], "neck": [17.5, 18], "sleeve": [36, 37]}},
+    {"size": "XXL", "is": {"chest": [49, 51], "neck": [18.5, 19], "sleeve": [37, 38]}},
+    {"size": "3XL", "is": {"chest": [52, 54], "neck": [19.5, 20], "sleeve": [37, 38]}},
+    {"size": "4XL", "is": {"chest": [55, 57], "neck": [20.5, 21], "sleeve": [37, 38]}}
+  ]},
+  {"brand": ["Simms"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.simmsfishing.com/pages/mens-size-chart", "readAt": "2026-12-17", "says": "Men's bottoms, body waist in inches. The inseam beside it is the garment's and is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": [26, 28]}},
+    {"size": "S", "is": {"waist": [31, 33]}},
+    {"size": "M", "is": {"waist": [33, 35]}},
+    {"size": "L", "is": {"waist": [35, 37]}},
+    {"size": "XL", "is": {"waist": [38, 41]}},
+    {"size": "2XL", "is": {"waist": [42, 44]}},
+    {"size": "3XL", "is": {"waist": [45, 47]}},
+    {"size": "4XL", "is": {"waist": [48, 50]}}
+  ]}
+]

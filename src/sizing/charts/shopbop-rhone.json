@@ -1,0 +1,10 @@
+[
+  {"brand": ["Rhone"], "stores": ["shopbop"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.shopbop.com/commuter-shirt-slim-fit-rhone/vp/v=1/1522792046.htm", "readAt": "2026-12-17", "says": "Rhone Size Guide on a shirt: Chest and Waist in inches, ranges."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [33, 35], "waist": [27, 29]}},
+    {"size": "S", "is": {"chest": [35, 37], "waist": [29, 30]}},
+    {"size": "M", "is": {"chest": [38, 40], "waist": [31, 33]}},
+    {"size": "L", "is": {"chest": [41, 43], "waist": [34, 36]}},
+    {"size": "XL", "is": {"chest": [44, 46], "waist": [37, 39]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [47, 49], "waist": [40, 44]}}
+  ]}
+]

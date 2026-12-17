@@ -70,9 +70,17 @@ describe('the sections, as the window saw them', () => {
     expect(read.measurements.find((m) => m.size === 'M' && m.field === 'chest')).toMatchObject({ cm: 52, originalValue: 104, method: 'circumference_halved' });
     expect(read.questions).toEqual([]);
   });
-  test('two colors with other numbers for one size give none for that size', () => {
-    const [p] = lists.read(massimoSection([massimoPiece('Cotton T-shirt', [['WHITE', [['M', 'SHOW', M], ['L', 'SHOW', M]]], ['BLACK', [['M', 'SHOW', { ...M, 'CHEST/BUST ': 110 }]]]])]), 'tshirt');
-    expect(p!.chart!.rows.map((r) => r[0])).toEqual(['Size', 'L']);
+  test('a number that two colors of one size do not share is left out, and the others stay', () => {
+    const [p] = lists.read(massimoSection([massimoPiece('Cotton T-shirt', [['WHITE', [['M', 'SHOW', M], ['L', 'SHOW', M]]], ['BLACK', [['M', 'SHOW', { ...M, 'CHEST/BUST ': 110 }]]], ['RED', [['M', 'SHOW', M]]]])]), 'tshirt');
+    expect(p!.chart!.rows).toEqual([['Size', 'Chest/bust', 'Back length', 'Shoulder width'], ['M', '', '68 cm', '48 cm'], ['L', '104 cm', '68 cm', '48 cm']]);
+    const [q] = lists.read(massimoSection([massimoPiece('Cotton T-shirt', [['WHITE', [['M', 'SHOW', { 'CHEST/BUST ': 104 }]]], ['BLACK', [['M', 'SHOW', { 'CHEST/BUST ': 110 }]]]])]), 'tshirt');
+    expect(q!.chart).toBeUndefined();
+  });
+  test('trousers have their waist and hip doubled, and their legs as they lie', () => {
+    const numbers = { LENGTH: 108, WAIST: 88, HIP: 110, 'HEM WIDTH': 21, 'FRONT SHOT': 29, 'REAR SHOT': 40, 'INNER THIGH LENGTH': 80, 'THIGH WIDE': 29 };
+    const [p] = lists.read(massimoSection([massimoPiece('Straight fit jeans', [['BLUE', [['32', 'SHOW', numbers]]]])]), 'jeans');
+    const read = parseChart(p!.chart!.rows, { category: 'jeans', context: p!.chart!.about, knownSizes: ['32'] });
+    expect(Object.fromEntries(read.measurements.map((m) => [m.field, m.cm]))).toEqual({ trouserWaistband: 44, hip: 55, legOpening: 21, frontRise: 29, inseam: 80, thigh: 29, outseam: 108 });
   });
   test('one address is one piece, and what is not for men or not clothing stays out', () => {
     const one = massimoPiece('Cotton T-shirt', [['WHITE', [['M', 'SHOW']]]]);

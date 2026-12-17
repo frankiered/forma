@@ -24,6 +24,7 @@ Website ────┘   rules, scoring, jobs   ├─ private photo storage
 | Database access | `pg` through the pooler. Each request runs in one transaction as the database role `authenticated` with the caller's id in `request.jwt.claims`, so row security always applies | The service key is never used to serve a person |
 | Tests without Docker | PGlite runs the real migrations in memory | This computer has no Docker |
 | Scoring | `src/engine`, pure and versioned, runs only on the server | Both clients show the same result |
+| Pieces that nobody measured | Estimated in `src/sizing` from brand charts, similar pieces and the label, each number with its error. See [SIZING.md](SIZING.md) | Most stores publish no measurements |
 | Sign-in | Six-digit email code, invited addresses only. The website keeps tokens in http-only cookies; the iPhone app keeps them in the Keychain | |
 | Assistants | "Open chat and paste" for Claude and ChatGPT. Automatic calls are built, tested with stand-ins, and locked off | Neither provider offers free automatic access to a hosted third-party app |
 | Name | `src/brand.ts` on the web, `ios/Config/Brand.xcconfig` on iPhone | The name may change |
@@ -49,7 +50,8 @@ Website ────┘   rules, scoring, jobs   ├─ private photo storage
    `GET /search/:id` takes the order and the choices (`src/server/search/narrow.ts`). They count for every piece that was found, and the answer says how many pieces each other choice would leave.
 4. Only when a list is missing or older than 30 hours does a job have it read again. A store that just failed is left in peace for an hour.
 5. For tees the job also opens a few of the best pieces, because measurements stand only on their own pages. What it learns is kept for the next search.
-6. A garment that is not scored gets the size to start with from the store's body chart, or from the label where the label is a measurement (`src/domain/labelSize.ts`).
+6. Every piece is held against the person, all eight garments alike, and says whether that rests on measurements, a size chart or the label ([SIZING.md](SIZING.md)). Where a list names no sizes, the brand's usual ones are judged, and the answer says so.
+7. Some stores give measurements only on a piece's own page. After the daily round, a page round opens some of these pages each minute (`PAGES_SAY_MORE` in `src/server/search/catalog.ts`).
 
 The reader is told stores and a garment. It never learns the words, the sizes, the price or who asks.
 

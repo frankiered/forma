@@ -1,0 +1,21 @@
+[
+  {"brand": ["L.L.Bean", "L.L. Bean", "LL Bean"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.llbean.com/llb/shop/518113?page=sizing-charts", "readAt": "2026-12-17", "says": "Men's regular sizes, body in inches. Tall has the same chest. The fits are told in words only."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": [34, 36], "sleeve": [32, 33]}},
+    {"size": "M", "is": {"chest": [38, 40], "sleeve": [33, 34]}},
+    {"size": "L", "is": {"chest": [42, 44], "sleeve": [34, 35]}},
+    {"size": "XL", "is": {"chest": [46, 48], "sleeve": [35, 36]}},
+    {"size": "XXL", "is": {"chest": [50, 52], "sleeve": [36, 37]}},
+    {"size": "XXXL", "is": {"chest": [54, 56], "sleeve": [36, 37]}}
+  ]},
+  {"brand": ["L.L.Bean", "L.L. Bean", "LL Bean"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.llbean.com/llb/shop/518113?page=sizing-charts", "readAt": "2026-12-17", "says": "Men's pants by waist number, natural waist in inches."}, "basis": "published", "sizes": [
+    {"size": "34", "is": {"waist": [33, 34]}},
+    {"size": "35", "is": {"waist": [34, 35]}},
+    {"size": "36", "is": {"waist": [35, 36]}},
+    {"size": "37", "is": {"waist": [36, 37]}},
+    {"size": "38", "is": {"waist": [37, 38]}},
+    {"size": "40", "is": {"waist": [39, 40]}},
+    {"size": "42", "is": {"waist": [41, 42]}},
+    {"size": "44", "is": {"waist": [43, 44]}},
+    {"size": "46", "is": {"waist": [45, 46]}}
+  ]}
+]

@@ -1,0 +1,31 @@
+[
+  {"brand": ["FRAME", "Frame"], "garments": ["shirt", "knitwear", "jacket"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://frame-store.com/products/weekend-shirt-mp27wsh013-deol", "readAt": "2026-12-17", "says": "Headed \"Product Measurements\", \"Measurements General (in.)\". M / 40 is IT 50."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["36", "46", "IT 46", "FR 46"], "is": {"chest": [39, 41], "sleeveLength": [25, 25.5]}},
+    {"size": "S", "also": ["38", "48", "IT 48", "FR 48"], "is": {"chest": [41, 43], "sleeveLength": [25.5, 26]}},
+    {"size": "M", "also": ["40", "50", "IT 50", "FR 50"], "is": {"chest": [43, 45], "sleeveLength": [26, 26.5]}},
+    {"size": "L", "also": ["42", "52", "IT 52", "FR 52"], "is": {"chest": [45, 47], "sleeveLength": [25.5, 27]}},
+    {"size": "XL", "also": ["44", "54", "IT 54", "FR 54"], "is": {"chest": [47, 49], "sleeveLength": [27, 27.5]}},
+    {"size": "XXL", "also": ["46", "56", "IT 56", "FR 56"], "is": {"chest": [49, 51], "sleeveLength": [27.5, 28]}}
+  ]},
+  {"brand": ["FRAME", "Frame"], "garments": ["tshirt", "polo"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://frame-store.com/products/weekend-shirt-mp27wsh013-deol", "readAt": "2026-12-17", "says": "Headed \"Product Measurements\", \"Measurements General (in.)\". M / 40 is IT 50."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["36", "46", "IT 46", "FR 46"], "is": {"chest": [39, 41]}},
+    {"size": "S", "also": ["38", "48", "IT 48", "FR 48"], "is": {"chest": [41, 43]}},
+    {"size": "M", "also": ["40", "50", "IT 50", "FR 50"], "is": {"chest": [43, 45]}},
+    {"size": "L", "also": ["42", "52", "IT 52", "FR 52"], "is": {"chest": [45, 47]}},
+    {"size": "XL", "also": ["44", "54", "IT 54", "FR 54"], "is": {"chest": [47, 49]}},
+    {"size": "XXL", "also": ["46", "56", "IT 56", "FR 56"], "is": {"chest": [49, 51]}}
+  ]},
+  {"brand": ["FRAME", "Frame"], "garments": ["trousers", "jeans", "shorts"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://frame-store.com/products/bootcut-jean-lmsbt105-snbk", "readAt": "2026-12-17", "says": "Headed \"Product Measurements\", \"Measurements Bottoms (in.)\": waist and hip."}, "basis": "published", "sizes": [
+    {"size": "28", "also": ["W28"], "is": {"trouserWaistband": 29.5, "hip": 35}},
+    {"size": "29", "also": ["W29"], "is": {"trouserWaistband": 30.5, "hip": 36}},
+    {"size": "30", "also": ["W30"], "is": {"trouserWaistband": 31.5, "hip": 36}},
+    {"size": "31", "also": ["W31"], "is": {"trouserWaistband": 32.5, "hip": 38}},
+    {"size": "32", "also": ["W32"], "is": {"trouserWaistband": 33.5, "hip": 39}},
+    {"size": "33", "also": ["W33"], "is": {"trouserWaistband": 34.5, "hip": 40}},
+    {"size": "34", "also": ["W34"], "is": {"trouserWaistband": 35.5, "hip": 41}},
+    {"size": "36", "also": ["W36"], "is": {"trouserWaistband": 37.5, "hip": 43}},
+    {"size": "38", "also": ["W38"], "is": {"trouserWaistband": 39.5, "hip": 45}},
+    {"size": "40", "also": ["W40"], "is": {"trouserWaistband": 41.5, "hip": 47}},
+    {"size": "42", "also": ["W42"], "is": {"trouserWaistband": 43.5, "hip": 49}}
+  ]}
+]

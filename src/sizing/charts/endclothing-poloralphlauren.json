@@ -1,0 +1,11 @@
+[
+  {"brand": ["Polo Ralph Lauren"], "stores": ["endclothing"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.endclothing.com/en-us/products/polo-ralph-lauren-flannel-work-shirt-710b23933001-blu", "readAt": "2026-12-17", "says": "Drawer \"Polo Ralph Lauren size guide\" on a shirt: Chest, Neck, Sleeve and Waist in inches, ranges."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": [28, 31], "neck": [12, 12.5], "sleeve": [30, 31], "waist": [22, 25]}},
+    {"size": "XS", "is": {"chest": [31, 34], "neck": [13, 13.5], "sleeve": [31, 32], "waist": [25, 28]}},
+    {"size": "S", "is": {"chest": [35, 37], "neck": [14, 14.5], "sleeve": [32, 33], "waist": [28, 31]}},
+    {"size": "M", "is": {"chest": [38, 40], "neck": [15, 15.5], "sleeve": [34, 35], "waist": [31, 34]}},
+    {"size": "L", "is": {"chest": [42, 45], "neck": [16, 16.5], "sleeve": [35, 36], "waist": [35, 38]}},
+    {"size": "XL", "is": {"chest": [46, 48], "neck": [17, 17.5], "sleeve": [36, 37], "waist": [40, 42]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [49, 52], "neck": [18, 18.5], "sleeve": [37, 38], "waist": [43, 45]}}
+  ]}
+]

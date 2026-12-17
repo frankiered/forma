@@ -1,0 +1,66 @@
+[
+  {"brand": ["Orlebar Brown"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://orlebarbrown.com/en-us/pages/size-guide", "readAt": "2026-12-17", "says": "Chest: fullest part, all the way around. Neck: where the collar edge sits. Sleeve: from the center back neck to the wrist over the shoulder."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["US 36", "UK 36", "EU 46"], "is": {"chest": [91, 95], "neck": [36.5, 37.5], "sleeve": [81, 82.5]}},
+    {"size": "S", "also": ["US 38", "UK 38", "EU 48"], "is": {"chest": [95, 99], "neck": [37.5, 38.5], "sleeve": [82.5, 84]}},
+    {"size": "M", "also": ["US 40", "UK 40", "EU 50"], "is": {"chest": [99, 104], "neck": [38.5, 39.5], "sleeve": [84, 86]}},
+    {"size": "L", "also": ["US 42", "UK 42", "EU 52"], "is": {"chest": [104, 110], "neck": [39.5, 40.5], "sleeve": [86, 88]}},
+    {"size": "XL", "also": ["US 44", "UK 44", "EU 54"], "is": {"chest": [110, 116], "neck": [40.5, 41.5], "sleeve": [88, 90]}},
+    {"size": "XXL", "also": ["US 46", "UK 46", "EU 56"], "is": {"chest": [116, 122], "neck": [41.5, 42.5], "sleeve": [90, 92]}},
+    {"size": "XXXL", "also": ["US 48", "UK 48", "EU 58"], "is": {"chest": [122, 128], "neck": [42.5, 43.5], "sleeve": [92, 94]}}
+  ]},
+  {"brand": ["Orlebar Brown"], "garments": ["trousers", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://orlebarbrown.com/en-us/pages/size-guide", "readAt": "2026-12-17", "says": "To fit waist size, taken 11 cm below the natural waist. Two copies of the table disagree for 30 and 32: this is the one that fits its inch column."}, "basis": "published", "sizes": [
+    {"size": "28", "also": ["EU 36"], "is": {"trouserWaist": [73.5, 78.5]}},
+    {"size": "30", "also": ["EU 38"], "is": {"trouserWaist": [78.5, 81]}},
+    {"size": "31", "also": ["EU 39"], "is": {"trouserWaist": [81, 83.5]}},
+    {"size": "32", "also": ["EU 40"], "is": {"trouserWaist": [83.5, 86]}},
+    {"size": "33", "also": ["EU 41"], "is": {"trouserWaist": [86, 88.5]}},
+    {"size": "34", "also": ["EU 42"], "is": {"trouserWaist": [88.5, 93.5]}},
+    {"size": "36", "also": ["EU 44"], "is": {"trouserWaist": [93.5, 98.5]}},
+    {"size": "38", "also": ["EU 46"], "is": {"trouserWaist": [98.5, 103.5]}},
+    {"size": "40", "also": ["EU 48"], "is": {"trouserWaist": [103.5, 108.5]}}
+  ]},
+  {"brand": ["Orlebar Brown"], "garments": ["shorts"], "fit": ["Springer"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://orlebarbrown.com/en-us/pages/size-guide", "readAt": "2026-12-17", "says": "Swim shorts: Springer has an inner leg of 7 cm. The guide gives one number for all sizes and no widths."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"inseam": 7}},
+    {"size": "30", "is": {"inseam": 7}},
+    {"size": "31", "is": {"inseam": 7}},
+    {"size": "32", "is": {"inseam": 7}},
+    {"size": "33", "is": {"inseam": 7}},
+    {"size": "34", "is": {"inseam": 7}},
+    {"size": "36", "is": {"inseam": 7}},
+    {"size": "38", "is": {"inseam": 7}},
+    {"size": "40", "is": {"inseam": 7}}
+  ]},
+  {"brand": ["Orlebar Brown"], "garments": ["shorts"], "fit": ["Setter"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://orlebarbrown.com/en-us/pages/size-guide", "readAt": "2026-12-17", "says": "Swim shorts: Setter has an inner leg of 11 cm. The guide gives one number for all sizes and no widths."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"inseam": 11}},
+    {"size": "30", "is": {"inseam": 11}},
+    {"size": "31", "is": {"inseam": 11}},
+    {"size": "32", "is": {"inseam": 11}},
+    {"size": "33", "is": {"inseam": 11}},
+    {"size": "34", "is": {"inseam": 11}},
+    {"size": "36", "is": {"inseam": 11}},
+    {"size": "38", "is": {"inseam": 11}},
+    {"size": "40", "is": {"inseam": 11}}
+  ]},
+  {"brand": ["Orlebar Brown"], "garments": ["shorts"], "fit": ["Bulldog"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://orlebarbrown.com/en-us/pages/size-guide", "readAt": "2026-12-17", "says": "Swim shorts: Bulldog has an inner leg of 15 cm. The guide gives one number for all sizes and no widths."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"inseam": 15}},
+    {"size": "30", "is": {"inseam": 15}},
+    {"size": "31", "is": {"inseam": 15}},
+    {"size": "32", "is": {"inseam": 15}},
+    {"size": "33", "is": {"inseam": 15}},
+    {"size": "34", "is": {"inseam": 15}},
+    {"size": "36", "is": {"inseam": 15}},
+    {"size": "38", "is": {"inseam": 15}},
+    {"size": "40", "is": {"inseam": 15}}
+  ]},
+  {"brand": ["Orlebar Brown"], "garments": ["shorts"], "fit": ["Dane"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://orlebarbrown.com/en-us/pages/size-guide", "readAt": "2026-12-17", "says": "Swim shorts: Dane has an inner leg of 23 cm. The guide gives one number for all sizes and no widths."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"inseam": 23}},
+    {"size": "30", "is": {"inseam": 23}},
+    {"size": "31", "is": {"inseam": 23}},
+    {"size": "32", "is": {"inseam": 23}},
+    {"size": "33", "is": {"inseam": 23}},
+    {"size": "34", "is": {"inseam": 23}},
+    {"size": "36", "is": {"inseam": 23}},
+    {"size": "38", "is": {"inseam": 23}},
+    {"size": "40", "is": {"inseam": 23}}
+  ]}
+]

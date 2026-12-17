@@ -1,0 +1,10 @@
+[
+  {"brand": ["Les Tien", "LES TIEN"], "garments": ["trousers"], "fit": ["classic sweatpants", "classic sweatpant", "classic pant", "classic pants"], "of": "garment", "unit": "cm", "widths": "around", "source": {"url": "https://lestien.com/products/heavyweight-classic-pant-wash-1960", "readAt": "2026-12-17", "says": "Own chart of the Heavyweight Classic Pant, cm. Waistband at rest to stretched, hip all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": [68.6, 73.7], "hip": 94, "frontRise": 31.1, "inseam": 68.6}},
+    {"size": "S", "is": {"trouserWaistband": [73.7, 81.3], "hip": 99.1, "frontRise": 32.1, "inseam": 71.1}},
+    {"size": "M", "is": {"trouserWaistband": [81.3, 86.4], "hip": 104.1, "frontRise": 33, "inseam": 73.7}},
+    {"size": "L", "is": {"trouserWaistband": [86.4, 94], "hip": 109.2, "frontRise": 34, "inseam": 76.2}},
+    {"size": "XL", "is": {"trouserWaistband": [96.5, 109.2], "hip": 114.3, "frontRise": 34.9, "inseam": 78.7}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": [109.2, 119.4], "hip": 119.4, "frontRise": 35.9, "inseam": 81.3}}
+  ]}
+]

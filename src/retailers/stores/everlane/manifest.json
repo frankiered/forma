@@ -36,9 +36,9 @@
       "checkedAt": "2026-12-16"
     },
     "measurements": {
-      "status": "verified",
-      "note": "The size guide has a body table (chest and neck ranges, kept as body ranges) and a garment table (neck, length, shoulder, chest, bottom opening, sleeve, bicep), both read in inches. Garment chest is halved by the chart reader.",
-      "checkedAt": "2026-12-16"
+      "status": "partial",
+      "note": "The size guide on the product page has a body table and, on most pages read but not on all, a garment table in inches. Widths are across on some pages and all around on others, which the reader tells from the numbers. Sleeves are given from the center back: half the shoulder is taken off, and without a shoulder the sleeve is not used. A page with several fits side by side gives the block of the piece's own fit. The lists carry no numbers.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

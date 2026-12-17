@@ -241,7 +241,13 @@ describe('hits, made where the wardrobe is', () => {
 });
 
 describe('order', () => {
-  const hit = (title: string, over: Partial<SearchHit> = {}): SearchHit => ({ productId: null, url: `https://shop.example/${title}`, title, brand: '', store: null, imageUrl: null, composition: '', hemType: 'unknown', condition: 'new', priceFrom: 50, currency: 'USD', colours: [], sizesInStock: ['M'], availability: 'in_stock', checkedAt: '2026-01-02T00:00:00.000Z', match: 'confirmed', notConfirmed: [], verdict: null, closestSize: null, start: null, ...over });
+  const hit = (title: string, over: Partial<SearchHit> = {}): SearchHit => ({ productId: null, url: `https://shop.example/${title}`, title, brand: '', store: null, imageUrl: null, composition: '', hemType: 'unknown', condition: 'new', priceFrom: 50, currency: 'USD', colours: [], sizesInStock: ['M'], availability: 'in_stock', checkedAt: '2026-01-02T00:00:00.000Z', match: 'confirmed', notConfirmed: [], verdict: null, closestSize: null, fit: null, ...over });
+  test('an estimate counts in steps: likely, may, nothing known, long shot', () => {
+    const fit = (likelihood: number) => ({ verdict: 'try_first' as const, fit: { size: 'M', likelihood, basis: 'size_chart' as const, text: '', rests: '', why: '', soldOut: false } });
+    const hits = [hit('shot', fit(0.3)), hit('unknown'), hit('may', fit(0.5)), hit('no', { ...fit(0.1), verdict: 'skip' }), hit('likely', fit(0.65)), hit('likelier', fit(0.9)), hit('strong', { ...fit(0.8), verdict: 'strong' })];
+    // Between two likely ones the stores' own order stays, because a few percent in an estimate mean nothing.
+    expect(rankHits(hits).map((h) => h.title)).toEqual(['strong', 'likely', 'likelier', 'may', 'unknown', 'shot', 'no']);
+  });
   test('match, then fit, then liked brands', () => {
     const hits = [
       hit('liked', { brand: 'Sunspel' }), hit('possible2', { match: 'possible', notConfirmed: ['price', 'hem'], verdict: 'strong' }), hit('skip', { verdict: 'skip', brand: 'Sunspel' }), hit('strong', { verdict: 'strong' }), hit('try', { verdict: 'try_first' }),

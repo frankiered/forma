@@ -35,6 +35,8 @@ export interface ShopifyLists {
   only?: (product: ListedProduct) => boolean;
   /** The garment by the shop's own types or tags, where words in a title mislead. Null leaves it to the words. */
   kind?: (product: ListedProduct) => CategoryId | null;
+  /** The garment's own numbers, for a shop that writes them in the description. `text` ends after 500 characters, and the numbers often stand behind that. */
+  chart?: (product: ListedProduct, category: CategoryId) => ListedPiece['chart'];
 }
 /** A product in a collection's public file. It differs from the file of a single product: prices are text, and pictures are objects. */
 export interface ListedProduct {
@@ -98,6 +100,7 @@ function shopifyLists(o: Options, l: ShopifyLists): StoreLists {
       const [colour, src] = [colourOf(v), picture(v.featured_image?.src)];
       if (colour && src && !shown.has(colour)) shown.set(colour, src);
     }
+    const chart = l.chart?.(p, wanted);
     return {
       url: `https://${l.at}/products/${p.handle}`, title, brand: o.brand ?? plain(p.vendor, 80), category: wanted, imageUrl, ...(shown.size > 1 ? { pictures: [...shown].slice(0, 20).map(([colour, src]) => ({ colour, imageUrl: src })) } : {}), currency: l.currency, ...(composition ? { composition } : {}), text: [type, description].filter(Boolean).join('. ').slice(0, 500),
       variants: (p.variants ?? []).slice(0, MOST_VARIANTS).map((v) => {
@@ -108,6 +111,7 @@ function shopifyLists(o: Options, l: ShopifyLists): StoreLists {
           price: Number.isFinite(Number(v.price)) && Number(v.price) > 0 ? Number(v.price) : null, availability: v.available === true ? 'in_stock' as const : v.available === false ? 'out_of_stock' as const : 'unknown' as const,
         };
       }),
+      ...(chart ? { chart } : {}),
     };
   }
   return {
@@ -197,7 +201,7 @@ export function shopifyStore(o: Options): StoreAdapter {
       return assemble({
         retailer: o.id, url, title, brand: o.brand ?? plain(data.vendor, 80), country, currency, variants, notes: !variants.length ? [] : foreign ? ['The shop showed the page of another country than its price file, so the price was left out.'] : currency ? [] : ['The shop did not say which currency its price is in, so the price was left out.'], fetchedAt, images, imageUrl: images[0] ?? null,
         category: categoryFrom(title) ?? categoryFrom(plain(data.type)) ?? undefined, fitText: text.slice(0, 400),
-      }, text, (o.charts ?? tableCharts)($, sizes, data));
+      }, text, o.charts ? o.charts($, sizes, data) : tableCharts($, sizes, title));
     },
   };
 }

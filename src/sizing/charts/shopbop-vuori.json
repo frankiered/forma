@@ -1,0 +1,10 @@
+[
+  {"brand": ["Vuori"], "stores": ["shopbop"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.shopbop.com/kore-short-lined-vuori/vp/v=1/1563921948.htm", "readAt": "2026-12-17", "says": "Vuori Size Guide on shorts: Waist and Hip in inches, ranges."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaist": [27, 28], "hip": [34, 36]}},
+    {"size": "S", "is": {"trouserWaist": [28, 31], "hip": [36, 38]}},
+    {"size": "M", "is": {"trouserWaist": [32, 33], "hip": [38, 40]}},
+    {"size": "L", "is": {"trouserWaist": [33, 38], "hip": [40, 44]}},
+    {"size": "XL", "is": {"trouserWaist": [38, 41], "hip": [44, 46]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaist": [41, 44], "hip": [46, 48]}}
+  ]}
+]

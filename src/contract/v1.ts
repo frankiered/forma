@@ -49,6 +49,10 @@ export const variant = z.object({
   colour: z.string(), size: z.string(), length: z.string().optional(), price: z.number().nullable(), currency: z.string(), availability: availabilitySchema, note: z.string(), url: z.string(), checkedAt: moment,
 });
 export const verdict = z.enum(['strong', 'try_first', 'skip', 'insufficient']);
+/** What an answer rests on, best first: enough numbers from the piece itself, some of them, a size chart, or no more than the label. */
+export const basis = z.enum(['measured', 'partly_measured', 'size_chart', 'label']);
+/** From 0 to 1, how likely it is that a size fits. Null where there is no answer. */
+const likelihood = z.number().min(0).max(1).nullable();
 const graded = z.object({ level: z.enum(['high', 'medium', 'low']), reasons: z.array(z.string()) });
 export const fieldView = z.object({
   field: z.string(), label: z.string(), cm: z.number().nullable(),
@@ -58,9 +62,13 @@ export const fieldView = z.object({
   ownedCm: z.number().nullable(), differenceCm: z.number().nullable(),
   /** False when the two numbers were taken between different points, so no difference is given. */
   comparable: z.boolean(), landmark: landmarkSchema.nullable(),
+  /** Worked out where `cm` is null because nobody measured it. Two thirds of such numbers are nearer than `sd`. */
+  estimate: z.object({ cm: z.number(), sd: z.number(), why: z.string() }).nullable(),
+  /** What should fit, where the person has no trial range for it. */
+  aim: z.object({ min: z.number(), max: z.number(), from: z.enum(['trial_ranges', 'wardrobe', 'tees', 'body', 'usual_size']) }).nullable(),
 });
 export const sizeAnalysis = z.object({
-  size: z.string(), verdict, verdictText: z.string(), summary: z.string(), compromise: z.string(), reasons: z.array(z.string()),
+  size: z.string(), verdict, verdictText: z.string(), likelihood, basis: basis.nullable(), summary: z.string(), compromise: z.string(), reasons: z.array(z.string()),
   score: z.number().nullable(), scoreRange: z.tuple([z.number(), z.number()]).nullable(), withheldBecause: z.string().nullable(), coverage: z.number(),
   evidence: graded, confidence: graded, silhouette: z.enum(['resolved', 'unresolved']),
   nearest: z.object({ garmentId: z.string(), label: z.string(), claim: z.enum(['similar', 'closest', 'not_enough_data']), sameFabric: z.boolean().nullable() }).nullable(),
@@ -70,6 +78,8 @@ export const sizeAnalysis = z.object({
 export const analysis = z.object({
   calibrated: z.boolean(), engineVersion: z.string(), closestSize: z.string().nullable(), provisional: z.boolean(), goodBuy: z.boolean(),
   headline: z.string(), sentence: z.string(), verdict, sizes: z.array(sizeAnalysis), notes: z.array(z.string()), unranked: z.array(z.string()),
+  /** Sizes that the numbers cannot tell apart, the trimmer first. */
+  between: z.object({ sizes: z.array(z.string()), text: z.string() }).nullable(),
   bodyGuidance: z.string().nullable(), settle: z.array(z.string()), questionForShop: z.string(), owned: z.object({ garmentId: z.string(), label: z.string() }).nullable(),
 });
 const productBase = {
@@ -77,7 +87,7 @@ const productBase = {
   imageUrl: z.string().nullable(), priceFrom: z.number().nullable(), priceTo: z.number().nullable(), currency: z.string(), availability: availabilitySchema,
   checkedAt: moment.nullable(), stale: z.boolean(),
 };
-export const productSummary = z.object({ ...productBase, verdict, closestSize: z.string().nullable(), headline: z.string() });
+export const productSummary = z.object({ ...productBase, verdict, likelihood, basis: basis.nullable(), closestSize: z.string().nullable(), headline: z.string() });
 export const productMeasurement = z.object({
   id: z.string(), size: z.string(), field: z.string(), label: z.string(), cm: z.number(), originalValue: z.number(), originalUnit: unitSchema, method: methodSchema, landmark: landmarkSchema, reliability: reliabilitySchema,
   origin: z.enum(['import', 'paste', 'manual', 'ai']), chosen: z.boolean(), inUse: z.boolean(), excerpt: z.string(), sourceUrl: z.string(), fetchedAt: moment,
@@ -109,7 +119,7 @@ export const pageInput = z.object({ url: text(2000).min(8), html: z.string().min
 
 export const chartInput = z.object({
   text: z.string().max(20_000),
-  options: z.object({ unit: unitSchema.optional(), kind: z.enum(['garment_flat', 'garment_loop', 'body']).optional(), size: text(20).optional(), knownSizes: z.array(text(20)).max(60).optional(), context: text(600).optional() }).default({}),
+  options: z.object({ unit: unitSchema.optional(), kind: z.enum(['garment_flat', 'garment_loop', 'body']).optional(), size: text(20).optional(), knownSizes: z.array(text(20)).max(60).optional(), context: text(600).optional(), category: categorySchema.optional() }).default({}),
 });
 export const chartResult = z.object({
   questions: z.array(z.enum(['unit', 'kind', 'size'])),
@@ -127,8 +137,11 @@ export const searchHit = z.object({
   productId: id.nullable(), url: z.string(), title: z.string(), brand: z.string(), store: storeRef.nullable(), imageUrl: z.string().nullable(), composition: z.string(), hemType: hemSchema, condition: z.enum(['new', 'used', 'unknown']),
   priceFrom: z.number().nullable(), currency: z.string(), colours: z.array(z.string()), sizesInStock: z.array(z.string()), availability: availabilitySchema, checkedAt: moment.nullable(),
   match: z.enum(['confirmed', 'possible']), notConfirmed: z.array(z.string()), verdict: verdict.nullable(), closestSize: z.string().nullable(),
-  /** The size to start with where nothing is scored. It may be a waist without its length, or two sizes: `33 or 34`. */
-  start: z.object({ size: z.string(), soldOut: z.boolean() }).nullable(),
+  /**
+   * The size to try, how likely it fits and why. `size` is for reading: it may be a waist without its length, or two sizes, `33 or 34`.
+   * `text` is the answer in a sentence and `rests` what it stands on, so that no screen shows an estimate as a measurement.
+   */
+  fit: z.object({ size: z.string(), likelihood: z.number().min(0).max(1), basis, text: z.string(), rests: z.string(), why: z.string(), soldOut: z.boolean() }).nullable(),
 });
 const flag = z.enum(['true', 'false']).default('false');
 /**
@@ -136,15 +149,17 @@ const flag = z.enum(['true', 'false']).default('false');
  * `sizes` and `mySize` leave out what is sold out in those sizes. With `min` or `max`, only pieces with a price in the currency of the search are left.
  */
 export const searchView = z.object({
-  sort: z.enum(['best', 'price_up', 'price_down', 'brand']).default('best'), condition: z.enum(['any', 'new', 'used']).default('any'),
+  sort: z.enum(['best', 'fit', 'price_up', 'price_down', 'brand']).default('best'), condition: z.enum(['any', 'new', 'used']).default('any'),
   stores: text(3000).default(''), brands: text(3000).default(''), colours: text(300).default(''), sizes: text(600).default(''),
   min: z.string().regex(/^\d{0,6}$/).default(''), max: z.string().regex(/^\d{0,6}$/).default(''), inStock: flag, mySize: flag,
+  /** Only pieces that likely fit. */
+  likely: flag,
   /** So many pieces in `live`. */
   limit: z.string().regex(/^\d{1,3}$/).default('60'),
 });
 const choices = z.array(z.object({ value: z.string(), label: z.string(), /** Pieces it would show, with the other filters as they are. */ count: z.number().int() }));
 export const searchFacets = z.object({
-  stores: choices, brands: choices, colours: choices, sizes: choices, conditions: choices, inStock: z.number().int(), mySize: z.number().int(),
+  stores: choices, brands: choices, colours: choices, sizes: choices, conditions: choices, inStock: z.number().int(), mySize: z.number().int(), likely: z.number().int(),
   price: z.object({ min: z.number().nullable(), max: z.number().nullable() }),
 });
 export const searchState = z.object({

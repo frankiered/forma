@@ -1,0 +1,29 @@
+[
+  {"brand": ["Barbour", "Barbour International", "Barbour Gold Standard", "Barbour White Label"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.barbour.com/us/customer_service/size-and-fit-guides.html", "readAt": "2026-12-17", "says": "Men's body measurements in cm. \"Arm\" only fits a sleeve from the center of the back. Numbers such as 40 on a wax jacket are the chest in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [86, 91], "waist": [71, 76], "sleeve": [81, 84], "neck": 37}},
+    {"size": "S", "is": {"chest": [91, 96], "waist": [76, 81], "sleeve": [84, 86], "neck": [38, 39]}},
+    {"size": "M", "is": {"chest": [96, 102], "waist": [81, 86], "sleeve": [86, 89], "neck": [41, 42]}},
+    {"size": "L", "is": {"chest": [102, 107], "waist": [86, 91], "sleeve": [89, 91], "neck": [43, 44]}},
+    {"size": "XL", "is": {"chest": [107, 112], "waist": [91, 96], "sleeve": [91, 94], "neck": [46, 47]}},
+    {"size": "XXL", "is": {"chest": [112, 117], "waist": [96, 101], "sleeve": [94, 102], "neck": 48}}
+  ]},
+  {"brand": ["Barbour", "Barbour International", "Barbour Gold Standard", "Barbour White Label"], "garments": ["jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.barbour.com/row/core-wax-jacket-size-guide.html", "readAt": "2026-12-17", "says": "Core wax jackets by letter, with 3XL. The body's chest in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [34, 36]}},
+    {"size": "S", "is": {"chest": [36, 38]}},
+    {"size": "M", "is": {"chest": [38, 40]}},
+    {"size": "L", "is": {"chest": [40, 42]}},
+    {"size": "XL", "is": {"chest": [42, 44]}},
+    {"size": "2XL", "is": {"chest": [44, 46]}},
+    {"size": "3XL", "is": {"chest": [46, 48]}}
+  ]},
+  {"brand": ["Barbour", "Barbour International", "Barbour Gold Standard", "Barbour White Label"], "garments": ["jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.barbour.com/row/core-wax-jacket-size-guide.html", "readAt": "2026-12-17", "says": "Core wax jackets by number. \"Garment Size\" and \"Chest Inch\" are the same numbers in the guide (38-40 for 38-40), so size 38 is a chest of 38 inches."}, "basis": "published", "sizes": [
+    {"size": "34", "is": {"chest": 34}},
+    {"size": "36", "is": {"chest": 36}},
+    {"size": "38", "is": {"chest": 38}},
+    {"size": "40", "is": {"chest": 40}},
+    {"size": "42", "is": {"chest": 42}},
+    {"size": "44", "is": {"chest": 44}},
+    {"size": "46", "is": {"chest": 46}},
+    {"size": "48", "is": {"chest": 48}}
+  ]}
+]

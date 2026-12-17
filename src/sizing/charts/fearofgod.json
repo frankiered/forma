@@ -1,0 +1,223 @@
+[
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["tshirt"], "fit": ["90s", "90's"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 6, "sizes": [
+    {"size": "XS", "is": {"frontLength": 78.7, "chest": 66.7, "backLength": 74.9}},
+    {"size": "S", "is": {"frontLength": 80, "chest": 69.2, "backLength": 76.2}},
+    {"size": "M", "is": {"frontLength": 81.3, "chest": 71.8, "backLength": 77.5}},
+    {"size": "L", "is": {"frontLength": 82.5, "chest": 75.6, "backLength": 78.7}},
+    {"size": "XL", "is": {"frontLength": 83.8, "chest": 79.4, "backLength": 80}},
+    {"size": "XXL", "is": {"frontLength": 85.1, "chest": 81.3, "backLength": 81.3}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["tshirt"], "fit": ["modern"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XXS", "is": {"frontLength": 76.2, "chest": 66}},
+    {"size": "XS", "is": {"frontLength": 77.5, "chest": 68.6}},
+    {"size": "S", "is": {"frontLength": 78.7, "chest": 71.1}},
+    {"size": "M", "is": {"frontLength": 80, "chest": 74.9}},
+    {"size": "L", "is": {"frontLength": 81.3, "chest": 78.7}},
+    {"size": "XL", "is": {"frontLength": 82.5, "chest": 82.5}},
+    {"size": "XXL", "is": {"frontLength": 83.8}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["tshirt"], "fit": ["boxy"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 11, "sizes": [
+    {"size": "XS", "is": {"backLength": 67.3, "chest": 60.3, "sleeveLength": 27.3}},
+    {"size": "S", "is": {"backLength": 68.6, "chest": 62.9, "sleeveLength": 27.9}},
+    {"size": "M", "is": {"backLength": 69.8, "chest": 65.4, "sleeveLength": 28.6}},
+    {"size": "L", "is": {"backLength": 71.1, "chest": 68, "sleeveLength": 29.2}},
+    {"size": "XL", "is": {"backLength": 72.4, "chest": 70.5, "sleeveLength": 29.8}},
+    {"size": "XXL", "is": {"backLength": 73.7, "chest": 73, "sleeveLength": 30.5}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 35, "sizes": [
+    {"size": "XXS", "is": {"frontLength": 74.9, "chest": 59.4, "sleeveLength": 23.5}},
+    {"size": "XS", "is": {"backLength": 67.3, "chest": 60.3, "sleeveLength": 27.3, "frontLength": 77.5}},
+    {"size": "S", "is": {"backLength": 68.6, "chest": 62.9, "sleeveLength": 27.9, "frontLength": 78.7}},
+    {"size": "M", "is": {"backLength": 69.8, "chest": 65.4, "sleeveLength": 28.6, "frontLength": 80}},
+    {"size": "L", "is": {"backLength": 71.1, "chest": 68, "sleeveLength": 29.2, "frontLength": 81.3}},
+    {"size": "XL", "is": {"backLength": 72.4, "chest": 70.5, "sleeveLength": 29.8, "frontLength": 82.5}},
+    {"size": "XXL", "is": {"backLength": 73.7, "chest": 73.3, "sleeveLength": 30.5, "frontLength": 83.8}},
+    {"size": "XXXL", "is": {"frontLength": 86.4}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 5, "sizes": [
+    {"size": "XS", "is": {"chest": 64.8}},
+    {"size": "S", "is": {"chest": 67.3}},
+    {"size": "M", "is": {"chest": 69.8}},
+    {"size": "L", "is": {"chest": 72.4}},
+    {"size": "XL", "is": {"chest": 74.3}},
+    {"size": "XXL", "is": {"chest": 76.2}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["knitwear"], "fit": ["90s", "90's"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 14, "sizes": [
+    {"size": "XXS", "is": {"frontLength": 66, "chest": 47, "sleeveLength": 61}},
+    {"size": "XS", "is": {"frontLength": 67.3, "chest": 49.5, "sleeveLength": 61.6}},
+    {"size": "S", "is": {"frontLength": 68.6, "chest": 52.1, "sleeveLength": 62.2}},
+    {"size": "M", "is": {"frontLength": 69.8, "chest": 54.6, "sleeveLength": 62.9}},
+    {"size": "L", "is": {"frontLength": 71.1, "chest": 58.4, "sleeveLength": 63.5}},
+    {"size": "XL", "is": {"frontLength": 72.4, "chest": 62.2, "sleeveLength": 64.8}},
+    {"size": "XXL", "is": {"frontLength": 73.7, "chest": 66, "sleeveLength": 64.8}},
+    {"size": "XXXL", "is": {"frontLength": 74.9, "chest": 69.8, "sleeveLength": 65.4}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["knitwear"], "fit": ["lounge"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XXS", "is": {"frontLength": 85.1, "chest": 62.2, "sleeveLength": 54}},
+    {"size": "XS", "is": {"frontLength": 86.4, "chest": 64.8, "sleeveLength": 54.6}},
+    {"size": "S", "is": {"frontLength": 90.2, "chest": 67.3, "sleeveLength": 55.2}},
+    {"size": "M", "is": {"frontLength": 90.2, "chest": 69.8, "sleeveLength": 55.9}},
+    {"size": "L", "is": {"frontLength": 90.2, "chest": 73.7, "sleeveLength": 56.5}},
+    {"size": "XL", "is": {"frontLength": 91.4, "chest": 77.5, "sleeveLength": 57.1}},
+    {"size": "XXL", "is": {"frontLength": 92.7, "chest": 81.3, "sleeveLength": 58.4}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["knitwear"], "fit": ["classic"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 8, "sizes": [
+    {"size": "XXS", "is": {"frontLength": 64.8, "chest": 58.4, "sleeveLength": 56.5}},
+    {"size": "XS", "is": {"frontLength": 64.8, "chest": 62.2, "sleeveLength": 56.8}},
+    {"size": "S", "is": {"frontLength": 66, "chest": 64.8, "sleeveLength": 57.8}},
+    {"size": "M", "is": {"frontLength": 67.3, "chest": 67.3, "sleeveLength": 58.4}},
+    {"size": "L", "is": {"frontLength": 68.6, "chest": 71.1, "sleeveLength": 59}},
+    {"size": "XL", "is": {"frontLength": 69.8, "chest": 73.7, "sleeveLength": 59.7}},
+    {"size": "XXL", "is": {"frontLength": 71.1, "chest": 76.2, "sleeveLength": 60.3}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["knitwear"], "fit": ["modern"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XXS", "is": {"frontLength": 64.8, "chest": 59.7, "sleeveLength": 55.9}},
+    {"size": "XS", "is": {"frontLength": 66, "chest": 62.2, "sleeveLength": 56.5}},
+    {"size": "S", "is": {"frontLength": 67.3, "chest": 64.8, "sleeveLength": 57.1}},
+    {"size": "M", "is": {"frontLength": 68.6, "chest": 67.3, "sleeveLength": 57.8}},
+    {"size": "L", "is": {"frontLength": 69.8, "chest": 71.1, "sleeveLength": 58.4}},
+    {"size": "XL", "is": {"frontLength": 71.1, "chest": 74.9, "sleeveLength": 59}},
+    {"size": "XXL", "is": {"frontLength": 72.4, "sleeveLength": 59.7}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 51, "sizes": [
+    {"size": "XXS", "is": {"frontLength": 66, "chest": 59.7, "sleeveLength": 55.9}},
+    {"size": "XS", "is": {"frontLength": 67.3, "chest": 62.2, "sleeveLength": 56.5}},
+    {"size": "S", "is": {"frontLength": 68.6, "chest": 64.8, "sleeveLength": 57.5}},
+    {"size": "M", "is": {"frontLength": 69.8, "chest": 67.3, "sleeveLength": 58.4}},
+    {"size": "L", "is": {"frontLength": 71.1, "chest": 71.1, "sleeveLength": 59}},
+    {"size": "XL", "is": {"frontLength": 72.4, "chest": 73.7, "sleeveLength": 59.7}},
+    {"size": "XXL", "is": {"frontLength": 73.7, "chest": 76.2, "sleeveLength": 60.3}},
+    {"size": "XXXL", "is": {"frontLength": 74.9, "sleeveLength": 65.4, "chest": 76.2}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["jacket"], "fit": ["classic"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"chest": 58.4}},
+    {"size": "S", "is": {"chest": 61}},
+    {"size": "M", "is": {"chest": 63.5}},
+    {"size": "L", "is": {"chest": 66}},
+    {"size": "XL", "is": {"chest": 68.6}},
+    {"size": "XXL", "is": {"chest": 71.1}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 19, "sizes": [
+    {"size": "XXS", "is": {"chest": 66, "sleeveLength": 55.9}},
+    {"size": "XS", "is": {"chest": 66, "sleeveLength": 57.1}},
+    {"size": "S", "is": {"chest": 68.6, "sleeveLength": 57.9}},
+    {"size": "M", "is": {"chest": 71.1, "sleeveLength": 58.9}},
+    {"size": "L", "is": {"chest": 74.9, "sleeveLength": 59.8}},
+    {"size": "XL", "is": {"chest": 77.5, "sleeveLength": 60.8}},
+    {"size": "XXL", "is": {"chest": 78.7, "sleeveLength": 61.6}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["trousers"], "fit": ["lounge"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XXS", "is": {"trouserWaistband": 33, "inseam": 71.1, "legOpening": 22.9}},
+    {"size": "XS", "is": {"trouserWaistband": 35.6, "inseam": 73.7, "legOpening": 24.1}},
+    {"size": "S", "is": {"trouserWaistband": 38.1, "inseam": 76.2, "legOpening": 25.4}},
+    {"size": "M", "is": {"trouserWaistband": 40.6, "inseam": 78.7, "legOpening": 26.7}},
+    {"size": "L", "is": {"trouserWaistband": 43.2, "inseam": 81.3, "legOpening": 27.9}},
+    {"size": "XL", "is": {"trouserWaistband": 45.7, "inseam": 83.8, "legOpening": 29.2}},
+    {"size": "XXL", "is": {"trouserWaistband": 49.5, "inseam": 86.4, "legOpening": 30.5}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["trousers"], "fit": ["classic"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 9, "sizes": [
+    {"size": "XXS", "is": {"trouserWaistband": 33, "hip": 46.4, "inseam": 72.4}},
+    {"size": "XS", "is": {"trouserWaistband": 35.6, "hip": 48.9, "inseam": 73.7}},
+    {"size": "S", "is": {"trouserWaistband": 38.1, "hip": 51.4, "inseam": 76.2}},
+    {"size": "M", "is": {"trouserWaistband": 40.6, "hip": 54, "inseam": 78.7}},
+    {"size": "L", "is": {"trouserWaistband": 43.2, "hip": 56.5, "inseam": 81.3}},
+    {"size": "XL", "is": {"trouserWaistband": 45.7, "hip": 59, "inseam": 83.8}},
+    {"size": "XXL", "is": {"trouserWaistband": 49.5, "hip": 62.9, "inseam": 87.6}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 37, "sizes": [
+    {"size": "XXS", "is": {"trouserWaistband": 33, "inseam": 71.1, "hip": 50.8, "legOpening": 23.2}},
+    {"size": "XS", "is": {"trouserWaistband": 35.6, "inseam": 73.7, "hip": 53.3, "legOpening": 26.7, "frontRise": 33}},
+    {"size": "S", "is": {"trouserWaistband": 38.1, "inseam": 73.7, "hip": 55.9, "legOpening": 26.7, "frontRise": 35.6}},
+    {"size": "M", "is": {"trouserWaistband": 40.6, "inseam": 76.2, "hip": 58.4, "legOpening": 27.9, "frontRise": 35.6}},
+    {"size": "L", "is": {"trouserWaistband": 43.2, "inseam": 78.7, "hip": 61, "legOpening": 28.8, "frontRise": 35.6}},
+    {"size": "XL", "is": {"trouserWaistband": 45.7, "inseam": 81.3, "hip": 63.5, "legOpening": 29.8, "frontRise": 36}},
+    {"size": "XXL", "is": {"trouserWaistband": 49.5, "inseam": 85.1, "hip": 67.3, "legOpening": 30.5, "frontRise": 41.9}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["shorts"], "fit": ["classic"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 6, "sizes": [
+    {"size": "XXS", "is": {"trouserWaistband": 31.8, "hip": 53.3}},
+    {"size": "XS", "is": {"trouserWaistband": 34.3, "hip": 55.9}},
+    {"size": "S", "is": {"trouserWaistband": 36.8, "hip": 58.4}},
+    {"size": "M", "is": {"trouserWaistband": 39.4, "hip": 61}},
+    {"size": "L", "is": {"trouserWaistband": 41.9, "hip": 63.5}},
+    {"size": "XL", "is": {"trouserWaistband": 44.5, "hip": 66}},
+    {"size": "XXL", "is": {"trouserWaistband": 48.3, "hip": 69.8}}
+  ]},
+  {"brand": ["Fear of God ESSENTIALS", "ESSENTIALS"], "garments": ["shorts"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 11, "sizes": [
+    {"size": "XXS", "is": {"trouserWaistband": 31.8, "hip": 53.3, "inseam": 17.8}},
+    {"size": "XS", "is": {"trouserWaistband": 34.3, "hip": 55.9, "inseam": 17.8}},
+    {"size": "S", "is": {"trouserWaistband": 36.8, "hip": 58.4, "inseam": 17.8}},
+    {"size": "M", "is": {"trouserWaistband": 39.4, "hip": 61, "inseam": 17.8}},
+    {"size": "L", "is": {"trouserWaistband": 41.9, "hip": 63.5, "inseam": 17.8}},
+    {"size": "XL", "is": {"trouserWaistband": 44.5, "hip": 66, "inseam": 17.8}},
+    {"size": "XXL", "is": {"trouserWaistband": 48.3, "hip": 69.8, "inseam": 17.8}}
+  ]},
+  {"brand": ["Fear of God"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 6, "sizes": [
+    {"size": "XS", "is": {"backLength": 71.8, "chest": 62.2}},
+    {"size": "S", "is": {"backLength": 74.3, "chest": 64.8}},
+    {"size": "M", "is": {"backLength": 76.5, "chest": 67.3}},
+    {"size": "L", "is": {"backLength": 78.7, "chest": 69.8}},
+    {"size": "XL", "is": {"backLength": 80.3, "chest": 72.4}},
+    {"size": "XXL", "is": {"backLength": 82.5, "chest": 74.9}}
+  ]},
+  {"brand": ["Fear of God"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XS", "is": {"backLength": 76.2, "chest": 64.8}},
+    {"size": "S", "is": {"backLength": 79.4, "chest": 67.3}},
+    {"size": "M", "is": {"backLength": 81.9, "chest": 69.8}},
+    {"size": "L", "is": {"chest": 72.4}},
+    {"size": "XL", "is": {"chest": 74.9}}
+  ]},
+  {"brand": ["Fear of God"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 11, "sizes": [
+    {"size": "XS", "is": {"chest": 68}},
+    {"size": "S", "is": {"chest": 70.5}},
+    {"size": "M", "is": {"chest": 73}},
+    {"size": "L", "is": {"chest": 75.6}},
+    {"size": "XL", "is": {"chest": 78.1}},
+    {"size": "XXL", "is": {"chest": 78.1}}
+  ]},
+  {"brand": ["Fear of God"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 17, "sizes": [
+    {"size": "XS", "is": {"backLength": 83.8, "chest": 67.3}},
+    {"size": "S", "is": {"backLength": 86.4, "chest": 69.8}},
+    {"size": "M", "is": {"backLength": 88.9, "chest": 72.4}},
+    {"size": "L", "is": {"backLength": 91.4, "chest": 74.9}},
+    {"size": "XL", "is": {"backLength": 94, "chest": 77.5}}
+  ]},
+  {"brand": ["Fear of God"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 10, "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 35.6, "hip": 52.7, "legOpening": 25.1, "inseam": 78.7}},
+    {"size": "S", "is": {"trouserWaistband": 38.1, "hip": 55.2, "legOpening": 25.7, "inseam": 78.7}},
+    {"size": "M", "is": {"trouserWaistband": 41, "hip": 57.8, "legOpening": 27.5, "inseam": 78.7}},
+    {"size": "L", "is": {"trouserWaistband": 43.5, "hip": 60.3, "legOpening": 28.1, "inseam": 78.7}},
+    {"size": "XL", "is": {"trouserWaistband": 46, "hip": 65.4, "legOpening": 28.6, "inseam": 81.3}},
+    {"size": "XXL", "is": {"trouserWaistband": 47, "hip": 65.4, "legOpening": 30.5, "inseam": 81.3}}
+  ]},
+  {"brand": ["Fear of God"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "44", "is": {"backLength": 74.9, "chest": 58.4, "sleeveLength": 61}},
+    {"size": "46", "is": {"backLength": 77.5, "chest": 61, "sleeveLength": 62.2}},
+    {"size": "48", "is": {"backLength": 80, "chest": 63.5, "sleeveLength": 63.5}},
+    {"size": "50", "is": {"backLength": 82.5, "chest": 66, "sleeveLength": 64.1}},
+    {"size": "52", "is": {"backLength": 85.1, "chest": 68, "sleeveLength": 66}},
+    {"size": "54", "is": {"backLength": 87.6, "chest": 70.5, "sleeveLength": 66}},
+    {"size": "56", "is": {"backLength": 90.2, "chest": 73, "sleeveLength": 66}}
+  ]},
+  {"brand": ["Fear of God"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "44", "is": {"trouserWaistband": 38.1, "hip": 49.5, "inseam": 73.7, "legOpening": 25.7}},
+    {"size": "46", "is": {"trouserWaistband": 41, "hip": 52.1, "inseam": 76.2, "legOpening": 26.7}},
+    {"size": "48", "is": {"trouserWaistband": 43.5, "hip": 54.9, "inseam": 81.9, "legOpening": 27}},
+    {"size": "50", "is": {"trouserWaistband": 46, "hip": 57.5, "inseam": 87, "legOpening": 27.9}},
+    {"size": "52", "is": {"trouserWaistband": 48.6, "hip": 60, "inseam": 92.1, "legOpening": 28.3}},
+    {"size": "54", "is": {"trouserWaistband": 50.8, "hip": 62.5, "inseam": 97.2, "legOpening": 29.2}},
+    {"size": "56", "is": {"trouserWaistband": 53.3, "hip": 64.8, "legOpening": 29.5}}
+  ]},
+  {"brand": ["Fear of God"], "garments": ["jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://fearofgod.com/products/essentials-signature-lounge-long-zip-hoodie-oversized-fit-rw01892-navy", "readAt": "2026-12-17", "says": "Middle of the \"PRODUCT MEASUREMENTS (INCHES)\" tables by style on the brand's product page. Chest 1 inch below the armhole, all the way around, halved here. Cut oversized on purpose."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39.4, "hip": 46.4, "inseam": 82.5, "legOpening": 24.1}},
+    {"size": "29", "is": {"trouserWaistband": 40.6, "hip": 47.6, "inseam": 82.5, "legOpening": 24.1}},
+    {"size": "30", "is": {"trouserWaistband": 41.9, "hip": 48.9, "inseam": 82.5, "legOpening": 24.8}},
+    {"size": "31", "is": {"trouserWaistband": 43.2, "hip": 50.2, "inseam": 83.8, "legOpening": 24.8}},
+    {"size": "32", "is": {"trouserWaistband": 44.5, "hip": 51.4, "inseam": 83.8, "legOpening": 26.7}},
+    {"size": "33", "is": {"trouserWaistband": 45.7, "hip": 52.7, "inseam": 83.8, "legOpening": 26.7}},
+    {"size": "34", "is": {"trouserWaistband": 47, "hip": 54, "inseam": 83.8, "legOpening": 27.3}},
+    {"size": "35", "is": {"trouserWaistband": 48.3, "hip": 55.2, "inseam": 83.8, "legOpening": 27.3}},
+    {"size": "36", "is": {"trouserWaistband": 49.5, "hip": 56.5, "inseam": 83.8, "legOpening": 29.2}},
+    {"size": "37", "is": {"trouserWaistband": 50.8, "hip": 57.8, "inseam": 83.8, "legOpening": 29.2}},
+    {"size": "38", "is": {"trouserWaistband": 52.1, "hip": 59, "inseam": 83.8, "legOpening": 29.8}}
+  ]}
+]

@@ -1,0 +1,30 @@
+[
+  {"brand": ["Roark"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://roark.com/pages/size-guide", "readAt": "2026-12-17", "says": "Men's tops, body in inches. Sleeve length is left out: the page does not say from where."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [35, 37], "neck": [14, 14.5], "shoulder": 16}},
+    {"size": "S", "is": {"chest": [37, 39], "neck": [14.75, 15.25], "shoulder": 16.75}},
+    {"size": "M", "is": {"chest": [39, 41], "neck": [15.5, 16], "shoulder": 17.5}},
+    {"size": "L", "is": {"chest": [42, 44], "neck": [16.25, 16.75], "shoulder": 18.5}},
+    {"size": "XL", "is": {"chest": [45, 47], "neck": [17, 17.5], "shoulder": 19.5}},
+    {"size": "XXL", "is": {"chest": [51, 53], "neck": [17.75, 18.25], "shoulder": 21}}
+  ]},
+  {"brand": ["Roark"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://roark.com/pages/size-guide", "readAt": "2026-12-17", "says": "Men's bottoms by waist number, body in inches."}, "basis": "published", "sizes": [
+    {"size": "26", "also": ["27"], "is": {"waist": 28, "hip": 35.5, "thigh": 20.75}},
+    {"size": "28", "is": {"waist": 28.5, "hip": 36, "thigh": 21}},
+    {"size": "30", "is": {"waist": 30, "hip": 37.5, "thigh": 21.75}},
+    {"size": "31", "is": {"waist": 31, "hip": 38.5, "thigh": 22.25}},
+    {"size": "32", "is": {"waist": 32, "hip": 39.5, "thigh": 22.75}},
+    {"size": "33", "is": {"waist": 33, "hip": 40.5, "thigh": 23.25}},
+    {"size": "34", "is": {"waist": 34, "hip": 41.5, "thigh": 23.75}},
+    {"size": "36", "is": {"waist": 36, "hip": 43.5, "thigh": 24.75}},
+    {"size": "38", "is": {"waist": 38, "hip": 45.5, "thigh": 25.75}},
+    {"size": "40", "is": {"waist": 40, "hip": 47.5, "thigh": 26.75}}
+  ]},
+  {"brand": ["Roark"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://roark.com/pages/size-guide", "readAt": "2026-12-17", "says": "Men's bottoms, body in inches. The page prints the letter beside each waist number: M is 31 and 32 together."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": 28, "hip": 35.5, "thigh": 20.75}},
+    {"size": "S", "is": {"waist": [28.5, 30], "hip": [36, 37.5], "thigh": [21, 21.75]}},
+    {"size": "M", "is": {"waist": [31, 32], "hip": [38.5, 39.5], "thigh": [22.25, 22.75]}},
+    {"size": "L", "is": {"waist": [33, 34], "hip": [40.5, 41.5], "thigh": [23.25, 23.75]}},
+    {"size": "XL", "is": {"waist": [36, 38], "hip": [43.5, 45.5], "thigh": [24.75, 25.75]}},
+    {"size": "XXL", "is": {"waist": 40, "hip": 47.5, "thigh": 26.75}}
+  ]}
+]

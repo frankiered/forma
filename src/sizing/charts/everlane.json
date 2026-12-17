@@ -1,0 +1,283 @@
+[
+  {"brand": ["Everlane"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.everlane.com/products/mens-premium-weight-crew-hthr-cashew", "readAt": "2026-12-17", "says": "Body measurements in the size guide of a men's tee. The pages of shirts, sweaters and jackets show the same table."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["34"], "is": {"chest": 34, "sleeve": 32.5, "neck": 13.5}},
+    {"size": "S", "also": ["36"], "is": {"chest": [35, 37], "sleeve": 33, "neck": 14.5}},
+    {"size": "M", "also": ["38", "40"], "is": {"chest": [38, 40], "sleeve": 33.5, "neck": 15}},
+    {"size": "L", "also": ["42"], "is": {"chest": [41, 43], "sleeve": [34, 34.5], "neck": [15.5, 16]}},
+    {"size": "XL", "also": ["44", "46"], "is": {"chest": [44, 46], "sleeve": 35, "neck": 16.5}},
+    {"size": "XXL", "also": ["48"], "is": {"chest": [47, 49], "sleeve": [35.5, 36], "neck": [17, 17.5]}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.everlane.com/products/mens-performance-chino-navy", "readAt": "2026-12-17", "says": "Body measurements. Waist: at the smallest part, usually below the rib cage and above the hip bone."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": 27}},
+    {"size": "S", "is": {"waist": [28, 30]}},
+    {"size": "M", "is": {"waist": [31, 33]}},
+    {"size": "L", "is": {"waist": [34, 36]}},
+    {"size": "XL", "is": {"waist": [37, 39]}},
+    {"size": "XXL", "is": {"waist": [40, 42]}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["jeans"], "fit": ["Organic Cotton Slim-Fit Jean"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-organic-slim-fit-jean-stone-wash", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 30.5, "hip": 36.5, "frontRise": 9.75, "thigh": 22, "legOpening": 12.5, "inseam": 32}},
+    {"size": "29", "is": {"trouserWaistband": 31.5, "hip": 37.5, "frontRise": 10, "thigh": 22.625, "legOpening": 12.75, "inseam": 32}},
+    {"size": "30", "is": {"trouserWaistband": 32.5, "hip": 38.5, "frontRise": 10.25, "thigh": 23.25, "legOpening": 13, "inseam": 32}},
+    {"size": "31", "is": {"trouserWaistband": 33.5, "hip": 39.5, "frontRise": 10.5, "thigh": 23.875, "legOpening": 13.25, "inseam": 32}},
+    {"size": "32", "is": {"trouserWaistband": 34.5, "hip": 40.5, "frontRise": 10.75, "thigh": 24.5, "legOpening": 13.5, "inseam": 32}},
+    {"size": "33", "is": {"trouserWaistband": 35.5, "hip": 41.5, "frontRise": 11, "thigh": 25.125, "legOpening": 13.75, "inseam": 32}},
+    {"size": "34", "is": {"trouserWaistband": 36.5, "hip": 42.5, "frontRise": 11.25, "thigh": 25.75, "legOpening": 14, "inseam": 32}},
+    {"size": "35", "is": {"trouserWaistband": 37.5, "hip": 43.5, "frontRise": 11.5, "thigh": 26.375, "legOpening": 14.25, "inseam": 32}},
+    {"size": "36", "is": {"trouserWaistband": 38.5, "hip": 44.5, "frontRise": 11.75, "thigh": 27, "legOpening": 14.5, "inseam": 32}},
+    {"size": "37", "is": {"trouserWaistband": 39.5, "hip": 45.5, "frontRise": 12, "thigh": 27.625, "legOpening": 14.75, "inseam": 32}},
+    {"size": "38", "is": {"trouserWaistband": 40.5, "hip": 46.5, "frontRise": 12.25, "thigh": 28.25, "legOpening": 15, "inseam": 32}},
+    {"size": "39", "is": {"trouserWaistband": 41.5, "hip": 47.5, "frontRise": 12.5, "thigh": 28.875, "legOpening": 15.25, "inseam": 32}},
+    {"size": "40", "is": {"trouserWaistband": 42.5, "hip": 48.5, "frontRise": 12.75, "thigh": 29.5, "legOpening": 15.5, "inseam": 32}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["jeans"], "fit": ["Selvedge Straight Fit Jean"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-selvedge-straight-fit-jean-indigo-rinse", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around."}, "basis": "published", "sizes": [
+    {"size": "27", "is": {"trouserWaistband": 30, "hip": 36.5, "frontRise": 10.125, "thigh": 21.875, "legOpening": 14.5, "inseam": 32}},
+    {"size": "28", "is": {"trouserWaistband": 31, "hip": 37.5, "frontRise": 10.375, "thigh": 22.5, "legOpening": 14.75, "inseam": 32}},
+    {"size": "29", "is": {"trouserWaistband": 32, "hip": 38.5, "frontRise": 10.625, "thigh": 23.125, "legOpening": 15, "inseam": 32}},
+    {"size": "30", "is": {"trouserWaistband": 33, "hip": 39.5, "frontRise": 10.875, "thigh": 23.75, "legOpening": 15.25, "inseam": 32}},
+    {"size": "31", "is": {"trouserWaistband": 34, "hip": 40.5, "frontRise": 11.125, "thigh": 24.375, "legOpening": 15.5, "inseam": 32}},
+    {"size": "32", "is": {"trouserWaistband": 35, "hip": 41.5, "frontRise": 11.375, "thigh": 25, "legOpening": 15.75, "inseam": 32}},
+    {"size": "33", "is": {"trouserWaistband": 36, "hip": 42.5, "frontRise": 11.625, "thigh": 25.625, "legOpening": 16, "inseam": 32}},
+    {"size": "34", "is": {"trouserWaistband": 37, "hip": 43.5, "frontRise": 11.875, "thigh": 26.25, "legOpening": 16.25, "inseam": 32}},
+    {"size": "35", "is": {"trouserWaistband": 38, "hip": 44.5, "frontRise": 12.125, "thigh": 26.875, "legOpening": 16.5, "inseam": 32}},
+    {"size": "36", "is": {"trouserWaistband": 39, "hip": 45.5, "frontRise": 12.375, "thigh": 27.5, "legOpening": 16.75, "inseam": 32}},
+    {"size": "37", "is": {"trouserWaistband": 40, "hip": 46.5, "frontRise": 12.625, "thigh": 28.125, "legOpening": 17, "inseam": 32}},
+    {"size": "38", "is": {"trouserWaistband": 41, "hip": 47.5, "frontRise": 12.875, "thigh": 28.75, "legOpening": 17.25, "inseam": 32}},
+    {"size": "39", "is": {"trouserWaistband": 42, "hip": 48.5, "frontRise": 13.125, "thigh": 29.375, "legOpening": 17.5, "inseam": 32}},
+    {"size": "40", "is": {"trouserWaistband": 43, "hip": 49.5, "frontRise": 13.375, "thigh": 30, "legOpening": 17.75, "inseam": 32}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["tshirt"], "fit": ["Premium-Weight Relaxed Crew"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-hvywt-ovrszd-crew-white", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around. The sleeve is given from the center back, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"frontLength": 26.5, "chest": 41.5, "hem": 38, "upperSleeve": 17, "sleeveOpening": 13.5}},
+    {"size": "S", "is": {"frontLength": 27.25, "chest": 43.5, "hem": 40, "upperSleeve": 17.75, "sleeveOpening": 14.25}},
+    {"size": "M", "is": {"frontLength": 28, "chest": 46.5, "hem": 43, "upperSleeve": 18.5, "sleeveOpening": 15}},
+    {"size": "L", "is": {"frontLength": 28.75, "chest": 49.5, "hem": 46, "upperSleeve": 19.5, "sleeveOpening": 16}},
+    {"size": "XL", "is": {"frontLength": 29.25, "chest": 52.5, "hem": 49, "upperSleeve": 21, "sleeveOpening": 17.5}},
+    {"size": "XXL", "is": {"frontLength": 29.75, "chest": 55.5, "hem": 52, "upperSleeve": 22.5, "sleeveOpening": 19}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["polo"], "fit": ["The Pique Polo"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-good-earth-cotton-polo-navy", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around. The sleeve was given from the center back, and half the shoulder is taken off here."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"collar": 5.75, "frontLength": 26.25, "shoulder": 15.5, "chest": 33.5, "hem": 33.5, "sleeveLength": 8.5}},
+    {"size": "XS", "is": {"collar": 5.75, "frontLength": 27, "shoulder": 16, "chest": 35.5, "hem": 35.5, "sleeveLength": 8.75}},
+    {"size": "S", "is": {"collar": 6, "frontLength": 27.75, "shoulder": 16.5, "chest": 37.5, "hem": 37.5, "sleeveLength": 9}},
+    {"size": "M", "is": {"collar": 6.25, "frontLength": 28.5, "shoulder": 17.25, "chest": 40.5, "hem": 40.5, "sleeveLength": 9.25}},
+    {"size": "L", "is": {"collar": 6.5, "frontLength": 29.25, "shoulder": 18, "chest": 43.5, "hem": 43.5, "sleeveLength": 9.5}},
+    {"size": "XL", "is": {"collar": 6.75, "frontLength": 29.75, "shoulder": 18.75, "chest": 46.5, "hem": 46.5, "sleeveLength": 9.75}},
+    {"size": "XXL", "is": {"collar": 6.875, "frontLength": 30.25, "shoulder": 19.5, "chest": 49.5, "hem": 49.5, "sleeveLength": 10}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["shirt"], "fit": ["Classic Shirt in Linen"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-linen-ls-shirt-white", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around. The sleeve is given from the center back, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 27.5, "chest": 39.5, "hem": 38, "cuff": 8}},
+    {"size": "S", "is": {"backLength": 28.25, "chest": 41.5, "hem": 40, "cuff": 8.5}},
+    {"size": "M", "is": {"backLength": 29, "chest": 43.5, "hem": 42, "cuff": 9}},
+    {"size": "L", "is": {"backLength": 29.75, "chest": 45.5, "hem": 44, "cuff": 9.5}},
+    {"size": "XL", "is": {"backLength": 30.5, "chest": 48.5, "hem": 47, "cuff": 10.25}},
+    {"size": "XXL", "is": {"backLength": 31.25, "chest": 51.5, "hem": 50, "cuff": 11}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["tshirt"], "fit": ["Premium-Weight Crew"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-premium-weight-crew-hthr-cashew", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths across. The sleeve is given from the center back, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"frontLength": 26.5, "chest": 17.75, "hem": 18.25, "upperSleeve": 7.25, "sleeveOpening": 6.5}},
+    {"size": "S", "is": {"frontLength": 27.25, "chest": 18.75, "hem": 19.25, "upperSleeve": 7.625, "sleeveOpening": 6.875}},
+    {"size": "M", "is": {"frontLength": 28, "chest": 20.25, "hem": 20.25, "upperSleeve": 8, "sleeveOpening": 7.25}},
+    {"size": "L", "is": {"frontLength": 28.75, "chest": 21.75, "hem": 21.25, "upperSleeve": 8.5, "sleeveOpening": 7.75}},
+    {"size": "XL", "is": {"frontLength": 29.25, "chest": 23.25, "hem": 22.75, "upperSleeve": 9.25, "sleeveOpening": 8.5}},
+    {"size": "XXL", "is": {"frontLength": 29.75, "chest": 24.75, "hem": 24.25, "upperSleeve": 10, "sleeveOpening": 9.25}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["knitwear"], "fit": ["Grade-A Cashmere Crew"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-cashmere-crew-tnavy", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths across. The sleeve is given from the center back, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"frontLength": 25.5, "chest": 18, "hem": 14.5, "upperSleeve": 6.25}},
+    {"size": "S", "is": {"frontLength": 26.25, "chest": 19, "hem": 15.5, "upperSleeve": 6.625}},
+    {"size": "M", "is": {"frontLength": 27, "chest": 20.5, "hem": 17, "upperSleeve": 7}},
+    {"size": "L", "is": {"frontLength": 27.75, "chest": 22, "hem": 18.5, "upperSleeve": 7.5}},
+    {"size": "XL", "is": {"frontLength": 28.5, "chest": 23.5, "hem": 20, "upperSleeve": 8.25}},
+    {"size": "XXL", "is": {"frontLength": 29.25, "chest": 25, "hem": 21.5, "upperSleeve": 9}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["jacket"], "fit": ["The Bomber Jacket"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-uniform-bomber-jacket-navy", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around. The sleeve is given from the center back, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 24.5, "chest": 42.75, "hem": 34.5}},
+    {"size": "S", "is": {"backLength": 25.25, "chest": 44.75, "hem": 36.5}},
+    {"size": "M", "is": {"backLength": 26, "chest": 46.75, "hem": 38.5}},
+    {"size": "L", "is": {"backLength": 26.75, "chest": 49.25, "hem": 41}},
+    {"size": "XL", "is": {"backLength": 27.5, "chest": 52.25, "hem": 44}},
+    {"size": "XXL", "is": {"backLength": 28.25, "chest": 55.25, "hem": 47}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["shirt"], "fit": ["Classic Short-Sleeve Shirt in Linen"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-linen-ss-shirt-white-blue", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around. The sleeve is given from the center back, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"backLength": 27, "chest": 39.5, "hem": 38}},
+    {"size": "S", "is": {"backLength": 27.75, "chest": 41.5, "hem": 40}},
+    {"size": "M", "is": {"backLength": 28.5, "chest": 43.5, "hem": 42}},
+    {"size": "L", "is": {"backLength": 29.25, "chest": 45.5, "hem": 44}},
+    {"size": "XL", "is": {"backLength": 30, "chest": 48.5, "hem": 47}},
+    {"size": "XXL", "is": {"backLength": 30.75, "chest": 51.5, "hem": 50}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["trousers"], "fit": ["Linen Easy Pant"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-linen-easy-pant2-black", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 28.5, "hip": 38.5, "frontRise": 10.75, "thigh": 24.75, "legOpening": 13.25, "inseam": 30}},
+    {"size": "S", "is": {"trouserWaistband": 30.5, "hip": 40.75, "frontRise": 11.25, "thigh": 26, "legOpening": 13.75, "inseam": 30}},
+    {"size": "M", "is": {"trouserWaistband": 33.5, "hip": 44, "frontRise": 12, "thigh": 27.75, "legOpening": 14.5, "inseam": 30}},
+    {"size": "L", "is": {"trouserWaistband": 36.5, "hip": 47.125, "frontRise": 12.75, "thigh": 29.5, "legOpening": 15.25, "inseam": 30}},
+    {"size": "XL", "is": {"trouserWaistband": 39.5, "hip": 50.25, "frontRise": 13.5, "thigh": 31.25, "legOpening": 16, "inseam": 30}},
+    {"size": "XXL", "is": {"trouserWaistband": 42.5, "hip": 53.5, "frontRise": 14.25, "thigh": 33, "legOpening": 16.75, "inseam": 30}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["trousers"], "fit": ["slim"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-performance-chino-navy", "readAt": "2026-12-17", "says": "The Performance Chino, slim fit. Garment measurements, in inches, widths all the way around."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 30, "hip": 36.25, "thigh": 22.25, "legOpening": 12.75}},
+    {"size": "29", "is": {"trouserWaistband": 31, "hip": 37.25, "thigh": 22.875, "legOpening": 13}},
+    {"size": "30", "is": {"trouserWaistband": 32, "hip": 38.25, "thigh": 23.5, "legOpening": 13.25}},
+    {"size": "31", "is": {"trouserWaistband": 33, "hip": 39.25, "thigh": 24.125, "legOpening": 13.5}},
+    {"size": "32", "is": {"trouserWaistband": 34, "hip": 40.25, "thigh": 24.75, "legOpening": 13.75}},
+    {"size": "33", "is": {"trouserWaistband": 35, "hip": 41.25, "thigh": 25.375, "legOpening": 14}},
+    {"size": "34", "is": {"trouserWaistband": 36, "hip": 42.25, "thigh": 26, "legOpening": 14.25}},
+    {"size": "35", "is": {"trouserWaistband": 37, "hip": 43.25, "thigh": 26.625, "legOpening": 14.5}},
+    {"size": "36", "is": {"trouserWaistband": 38, "hip": 44.25, "thigh": 27.25, "legOpening": 14.75}},
+    {"size": "38", "is": {"trouserWaistband": 40, "hip": 46.25, "thigh": 28.5, "legOpening": 15.25}},
+    {"size": "40", "is": {"trouserWaistband": 42, "hip": 48.25, "thigh": 29.75, "legOpening": 15.75}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["trousers"], "fit": ["straight"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-performance-chino-navy", "readAt": "2026-12-17", "says": "The Performance Chino, straight fit. Garment measurements, in inches, widths all the way around."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "27", "is": {"trouserWaistband": 28.5, "hip": 37, "frontRise": 10, "thigh": 23, "legOpening": 12.75, "inseam": 32}},
+    {"size": "28", "is": {"trouserWaistband": 29.5, "hip": 38, "frontRise": 10.25, "thigh": 23.625, "legOpening": 13, "inseam": 32}},
+    {"size": "29", "is": {"trouserWaistband": 30.5, "hip": 39, "frontRise": 10.5, "thigh": 24.25, "legOpening": 13.25, "inseam": 32}},
+    {"size": "30", "is": {"trouserWaistband": 31.5, "hip": 40, "frontRise": 10.75, "thigh": 24.875, "legOpening": 13.5, "inseam": 32}},
+    {"size": "31", "is": {"trouserWaistband": 32.5, "hip": 41, "frontRise": 11, "thigh": 25.5, "legOpening": 13.75, "inseam": 32}},
+    {"size": "32", "is": {"trouserWaistband": 33.5, "hip": 42, "frontRise": 11.25, "thigh": 26.125, "legOpening": 14, "inseam": 32}},
+    {"size": "33", "is": {"trouserWaistband": 34.5, "hip": 43, "frontRise": 11.5, "thigh": 26.75, "legOpening": 14.25, "inseam": 32}},
+    {"size": "34", "is": {"trouserWaistband": 35.5, "hip": 44, "frontRise": 11.75, "thigh": 27.375, "legOpening": 14.5, "inseam": 32}},
+    {"size": "35", "is": {"trouserWaistband": 36.5, "hip": 45, "frontRise": 12, "thigh": 28, "legOpening": 14.75, "inseam": 32}},
+    {"size": "36", "is": {"trouserWaistband": 37.5, "hip": 46, "frontRise": 12.25, "thigh": 28.625, "legOpening": 15, "inseam": 32}},
+    {"size": "37", "is": {"trouserWaistband": 38.5, "hip": 47, "frontRise": 12.5, "thigh": 29.25, "legOpening": 15.25, "inseam": 32}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["trousers"], "fit": ["athletic"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-performance-chino-navy", "readAt": "2026-12-17", "says": "The Performance Chino, athletic fit. Garment measurements, in inches, widths all the way around."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 30.5, "hip": 38.5, "thigh": 23.75, "legOpening": 12.75}},
+    {"size": "29", "is": {"trouserWaistband": 31.5, "hip": 39.5, "thigh": 24.375, "legOpening": 13}},
+    {"size": "30", "is": {"trouserWaistband": 32.5, "hip": 40.5, "thigh": 25, "legOpening": 13.25}},
+    {"size": "31", "is": {"trouserWaistband": 33.5, "hip": 41.5, "thigh": 25.625, "legOpening": 13.5}},
+    {"size": "32", "is": {"trouserWaistband": 34.5, "hip": 42.5, "thigh": 26.25, "legOpening": 13.75}},
+    {"size": "33", "is": {"trouserWaistband": 35.5, "hip": 43.5, "thigh": 26.875, "legOpening": 14}},
+    {"size": "34", "is": {"trouserWaistband": 36.5, "hip": 44.5, "thigh": 27.5, "legOpening": 14.25}},
+    {"size": "35", "is": {"trouserWaistband": 37.5, "hip": 45.5, "thigh": 28.125, "legOpening": 14.5}},
+    {"size": "36", "is": {"trouserWaistband": 38.5, "hip": 46.5, "thigh": 28.75, "legOpening": 14.75}},
+    {"size": "37", "is": {"trouserWaistband": 39.5, "hip": 47.5, "thigh": 29.375, "legOpening": 15}},
+    {"size": "38", "is": {"trouserWaistband": 40.5, "hip": 48.5, "thigh": 30, "legOpening": 15.25}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["knitwear"], "fit": ["The No-Sweat Sweater"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-uniform-no-sweat-cotton-sweater-heather-olive-night", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"frontLength": 25.5, "shoulder": 15.5, "chest": 36, "upperSleeve": 12.5}},
+    {"size": "S", "is": {"frontLength": 26.25, "shoulder": 16, "chest": 38, "upperSleeve": 13.25}},
+    {"size": "M", "is": {"frontLength": 27, "shoulder": 16.75, "chest": 41, "upperSleeve": 14}},
+    {"size": "L", "is": {"frontLength": 27.75, "shoulder": 17.5, "chest": 44, "upperSleeve": 15}},
+    {"size": "XL", "is": {"frontLength": 28.25, "shoulder": 18.25, "chest": 47, "upperSleeve": 16.5}},
+    {"size": "XXL", "is": {"frontLength": 28.75, "shoulder": 19, "chest": 50, "upperSleeve": 18}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["tshirt"], "fit": ["Essential Organic Crew"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.everlane.com/products/mens-essential-organic-crew-uniform-white", "readAt": "2026-12-17", "says": "Garment measurements, in inches, widths all the way around. The sleeve was given from the center back, and half the shoulder is taken off here."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"collar": 6.5, "frontLength": 27, "shoulder": 16.5, "chest": 36, "sleeveLength": 7.875, "upperSleeve": 14}},
+    {"size": "S", "is": {"collar": 6.75, "frontLength": 27.75, "shoulder": 17, "chest": 38, "sleeveLength": 8.375, "upperSleeve": 14.75}},
+    {"size": "M", "is": {"collar": 7, "frontLength": 28.5, "shoulder": 17.75, "chest": 41, "sleeveLength": 8.875, "upperSleeve": 15.5}},
+    {"size": "L", "is": {"collar": 7.25, "frontLength": 29.25, "shoulder": 18.5, "chest": 44, "sleeveLength": 9.125, "upperSleeve": 16.5}},
+    {"size": "XL", "is": {"collar": 7.5, "frontLength": 29.75, "shoulder": 19.25, "chest": 47, "sleeveLength": 9.375, "upperSleeve": 18}},
+    {"size": "XXL", "is": {"collar": 7.625, "frontLength": 30.25, "shoulder": 20, "chest": 50, "sleeveLength": 9.625, "upperSleeve": 19.5}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["tshirt"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-premium-weight-crew-hthr-cashew", "readAt": "2026-12-17", "says": "The middle of the Premium-Weight Crew and the Essential Organic Crew. Widths laid flat."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"frontLength": 26.75, "chest": 17.875, "upperSleeve": 7.125}},
+    {"size": "S", "is": {"frontLength": 27.5, "chest": 18.875, "upperSleeve": 7.5}},
+    {"size": "M", "is": {"frontLength": 28.25, "chest": 20.375, "upperSleeve": 7.875}},
+    {"size": "L", "is": {"frontLength": 29, "chest": 21.875, "upperSleeve": 8.375}},
+    {"size": "XL", "is": {"frontLength": 29.5, "chest": 23.375, "upperSleeve": 9.125}},
+    {"size": "XXL", "is": {"frontLength": 30, "chest": 24.875, "upperSleeve": 9.875}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["tshirt"], "fit": ["relaxed"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-hvywt-ovrszd-crew-white", "readAt": "2026-12-17", "says": "Taken from the Premium-Weight Relaxed Crew. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XS", "is": {"frontLength": 26.5, "chest": 20.75, "hem": 19, "upperSleeve": 8.5, "sleeveOpening": 6.75}},
+    {"size": "S", "is": {"frontLength": 27.25, "chest": 21.75, "hem": 20, "upperSleeve": 8.875, "sleeveOpening": 7.125}},
+    {"size": "M", "is": {"frontLength": 28, "chest": 23.25, "hem": 21.5, "upperSleeve": 9.25, "sleeveOpening": 7.5}},
+    {"size": "L", "is": {"frontLength": 28.75, "chest": 24.75, "hem": 23, "upperSleeve": 9.75, "sleeveOpening": 8}},
+    {"size": "XL", "is": {"frontLength": 29.25, "chest": 26.25, "hem": 24.5, "upperSleeve": 10.5, "sleeveOpening": 8.75}},
+    {"size": "XXL", "is": {"frontLength": 29.75, "chest": 27.75, "hem": 26, "upperSleeve": 11.25, "sleeveOpening": 9.5}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["polo"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-good-earth-cotton-polo-navy", "readAt": "2026-12-17", "says": "Taken from the Pique Polo, \"a modern, slim-fitting polo\". Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XXS", "is": {"collar": 5.75, "frontLength": 26.25, "shoulder": 15.5, "chest": 16.75, "hem": 16.75}},
+    {"size": "XS", "is": {"collar": 5.75, "frontLength": 27, "shoulder": 16, "chest": 17.75, "hem": 17.75}},
+    {"size": "S", "is": {"collar": 6, "frontLength": 27.75, "shoulder": 16.5, "chest": 18.75, "hem": 18.75}},
+    {"size": "M", "is": {"collar": 6.25, "frontLength": 28.5, "shoulder": 17.25, "chest": 20.25, "hem": 20.25}},
+    {"size": "L", "is": {"collar": 6.5, "frontLength": 29.25, "shoulder": 18, "chest": 21.75, "hem": 21.75}},
+    {"size": "XL", "is": {"collar": 6.75, "frontLength": 29.75, "shoulder": 18.75, "chest": 23.25, "hem": 23.25}},
+    {"size": "XXL", "is": {"collar": 6.875, "frontLength": 30.25, "shoulder": 19.5, "chest": 24.75, "hem": 24.75}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["shirt"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-linen-ls-shirt-white", "readAt": "2026-12-17", "says": "The middle of the linen shirts with long and with short sleeves. Widths laid flat."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"backLength": 27.25, "chest": 19.75, "hem": 19}},
+    {"size": "S", "is": {"backLength": 28, "chest": 20.75, "hem": 20}},
+    {"size": "M", "is": {"backLength": 28.75, "chest": 21.75, "hem": 21}},
+    {"size": "L", "is": {"backLength": 29.5, "chest": 22.75, "hem": 22}},
+    {"size": "XL", "is": {"backLength": 30.25, "chest": 24.25, "hem": 23.5}},
+    {"size": "XXL", "is": {"backLength": 31, "chest": 25.75, "hem": 25}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["knitwear"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-cashmere-crew-tnavy", "readAt": "2026-12-17", "says": "The middle of the Cashmere Crew and the No-Sweat Sweater. Widths laid flat."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"frontLength": 25.5, "chest": 18, "upperSleeve": 6.25}},
+    {"size": "S", "is": {"frontLength": 26.25, "chest": 19, "upperSleeve": 6.625}},
+    {"size": "M", "is": {"frontLength": 27, "chest": 20.5, "upperSleeve": 7}},
+    {"size": "L", "is": {"frontLength": 27.75, "chest": 22, "upperSleeve": 7.5}},
+    {"size": "XL", "is": {"frontLength": 28.375, "chest": 23.5, "upperSleeve": 8.25}},
+    {"size": "XXL", "is": {"frontLength": 29, "chest": 25, "upperSleeve": 9}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["jacket"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-uniform-bomber-jacket-navy", "readAt": "2026-12-17", "says": "Taken from the Bomber Jacket. Only its chest, because jackets differ too much in length and hem. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XS", "is": {"chest": 21.375}},
+    {"size": "S", "is": {"chest": 22.375}},
+    {"size": "M", "is": {"chest": 23.375}},
+    {"size": "L", "is": {"chest": 24.625}},
+    {"size": "XL", "is": {"chest": 26.125}},
+    {"size": "XXL", "is": {"chest": 27.625}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["trousers"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-performance-chino-navy", "readAt": "2026-12-17", "says": "The middle of the slim, straight and athletic fits of the Performance Chino. Widths laid flat."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 15, "hip": 19, "thigh": 11.812, "legOpening": 6.375}},
+    {"size": "29", "is": {"trouserWaistband": 15.5, "hip": 19.5, "thigh": 12.125, "legOpening": 6.5}},
+    {"size": "30", "is": {"trouserWaistband": 16, "hip": 20, "thigh": 12.438, "legOpening": 6.625}},
+    {"size": "31", "is": {"trouserWaistband": 16.5, "hip": 20.5, "thigh": 12.75, "legOpening": 6.75}},
+    {"size": "32", "is": {"trouserWaistband": 17, "hip": 21, "thigh": 13.062, "legOpening": 6.875}},
+    {"size": "33", "is": {"trouserWaistband": 17.5, "hip": 21.5, "thigh": 13.375, "legOpening": 7}},
+    {"size": "34", "is": {"trouserWaistband": 18, "hip": 22, "thigh": 13.688, "legOpening": 7.125}},
+    {"size": "35", "is": {"trouserWaistband": 18.5, "hip": 22.5, "thigh": 14, "legOpening": 7.25}},
+    {"size": "36", "is": {"trouserWaistband": 19, "hip": 23, "thigh": 14.312, "legOpening": 7.375}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["trousers"], "fit": ["relaxed"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-linen-easy-pant2-black", "readAt": "2026-12-17", "says": "Taken from the Linen Easy Pant: elastic waist, mid rise, relaxed fit. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 14.25, "hip": 19.25, "frontRise": 10.75, "thigh": 12.375, "legOpening": 6.625, "inseam": 30}},
+    {"size": "S", "is": {"trouserWaistband": 15.25, "hip": 20.375, "frontRise": 11.25, "thigh": 13, "legOpening": 6.875, "inseam": 30}},
+    {"size": "M", "is": {"trouserWaistband": 16.75, "hip": 22, "frontRise": 12, "thigh": 13.875, "legOpening": 7.25, "inseam": 30}},
+    {"size": "L", "is": {"trouserWaistband": 18.25, "hip": 23.562, "frontRise": 12.75, "thigh": 14.75, "legOpening": 7.625, "inseam": 30}},
+    {"size": "XL", "is": {"trouserWaistband": 19.75, "hip": 25.125, "frontRise": 13.5, "thigh": 15.625, "legOpening": 8, "inseam": 30}},
+    {"size": "XXL", "is": {"trouserWaistband": 21.25, "hip": 26.75, "frontRise": 14.25, "thigh": 16.5, "legOpening": 8.375, "inseam": 30}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["jeans"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-organic-slim-fit-jean-stone-wash", "readAt": "2026-12-17", "says": "The middle of the Slim-Fit and the Selvedge Straight Fit jean. Widths laid flat."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 15.375, "hip": 18.5, "frontRise": 10.062, "thigh": 11.125, "legOpening": 6.812, "inseam": 32}},
+    {"size": "29", "is": {"trouserWaistband": 15.875, "hip": 19, "frontRise": 10.312, "thigh": 11.438, "legOpening": 6.938, "inseam": 32}},
+    {"size": "30", "is": {"trouserWaistband": 16.375, "hip": 19.5, "frontRise": 10.562, "thigh": 11.75, "legOpening": 7.062, "inseam": 32}},
+    {"size": "31", "is": {"trouserWaistband": 16.875, "hip": 20, "frontRise": 10.812, "thigh": 12.062, "legOpening": 7.188, "inseam": 32}},
+    {"size": "32", "is": {"trouserWaistband": 17.375, "hip": 20.5, "frontRise": 11.062, "thigh": 12.375, "legOpening": 7.312, "inseam": 32}},
+    {"size": "33", "is": {"trouserWaistband": 17.875, "hip": 21, "frontRise": 11.312, "thigh": 12.688, "legOpening": 7.438, "inseam": 32}},
+    {"size": "34", "is": {"trouserWaistband": 18.375, "hip": 21.5, "frontRise": 11.562, "thigh": 13, "legOpening": 7.562, "inseam": 32}},
+    {"size": "35", "is": {"trouserWaistband": 18.875, "hip": 22, "frontRise": 11.812, "thigh": 13.312, "legOpening": 7.688, "inseam": 32}},
+    {"size": "36", "is": {"trouserWaistband": 19.375, "hip": 22.5, "frontRise": 12.062, "thigh": 13.625, "legOpening": 7.812, "inseam": 32}},
+    {"size": "37", "is": {"trouserWaistband": 19.875, "hip": 23, "frontRise": 12.312, "thigh": 13.938, "legOpening": 7.938, "inseam": 32}},
+    {"size": "38", "is": {"trouserWaistband": 20.375, "hip": 23.5, "frontRise": 12.562, "thigh": 14.25, "legOpening": 8.062, "inseam": 32}},
+    {"size": "39", "is": {"trouserWaistband": 20.875, "hip": 24, "frontRise": 12.812, "thigh": 14.562, "legOpening": 8.188, "inseam": 32}},
+    {"size": "40", "is": {"trouserWaistband": 21.375, "hip": 24.5, "frontRise": 13.062, "thigh": 14.875, "legOpening": 8.312, "inseam": 32}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["jeans"], "fit": ["slim"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-organic-slim-fit-jean-stone-wash", "readAt": "2026-12-17", "says": "Taken from the Organic Cotton Slim-Fit Jean. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 15.25, "hip": 18.25, "frontRise": 9.75, "thigh": 11, "legOpening": 6.25, "inseam": 32}},
+    {"size": "29", "is": {"trouserWaistband": 15.75, "hip": 18.75, "frontRise": 10, "thigh": 11.312, "legOpening": 6.375, "inseam": 32}},
+    {"size": "30", "is": {"trouserWaistband": 16.25, "hip": 19.25, "frontRise": 10.25, "thigh": 11.625, "legOpening": 6.5, "inseam": 32}},
+    {"size": "31", "is": {"trouserWaistband": 16.75, "hip": 19.75, "frontRise": 10.5, "thigh": 11.938, "legOpening": 6.625, "inseam": 32}},
+    {"size": "32", "is": {"trouserWaistband": 17.25, "hip": 20.25, "frontRise": 10.75, "thigh": 12.25, "legOpening": 6.75, "inseam": 32}},
+    {"size": "33", "is": {"trouserWaistband": 17.75, "hip": 20.75, "frontRise": 11, "thigh": 12.562, "legOpening": 6.875, "inseam": 32}},
+    {"size": "34", "is": {"trouserWaistband": 18.25, "hip": 21.25, "frontRise": 11.25, "thigh": 12.875, "legOpening": 7, "inseam": 32}},
+    {"size": "35", "is": {"trouserWaistband": 18.75, "hip": 21.75, "frontRise": 11.5, "thigh": 13.188, "legOpening": 7.125, "inseam": 32}},
+    {"size": "36", "is": {"trouserWaistband": 19.25, "hip": 22.25, "frontRise": 11.75, "thigh": 13.5, "legOpening": 7.25, "inseam": 32}},
+    {"size": "37", "is": {"trouserWaistband": 19.75, "hip": 22.75, "frontRise": 12, "thigh": 13.812, "legOpening": 7.375, "inseam": 32}},
+    {"size": "38", "is": {"trouserWaistband": 20.25, "hip": 23.25, "frontRise": 12.25, "thigh": 14.125, "legOpening": 7.5, "inseam": 32}},
+    {"size": "39", "is": {"trouserWaistband": 20.75, "hip": 23.75, "frontRise": 12.5, "thigh": 14.438, "legOpening": 7.625, "inseam": 32}},
+    {"size": "40", "is": {"trouserWaistband": 21.25, "hip": 24.25, "frontRise": 12.75, "thigh": 14.75, "legOpening": 7.75, "inseam": 32}}
+  ]},
+  {"brand": ["Everlane"], "garments": ["jeans"], "fit": ["straight"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.everlane.com/products/mens-selvedge-straight-fit-jean-indigo-rinse", "readAt": "2026-12-17", "says": "Taken from the Selvedge Straight Fit Jean. Widths laid flat."}, "basis": "sampled", "pieces": 1, "sizes": [
+    {"size": "27", "is": {"trouserWaistband": 15, "hip": 18.25, "frontRise": 10.125, "thigh": 10.938, "legOpening": 7.25, "inseam": 32}},
+    {"size": "28", "is": {"trouserWaistband": 15.5, "hip": 18.75, "frontRise": 10.375, "thigh": 11.25, "legOpening": 7.375, "inseam": 32}},
+    {"size": "29", "is": {"trouserWaistband": 16, "hip": 19.25, "frontRise": 10.625, "thigh": 11.562, "legOpening": 7.5, "inseam": 32}},
+    {"size": "30", "is": {"trouserWaistband": 16.5, "hip": 19.75, "frontRise": 10.875, "thigh": 11.875, "legOpening": 7.625, "inseam": 32}},
+    {"size": "31", "is": {"trouserWaistband": 17, "hip": 20.25, "frontRise": 11.125, "thigh": 12.188, "legOpening": 7.75, "inseam": 32}},
+    {"size": "32", "is": {"trouserWaistband": 17.5, "hip": 20.75, "frontRise": 11.375, "thigh": 12.5, "legOpening": 7.875, "inseam": 32}},
+    {"size": "33", "is": {"trouserWaistband": 18, "hip": 21.25, "frontRise": 11.625, "thigh": 12.812, "legOpening": 8, "inseam": 32}},
+    {"size": "34", "is": {"trouserWaistband": 18.5, "hip": 21.75, "frontRise": 11.875, "thigh": 13.125, "legOpening": 8.125, "inseam": 32}},
+    {"size": "35", "is": {"trouserWaistband": 19, "hip": 22.25, "frontRise": 12.125, "thigh": 13.438, "legOpening": 8.25, "inseam": 32}},
+    {"size": "36", "is": {"trouserWaistband": 19.5, "hip": 22.75, "frontRise": 12.375, "thigh": 13.75, "legOpening": 8.375, "inseam": 32}},
+    {"size": "37", "is": {"trouserWaistband": 20, "hip": 23.25, "frontRise": 12.625, "thigh": 14.062, "legOpening": 8.5, "inseam": 32}},
+    {"size": "38", "is": {"trouserWaistband": 20.5, "hip": 23.75, "frontRise": 12.875, "thigh": 14.375, "legOpening": 8.625, "inseam": 32}},
+    {"size": "39", "is": {"trouserWaistband": 21, "hip": 24.25, "frontRise": 13.125, "thigh": 14.688, "legOpening": 8.75, "inseam": 32}},
+    {"size": "40", "is": {"trouserWaistband": 21.5, "hip": 24.75, "frontRise": 13.375, "thigh": 15, "legOpening": 8.875, "inseam": 32}}
+  ]}
+]

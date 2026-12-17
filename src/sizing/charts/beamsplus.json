@@ -1,0 +1,30 @@
+[
+  {"brand": ["Beams Plus", "BEAMS PLUS", "BEAMS+"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.beams.co.jp/item/beamsplus/shirt/38110246139/", "readAt": "2026-12-17", "says": "Flat sizes in cm on the item pages of beams.co.jp. Middle of four button-down shirts."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XS", "is": {"shoulder": 41.5, "chest": 46.5, "backLength": 70}},
+    {"size": "S", "is": {"shoulder": 43.8, "chest": 49.8, "backLength": 73}},
+    {"size": "M", "is": {"shoulder": 46, "chest": 52.2, "backLength": 75.5}},
+    {"size": "L", "is": {"shoulder": 47.5, "chest": 55.5, "backLength": 78.2}},
+    {"size": "XL", "is": {"shoulder": 49.8, "chest": 59.2, "backLength": 80}}
+  ]},
+  {"brand": ["Beams Plus", "BEAMS PLUS", "BEAMS+"], "garments": ["tshirt"], "fit": ["pocket tee", "pocket t shirt", "pack tee"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.beams.co.jp/item/beamsplus/t-shirt/38040039156/", "readAt": "2026-12-17", "says": "Flat sizes in cm on the item pages of beams.co.jp. Pack tee with a pocket."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"frontLength": 67.2, "shoulder": 45.3, "chest": 47.6, "sleeveLength": 20.6}},
+    {"size": "M", "is": {"frontLength": 71.2, "shoulder": 48.3, "chest": 53.8, "sleeveLength": 21.9}},
+    {"size": "L", "is": {"frontLength": 74.2, "shoulder": 51.3, "chest": 58.5, "sleeveLength": 22.7}},
+    {"size": "XL", "is": {"frontLength": 76.3, "shoulder": 56, "chest": 65.4, "sleeveLength": 23.4}},
+    {"size": "XXL", "also": ["2XL"], "is": {"frontLength": 80.3, "shoulder": 58.6, "chest": 68.3, "sleeveLength": 24.2}}
+  ]},
+  {"brand": ["Beams Plus", "BEAMS PLUS", "BEAMS+"], "garments": ["trousers"], "fit": ["2 pleats", "2 pleat", "two pleats"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.beams.co.jp/item/beamsplus/pants/38230097874/", "readAt": "2026-12-17", "says": "Flat sizes in cm on the item pages of beams.co.jp. 2 pleats tapered twill trousers."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 36, "frontRise": 30, "inseam": 58.5, "legOpening": 18.2, "thigh": 33.2, "hip": 52}},
+    {"size": "S", "is": {"trouserWaistband": 37.5, "frontRise": 31, "inseam": 60.5, "legOpening": 18.5, "thigh": 34.5, "hip": 59.2}},
+    {"size": "M", "is": {"trouserWaistband": 41, "frontRise": 31.5, "inseam": 61.5, "legOpening": 19, "thigh": 35.8, "hip": 59.5}},
+    {"size": "L", "is": {"trouserWaistband": 43.5, "frontRise": 33, "inseam": 62, "legOpening": 20.5, "thigh": 37.5, "hip": 63.8}},
+    {"size": "XL", "is": {"trouserWaistband": 45.5, "frontRise": 33.5, "inseam": 62, "legOpening": 21.5, "thigh": 38, "hip": 65.8}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 49.5, "frontRise": 35.5, "inseam": 65.5, "legOpening": 23, "thigh": 41.5, "hip": 66.8}}
+  ]},
+  {"brand": ["Beams Plus", "BEAMS PLUS", "BEAMS+"], "garments": ["shorts"], "fit": ["ivy shorts", "ivy"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.beams.co.jp/item/beamsplus/pants/38250001578/", "readAt": "2026-12-17", "says": "Flat sizes in cm on the item pages of beams.co.jp. Ivy shorts."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"trouserWaistband": 39.5, "frontRise": 25, "inseam": 23.5, "legOpening": 22, "thigh": 25.5, "hip": 47.5}},
+    {"size": "M", "is": {"trouserWaistband": 42.2, "frontRise": 25.5, "inseam": 26, "legOpening": 23.5, "thigh": 27, "hip": 48.8}},
+    {"size": "L", "is": {"trouserWaistband": 43.8, "frontRise": 27.5, "inseam": 27.5, "legOpening": 24, "thigh": 27.5, "hip": 50.5}},
+    {"size": "XL", "is": {"trouserWaistband": 47, "frontRise": 29, "inseam": 29.5, "legOpening": 24.8, "thigh": 29.8, "hip": 54}}
+  ]}
+]

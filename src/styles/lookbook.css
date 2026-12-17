@@ -109,6 +109,17 @@
   -webkit-line-clamp: 2;
 }
 
+/* The answer comes before everything else that is known about a piece. */
+.look .fits {
+  margin: 4px 0 6px;
+  font-size: var(--t15);
+  line-height: 1.4;
+}
+
+.look .fits > .facts {
+  display: block;
+}
+
 .look .facts {
   color: var(--soft);
   font-size: var(--t13);

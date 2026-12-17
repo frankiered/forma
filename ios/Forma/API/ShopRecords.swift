@@ -62,12 +62,19 @@ struct SearchHit: Codable, Hashable {
     let notConfirmed: [String]
     let verdict: Verdict?
     let closestSize: String?
-    /// The size to begin with where nothing is scored.
-    let start: SizeToStart?
+    /// The size to try, how likely it fits and why.
+    let fit: LikelyFit?
 }
 
-struct SizeToStart: Codable, Hashable {
+struct LikelyFit: Codable, Hashable {
+    /// For reading: it may be two sizes, or a waist without its length.
     let size: String
+    let likelihood: Double
+    let basis: Basis
+    /// The answer in a sentence, and what it rests on.
+    let text: String
+    let rests: String
+    let why: String
     let soldOut: Bool
 }
 
@@ -119,6 +126,7 @@ struct Facets: Codable, Hashable {
     let conditions: [FacetChoice]
     let inStock: Int
     let mySize: Int
+    let likely: Int
     let price: PriceSpan
 }
 

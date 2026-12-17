@@ -1,0 +1,20 @@
+[
+  {"brand": ["La Sportiva"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.lasportivausa.com/products/pacer-t-shirt-mens", "readAt": "2026-12-17", "says": "Men's body in inches. By the American name: a piece labeled M in America is L/50 in Europe."}, "basis": "published", "sizes": [
+    {"size": "XXS", "also": ["44"], "is": {"chest": [35, 36.6], "waist": [28.7, 30.3], "hip": [35.4, 37], "shoulder": [15.7, 16.5]}},
+    {"size": "XS", "also": ["46"], "is": {"chest": [36.6, 38.2], "waist": [30.3, 31.9], "hip": [37, 38.6], "shoulder": [16.5, 17.3]}},
+    {"size": "S", "also": ["48"], "is": {"chest": [38.2, 39.8], "waist": [31.9, 33.5], "hip": [38.6, 40], "shoulder": [17.3, 18.1]}},
+    {"size": "M", "also": ["50"], "is": {"chest": [39.8, 41.3], "waist": [33.5, 35], "hip": [40, 41.75], "shoulder": [18.1, 18.9]}},
+    {"size": "L", "also": ["52"], "is": {"chest": [41.3, 43.3], "waist": [35, 37], "hip": [41.75, 43.75], "shoulder": [18.9, 19.7]}},
+    {"size": "XL", "also": ["54"], "is": {"chest": [43.3, 45.3], "waist": [37, 39], "hip": [43.75, 45.5], "shoulder": [19.7, 20.5]}},
+    {"size": "XXL", "also": ["56"], "is": {"chest": [45.3, 47.2], "waist": [39, 41], "hip": [45.5, 47.5], "shoulder": [20.5, 21.3]}}
+  ]},
+  {"brand": ["La Sportiva"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.lasportivausa.com/products/pacer-t-shirt-mens", "readAt": "2026-12-17", "says": "Men's body in inches. By the American name: a piece labeled M in America is L/50 in Europe."}, "basis": "published", "sizes": [
+    {"size": "XXS", "also": ["44"], "is": {"waist": [28.7, 30.3], "hip": [35.4, 37], "inseam": [31.1, 32.7]}},
+    {"size": "XS", "also": ["46"], "is": {"waist": [30.3, 31.9], "hip": [37, 38.6], "inseam": [31.9, 33.5]}},
+    {"size": "S", "also": ["48"], "is": {"waist": [31.9, 33.5], "hip": [38.6, 40], "inseam": [32.7, 34.3]}},
+    {"size": "M", "also": ["50"], "is": {"waist": [33.5, 35], "hip": [40, 41.75], "inseam": [33.5, 35]}},
+    {"size": "L", "also": ["52"], "is": {"waist": [35, 37], "hip": [41.75, 43.75], "inseam": [34.3, 35.8]}},
+    {"size": "XL", "also": ["54"], "is": {"waist": [37, 39], "hip": [43.75, 45.5], "inseam": [35, 36.6]}},
+    {"size": "XXL", "also": ["56"], "is": {"waist": [39, 41], "hip": [45.5, 47.5], "inseam": [35.8, 37.4]}}
+  ]}
+]

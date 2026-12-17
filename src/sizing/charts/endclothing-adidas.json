@@ -1,0 +1,11 @@
+[
+  {"brand": ["adidas"], "stores": ["endclothing"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.endclothing.com/en-us/products/adidas-spezial-turncroft-track-top-ku7706", "readAt": "2026-12-17", "says": "Drawer \"adidas size guide\" on a track top: Chest, Waist and Hip in cm, ranges."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [83, 86], "waist": [71, 74], "hip": [82, 85]}},
+    {"size": "S", "is": {"chest": [87, 92], "waist": [75, 80], "hip": [86, 91]}},
+    {"size": "M", "is": {"chest": [93, 100], "waist": [81, 88], "hip": [92, 99]}},
+    {"size": "L", "is": {"chest": [101, 108], "waist": [89, 96], "hip": [100, 107]}},
+    {"size": "XL", "is": {"chest": [109, 118], "waist": [97, 106], "hip": [108, 116]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [119, 130], "waist": [107, 119], "hip": [117, 125]}},
+    {"size": "3XL", "is": {"chest": [131, 142], "waist": [120, 132], "hip": [126, 135]}}
+  ]}
+]

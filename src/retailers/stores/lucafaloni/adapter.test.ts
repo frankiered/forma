@@ -59,6 +59,9 @@ describe('Luca Faloni', () => {
     expect(chest).toMatchObject({ cm: 52, originalUnit: 'cm', method: 'flat_retailer', reliability: 'retailer_generic' });
     expect(p.measurements.find((m) => m.size === 'XXL' && m.field === 'shoulder')!.cm).toBe(45);
     expect(p.measurements.find((m) => m.size === 'S' && m.field === 'sleeveLength')!.cm).toBe(20);
+    // The shop's drawing takes the length on the back, from the collar.
+    expect(p.measurements.find((m) => m.size === 'M' && m.field === 'backLength')!.cm).toBe(70);
+    expect(p.measurements.some((m) => m.field === 'frontLength')).toBe(false);
     expect(p.bodyRanges).toEqual([]);
   });
   test('a chart that belongs to another size guide is not used', () => {

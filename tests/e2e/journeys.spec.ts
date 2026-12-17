@@ -191,18 +191,18 @@ test('pieces found store by store never move what is already on the page', async
   await expect(page.getByRole('button', { name: 'Put the best matches first' })).toHaveCount(0);
 });
 
-test('pants are found too, with the size to start with, and nothing to wait for', async ({ page }) => {
+test('pants are found too, with the size that fits best, and nothing to wait for', async ({ page }) => {
   await signIn(page);
   await page.goto('/');
   await page.getByLabel('Paste a link, or say what you want').fill('pleated trousers in stone');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   const look = (title: string) => page.locator('article.look', { has: page.getByRole('heading', { name: title }) });
-  await expect(look('Cotton drill trousers')).toContainText('Start with size 48.');
-  await expect(look('Linen drawstring trousers')).toContainText('Size 50 is sold out.');
-  await expect(look('Wool flannel trousers')).toContainText('Open it for its sizes and numbers.');
+  await expect(look('Cotton drill trousers')).toContainText('Size 48 likely fits. Estimated from a size chart.');
+  await expect(look('Linen drawstring trousers')).toContainText('Size 50 may fit, but is sold out.');
+  await expect(look('Wool flannel trousers')).toContainText('Medium is a long shot. Estimated from the label alone.');
   await expect(look('Corduroy trousers')).toContainText('In stock, sizes not listed.');
   await expect(look('Pleated evening trousers')).toContainText('Sold out.');
-  await expect(page.getByText(/^6 pieces\. Prices and stock are from (today|yesterday) at .* or later\. No piece mentions pleated/)).toBeVisible();
+  await expect(page.getByText(/^6 pieces\. Prices and stock are from (today|yesterday|\w+ \d+).* or later\. No piece mentions pleated/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Stop searching' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Look in the stores yourself' })).toBeVisible();
 });
@@ -240,6 +240,8 @@ test('a size nobody chose is asked for, and never saved by itself', async ({ pag
   const { items } = await ask(page, 'GET /products');
   const kept = async () => (await ask(page, 'GET /saved')).items;
   const sweater = items.find((p) => p.category === 'knitwear')!;
+  // The stand-in has nothing to hold a jacket against, so no size is picked for this person.
+  await ask(page, 'PATCH /products/:id', `/products/${sweater.id}`, { category: 'jacket', version: sweater.version });
   for (const s of await kept()) if (s.product.id === sweater.id) await ask(page, 'DELETE /saved/:id', `/saved/${s.id}`);
 
   await page.goto(`/products/${sweater.id}`);

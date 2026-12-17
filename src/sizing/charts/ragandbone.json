@@ -1,0 +1,11 @@
+[
+  {"brand": ["rag & bone", "rag and bone"], "garments": ["tshirt"], "fit": ["Classic Slub Tee"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.rag-bone.com/p/classic-slub-tee-M000T046G_002.html", "readAt": "2026-12-17", "says": "Size Medium: back length 27.5\", chest 42\", sweep 42\". Chest 42 can only be all the way around. Where the 17.5\" sleeve starts is not said, and it is too long for a short one, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "M", "is": {"chest": 42, "hem": 42, "backLength": 27.5}}
+  ]},
+  {"brand": ["rag & bone", "rag and bone"], "garments": ["jeans"], "fit": ["Fit 2"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.rag-bone.com/p/fit-2-slim-jean-RX0225F2VBK_001.html", "readAt": "2026-12-17", "says": "Size 32: 11\" front rise, 32\" inseam, 13.5\" leg opening (all the way around). Fit 2 Slim Jean. No waist, hip or thigh is given."}, "basis": "published", "sizes": [
+    {"size": "32", "is": {"frontRise": 11, "inseam": 32, "legOpening": 13.5}}
+  ]},
+  {"brand": ["rag & bone", "rag and bone"], "garments": ["jeans"], "fit": ["Fit 4"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.rag-bone.com/p/fit-4-straight-jean-RX0426H2RDK.html", "readAt": "2026-12-17", "says": "Size 32: 11.5\" front rise, 32\" inseam, 16\" leg opening (all the way around). Fit 4 Straight Jean. No waist, hip or thigh is given."}, "basis": "published", "sizes": [
+    {"size": "32", "is": {"frontRise": 11.5, "inseam": 32, "legOpening": 16}}
+  ]}
+]

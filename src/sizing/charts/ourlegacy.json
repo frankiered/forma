@@ -1,0 +1,95 @@
+[
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/third-cut-blue-selvedge", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Two washes of Third Cut, wide, and First Cut, straight."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 38.8, "frontRise": 25.5, "thigh": 30.2, "inseam": 77.2, "legOpening": 23.4}},
+    {"size": "29", "is": {"trouserWaistband": 40.1, "frontRise": 25.9, "thigh": 31.3, "inseam": 77.2, "legOpening": 23.9}},
+    {"size": "30", "is": {"trouserWaistband": 41.3, "frontRise": 26.5, "thigh": 32.4, "inseam": 77.6, "legOpening": 24.4}},
+    {"size": "31", "is": {"trouserWaistband": 43.2, "frontRise": 27.2, "thigh": 33.7, "inseam": 77.6, "legOpening": 24.9}},
+    {"size": "32", "is": {"trouserWaistband": 45, "frontRise": 27.9, "thigh": 35, "inseam": 78, "legOpening": 25.4}},
+    {"size": "33", "is": {"trouserWaistband": 46, "frontRise": 28.6, "thigh": 36.3, "inseam": 78, "legOpening": 25.8}},
+    {"size": "34", "is": {"trouserWaistband": 47, "frontRise": 29.3, "thigh": 37.1, "inseam": 78.4, "legOpening": 26.1}},
+    {"size": "36", "is": {"trouserWaistband": 49, "frontRise": 29.7, "thigh": 37.9, "inseam": 78.8, "legOpening": 26.4}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["jeans"], "fit": ["third cut"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/third-cut-blue-selvedge", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Third Cut, wide straight leg."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39.1, "frontRise": 25.5, "thigh": 31.4, "inseam": 75.9, "legOpening": 23.9}},
+    {"size": "29", "is": {"trouserWaistband": 40.6, "frontRise": 26.6, "thigh": 32.3, "inseam": 76.2, "legOpening": 24.2}},
+    {"size": "30", "is": {"trouserWaistband": 42.1, "frontRise": 27.1, "thigh": 33.2, "inseam": 76.7, "legOpening": 24.6}},
+    {"size": "31", "is": {"trouserWaistband": 43.6, "frontRise": 27.6, "thigh": 34.3, "inseam": 77, "legOpening": 25}},
+    {"size": "32", "is": {"trouserWaistband": 45.1, "frontRise": 28.2, "thigh": 35.3, "inseam": 77.5, "legOpening": 25.4}},
+    {"size": "33", "is": {"trouserWaistband": 46.6, "frontRise": 28.8, "thigh": 36.3, "inseam": 77.8, "legOpening": 25.9}},
+    {"size": "34", "is": {"trouserWaistband": 48.1, "frontRise": 29.3, "thigh": 37.4, "inseam": 78.3, "legOpening": 26.2}},
+    {"size": "36", "is": {"trouserWaistband": 50.1, "frontRise": 29.9, "thigh": 38.4, "inseam": 78.6, "legOpening": 26.6}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["jeans"], "fit": ["first cut"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/first-cut-olive-breeze-wash", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. First Cut, straight."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 38.8, "frontRise": 25.5, "thigh": 30.2, "inseam": 80.9, "legOpening": 20.1}},
+    {"size": "29", "is": {"trouserWaistband": 40.1, "frontRise": 25.9, "thigh": 30.9, "inseam": 81.4, "legOpening": 20.4}},
+    {"size": "30", "is": {"trouserWaistband": 41.3, "frontRise": 26.3, "thigh": 31.5, "inseam": 81.4, "legOpening": 20.7}},
+    {"size": "31", "is": {"trouserWaistband": 42.6, "frontRise": 26.7, "thigh": 32.2, "inseam": 81.9, "legOpening": 21}},
+    {"size": "32", "is": {"trouserWaistband": 43.8, "frontRise": 27.1, "thigh": 32.8, "inseam": 81.9, "legOpening": 21.3}},
+    {"size": "33", "is": {"trouserWaistband": 45.1, "frontRise": 27.5, "thigh": 33.5, "inseam": 82.4, "legOpening": 21.6}},
+    {"size": "34", "is": {"trouserWaistband": 46.3, "frontRise": 27.9, "thigh": 34.1, "inseam": 82.4, "legOpening": 21.9}},
+    {"size": "36", "is": {"trouserWaistband": 47.6, "frontRise": 28.3, "thigh": 34.8, "inseam": 82.9, "legOpening": 22.2}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["jeans", "trousers"], "fit": ["vast cut"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/vast-cut-byproduct-dark-blue", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Vast Cut, oversized."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44"], "is": {"trouserWaistband": 40, "thigh": 34.5, "frontRise": 26.1, "inseam": 75, "legOpening": 25.5}},
+    {"size": "46", "also": ["IT 46", "EU 46"], "is": {"trouserWaistband": 41.5, "thigh": 35.8, "frontRise": 26.8, "inseam": 76, "legOpening": 26}},
+    {"size": "48", "also": ["IT 48", "EU 48"], "is": {"trouserWaistband": 44, "thigh": 37, "frontRise": 27.5, "inseam": 77, "legOpening": 26.5}},
+    {"size": "50", "also": ["IT 50", "EU 50"], "is": {"trouserWaistband": 46, "thigh": 38.2, "frontRise": 28.2, "inseam": 78, "legOpening": 27}},
+    {"size": "52", "also": ["IT 52", "EU 52"], "is": {"trouserWaistband": 48, "thigh": 39.5, "frontRise": 28.9, "inseam": 79, "legOpening": 27.5}},
+    {"size": "54", "also": ["IT 54", "EU 54"], "is": {"trouserWaistband": 50, "thigh": 40.8, "frontRise": 29.6, "inseam": 80, "legOpening": 28}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["tshirt"], "fit": ["box t shirt", "new box t shirt", "box"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/new-box-tshirt-white-core", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Box tee, wide and boxy."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44"], "is": {"chest": 55.5, "shoulder": 43, "frontLength": 66.5, "sleeveLength": 21}},
+    {"size": "46", "also": ["IT 46", "EU 46"], "is": {"chest": 57.5, "shoulder": 45, "frontLength": 67.5, "sleeveLength": 22}},
+    {"size": "48", "also": ["IT 48", "EU 48"], "is": {"chest": 59.5, "shoulder": 47, "frontLength": 68.5, "sleeveLength": 23}},
+    {"size": "50", "also": ["IT 50", "EU 50"], "is": {"chest": 61.5, "shoulder": 49, "frontLength": 69.5, "sleeveLength": 24}},
+    {"size": "52", "also": ["IT 52", "EU 52"], "is": {"chest": 63.5, "shoulder": 51, "frontLength": 70.5, "sleeveLength": 25}},
+    {"size": "54", "also": ["IT 54", "EU 54"], "is": {"chest": 65.5, "shoulder": 53, "frontLength": 71.5, "sleeveLength": 26}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["shirt"], "fit": ["borrowed shirt", "borrowed"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/borrowed-shirt-check-please-print", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Borrowed Shirt: \"designed to be oversized, with a generous wide cut\"."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44"], "is": {"chest": 76.5, "shoulder": 55, "sleeveLength": 58}},
+    {"size": "46", "also": ["IT 46", "EU 46"], "is": {"chest": 78.5, "shoulder": 57, "sleeveLength": 59}},
+    {"size": "48", "also": ["IT 48", "EU 48"], "is": {"chest": 80.5, "shoulder": 59, "sleeveLength": 60}},
+    {"size": "50", "also": ["IT 50", "EU 50"], "is": {"chest": 82.5, "shoulder": 61, "sleeveLength": 61}},
+    {"size": "52", "also": ["IT 52", "EU 52"], "is": {"chest": 84.5, "shoulder": 63, "sleeveLength": 62}},
+    {"size": "54", "also": ["IT 54", "EU 54"], "is": {"shoulder": 65, "sleeveLength": 63}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["trousers"], "fit": ["borrowed chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/borrowed-chino-black-core", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Borrowed Chino, wide leg."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44"], "is": {"trouserWaistband": 38.5, "thigh": 35.4, "frontRise": 26.1, "inseam": 76, "legOpening": 25.5}},
+    {"size": "46", "also": ["IT 46", "EU 46"], "is": {"trouserWaistband": 40.5, "thigh": 36.7, "frontRise": 26.8, "inseam": 77, "legOpening": 26}},
+    {"size": "48", "also": ["IT 48", "EU 48"], "is": {"trouserWaistband": 42.5, "thigh": 38, "frontRise": 27.5, "inseam": 78, "legOpening": 26.5}},
+    {"size": "50", "also": ["IT 50", "EU 50"], "is": {"trouserWaistband": 44.5, "thigh": 39.3, "frontRise": 28.2, "inseam": 79, "legOpening": 27}},
+    {"size": "52", "also": ["IT 52", "EU 52"], "is": {"trouserWaistband": 46.5, "thigh": 40.6, "frontRise": 28.9, "inseam": 80, "legOpening": 27.5}},
+    {"size": "54", "also": ["IT 54", "EU 54"], "is": {"trouserWaistband": 48.5, "thigh": 41.9, "frontRise": 29.6, "inseam": 81, "legOpening": 28}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/classic-blazer-maltinto-umber-marl-wool", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Middle of three blazers."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44"], "is": {"chest": 56.5, "shoulder": 45.2, "sleeveLength": 63.6}},
+    {"size": "46", "also": ["IT 46", "EU 46"], "is": {"chest": 58.5, "shoulder": 46.4, "sleeveLength": 64.6}},
+    {"size": "48", "also": ["IT 48", "EU 48"], "is": {"chest": 60.5, "shoulder": 47.6, "sleeveLength": 65.6}},
+    {"size": "50", "also": ["IT 50", "EU 50"], "is": {"chest": 62.5, "shoulder": 48.8, "sleeveLength": 66.6}},
+    {"size": "52", "also": ["IT 52", "EU 52"], "is": {"chest": 64.5, "shoulder": 50, "sleeveLength": 67.6}},
+    {"size": "54", "also": ["IT 54", "EU 54"], "is": {"chest": 66.5, "shoulder": 51.2, "sleeveLength": 68.6}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["jacket"], "fit": ["classic blazer"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/classic-blazer-maltinto-umber-marl-wool", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Classic Blazer."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44"], "is": {"chest": 56.5, "shoulder": 45.2, "sleeveLength": 64.6}},
+    {"size": "46", "also": ["IT 46", "EU 46"], "is": {"chest": 58.5, "shoulder": 46.4, "sleeveLength": 65.6}},
+    {"size": "48", "also": ["IT 48", "EU 48"], "is": {"chest": 60.5, "shoulder": 47.6, "sleeveLength": 66.6}},
+    {"size": "50", "also": ["IT 50", "EU 50"], "is": {"chest": 62.5, "shoulder": 48.8, "sleeveLength": 67.6}},
+    {"size": "52", "also": ["IT 52", "EU 52"], "is": {"chest": 64.5, "shoulder": 50, "sleeveLength": 68.6}},
+    {"size": "54", "also": ["IT 54", "EU 54"], "is": {"chest": 66.5, "shoulder": 51.2, "sleeveLength": 69.6}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["knitwear"], "fit": ["sonar"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/sonar-roundneck-navy-linen", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Sonar roundneck, dropped shoulders."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 56, "shoulder": 56, "sleeveLength": 51}},
+    {"size": "S", "is": {"chest": 58, "shoulder": 58, "sleeveLength": 52}},
+    {"size": "M", "is": {"chest": 60, "shoulder": 60, "sleeveLength": 53}},
+    {"size": "L", "is": {"chest": 62, "shoulder": 62, "sleeveLength": 54}},
+    {"size": "XL", "is": {"chest": 64, "shoulder": 64, "sleeveLength": 55}}
+  ]},
+  {"brand": ["Our Legacy", "OUR LEGACY"], "garments": ["knitwear"], "fit": ["nobile"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.ourlegacy.com/nobile-roundneck-tiramisu", "readAt": "2026-12-17", "says": "The garment measured flat in cm, on the brand's own product page. Nobile roundneck."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44"], "is": {"chest": 50, "shoulder": 41, "frontLength": 62, "sleeveLength": 63.5}},
+    {"size": "46", "also": ["IT 46", "EU 46"], "is": {"chest": 52, "shoulder": 43, "frontLength": 64, "sleeveLength": 64.5}},
+    {"size": "48", "also": ["IT 48", "EU 48"], "is": {"chest": 54, "shoulder": 45, "frontLength": 66, "sleeveLength": 65.5}},
+    {"size": "50", "also": ["IT 50", "EU 50"], "is": {"chest": 56, "shoulder": 47, "frontLength": 68, "sleeveLength": 66.5}},
+    {"size": "52", "also": ["IT 52", "EU 52"], "is": {"chest": 58, "shoulder": 49, "frontLength": 70, "sleeveLength": 67.5}},
+    {"size": "54", "also": ["IT 54", "EU 54"], "is": {"chest": 60, "shoulder": 51, "frontLength": 72, "sleeveLength": 68.5}}
+  ]}
+]

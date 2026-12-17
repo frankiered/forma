@@ -1,0 +1,18 @@
+[
+  {"brand": ["Vineyard Vines"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.vineyardvines.com/size-chart-mens/size-chart-mens.html", "readAt": "2026-12-17", "says": "Men's regular sizes, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [36, 38], "neck": [13.5, 14], "sleeve": 32.5}},
+    {"size": "S", "is": {"chest": [38, 40], "neck": [14, 14.5], "sleeve": 33.5}},
+    {"size": "M", "is": {"chest": [40, 42], "neck": [15, 15.5], "sleeve": 34.5}},
+    {"size": "L", "is": {"chest": [42, 44], "neck": [16, 16.5], "sleeve": 35.5}},
+    {"size": "XL", "is": {"chest": [44, 46], "neck": [17, 17.5], "sleeve": 36.5}},
+    {"size": "XXL", "is": {"chest": [46, 48], "neck": [18, 18.5], "sleeve": 37.5}}
+  ]},
+  {"brand": ["Vineyard Vines"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.vineyardvines.com/size-chart-mens/size-chart-mens.html", "readAt": "2026-12-17", "says": "Men's regular sizes, natural waist in inches. The page calls it \"Bottoms Only\"."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": [28, 30]}},
+    {"size": "S", "is": {"waist": [30, 32]}},
+    {"size": "M", "is": {"waist": [32, 34]}},
+    {"size": "L", "is": {"waist": [36, 38]}},
+    {"size": "XL", "is": {"waist": [40, 42]}},
+    {"size": "XXL", "is": {"waist": [42, 44]}}
+  ]}
+]

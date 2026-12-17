@@ -1,0 +1,16 @@
+[
+  {"brand": ["Orvis"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.orvis.com/mens-clothing-size-information.html", "readAt": "2026-12-17", "says": "Men's shirts, body in inches. Classic, Traditional and Active fit are told in words only."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 36, "neck": 14.5, "sleeve": 33}},
+    {"size": "M", "is": {"chest": [38, 40], "neck": [15, 15.5], "sleeve": [33.5, 34]}},
+    {"size": "L", "is": {"chest": [42, 44], "neck": [16, 16.5], "sleeve": [34.5, 35]}},
+    {"size": "XL", "is": {"chest": [46, 48], "neck": [17, 17.5], "sleeve": [35.5, 36]}},
+    {"size": "XXL", "is": {"chest": [50, 52], "neck": [18, 18.5], "sleeve": [36.5, 37]}}
+  ]},
+  {"brand": ["Orvis"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.orvis.com/mens-clothing-size-information.html", "readAt": "2026-12-17", "says": "Men's pants by letter. Only the pant waist in inches."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"waist": 30}},
+    {"size": "M", "is": {"waist": [32, 34]}},
+    {"size": "L", "is": {"waist": [36, 38]}},
+    {"size": "XL", "is": {"waist": [40, 42]}},
+    {"size": "XXL", "is": {"waist": [44, 46]}}
+  ]}
+]

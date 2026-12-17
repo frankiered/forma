@@ -18,7 +18,7 @@ export async function compare(db: Db, ask: { a: string; sizeA: string; b: string
   const ctx = await scoring(db);
   const sideOf = async (id: string, size: string): Promise<Side> => {
     const product = await getProduct(db, id);
-    const evaluation = evaluateProduct(product, ctx).bySize.get(size);
+    const evaluation = evaluateProduct(product, ctx).of(size);
     if (!evaluation) throw new Problem('invalid', `Size ${size} is not listed for ${product.title}.`);
     return { product, size, evaluation };
   };

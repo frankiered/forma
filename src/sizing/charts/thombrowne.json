@@ -1,0 +1,20 @@
+[
+  {"brand": ["Thom Browne"], "garments": ["jacket", "knitwear", "tshirt", "polo"], "of": "body", "unit": "cm", "source": {"url": "https://www.thombrowne.com/products/oxford-classic-shirt-mwl001a-f0313-480", "readAt": "2026-12-17", "says": "Men's jackets: 2 is US 40 is M, chest 98 cm."}, "basis": "published", "sizes": [
+    {"size": "00", "also": ["XXS", "US 34", "UK 34", "IT 44", "34"], "is": {"chest": 86, "waist": 67, "hip": 89}},
+    {"size": "0", "also": ["XS", "US 36", "UK 36", "IT 46", "36"], "is": {"chest": 90, "waist": 71, "hip": 93}},
+    {"size": "1", "also": ["S", "US 38", "UK 38", "IT 48", "38"], "is": {"chest": 94, "waist": 75, "hip": 97}},
+    {"size": "2", "also": ["M", "US 40", "UK 40", "IT 50", "40"], "is": {"chest": 98, "waist": 79, "hip": 101}},
+    {"size": "3", "also": ["L", "US 42", "UK 42", "IT 52", "42"], "is": {"chest": 102, "waist": 83, "hip": 105}},
+    {"size": "4", "also": ["XL", "US 44", "UK 44", "IT 54", "44"], "is": {"chest": 106, "waist": 87, "hip": 109}},
+    {"size": "5", "also": ["XXL", "US 46", "UK 46", "IT 56", "46"], "is": {"chest": 110, "waist": 91, "hip": 113}}
+  ]},
+  {"brand": ["Thom Browne"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://www.thombrowne.com/products/oxford-classic-shirt-mwl001a-f0313-480", "readAt": "2026-12-17", "says": "Men's bottoms, size 2 is IT 48. Inseam is of finished hems."}, "basis": "published", "sizes": [
+    {"size": "00", "also": ["XXS", "IT 42"], "is": {"trouserWaist": 67, "hip": 89}},
+    {"size": "0", "also": ["XS", "IT 44"], "is": {"trouserWaist": 71, "hip": 93}},
+    {"size": "1", "also": ["S", "IT 46"], "is": {"trouserWaist": 75, "hip": 97}},
+    {"size": "2", "also": ["M", "IT 48"], "is": {"trouserWaist": 79, "hip": 101}},
+    {"size": "3", "also": ["L", "IT 50"], "is": {"trouserWaist": 83, "hip": 105}},
+    {"size": "4", "also": ["XL", "IT 52"], "is": {"trouserWaist": 87, "hip": 109}},
+    {"size": "5", "also": ["XXL", "IT 54"], "is": {"trouserWaist": 91, "hip": 113}}
+  ]}
+]

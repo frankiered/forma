@@ -1,11 +1,16 @@
 import type { SearchHit } from '@/contract/v1';
+import { LIKELY, MAYBE } from '@/engine/say';
 import type { Verdict } from '@/engine/types';
 import { storeById } from '@/retailers';
 import type { ParsedProduct } from '../import/types';
 import { matchFilters, type Match, type ProductFacts } from './filters';
 import type { ShoppingQuery } from './query';
 
-const FIT: Record<string, number> = { strong: 0, try_first: 1, insufficient: 2, skip: 3 };
+/** In steps, because two estimates a little apart say the same. Inside a step the pieces keep the order of their stores. Nothing known stands in the middle. */
+const fitStep = ({ verdict, fit }: SearchHit): number => {
+  if (verdict === 'strong' || verdict === 'skip') return verdict === 'strong' ? 0 : 5;
+  return !fit ? (verdict === 'try_first' ? 1 : 3) : fit.likelihood >= LIKELY ? 1 : fit.likelihood >= MAYBE ? 2 : 4;
+};
 
 /** A page nobody read says nothing about price or stock. */
 const honest = (h: SearchHit): SearchHit => (h.checkedAt || h.productId ? h : { ...h, priceFrom: null, availability: 'unknown', sizesInStock: [], match: 'possible', notConfirmed: [...new Set([...h.notConfirmed, 'price', 'stock'])] });
@@ -16,7 +21,7 @@ const honest = (h: SearchHit): SearchHit => (h.checkedAt || h.productId ? h : { 
  */
 export function rankHits(hits: SearchHit[], { likedBrands = [], behind }: { likedBrands?: string[]; behind?: Map<string, number> } = {}): SearchHit[] {
   const liked = new Set(likedBrands.map((b) => b.toLowerCase()));
-  const order = (h: SearchHit) => [behind?.get(h.url) ?? 0, h.match === 'confirmed' ? 0 : 1 + h.notConfirmed.length, FIT[h.verdict ?? 'insufficient']!, liked.has(h.brand.toLowerCase()) ? 0 : 1];
+  const order = (h: SearchHit) => [behind?.get(h.url) ?? 0, h.match === 'confirmed' ? 0 : 1 + h.notConfirmed.length, fitStep(h), liked.has(h.brand.toLowerCase()) ? 0 : 1];
   const sorted = hits.map(honest).map((h) => ({ h, by: order(h) })).sort((a, b) => a.by[0]! - b.by[0]! || a.by[1]! - b.by[1]! || a.by[2]! - b.by[2]! || a.by[3]! - b.by[3]!).map((x) => x.h);
   const seen = new Set<string>();
   return sorted.filter((h) => !seen.has(h.url) && seen.add(h.url));
@@ -57,19 +62,19 @@ export function hitFrom(p: ParsedProduct, match: Match): SearchHit {
     condition: conditionOf(p), priceFrom: prices.length ? Math.min(...prices) : null, currency,
     colours: [...new Set(p.variants.map((v) => v.colour).filter(Boolean))], sizesInStock: [...new Set(inStock.map((v) => [v.size, v.length].filter(Boolean).join(' ')).filter(Boolean))],
     availability: p.sold ? 'out_of_stock' : inStock.length ? 'in_stock' : p.variants.length && p.variants.every((v) => v.availability === 'out_of_stock') ? 'out_of_stock' : 'unknown',
-    checkedAt: p.fetchedAt, match: match.status === 'confirmed' ? 'confirmed' : 'possible', notConfirmed: match.unknown, verdict: null, closestSize: null, start: null,
+    checkedAt: p.fetchedAt, match: match.status === 'confirmed' ? 'confirmed' : 'possible', notConfirmed: match.unknown, verdict: null, closestSize: null, fit: null,
   };
 }
 
 /** A page that was read and scored against the owner's garments. `productId` is set once the product was saved. */
-export interface ScoredProduct { product: ParsedProduct; verdict: Verdict | null; closestSize: string | null; productId?: string | null }
+export interface ScoredProduct { product: ParsedProduct; verdict: Verdict | null; closestSize: string | null; fit?: SearchHit['fit']; productId?: string | null }
 
 /** Turns scored pages into the answer. The full request is checked here, with the size, because the job never had it. */
 export function searchHits(scored: ScoredProduct[], query: ShoppingQuery, { likedBrands = [] }: { likedBrands?: string[] } = {}): { hits: SearchHit[]; messages: string[] } {
   const checked = scored.map((s) => ({ ...s, match: matchFilters(factsOf(s.product), query) }));
   const fits = checked.filter((s) => s.match.status !== 'excluded');
   return {
-    hits: rankHits(fits.map((s) => ({ ...hitFrom(s.product, s.match), productId: s.productId ?? null, verdict: s.verdict, closestSize: s.closestSize })), { likedBrands }),
+    hits: rankHits(fits.map((s) => ({ ...hitFrom(s.product, s.match), productId: s.productId ?? null, verdict: s.verdict, closestSize: s.closestSize, fit: s.fit ?? null })), { likedBrands }),
     messages: fits.length < checked.length ? [notMatched(checked.length - fits.length)] : [],
   };
 }

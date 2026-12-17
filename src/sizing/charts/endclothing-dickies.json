@@ -1,0 +1,20 @@
+[
+  {"brand": ["Dickies"], "stores": ["endclothing"], "garments": ["trousers", "jeans", "shorts"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.endclothing.com/en-us/products/dickies-958-loose-denim-shorts-dk0a88jpl231", "readAt": "2026-12-17", "says": "Drawer on the 958 shorts: Waist in inches. A 32 is 17.25 to 17.75, which is half of a waistband."}, "basis": "published", "sizes": [
+    {"size": "24", "is": {"trouserWaistband": [13.25, 13.75]}},
+    {"size": "26", "is": {"trouserWaistband": [14.25, 14.75]}},
+    {"size": "27", "is": {"trouserWaistband": [14.75, 15.25]}},
+    {"size": "28", "is": {"trouserWaistband": [15.25, 15.75]}},
+    {"size": "29", "is": {"trouserWaistband": [15.75, 16.25]}},
+    {"size": "30", "is": {"trouserWaistband": [16.25, 16.75]}},
+    {"size": "31", "is": {"trouserWaistband": [16.75, 17.25]}},
+    {"size": "32", "is": {"trouserWaistband": [17.25, 17.75]}},
+    {"size": "33", "is": {"trouserWaistband": [17.75, 18.25]}},
+    {"size": "34", "is": {"trouserWaistband": [18.25, 18.75]}},
+    {"size": "35", "is": {"trouserWaistband": [18.75, 19.25]}},
+    {"size": "36", "is": {"trouserWaistband": [19.25, 19.75]}},
+    {"size": "38", "is": {"trouserWaistband": [20.25, 20.75]}},
+    {"size": "40", "is": {"trouserWaistband": [21.25, 21.75]}},
+    {"size": "42", "is": {"trouserWaistband": [22.25, 22.75]}},
+    {"size": "44", "is": {"trouserWaistband": [23.25, 23.75]}}
+  ]}
+]

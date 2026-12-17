@@ -37,8 +37,8 @@
     },
     "measurements": {
       "status": "verified",
-      "note": "Garment chest, sleeve and length in inches on colour pages (retailer_product). Body chart present only on some products. Hem type not stated on the boxy tee, so unknown.",
-      "checkedAt": "2026-12-16"
+      "note": "Garment sheets in inches on color pages and line pages: across for tees, polos and knits, all around for shirts, jackets and trousers. A sleeve from the center back is counted from the shoulder, or left out when no shoulder is given. No body chart was found. The lists carry no numbers, and a full reading takes one small page for each of 138 lines.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

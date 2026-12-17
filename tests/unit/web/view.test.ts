@@ -4,7 +4,7 @@ import type { SearchState } from '@/contract/v1';
 
 const facets: SearchState['facets'] = {
   stores: [{ value: 'zara', label: 'Zara', count: 3 }, { value: 'vince', label: 'Vince', count: 2 }], brands: [{ value: 'vince', label: 'Vince', count: 2 }], colours: [{ value: 'grey', label: 'Gray', count: 1 }],
-  sizes: [{ value: 'M', label: 'M', count: 4 }], conditions: [], inStock: 5, mySize: 2, price: { min: 10, max: 90 },
+  sizes: [{ value: 'M', label: 'M', count: 4 }], conditions: [], inStock: 5, mySize: 2, likely: 3, price: { min: 10, max: 90 },
 };
 
 describe('order and choices in the address of the page', () => {

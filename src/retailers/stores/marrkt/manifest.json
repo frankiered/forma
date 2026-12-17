@@ -36,9 +36,9 @@
       "checkedAt": "2026-12-17"
     },
     "measurements": {
-      "status": "untested",
-      "note": "No product page of this shop was opened, so this is proven with invented pages only. Numbers in the text are read only when the seller names the measurement and writes the unit.",
-      "checkedAt": null
+      "status": "partial",
+      "note": "Four product pages were read. The shop measures each piece itself and prints it in a table on the page: chest, shoulder, inner sleeve and length, or waist, inseam, hem, rise and thigh, lying flat and in inches. The inner sleeve runs from the armpit and is not compared. Lists carry only the waist and the inseam that stand in the name of trousers. The table is proven by tests with invented pages.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [

@@ -1,0 +1,10 @@
+[
+  {"brand": ["Barbour"], "stores": ["endclothing"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.endclothing.com/en-us/products/barbour-os-transport-wax-jacket-mwx1678ol51", "readAt": "2026-12-17", "says": "Drawer \"Barbour size guide\" on a wax jacket. Arm length is from the center of the back."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [86, 91], "waist": [71, 76], "sleeve": [81, 84], "neck": 37}},
+    {"size": "S", "is": {"chest": [91, 96], "waist": [76, 81], "sleeve": [84, 86], "neck": [38, 39]}},
+    {"size": "M", "is": {"chest": [96, 102], "waist": [81, 86], "sleeve": [86, 89], "neck": [41, 42]}},
+    {"size": "L", "is": {"chest": [102, 107], "waist": [86, 91], "sleeve": [89, 91], "neck": [43, 44]}},
+    {"size": "XL", "is": {"chest": [107, 112], "waist": [91, 96], "sleeve": [91, 96], "neck": [46, 47]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [112, 117], "waist": [96, 101], "sleeve": [94, 102], "neck": 48}}
+  ]}
+]

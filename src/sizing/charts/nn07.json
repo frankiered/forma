@@ -1,0 +1,627 @@
+[
+  {"brand": ["NN.07", "NN07"], "garments": ["knitwear"], "fit": ["Shane Rib knitted wool blend cardigan", "Shane Blazer 60004"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/shane-blazer-60004-mable-husk", "readAt": "2026-12-17", "says": "Shane Blazer 60004, relaxed fit. Half chest under the armpit, center back length from the bottom of the collar, flat. Sleeve 78.5 cm for M is too long to start at the shoulder seam: left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 49}},
+    {"size": "S", "is": {"chest": 51}},
+    {"size": "M", "is": {"chest": 53}},
+    {"size": "L", "is": {"chest": 55}},
+    {"size": "XL", "is": {"chest": 57}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 60}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["shirt"], "fit": ["Deon 50007"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/deon-50007-deep-truffle", "readAt": "2026-12-17", "says": "Deon 50007, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 55, "sleeveLength": 61, "backLength": 76}},
+    {"size": "S", "is": {"chest": 57, "sleeveLength": 62, "backLength": 77}},
+    {"size": "M", "is": {"chest": 59, "sleeveLength": 63, "backLength": 78}},
+    {"size": "L", "is": {"chest": 61, "sleeveLength": 64, "backLength": 79}},
+    {"size": "XL", "is": {"chest": 63, "sleeveLength": 65, "backLength": 80}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66, "sleeveLength": 66, "backLength": 81}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["shirt"], "fit": ["Deon Soft cotton flannel shirt", "Deon 50078", "Deon Checkered organic cotton shirt", "Deon 50035"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/deon-50078-sky-mist", "readAt": "2026-12-17", "says": "Deon 50078, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 55, "backLength": 69, "sleeveLength": 61}},
+    {"size": "S", "is": {"chest": 57, "backLength": 70, "sleeveLength": 62}},
+    {"size": "M", "is": {"chest": 59, "backLength": 71, "sleeveLength": 63}},
+    {"size": "L", "is": {"chest": 61, "backLength": 72, "sleeveLength": 64}},
+    {"size": "XL", "is": {"chest": 63, "backLength": 73, "sleeveLength": 65}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66, "backLength": 74, "sleeveLength": 66}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Kay", "Kay Pleated relaxed fit pant", "Kay Relaxed fit heavyweight pant", "Kay Relaxed fit organic cotton pant", "Kay Relaxed fit twill flannel pant", "Kay Relaxed fit wool blend pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/kay-10006-mable-husk", "readAt": "2026-12-17", "says": "Kay 10006, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 37, "thigh": 36.2, "legOpening": 24.4}},
+    {"size": "29", "is": {"trouserWaistband": 38.2, "thigh": 36.9, "legOpening": 24.8}},
+    {"size": "30", "is": {"trouserWaistband": 39.5, "thigh": 37.6, "legOpening": 25.2}},
+    {"size": "31", "is": {"trouserWaistband": 40.8, "thigh": 38.3, "legOpening": 25.6}},
+    {"size": "32", "is": {"trouserWaistband": 42, "thigh": 39, "legOpening": 26}},
+    {"size": "33", "is": {"trouserWaistband": 43.2, "thigh": 39.7, "legOpening": 26.4}},
+    {"size": "34", "is": {"trouserWaistband": 44.5, "thigh": 40.4, "legOpening": 26.8}},
+    {"size": "36", "is": {"trouserWaistband": 47, "thigh": 41.8, "legOpening": 27.6}},
+    {"size": "38", "is": {"trouserWaistband": 49.5, "thigh": 43.2, "legOpening": 28.4}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Kay", "Kay Pleated relaxed fit pant", "Kay Relaxed fit heavyweight pant", "Kay Relaxed fit organic cotton pant", "Kay Relaxed fit twill flannel pant", "Kay Relaxed fit wool blend pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/kay-10006-mable-husk", "readAt": "2026-12-17", "says": "Length 30. Kay 10006, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x30", "also": ["28/30", "W28 L30", "W28/L30"], "is": {"trouserWaistband": 37, "thigh": 36.2, "legOpening": 24.4, "inseam": 72}},
+    {"size": "29x30", "also": ["29/30", "W29 L30", "W29/L30"], "is": {"trouserWaistband": 38.2, "thigh": 36.9, "legOpening": 24.8, "inseam": 72}},
+    {"size": "30x30", "also": ["30/30", "W30 L30", "W30/L30"], "is": {"trouserWaistband": 39.5, "thigh": 37.6, "legOpening": 25.2, "inseam": 72}},
+    {"size": "31x30", "also": ["31/30", "W31 L30", "W31/L30"], "is": {"trouserWaistband": 40.8, "thigh": 38.3, "legOpening": 25.6, "inseam": 72}},
+    {"size": "32x30", "also": ["32/30", "W32 L30", "W32/L30"], "is": {"trouserWaistband": 42, "thigh": 39, "legOpening": 26, "inseam": 72}},
+    {"size": "33x30", "also": ["33/30", "W33 L30", "W33/L30"], "is": {"trouserWaistband": 43.2, "thigh": 39.7, "legOpening": 26.4, "inseam": 72}},
+    {"size": "34x30", "also": ["34/30", "W34 L30", "W34/L30"], "is": {"trouserWaistband": 44.5, "thigh": 40.4, "legOpening": 26.8, "inseam": 72}},
+    {"size": "36x30", "also": ["36/30", "W36 L30", "W36/L30"], "is": {"trouserWaistband": 47, "thigh": 41.8, "legOpening": 27.6, "inseam": 72}},
+    {"size": "38x30", "also": ["38/30", "W38 L30", "W38/L30"], "is": {"trouserWaistband": 49.5, "thigh": 43.2, "legOpening": 28.4, "inseam": 72}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Kay", "Kay Pleated relaxed fit pant", "Kay Relaxed fit heavyweight pant", "Kay Relaxed fit organic cotton pant", "Kay Relaxed fit twill flannel pant", "Kay Relaxed fit wool blend pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/kay-10006-mable-husk", "readAt": "2026-12-17", "says": "Length 32. Kay 10006, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x32", "also": ["28/32", "W28 L32", "W28/L32"], "is": {"trouserWaistband": 37, "thigh": 36.2, "legOpening": 24.4, "inseam": 77}},
+    {"size": "29x32", "also": ["29/32", "W29 L32", "W29/L32"], "is": {"trouserWaistband": 38.2, "thigh": 36.9, "legOpening": 24.8, "inseam": 77}},
+    {"size": "30x32", "also": ["30/32", "W30 L32", "W30/L32"], "is": {"trouserWaistband": 39.5, "thigh": 37.6, "legOpening": 25.2, "inseam": 77}},
+    {"size": "31x32", "also": ["31/32", "W31 L32", "W31/L32"], "is": {"trouserWaistband": 40.8, "thigh": 38.3, "legOpening": 25.6, "inseam": 77}},
+    {"size": "32x32", "also": ["32/32", "W32 L32", "W32/L32"], "is": {"trouserWaistband": 42, "thigh": 39, "legOpening": 26, "inseam": 77}},
+    {"size": "33x32", "also": ["33/32", "W33 L32", "W33/L32"], "is": {"trouserWaistband": 43.2, "thigh": 39.7, "legOpening": 26.4, "inseam": 77}},
+    {"size": "34x32", "also": ["34/32", "W34 L32", "W34/L32"], "is": {"trouserWaistband": 44.5, "thigh": 40.4, "legOpening": 26.8, "inseam": 77}},
+    {"size": "36x32", "also": ["36/32", "W36 L32", "W36/L32"], "is": {"trouserWaistband": 47, "thigh": 41.8, "legOpening": 27.6, "inseam": 77}},
+    {"size": "38x32", "also": ["38/32", "W38 L32", "W38/L32"], "is": {"trouserWaistband": 49.5, "thigh": 43.2, "legOpening": 28.4, "inseam": 77}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Kay", "Kay Pleated relaxed fit pant", "Kay Relaxed fit heavyweight pant", "Kay Relaxed fit organic cotton pant", "Kay Relaxed fit twill flannel pant", "Kay Relaxed fit wool blend pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/kay-10006-mable-husk", "readAt": "2026-12-17", "says": "Length 34. Kay 10006, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x34", "also": ["28/34", "W28 L34", "W28/L34"], "is": {"trouserWaistband": 37, "thigh": 36.2, "legOpening": 24.4, "inseam": 82}},
+    {"size": "29x34", "also": ["29/34", "W29 L34", "W29/L34"], "is": {"trouserWaistband": 38.2, "thigh": 36.9, "legOpening": 24.8, "inseam": 82}},
+    {"size": "30x34", "also": ["30/34", "W30 L34", "W30/L34"], "is": {"trouserWaistband": 39.5, "thigh": 37.6, "legOpening": 25.2, "inseam": 82}},
+    {"size": "31x34", "also": ["31/34", "W31 L34", "W31/L34"], "is": {"trouserWaistband": 40.8, "thigh": 38.3, "legOpening": 25.6, "inseam": 82}},
+    {"size": "32x34", "also": ["32/34", "W32 L34", "W32/L34"], "is": {"trouserWaistband": 42, "thigh": 39, "legOpening": 26, "inseam": 82}},
+    {"size": "33x34", "also": ["33/34", "W33 L34", "W33/L34"], "is": {"trouserWaistband": 43.2, "thigh": 39.7, "legOpening": 26.4, "inseam": 82}},
+    {"size": "34x34", "also": ["34/34", "W34 L34", "W34/L34"], "is": {"trouserWaistband": 44.5, "thigh": 40.4, "legOpening": 26.8, "inseam": 82}},
+    {"size": "36x34", "also": ["36/34", "W36 L34", "W36/L34"], "is": {"trouserWaistband": 47, "thigh": 41.8, "legOpening": 27.6, "inseam": 82}},
+    {"size": "38x34", "also": ["38/34", "W38 L34", "W38/L34"], "is": {"trouserWaistband": 49.5, "thigh": 43.2, "legOpening": 28.4, "inseam": 82}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["knitwear"], "fit": ["Jasper Relaxed fit boiled wool cardigan", "Jasper V-neck Cardigan 60062"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/jasper-v-neck-cardigan-60062-pale-green", "readAt": "2026-12-17", "says": "Jasper V-neck Cardigan 60062, relaxed fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 51, "sleeveLength": 61}},
+    {"size": "S", "is": {"chest": 53, "sleeveLength": 62}},
+    {"size": "M", "is": {"chest": 55, "sleeveLength": 63}},
+    {"size": "L", "is": {"chest": 57, "sleeveLength": 64}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 65}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 66}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jacket"], "fit": ["Joe Relaxed fit wool blend blazer", "Joe 10006"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/joe-10006-mable-husk", "readAt": "2026-12-17", "says": "Joe 10006, relaxed fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 51.5, "sleeveLength": 60.5, "backLength": 72}},
+    {"size": "S", "is": {"chest": 53.5, "sleeveLength": 61.5, "backLength": 73}},
+    {"size": "M", "is": {"chest": 55.5, "sleeveLength": 62.5, "backLength": 74}},
+    {"size": "L", "is": {"chest": 57.5, "sleeveLength": 63.5, "backLength": 75}},
+    {"size": "XL", "is": {"chest": 59.5, "sleeveLength": 64.5, "backLength": 76}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62.5, "sleeveLength": 65.5, "backLength": 77}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Theo", "Theo Classic tailored slim fit chino", "Theo Melange tailored slim Fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/theo-1420-chino-navy-blue", "readAt": "2026-12-17", "says": "Theo 1420, slim fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"legOpening": 16.4, "thigh": 29.7, "trouserWaistband": 39}},
+    {"size": "29", "is": {"legOpening": 16.8, "thigh": 30.4, "trouserWaistband": 40.2}},
+    {"size": "30", "is": {"legOpening": 17.2, "thigh": 31.1, "trouserWaistband": 41.5}},
+    {"size": "31", "is": {"legOpening": 17.6, "thigh": 31.8, "trouserWaistband": 42.8}},
+    {"size": "32", "is": {"legOpening": 18, "thigh": 32.5, "trouserWaistband": 44}},
+    {"size": "33", "is": {"legOpening": 18.4, "thigh": 33.2, "trouserWaistband": 45.2}},
+    {"size": "34", "is": {"legOpening": 18.8, "thigh": 33.9, "trouserWaistband": 46.5}},
+    {"size": "36", "is": {"legOpening": 19.6, "thigh": 35.3, "trouserWaistband": 49}},
+    {"size": "38", "is": {"legOpening": 20.4, "thigh": 36.7, "trouserWaistband": 51.5}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Theo", "Theo Classic tailored slim fit chino", "Theo Melange tailored slim Fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/theo-1420-chino-navy-blue", "readAt": "2026-12-17", "says": "Length 30. Theo 1420, slim fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x30", "also": ["28/30", "W28 L30", "W28/L30"], "is": {"legOpening": 16.4, "thigh": 29.7, "trouserWaistband": 39, "inseam": 74}},
+    {"size": "29x30", "also": ["29/30", "W29 L30", "W29/L30"], "is": {"legOpening": 16.8, "thigh": 30.4, "trouserWaistband": 40.2, "inseam": 74}},
+    {"size": "30x30", "also": ["30/30", "W30 L30", "W30/L30"], "is": {"legOpening": 17.2, "thigh": 31.1, "trouserWaistband": 41.5, "inseam": 74}},
+    {"size": "31x30", "also": ["31/30", "W31 L30", "W31/L30"], "is": {"legOpening": 17.6, "thigh": 31.8, "trouserWaistband": 42.8, "inseam": 74}},
+    {"size": "32x30", "also": ["32/30", "W32 L30", "W32/L30"], "is": {"legOpening": 18, "thigh": 32.5, "trouserWaistband": 44, "inseam": 74}},
+    {"size": "33x30", "also": ["33/30", "W33 L30", "W33/L30"], "is": {"legOpening": 18.4, "thigh": 33.2, "trouserWaistband": 45.2, "inseam": 74}},
+    {"size": "34x30", "also": ["34/30", "W34 L30", "W34/L30"], "is": {"legOpening": 18.8, "thigh": 33.9, "trouserWaistband": 46.5, "inseam": 74}},
+    {"size": "36x30", "also": ["36/30", "W36 L30", "W36/L30"], "is": {"legOpening": 19.6, "thigh": 35.3, "trouserWaistband": 49, "inseam": 74}},
+    {"size": "38x30", "also": ["38/30", "W38 L30", "W38/L30"], "is": {"legOpening": 20.4, "thigh": 36.7, "trouserWaistband": 51.5, "inseam": 74}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Theo", "Theo Classic tailored slim fit chino", "Theo Melange tailored slim Fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/theo-1420-chino-navy-blue", "readAt": "2026-12-17", "says": "Length 32. Theo 1420, slim fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x32", "also": ["28/32", "W28 L32", "W28/L32"], "is": {"legOpening": 16.4, "thigh": 29.7, "trouserWaistband": 39, "inseam": 79}},
+    {"size": "29x32", "also": ["29/32", "W29 L32", "W29/L32"], "is": {"legOpening": 16.8, "thigh": 30.4, "trouserWaistband": 40.2, "inseam": 79}},
+    {"size": "30x32", "also": ["30/32", "W30 L32", "W30/L32"], "is": {"legOpening": 17.2, "thigh": 31.1, "trouserWaistband": 41.5, "inseam": 79}},
+    {"size": "31x32", "also": ["31/32", "W31 L32", "W31/L32"], "is": {"legOpening": 17.6, "thigh": 31.8, "trouserWaistband": 42.8, "inseam": 79}},
+    {"size": "32x32", "also": ["32/32", "W32 L32", "W32/L32"], "is": {"legOpening": 18, "thigh": 32.5, "trouserWaistband": 44, "inseam": 79}},
+    {"size": "33x32", "also": ["33/32", "W33 L32", "W33/L32"], "is": {"legOpening": 18.4, "thigh": 33.2, "trouserWaistband": 45.2, "inseam": 79}},
+    {"size": "34x32", "also": ["34/32", "W34 L32", "W34/L32"], "is": {"legOpening": 18.8, "thigh": 33.9, "trouserWaistband": 46.5, "inseam": 79}},
+    {"size": "36x32", "also": ["36/32", "W36 L32", "W36/L32"], "is": {"legOpening": 19.6, "thigh": 35.3, "trouserWaistband": 49, "inseam": 79}},
+    {"size": "38x32", "also": ["38/32", "W38 L32", "W38/L32"], "is": {"legOpening": 20.4, "thigh": 36.7, "trouserWaistband": 51.5, "inseam": 79}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Theo", "Theo Classic tailored slim fit chino", "Theo Melange tailored slim Fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/theo-1420-chino-navy-blue", "readAt": "2026-12-17", "says": "Length 34. Theo 1420, slim fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x34", "also": ["28/34", "W28 L34", "W28/L34"], "is": {"legOpening": 16.4, "thigh": 29.7, "trouserWaistband": 39, "inseam": 84}},
+    {"size": "29x34", "also": ["29/34", "W29 L34", "W29/L34"], "is": {"legOpening": 16.8, "thigh": 30.4, "trouserWaistband": 40.2, "inseam": 84}},
+    {"size": "30x34", "also": ["30/34", "W30 L34", "W30/L34"], "is": {"legOpening": 17.2, "thigh": 31.1, "trouserWaistband": 41.5, "inseam": 84}},
+    {"size": "31x34", "also": ["31/34", "W31 L34", "W31/L34"], "is": {"legOpening": 17.6, "thigh": 31.8, "trouserWaistband": 42.8, "inseam": 84}},
+    {"size": "32x34", "also": ["32/34", "W32 L34", "W32/L34"], "is": {"legOpening": 18, "thigh": 32.5, "trouserWaistband": 44, "inseam": 84}},
+    {"size": "33x34", "also": ["33/34", "W33 L34", "W33/L34"], "is": {"legOpening": 18.4, "thigh": 33.2, "trouserWaistband": 45.2, "inseam": 84}},
+    {"size": "34x34", "also": ["34/34", "W34 L34", "W34/L34"], "is": {"legOpening": 18.8, "thigh": 33.9, "trouserWaistband": 46.5, "inseam": 84}},
+    {"size": "36x34", "also": ["36/34", "W36 L34", "W36/L34"], "is": {"legOpening": 19.6, "thigh": 35.3, "trouserWaistband": 49, "inseam": 84}},
+    {"size": "38x34", "also": ["38/34", "W38 L34", "W38/L34"], "is": {"legOpening": 20.4, "thigh": 36.7, "trouserWaistband": 51.5, "inseam": 84}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["polo"], "fit": ["Paul Open collar organic cotton polo", "Paul LS Polo 3525"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/paul-ls-polo-3525-deep-navy", "readAt": "2026-12-17", "says": "Paul LS Polo 3525, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 49, "sleeveLength": 63.5, "backLength": 71.5}},
+    {"size": "S", "is": {"chest": 51, "sleeveLength": 64.5, "backLength": 72.5}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 65.5, "backLength": 73.5}},
+    {"size": "L", "is": {"chest": 55, "sleeveLength": 66.5, "backLength": 74.5}},
+    {"size": "XL", "is": {"chest": 57, "sleeveLength": 67.5, "backLength": 75.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 60, "sleeveLength": 68.5, "backLength": 76.5}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jacket"], "fit": ["Blake Technical PrimaLoft® coat", "Blake 8240"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/blake-8240-jacket-black-235", "readAt": "2026-12-17", "says": "Blake 8240, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 54, "sleeveLength": 65, "backLength": 87}},
+    {"size": "S", "is": {"chest": 56, "sleeveLength": 66, "backLength": 88}},
+    {"size": "M", "is": {"chest": 58, "sleeveLength": 67, "backLength": 89}},
+    {"size": "L", "is": {"chest": 60, "sleeveLength": 68, "backLength": 90}},
+    {"size": "XL", "is": {"chest": 62, "sleeveLength": 69, "backLength": 91}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 65, "sleeveLength": 70, "backLength": 92}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["tshirt"], "fit": ["Adam Casual Pima tee", "Adam T-shirt 3209"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/adam-3209-tee-white", "readAt": "2026-12-17", "says": "Adam T-shirt 3209, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 52, "backLength": 72, "sleeveLength": 24}},
+    {"size": "S", "is": {"chest": 54, "backLength": 73, "sleeveLength": 24.5}},
+    {"size": "M", "is": {"chest": 56, "backLength": 74, "sleeveLength": 25}},
+    {"size": "L", "is": {"chest": 58, "backLength": 75, "sleeveLength": 25.5}},
+    {"size": "XL", "is": {"chest": 60, "backLength": 76, "sleeveLength": 26}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 63, "backLength": 77, "sleeveLength": 26.5}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["shirt"], "fit": ["Colby Logo regular fit oxford shirt", "Colby BD 5910"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/colby-bd-5910-shirt-light-blue", "readAt": "2026-12-17", "says": "Colby BD 5910, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 55, "backLength": 78, "sleeveLength": 64}},
+    {"size": "S", "is": {"chest": 57, "backLength": 79, "sleeveLength": 65}},
+    {"size": "M", "is": {"chest": 59, "backLength": 80, "sleeveLength": 66}},
+    {"size": "L", "is": {"chest": 61, "backLength": 81, "sleeveLength": 67}},
+    {"size": "XL", "is": {"chest": 63, "backLength": 82, "sleeveLength": 68}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66, "backLength": 83, "sleeveLength": 69}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Aden", "Aden Melange Straight leg regular fit pant", "Aden Straight leg Corduroy chino", "Aden Straight leg regular fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/aden-1923-trousers-demitasse", "readAt": "2026-12-17", "says": "Aden 1923, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"frontRise": 24.8, "legOpening": 19.7, "thigh": 32.2, "trouserWaistband": 38.5}},
+    {"size": "29", "is": {"frontRise": 25.1, "legOpening": 20.1, "thigh": 32.9, "trouserWaistband": 39.8}},
+    {"size": "30", "is": {"frontRise": 25.4, "legOpening": 20.5, "thigh": 33.6, "trouserWaistband": 41}},
+    {"size": "31", "is": {"frontRise": 25.7, "legOpening": 20.9, "thigh": 34.3, "trouserWaistband": 42.2}},
+    {"size": "32", "is": {"frontRise": 26, "legOpening": 21.3, "thigh": 35, "trouserWaistband": 43.5}},
+    {"size": "33", "is": {"frontRise": 26.3, "legOpening": 21.7, "thigh": 35.7, "trouserWaistband": 44.8}},
+    {"size": "34", "is": {"frontRise": 26.6, "legOpening": 22.1, "thigh": 36.4, "trouserWaistband": 46}},
+    {"size": "36", "is": {"frontRise": 27.2, "legOpening": 22.9, "thigh": 37.8, "trouserWaistband": 48.5}},
+    {"size": "38", "is": {"frontRise": 27.8, "legOpening": 23.7, "thigh": 39.2, "trouserWaistband": 51}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Aden", "Aden Melange Straight leg regular fit pant", "Aden Straight leg Corduroy chino", "Aden Straight leg regular fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/aden-1923-trousers-demitasse", "readAt": "2026-12-17", "says": "Length 30. Aden 1923, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x30", "also": ["28/30", "W28 L30", "W28/L30"], "is": {"frontRise": 24.8, "legOpening": 19.7, "thigh": 32.2, "trouserWaistband": 38.5, "inseam": 73}},
+    {"size": "29x30", "also": ["29/30", "W29 L30", "W29/L30"], "is": {"frontRise": 25.1, "legOpening": 20.1, "thigh": 32.9, "trouserWaistband": 39.8, "inseam": 73}},
+    {"size": "30x30", "also": ["30/30", "W30 L30", "W30/L30"], "is": {"frontRise": 25.4, "legOpening": 20.5, "thigh": 33.6, "trouserWaistband": 41, "inseam": 73}},
+    {"size": "31x30", "also": ["31/30", "W31 L30", "W31/L30"], "is": {"frontRise": 25.7, "legOpening": 20.9, "thigh": 34.3, "trouserWaistband": 42.2, "inseam": 73}},
+    {"size": "32x30", "also": ["32/30", "W32 L30", "W32/L30"], "is": {"frontRise": 26, "legOpening": 21.3, "thigh": 35, "trouserWaistband": 43.5, "inseam": 73}},
+    {"size": "33x30", "also": ["33/30", "W33 L30", "W33/L30"], "is": {"frontRise": 26.3, "legOpening": 21.7, "thigh": 35.7, "trouserWaistband": 44.8, "inseam": 73}},
+    {"size": "34x30", "also": ["34/30", "W34 L30", "W34/L30"], "is": {"frontRise": 26.6, "legOpening": 22.1, "thigh": 36.4, "trouserWaistband": 46, "inseam": 73}},
+    {"size": "36x30", "also": ["36/30", "W36 L30", "W36/L30"], "is": {"frontRise": 27.2, "legOpening": 22.9, "thigh": 37.8, "trouserWaistband": 48.5, "inseam": 73}},
+    {"size": "38x30", "also": ["38/30", "W38 L30", "W38/L30"], "is": {"frontRise": 27.8, "legOpening": 23.7, "thigh": 39.2, "trouserWaistband": 51, "inseam": 73}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Aden", "Aden Melange Straight leg regular fit pant", "Aden Straight leg Corduroy chino", "Aden Straight leg regular fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/aden-1923-trousers-demitasse", "readAt": "2026-12-17", "says": "Length 32. Aden 1923, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x32", "also": ["28/32", "W28 L32", "W28/L32"], "is": {"frontRise": 24.8, "legOpening": 19.7, "thigh": 32.2, "trouserWaistband": 38.5, "inseam": 78}},
+    {"size": "29x32", "also": ["29/32", "W29 L32", "W29/L32"], "is": {"frontRise": 25.1, "legOpening": 20.1, "thigh": 32.9, "trouserWaistband": 39.8, "inseam": 78}},
+    {"size": "30x32", "also": ["30/32", "W30 L32", "W30/L32"], "is": {"frontRise": 25.4, "legOpening": 20.5, "thigh": 33.6, "trouserWaistband": 41, "inseam": 78}},
+    {"size": "31x32", "also": ["31/32", "W31 L32", "W31/L32"], "is": {"frontRise": 25.7, "legOpening": 20.9, "thigh": 34.3, "trouserWaistband": 42.2, "inseam": 78}},
+    {"size": "32x32", "also": ["32/32", "W32 L32", "W32/L32"], "is": {"frontRise": 26, "legOpening": 21.3, "thigh": 35, "trouserWaistband": 43.5, "inseam": 78}},
+    {"size": "33x32", "also": ["33/32", "W33 L32", "W33/L32"], "is": {"frontRise": 26.3, "legOpening": 21.7, "thigh": 35.7, "trouserWaistband": 44.8, "inseam": 78}},
+    {"size": "34x32", "also": ["34/32", "W34 L32", "W34/L32"], "is": {"frontRise": 26.6, "legOpening": 22.1, "thigh": 36.4, "trouserWaistband": 46, "inseam": 78}},
+    {"size": "36x32", "also": ["36/32", "W36 L32", "W36/L32"], "is": {"frontRise": 27.2, "legOpening": 22.9, "thigh": 37.8, "trouserWaistband": 48.5, "inseam": 78}},
+    {"size": "38x32", "also": ["38/32", "W38 L32", "W38/L32"], "is": {"frontRise": 27.8, "legOpening": 23.7, "thigh": 39.2, "trouserWaistband": 51, "inseam": 78}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Aden", "Aden Melange Straight leg regular fit pant", "Aden Straight leg Corduroy chino", "Aden Straight leg regular fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/aden-1923-trousers-demitasse", "readAt": "2026-12-17", "says": "Length 34. Aden 1923, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x34", "also": ["28/34", "W28 L34", "W28/L34"], "is": {"frontRise": 24.8, "legOpening": 19.7, "thigh": 32.2, "trouserWaistband": 38.5, "inseam": 83}},
+    {"size": "29x34", "also": ["29/34", "W29 L34", "W29/L34"], "is": {"frontRise": 25.1, "legOpening": 20.1, "thigh": 32.9, "trouserWaistband": 39.8, "inseam": 83}},
+    {"size": "30x34", "also": ["30/34", "W30 L34", "W30/L34"], "is": {"frontRise": 25.4, "legOpening": 20.5, "thigh": 33.6, "trouserWaistband": 41, "inseam": 83}},
+    {"size": "31x34", "also": ["31/34", "W31 L34", "W31/L34"], "is": {"frontRise": 25.7, "legOpening": 20.9, "thigh": 34.3, "trouserWaistband": 42.2, "inseam": 83}},
+    {"size": "32x34", "also": ["32/34", "W32 L34", "W32/L34"], "is": {"frontRise": 26, "legOpening": 21.3, "thigh": 35, "trouserWaistband": 43.5, "inseam": 83}},
+    {"size": "33x34", "also": ["33/34", "W33 L34", "W33/L34"], "is": {"frontRise": 26.3, "legOpening": 21.7, "thigh": 35.7, "trouserWaistband": 44.8, "inseam": 83}},
+    {"size": "34x34", "also": ["34/34", "W34 L34", "W34/L34"], "is": {"frontRise": 26.6, "legOpening": 22.1, "thigh": 36.4, "trouserWaistband": 46, "inseam": 83}},
+    {"size": "36x34", "also": ["36/34", "W36 L34", "W36/L34"], "is": {"frontRise": 27.2, "legOpening": 22.9, "thigh": 37.8, "trouserWaistband": 48.5, "inseam": 83}},
+    {"size": "38x34", "also": ["38/34", "W38 L34", "W38/L34"], "is": {"frontRise": 27.8, "legOpening": 23.7, "thigh": 39.2, "trouserWaistband": 51, "inseam": 83}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "fit": ["Sonny", "Sonny Straight leg regular fit jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/sonny-1882-light-rinse-denim", "readAt": "2026-12-17", "says": "Sonny 1882, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 38.5, "thigh": 30.7, "legOpening": 19.4}},
+    {"size": "29", "is": {"trouserWaistband": 39.8, "thigh": 31.4, "legOpening": 19.8}},
+    {"size": "30", "is": {"trouserWaistband": 41, "thigh": 32.1, "legOpening": 20.2}},
+    {"size": "31", "is": {"trouserWaistband": 42.2, "thigh": 32.8, "legOpening": 20.6}},
+    {"size": "32", "is": {"trouserWaistband": 43.5, "thigh": 33.5, "legOpening": 21}},
+    {"size": "33", "is": {"trouserWaistband": 44.8, "thigh": 34.2, "legOpening": 21.4}},
+    {"size": "34", "is": {"trouserWaistband": 46, "thigh": 34.9, "legOpening": 21.8}},
+    {"size": "36", "is": {"trouserWaistband": 48.5, "thigh": 36.3, "legOpening": 22.6}},
+    {"size": "38", "is": {"trouserWaistband": 51, "thigh": 37.7, "legOpening": 23.4}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "fit": ["Sonny", "Sonny Straight leg regular fit jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/sonny-1882-light-rinse-denim", "readAt": "2026-12-17", "says": "Length 30. Sonny 1882, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x30", "also": ["28/30", "W28 L30", "W28/L30"], "is": {"trouserWaistband": 38.5, "thigh": 30.7, "legOpening": 19.4, "inseam": 73}},
+    {"size": "29x30", "also": ["29/30", "W29 L30", "W29/L30"], "is": {"trouserWaistband": 39.8, "thigh": 31.4, "legOpening": 19.8, "inseam": 73}},
+    {"size": "30x30", "also": ["30/30", "W30 L30", "W30/L30"], "is": {"trouserWaistband": 41, "thigh": 32.1, "legOpening": 20.2, "inseam": 73}},
+    {"size": "31x30", "also": ["31/30", "W31 L30", "W31/L30"], "is": {"trouserWaistband": 42.2, "thigh": 32.8, "legOpening": 20.6, "inseam": 73}},
+    {"size": "32x30", "also": ["32/30", "W32 L30", "W32/L30"], "is": {"trouserWaistband": 43.5, "thigh": 33.5, "legOpening": 21, "inseam": 73}},
+    {"size": "33x30", "also": ["33/30", "W33 L30", "W33/L30"], "is": {"trouserWaistband": 44.8, "thigh": 34.2, "legOpening": 21.4, "inseam": 73}},
+    {"size": "34x30", "also": ["34/30", "W34 L30", "W34/L30"], "is": {"trouserWaistband": 46, "thigh": 34.9, "legOpening": 21.8, "inseam": 73}},
+    {"size": "36x30", "also": ["36/30", "W36 L30", "W36/L30"], "is": {"trouserWaistband": 48.5, "thigh": 36.3, "legOpening": 22.6, "inseam": 73}},
+    {"size": "38x30", "also": ["38/30", "W38 L30", "W38/L30"], "is": {"trouserWaistband": 51, "thigh": 37.7, "legOpening": 23.4, "inseam": 73}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "fit": ["Sonny", "Sonny Straight leg regular fit jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/sonny-1882-light-rinse-denim", "readAt": "2026-12-17", "says": "Length 32. Sonny 1882, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x32", "also": ["28/32", "W28 L32", "W28/L32"], "is": {"trouserWaistband": 38.5, "thigh": 30.7, "legOpening": 19.4, "inseam": 78}},
+    {"size": "29x32", "also": ["29/32", "W29 L32", "W29/L32"], "is": {"trouserWaistband": 39.8, "thigh": 31.4, "legOpening": 19.8, "inseam": 78}},
+    {"size": "30x32", "also": ["30/32", "W30 L32", "W30/L32"], "is": {"trouserWaistband": 41, "thigh": 32.1, "legOpening": 20.2, "inseam": 78}},
+    {"size": "31x32", "also": ["31/32", "W31 L32", "W31/L32"], "is": {"trouserWaistband": 42.2, "thigh": 32.8, "legOpening": 20.6, "inseam": 78}},
+    {"size": "32x32", "also": ["32/32", "W32 L32", "W32/L32"], "is": {"trouserWaistband": 43.5, "thigh": 33.5, "legOpening": 21, "inseam": 78}},
+    {"size": "33x32", "also": ["33/32", "W33 L32", "W33/L32"], "is": {"trouserWaistband": 44.8, "thigh": 34.2, "legOpening": 21.4, "inseam": 78}},
+    {"size": "34x32", "also": ["34/32", "W34 L32", "W34/L32"], "is": {"trouserWaistband": 46, "thigh": 34.9, "legOpening": 21.8, "inseam": 78}},
+    {"size": "36x32", "also": ["36/32", "W36 L32", "W36/L32"], "is": {"trouserWaistband": 48.5, "thigh": 36.3, "legOpening": 22.6, "inseam": 78}},
+    {"size": "38x32", "also": ["38/32", "W38 L32", "W38/L32"], "is": {"trouserWaistband": 51, "thigh": 37.7, "legOpening": 23.4, "inseam": 78}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "fit": ["Sonny", "Sonny Straight leg regular fit jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/sonny-1882-light-rinse-denim", "readAt": "2026-12-17", "says": "Length 34. Sonny 1882, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x34", "also": ["28/34", "W28 L34", "W28/L34"], "is": {"trouserWaistband": 38.5, "thigh": 30.7, "legOpening": 19.4, "inseam": 83}},
+    {"size": "29x34", "also": ["29/34", "W29 L34", "W29/L34"], "is": {"trouserWaistband": 39.8, "thigh": 31.4, "legOpening": 19.8, "inseam": 83}},
+    {"size": "30x34", "also": ["30/34", "W30 L34", "W30/L34"], "is": {"trouserWaistband": 41, "thigh": 32.1, "legOpening": 20.2, "inseam": 83}},
+    {"size": "31x34", "also": ["31/34", "W31 L34", "W31/L34"], "is": {"trouserWaistband": 42.2, "thigh": 32.8, "legOpening": 20.6, "inseam": 83}},
+    {"size": "32x34", "also": ["32/34", "W32 L34", "W32/L34"], "is": {"trouserWaistband": 43.5, "thigh": 33.5, "legOpening": 21, "inseam": 83}},
+    {"size": "33x34", "also": ["33/34", "W33 L34", "W33/L34"], "is": {"trouserWaistband": 44.8, "thigh": 34.2, "legOpening": 21.4, "inseam": 83}},
+    {"size": "34x34", "also": ["34/34", "W34 L34", "W34/L34"], "is": {"trouserWaistband": 46, "thigh": 34.9, "legOpening": 21.8, "inseam": 83}},
+    {"size": "36x34", "also": ["36/34", "W36 L34", "W36/L34"], "is": {"trouserWaistband": 48.5, "thigh": 36.3, "legOpening": 22.6, "inseam": 83}},
+    {"size": "38x34", "also": ["38/34", "W38 L34", "W38/L34"], "is": {"trouserWaistband": 51, "thigh": 37.7, "legOpening": 23.4, "inseam": 83}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["knitwear"], "fit": ["Nate V-neck wool sweater", "Nate V-neck 6605"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/nate-v-neck-6605-black", "readAt": "2026-12-17", "says": "Nate V-neck 6605, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 49, "sleeveLength": 57}},
+    {"size": "S", "is": {"chest": 51, "sleeveLength": 58}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 59}},
+    {"size": "L", "is": {"chest": 55, "sleeveLength": 60}},
+    {"size": "XL", "is": {"chest": 57, "sleeveLength": 61}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 60, "sleeveLength": 62}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["knitwear"], "fit": ["Kevin Ribbed organic cotton sweater", "Kevin 6600"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/kevin-6600-sweater-khaki", "readAt": "2026-12-17", "says": "Kevin 6600, regular fit. Half chest under the armpit, center back length from the bottom of the collar, flat. Sleeve 77 cm for M is too long to start at the shoulder seam: left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 52}},
+    {"size": "S", "is": {"chest": 54}},
+    {"size": "M", "is": {"chest": 56}},
+    {"size": "L", "is": {"chest": 58}},
+    {"size": "XL", "is": {"chest": 60}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 63}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Justin", "Justin Pleated relaxed fit pant", "Justin Tailored relaxed fit wool pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/justin-10002-trousers-deep-navy", "readAt": "2026-12-17", "says": "Justin 10002, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39, "thigh": 35.7, "legOpening": 23.9}},
+    {"size": "29", "is": {"trouserWaistband": 40.2, "thigh": 36.4, "legOpening": 24.3}},
+    {"size": "30", "is": {"trouserWaistband": 41.5, "thigh": 37.1, "legOpening": 24.7}},
+    {"size": "31", "is": {"trouserWaistband": 42.8, "thigh": 37.8, "legOpening": 25.1}},
+    {"size": "32", "is": {"trouserWaistband": 44, "thigh": 38.5, "legOpening": 25.5}},
+    {"size": "33", "is": {"trouserWaistband": 45.2, "thigh": 39.2, "legOpening": 25.9}},
+    {"size": "34", "is": {"trouserWaistband": 46.5, "thigh": 39.9, "legOpening": 26.3}},
+    {"size": "36", "is": {"trouserWaistband": 49, "thigh": 41.3, "legOpening": 27.1}},
+    {"size": "38", "is": {"trouserWaistband": 51.5, "thigh": 42.7, "legOpening": 27.9}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Justin", "Justin Pleated relaxed fit pant", "Justin Tailored relaxed fit wool pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/justin-10002-trousers-deep-navy", "readAt": "2026-12-17", "says": "Length 30. Justin 10002, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x30", "also": ["28/30", "W28 L30", "W28/L30"], "is": {"trouserWaistband": 39, "thigh": 35.7, "legOpening": 23.9, "inseam": 75}},
+    {"size": "29x30", "also": ["29/30", "W29 L30", "W29/L30"], "is": {"trouserWaistband": 40.2, "thigh": 36.4, "legOpening": 24.3, "inseam": 75}},
+    {"size": "30x30", "also": ["30/30", "W30 L30", "W30/L30"], "is": {"trouserWaistband": 41.5, "thigh": 37.1, "legOpening": 24.7, "inseam": 75}},
+    {"size": "31x30", "also": ["31/30", "W31 L30", "W31/L30"], "is": {"trouserWaistband": 42.8, "thigh": 37.8, "legOpening": 25.1, "inseam": 75}},
+    {"size": "32x30", "also": ["32/30", "W32 L30", "W32/L30"], "is": {"trouserWaistband": 44, "thigh": 38.5, "legOpening": 25.5, "inseam": 75}},
+    {"size": "33x30", "also": ["33/30", "W33 L30", "W33/L30"], "is": {"trouserWaistband": 45.2, "thigh": 39.2, "legOpening": 25.9, "inseam": 75}},
+    {"size": "34x30", "also": ["34/30", "W34 L30", "W34/L30"], "is": {"trouserWaistband": 46.5, "thigh": 39.9, "legOpening": 26.3, "inseam": 75}},
+    {"size": "36x30", "also": ["36/30", "W36 L30", "W36/L30"], "is": {"trouserWaistband": 49, "thigh": 41.3, "legOpening": 27.1, "inseam": 75}},
+    {"size": "38x30", "also": ["38/30", "W38 L30", "W38/L30"], "is": {"trouserWaistband": 51.5, "thigh": 42.7, "legOpening": 27.9, "inseam": 75}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Justin", "Justin Pleated relaxed fit pant", "Justin Tailored relaxed fit wool pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/justin-10002-trousers-deep-navy", "readAt": "2026-12-17", "says": "Length 32. Justin 10002, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x32", "also": ["28/32", "W28 L32", "W28/L32"], "is": {"trouserWaistband": 39, "thigh": 35.7, "legOpening": 23.9, "inseam": 80}},
+    {"size": "29x32", "also": ["29/32", "W29 L32", "W29/L32"], "is": {"trouserWaistband": 40.2, "thigh": 36.4, "legOpening": 24.3, "inseam": 80}},
+    {"size": "30x32", "also": ["30/32", "W30 L32", "W30/L32"], "is": {"trouserWaistband": 41.5, "thigh": 37.1, "legOpening": 24.7, "inseam": 80}},
+    {"size": "31x32", "also": ["31/32", "W31 L32", "W31/L32"], "is": {"trouserWaistband": 42.8, "thigh": 37.8, "legOpening": 25.1, "inseam": 80}},
+    {"size": "32x32", "also": ["32/32", "W32 L32", "W32/L32"], "is": {"trouserWaistband": 44, "thigh": 38.5, "legOpening": 25.5, "inseam": 80}},
+    {"size": "33x32", "also": ["33/32", "W33 L32", "W33/L32"], "is": {"trouserWaistband": 45.2, "thigh": 39.2, "legOpening": 25.9, "inseam": 80}},
+    {"size": "34x32", "also": ["34/32", "W34 L32", "W34/L32"], "is": {"trouserWaistband": 46.5, "thigh": 39.9, "legOpening": 26.3, "inseam": 80}},
+    {"size": "36x32", "also": ["36/32", "W36 L32", "W36/L32"], "is": {"trouserWaistband": 49, "thigh": 41.3, "legOpening": 27.1, "inseam": 80}},
+    {"size": "38x32", "also": ["38/32", "W38 L32", "W38/L32"], "is": {"trouserWaistband": 51.5, "thigh": 42.7, "legOpening": 27.9, "inseam": 80}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Justin", "Justin Pleated relaxed fit pant", "Justin Tailored relaxed fit wool pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/justin-10002-trousers-deep-navy", "readAt": "2026-12-17", "says": "Length 34. Justin 10002, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x34", "also": ["28/34", "W28 L34", "W28/L34"], "is": {"trouserWaistband": 39, "thigh": 35.7, "legOpening": 23.9, "inseam": 85}},
+    {"size": "29x34", "also": ["29/34", "W29 L34", "W29/L34"], "is": {"trouserWaistband": 40.2, "thigh": 36.4, "legOpening": 24.3, "inseam": 85}},
+    {"size": "30x34", "also": ["30/34", "W30 L34", "W30/L34"], "is": {"trouserWaistband": 41.5, "thigh": 37.1, "legOpening": 24.7, "inseam": 85}},
+    {"size": "31x34", "also": ["31/34", "W31 L34", "W31/L34"], "is": {"trouserWaistband": 42.8, "thigh": 37.8, "legOpening": 25.1, "inseam": 85}},
+    {"size": "32x34", "also": ["32/34", "W32 L34", "W32/L34"], "is": {"trouserWaistband": 44, "thigh": 38.5, "legOpening": 25.5, "inseam": 85}},
+    {"size": "33x34", "also": ["33/34", "W33 L34", "W33/L34"], "is": {"trouserWaistband": 45.2, "thigh": 39.2, "legOpening": 25.9, "inseam": 85}},
+    {"size": "34x34", "also": ["34/34", "W34 L34", "W34/L34"], "is": {"trouserWaistband": 46.5, "thigh": 39.9, "legOpening": 26.3, "inseam": 85}},
+    {"size": "36x34", "also": ["36/34", "W36 L34", "W36/L34"], "is": {"trouserWaistband": 49, "thigh": 41.3, "legOpening": 27.1, "inseam": 85}},
+    {"size": "38x34", "also": ["38/34", "W38 L34", "W38/L34"], "is": {"trouserWaistband": 51.5, "thigh": 42.7, "legOpening": 27.9, "inseam": 85}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["tshirt"], "fit": ["Clive Waffle knit tee", "Clive 3323"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/clive-3323-tee-egg-white", "readAt": "2026-12-17", "says": "Clive 3323, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 48, "backLength": 68, "sleeveLength": 65}},
+    {"size": "S", "is": {"chest": 50, "backLength": 69, "sleeveLength": 66}},
+    {"size": "M", "is": {"chest": 52, "backLength": 70, "sleeveLength": 67}},
+    {"size": "L", "is": {"chest": 54, "backLength": 71, "sleeveLength": 68}},
+    {"size": "XL", "is": {"chest": 56, "backLength": 72, "sleeveLength": 69}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 59, "backLength": 73, "sleeveLength": 70}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Bill", "Bill Melange Tapered leg regular fit chino", "Bill Tailored regular fit chino", "Bill Tapered leg regular fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/bill-10052-navy-stripe", "readAt": "2026-12-17", "says": "Bill 10052, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39, "thigh": 32.7, "legOpening": 16.9}},
+    {"size": "29", "is": {"trouserWaistband": 40.2, "thigh": 33.4, "legOpening": 17.3}},
+    {"size": "30", "is": {"trouserWaistband": 41.5, "thigh": 34.1, "legOpening": 17.7}},
+    {"size": "31", "is": {"trouserWaistband": 42.8, "thigh": 34.8, "legOpening": 18.1}},
+    {"size": "32", "is": {"trouserWaistband": 44, "thigh": 35.5, "legOpening": 18.5}},
+    {"size": "33", "is": {"trouserWaistband": 45.2, "thigh": 36.2, "legOpening": 18.9}},
+    {"size": "34", "is": {"trouserWaistband": 46.5, "thigh": 36.9, "legOpening": 19.3}},
+    {"size": "36", "is": {"trouserWaistband": 49, "thigh": 38.3, "legOpening": 20.1}},
+    {"size": "38", "is": {"trouserWaistband": 51.5, "thigh": 39.7, "legOpening": 20.9}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Bill", "Bill Melange Tapered leg regular fit chino", "Bill Tailored regular fit chino", "Bill Tapered leg regular fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/bill-10052-navy-stripe", "readAt": "2026-12-17", "says": "Length 30. Bill 10052, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x30", "also": ["28/30", "W28 L30", "W28/L30"], "is": {"trouserWaistband": 39, "thigh": 32.7, "legOpening": 16.9, "inseam": 71}},
+    {"size": "29x30", "also": ["29/30", "W29 L30", "W29/L30"], "is": {"trouserWaistband": 40.2, "thigh": 33.4, "legOpening": 17.3, "inseam": 71}},
+    {"size": "30x30", "also": ["30/30", "W30 L30", "W30/L30"], "is": {"trouserWaistband": 41.5, "thigh": 34.1, "legOpening": 17.7, "inseam": 71}},
+    {"size": "31x30", "also": ["31/30", "W31 L30", "W31/L30"], "is": {"trouserWaistband": 42.8, "thigh": 34.8, "legOpening": 18.1, "inseam": 71}},
+    {"size": "32x30", "also": ["32/30", "W32 L30", "W32/L30"], "is": {"trouserWaistband": 44, "thigh": 35.5, "legOpening": 18.5, "inseam": 71}},
+    {"size": "33x30", "also": ["33/30", "W33 L30", "W33/L30"], "is": {"trouserWaistband": 45.2, "thigh": 36.2, "legOpening": 18.9, "inseam": 71}},
+    {"size": "34x30", "also": ["34/30", "W34 L30", "W34/L30"], "is": {"trouserWaistband": 46.5, "thigh": 36.9, "legOpening": 19.3, "inseam": 71}},
+    {"size": "36x30", "also": ["36/30", "W36 L30", "W36/L30"], "is": {"trouserWaistband": 49, "thigh": 38.3, "legOpening": 20.1, "inseam": 71}},
+    {"size": "38x30", "also": ["38/30", "W38 L30", "W38/L30"], "is": {"trouserWaistband": 51.5, "thigh": 39.7, "legOpening": 20.9, "inseam": 71}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Bill", "Bill Melange Tapered leg regular fit chino", "Bill Tailored regular fit chino", "Bill Tapered leg regular fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/bill-10052-navy-stripe", "readAt": "2026-12-17", "says": "Length 32. Bill 10052, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x32", "also": ["28/32", "W28 L32", "W28/L32"], "is": {"trouserWaistband": 39, "thigh": 32.7, "legOpening": 16.9, "inseam": 76}},
+    {"size": "29x32", "also": ["29/32", "W29 L32", "W29/L32"], "is": {"trouserWaistband": 40.2, "thigh": 33.4, "legOpening": 17.3, "inseam": 76}},
+    {"size": "30x32", "also": ["30/32", "W30 L32", "W30/L32"], "is": {"trouserWaistband": 41.5, "thigh": 34.1, "legOpening": 17.7, "inseam": 76}},
+    {"size": "31x32", "also": ["31/32", "W31 L32", "W31/L32"], "is": {"trouserWaistband": 42.8, "thigh": 34.8, "legOpening": 18.1, "inseam": 76}},
+    {"size": "32x32", "also": ["32/32", "W32 L32", "W32/L32"], "is": {"trouserWaistband": 44, "thigh": 35.5, "legOpening": 18.5, "inseam": 76}},
+    {"size": "33x32", "also": ["33/32", "W33 L32", "W33/L32"], "is": {"trouserWaistband": 45.2, "thigh": 36.2, "legOpening": 18.9, "inseam": 76}},
+    {"size": "34x32", "also": ["34/32", "W34 L32", "W34/L32"], "is": {"trouserWaistband": 46.5, "thigh": 36.9, "legOpening": 19.3, "inseam": 76}},
+    {"size": "36x32", "also": ["36/32", "W36 L32", "W36/L32"], "is": {"trouserWaistband": 49, "thigh": 38.3, "legOpening": 20.1, "inseam": 76}},
+    {"size": "38x32", "also": ["38/32", "W38 L32", "W38/L32"], "is": {"trouserWaistband": 51.5, "thigh": 39.7, "legOpening": 20.9, "inseam": 76}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Bill", "Bill Melange Tapered leg regular fit chino", "Bill Tailored regular fit chino", "Bill Tapered leg regular fit chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/bill-10052-navy-stripe", "readAt": "2026-12-17", "says": "Length 34. Bill 10052, regular fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x34", "also": ["28/34", "W28 L34", "W28/L34"], "is": {"trouserWaistband": 39, "thigh": 32.7, "legOpening": 16.9, "inseam": 81}},
+    {"size": "29x34", "also": ["29/34", "W29 L34", "W29/L34"], "is": {"trouserWaistband": 40.2, "thigh": 33.4, "legOpening": 17.3, "inseam": 81}},
+    {"size": "30x34", "also": ["30/34", "W30 L34", "W30/L34"], "is": {"trouserWaistband": 41.5, "thigh": 34.1, "legOpening": 17.7, "inseam": 81}},
+    {"size": "31x34", "also": ["31/34", "W31 L34", "W31/L34"], "is": {"trouserWaistband": 42.8, "thigh": 34.8, "legOpening": 18.1, "inseam": 81}},
+    {"size": "32x34", "also": ["32/34", "W32 L34", "W32/L34"], "is": {"trouserWaistband": 44, "thigh": 35.5, "legOpening": 18.5, "inseam": 81}},
+    {"size": "33x34", "also": ["33/34", "W33 L34", "W33/L34"], "is": {"trouserWaistband": 45.2, "thigh": 36.2, "legOpening": 18.9, "inseam": 81}},
+    {"size": "34x34", "also": ["34/34", "W34 L34", "W34/L34"], "is": {"trouserWaistband": 46.5, "thigh": 36.9, "legOpening": 19.3, "inseam": 81}},
+    {"size": "36x34", "also": ["36/34", "W36 L34", "W36/L34"], "is": {"trouserWaistband": 49, "thigh": 38.3, "legOpening": 20.1, "inseam": 81}},
+    {"size": "38x34", "also": ["38/34", "W38 L34", "W38/L34"], "is": {"trouserWaistband": 51.5, "thigh": 39.7, "legOpening": 20.9, "inseam": 81}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["tshirt"], "fit": ["David Relaxed fit organic cotton tee", "David SS Tee 30049"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/david-ss-tee-30049-black", "readAt": "2026-12-17", "says": "David SS Tee 30049, relaxed fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 56, "backLength": 66, "sleeveLength": 21}},
+    {"size": "S", "is": {"chest": 58, "backLength": 67, "sleeveLength": 21.5}},
+    {"size": "M", "is": {"chest": 60, "backLength": 68, "sleeveLength": 22}},
+    {"size": "L", "is": {"chest": 62, "backLength": 69, "sleeveLength": 22.5}},
+    {"size": "XL", "is": {"chest": 64, "backLength": 70, "sleeveLength": 23}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 67, "backLength": 71, "sleeveLength": 23.5}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["shirt"], "fit": ["Freddy", "Freddy Casual flannel overshirt", "Freddy 10052", "Freddy Tailored regular fit overshirt", "Freddy 10037"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/freddy-10052-navy-stripe", "readAt": "2026-12-17", "says": "Freddy 10052, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 56, "backLength": 75, "sleeveLength": 62.5}},
+    {"size": "M", "is": {"chest": 58, "backLength": 76, "sleeveLength": 63.5}},
+    {"size": "L", "is": {"chest": 60, "backLength": 77, "sleeveLength": 64.5}},
+    {"size": "XL", "is": {"chest": 62, "backLength": 78, "sleeveLength": 65.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 65, "backLength": 79, "sleeveLength": 66.5}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["shirt"], "fit": ["Jonas Boiled Merino wool overshirt", "Jonas 6398"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/jonas-6398-antracite-mel", "readAt": "2026-12-17", "says": "Jonas 6398, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 52, "sleeveLength": 59, "backLength": 70}},
+    {"size": "S", "is": {"chest": 54, "sleeveLength": 60, "backLength": 71}},
+    {"size": "M", "is": {"chest": 56, "sleeveLength": 61, "backLength": 72}},
+    {"size": "L", "is": {"chest": 58, "sleeveLength": 62, "backLength": 73}},
+    {"size": "XL", "is": {"chest": 60, "sleeveLength": 63, "backLength": 74}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 63, "sleeveLength": 64, "backLength": 75}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["knitwear"], "fit": ["Danny Soft lightweight sweater", "Danny 6429"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/danny-6429-ivory-stripe", "readAt": "2026-12-17", "says": "Danny 6429, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 52, "sleeveLength": 60}},
+    {"size": "S", "is": {"chest": 54, "sleeveLength": 61}},
+    {"size": "M", "is": {"chest": 56, "sleeveLength": 62}},
+    {"size": "L", "is": {"chest": 58, "sleeveLength": 63}},
+    {"size": "XL", "is": {"chest": 60, "sleeveLength": 64}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 63, "sleeveLength": 65}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Otis", "Otis Relaxed fit organic cotton pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/otis-1923-deep-truffle", "readAt": "2026-12-17", "says": "Otis 1923, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39, "thigh": 32.2, "legOpening": 21.4}},
+    {"size": "29", "is": {"trouserWaistband": 40.2, "thigh": 32.9, "legOpening": 21.8}},
+    {"size": "30", "is": {"trouserWaistband": 41.5, "thigh": 33.6, "legOpening": 22.2}},
+    {"size": "31", "is": {"trouserWaistband": 42.8, "thigh": 34.3, "legOpening": 22.6}},
+    {"size": "32", "is": {"trouserWaistband": 44, "thigh": 35, "legOpening": 23}},
+    {"size": "33", "is": {"trouserWaistband": 45.2, "thigh": 35.7, "legOpening": 23.4}},
+    {"size": "34", "is": {"trouserWaistband": 46.5, "thigh": 36.4, "legOpening": 23.8}},
+    {"size": "36", "is": {"trouserWaistband": 49, "thigh": 37.8, "legOpening": 24.6}},
+    {"size": "38", "is": {"trouserWaistband": 51.5, "thigh": 39.2, "legOpening": 25.4}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Otis", "Otis Relaxed fit organic cotton pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/otis-1923-deep-truffle", "readAt": "2026-12-17", "says": "Length 30. Otis 1923, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x30", "also": ["28/30", "W28 L30", "W28/L30"], "is": {"trouserWaistband": 39, "thigh": 32.2, "legOpening": 21.4, "inseam": 72}},
+    {"size": "29x30", "also": ["29/30", "W29 L30", "W29/L30"], "is": {"trouserWaistband": 40.2, "thigh": 32.9, "legOpening": 21.8, "inseam": 72}},
+    {"size": "30x30", "also": ["30/30", "W30 L30", "W30/L30"], "is": {"trouserWaistband": 41.5, "thigh": 33.6, "legOpening": 22.2, "inseam": 72}},
+    {"size": "31x30", "also": ["31/30", "W31 L30", "W31/L30"], "is": {"trouserWaistband": 42.8, "thigh": 34.3, "legOpening": 22.6, "inseam": 72}},
+    {"size": "32x30", "also": ["32/30", "W32 L30", "W32/L30"], "is": {"trouserWaistband": 44, "thigh": 35, "legOpening": 23, "inseam": 72}},
+    {"size": "33x30", "also": ["33/30", "W33 L30", "W33/L30"], "is": {"trouserWaistband": 45.2, "thigh": 35.7, "legOpening": 23.4, "inseam": 72}},
+    {"size": "34x30", "also": ["34/30", "W34 L30", "W34/L30"], "is": {"trouserWaistband": 46.5, "thigh": 36.4, "legOpening": 23.8, "inseam": 72}},
+    {"size": "36x30", "also": ["36/30", "W36 L30", "W36/L30"], "is": {"trouserWaistband": 49, "thigh": 37.8, "legOpening": 24.6, "inseam": 72}},
+    {"size": "38x30", "also": ["38/30", "W38 L30", "W38/L30"], "is": {"trouserWaistband": 51.5, "thigh": 39.2, "legOpening": 25.4, "inseam": 72}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Otis", "Otis Relaxed fit organic cotton pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/otis-1923-deep-truffle", "readAt": "2026-12-17", "says": "Length 32. Otis 1923, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x32", "also": ["28/32", "W28 L32", "W28/L32"], "is": {"trouserWaistband": 39, "thigh": 32.2, "legOpening": 21.4, "inseam": 77}},
+    {"size": "29x32", "also": ["29/32", "W29 L32", "W29/L32"], "is": {"trouserWaistband": 40.2, "thigh": 32.9, "legOpening": 21.8, "inseam": 77}},
+    {"size": "30x32", "also": ["30/32", "W30 L32", "W30/L32"], "is": {"trouserWaistband": 41.5, "thigh": 33.6, "legOpening": 22.2, "inseam": 77}},
+    {"size": "31x32", "also": ["31/32", "W31 L32", "W31/L32"], "is": {"trouserWaistband": 42.8, "thigh": 34.3, "legOpening": 22.6, "inseam": 77}},
+    {"size": "32x32", "also": ["32/32", "W32 L32", "W32/L32"], "is": {"trouserWaistband": 44, "thigh": 35, "legOpening": 23, "inseam": 77}},
+    {"size": "33x32", "also": ["33/32", "W33 L32", "W33/L32"], "is": {"trouserWaistband": 45.2, "thigh": 35.7, "legOpening": 23.4, "inseam": 77}},
+    {"size": "34x32", "also": ["34/32", "W34 L32", "W34/L32"], "is": {"trouserWaistband": 46.5, "thigh": 36.4, "legOpening": 23.8, "inseam": 77}},
+    {"size": "36x32", "also": ["36/32", "W36 L32", "W36/L32"], "is": {"trouserWaistband": 49, "thigh": 37.8, "legOpening": 24.6, "inseam": 77}},
+    {"size": "38x32", "also": ["38/32", "W38 L32", "W38/L32"], "is": {"trouserWaistband": 51.5, "thigh": 39.2, "legOpening": 25.4, "inseam": 77}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["Otis", "Otis Relaxed fit organic cotton pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/otis-1923-deep-truffle", "readAt": "2026-12-17", "says": "Length 34. Otis 1923, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x34", "also": ["28/34", "W28 L34", "W28/L34"], "is": {"trouserWaistband": 39, "thigh": 32.2, "legOpening": 21.4, "inseam": 82}},
+    {"size": "29x34", "also": ["29/34", "W29 L34", "W29/L34"], "is": {"trouserWaistband": 40.2, "thigh": 32.9, "legOpening": 21.8, "inseam": 82}},
+    {"size": "30x34", "also": ["30/34", "W30 L34", "W30/L34"], "is": {"trouserWaistband": 41.5, "thigh": 33.6, "legOpening": 22.2, "inseam": 82}},
+    {"size": "31x34", "also": ["31/34", "W31 L34", "W31/L34"], "is": {"trouserWaistband": 42.8, "thigh": 34.3, "legOpening": 22.6, "inseam": 82}},
+    {"size": "32x34", "also": ["32/34", "W32 L34", "W32/L34"], "is": {"trouserWaistband": 44, "thigh": 35, "legOpening": 23, "inseam": 82}},
+    {"size": "33x34", "also": ["33/34", "W33 L34", "W33/L34"], "is": {"trouserWaistband": 45.2, "thigh": 35.7, "legOpening": 23.4, "inseam": 82}},
+    {"size": "34x34", "also": ["34/34", "W34 L34", "W34/L34"], "is": {"trouserWaistband": 46.5, "thigh": 36.4, "legOpening": 23.8, "inseam": 82}},
+    {"size": "36x34", "also": ["36/34", "W36 L34", "W36/L34"], "is": {"trouserWaistband": 49, "thigh": 37.8, "legOpening": 24.6, "inseam": 82}},
+    {"size": "38x34", "also": ["38/34", "W38 L34", "W38/L34"], "is": {"trouserWaistband": 51.5, "thigh": 39.2, "legOpening": 25.4, "inseam": 82}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jacket"], "fit": ["Kendrick Heavyweight wool blend coat", "Kendrick Coat 8447"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/kendrick-coat-8447-navy-blue", "readAt": "2026-12-17", "says": "Kendrick Coat 8447, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 55.5, "sleeveLength": 60, "backLength": 104}},
+    {"size": "S", "is": {"chest": 57.5, "sleeveLength": 61, "backLength": 105}},
+    {"size": "M", "is": {"chest": 59.5, "sleeveLength": 62, "backLength": 106}},
+    {"size": "L", "is": {"chest": 61.5, "sleeveLength": 63, "backLength": 107}},
+    {"size": "XL", "is": {"chest": 63.5, "sleeveLength": 64, "backLength": 108}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66.5, "sleeveLength": 65, "backLength": 109}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["knitwear"], "fit": ["Chris Relaxed fit jacquard wool blend cardigan", "Chris Cardigan 60077"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/chris-cardigan-60077-light-grey-multi", "readAt": "2026-12-17", "says": "Chris Cardigan 60077, relaxed fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 51, "sleeveLength": 61}},
+    {"size": "S", "is": {"chest": 53, "sleeveLength": 62}},
+    {"size": "M", "is": {"chest": 55, "sleeveLength": 63}},
+    {"size": "L", "is": {"chest": 57, "sleeveLength": 64}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 65}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 66}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["tshirt"], "fit": ["Jett SS Embro 30026"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/jett-ss-embro-30026-medium-grey-mel", "readAt": "2026-12-17", "says": "Jett SS Embro 30026, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 52.5, "sleeveLength": 24.5, "backLength": 68.5}},
+    {"size": "S", "is": {"chest": 54.5, "sleeveLength": 25, "backLength": 69.5}},
+    {"size": "M", "is": {"chest": 56.5, "sleeveLength": 25.5, "backLength": 70.5}},
+    {"size": "L", "is": {"chest": 58.5, "sleeveLength": 26, "backLength": 71.5}},
+    {"size": "XL", "is": {"chest": 60.5, "sleeveLength": 26.5, "backLength": 72.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 63.5, "sleeveLength": 27, "backLength": 73.5}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "fit": ["Otis", "Otis Rigid organic cotton jeans", "Otis Selvedge Straight leg relaxed fit jeans", "Otis Straight leg relaxed fit jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/otis-1847-jeans-stonewashed", "readAt": "2026-12-17", "says": "Otis 1847, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39, "thigh": 32.2, "legOpening": 21.4}},
+    {"size": "29", "is": {"trouserWaistband": 40.2, "thigh": 32.9, "legOpening": 21.8}},
+    {"size": "30", "is": {"trouserWaistband": 41.5, "thigh": 33.6, "legOpening": 22.2}},
+    {"size": "31", "is": {"trouserWaistband": 42.8, "thigh": 34.3, "legOpening": 22.6}},
+    {"size": "32", "is": {"trouserWaistband": 44, "thigh": 35, "legOpening": 23}},
+    {"size": "33", "is": {"trouserWaistband": 45.2, "thigh": 35.7, "legOpening": 23.4}},
+    {"size": "34", "is": {"trouserWaistband": 46.5, "thigh": 36.4, "legOpening": 23.8}},
+    {"size": "36", "is": {"trouserWaistband": 49, "thigh": 37.8, "legOpening": 24.6}},
+    {"size": "38", "is": {"trouserWaistband": 51.5, "thigh": 39.2, "legOpening": 25.4}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "fit": ["Otis", "Otis Rigid organic cotton jeans", "Otis Selvedge Straight leg relaxed fit jeans", "Otis Straight leg relaxed fit jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/otis-1847-jeans-stonewashed", "readAt": "2026-12-17", "says": "Length 30. Otis 1847, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x30", "also": ["28/30", "W28 L30", "W28/L30"], "is": {"trouserWaistband": 39, "thigh": 32.2, "legOpening": 21.4, "inseam": 72}},
+    {"size": "29x30", "also": ["29/30", "W29 L30", "W29/L30"], "is": {"trouserWaistband": 40.2, "thigh": 32.9, "legOpening": 21.8, "inseam": 72}},
+    {"size": "30x30", "also": ["30/30", "W30 L30", "W30/L30"], "is": {"trouserWaistband": 41.5, "thigh": 33.6, "legOpening": 22.2, "inseam": 72}},
+    {"size": "31x30", "also": ["31/30", "W31 L30", "W31/L30"], "is": {"trouserWaistband": 42.8, "thigh": 34.3, "legOpening": 22.6, "inseam": 72}},
+    {"size": "32x30", "also": ["32/30", "W32 L30", "W32/L30"], "is": {"trouserWaistband": 44, "thigh": 35, "legOpening": 23, "inseam": 72}},
+    {"size": "33x30", "also": ["33/30", "W33 L30", "W33/L30"], "is": {"trouserWaistband": 45.2, "thigh": 35.7, "legOpening": 23.4, "inseam": 72}},
+    {"size": "34x30", "also": ["34/30", "W34 L30", "W34/L30"], "is": {"trouserWaistband": 46.5, "thigh": 36.4, "legOpening": 23.8, "inseam": 72}},
+    {"size": "36x30", "also": ["36/30", "W36 L30", "W36/L30"], "is": {"trouserWaistband": 49, "thigh": 37.8, "legOpening": 24.6, "inseam": 72}},
+    {"size": "38x30", "also": ["38/30", "W38 L30", "W38/L30"], "is": {"trouserWaistband": 51.5, "thigh": 39.2, "legOpening": 25.4, "inseam": 72}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "fit": ["Otis", "Otis Rigid organic cotton jeans", "Otis Selvedge Straight leg relaxed fit jeans", "Otis Straight leg relaxed fit jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/otis-1847-jeans-stonewashed", "readAt": "2026-12-17", "says": "Length 32. Otis 1847, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x32", "also": ["28/32", "W28 L32", "W28/L32"], "is": {"trouserWaistband": 39, "thigh": 32.2, "legOpening": 21.4, "inseam": 77}},
+    {"size": "29x32", "also": ["29/32", "W29 L32", "W29/L32"], "is": {"trouserWaistband": 40.2, "thigh": 32.9, "legOpening": 21.8, "inseam": 77}},
+    {"size": "30x32", "also": ["30/32", "W30 L32", "W30/L32"], "is": {"trouserWaistband": 41.5, "thigh": 33.6, "legOpening": 22.2, "inseam": 77}},
+    {"size": "31x32", "also": ["31/32", "W31 L32", "W31/L32"], "is": {"trouserWaistband": 42.8, "thigh": 34.3, "legOpening": 22.6, "inseam": 77}},
+    {"size": "32x32", "also": ["32/32", "W32 L32", "W32/L32"], "is": {"trouserWaistband": 44, "thigh": 35, "legOpening": 23, "inseam": 77}},
+    {"size": "33x32", "also": ["33/32", "W33 L32", "W33/L32"], "is": {"trouserWaistband": 45.2, "thigh": 35.7, "legOpening": 23.4, "inseam": 77}},
+    {"size": "34x32", "also": ["34/32", "W34 L32", "W34/L32"], "is": {"trouserWaistband": 46.5, "thigh": 36.4, "legOpening": 23.8, "inseam": 77}},
+    {"size": "36x32", "also": ["36/32", "W36 L32", "W36/L32"], "is": {"trouserWaistband": 49, "thigh": 37.8, "legOpening": 24.6, "inseam": 77}},
+    {"size": "38x32", "also": ["38/32", "W38 L32", "W38/L32"], "is": {"trouserWaistband": 51.5, "thigh": 39.2, "legOpening": 25.4, "inseam": 77}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "fit": ["Otis", "Otis Rigid organic cotton jeans", "Otis Selvedge Straight leg relaxed fit jeans", "Otis Straight leg relaxed fit jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/otis-1847-jeans-stonewashed", "readAt": "2026-12-17", "says": "Length 34. Otis 1847, relaxed fit. Waist side to side, thigh straight across from the crotch, leg opening at the hem, inseam from the crotch, flat."}, "basis": "published", "sizes": [
+    {"size": "28x34", "also": ["28/34", "W28 L34", "W28/L34"], "is": {"trouserWaistband": 39, "thigh": 32.2, "legOpening": 21.4, "inseam": 82}},
+    {"size": "29x34", "also": ["29/34", "W29 L34", "W29/L34"], "is": {"trouserWaistband": 40.2, "thigh": 32.9, "legOpening": 21.8, "inseam": 82}},
+    {"size": "30x34", "also": ["30/34", "W30 L34", "W30/L34"], "is": {"trouserWaistband": 41.5, "thigh": 33.6, "legOpening": 22.2, "inseam": 82}},
+    {"size": "31x34", "also": ["31/34", "W31 L34", "W31/L34"], "is": {"trouserWaistband": 42.8, "thigh": 34.3, "legOpening": 22.6, "inseam": 82}},
+    {"size": "32x34", "also": ["32/34", "W32 L34", "W32/L34"], "is": {"trouserWaistband": 44, "thigh": 35, "legOpening": 23, "inseam": 82}},
+    {"size": "33x34", "also": ["33/34", "W33 L34", "W33/L34"], "is": {"trouserWaistband": 45.2, "thigh": 35.7, "legOpening": 23.4, "inseam": 82}},
+    {"size": "34x34", "also": ["34/34", "W34 L34", "W34/L34"], "is": {"trouserWaistband": 46.5, "thigh": 36.4, "legOpening": 23.8, "inseam": 82}},
+    {"size": "36x34", "also": ["36/34", "W36 L34", "W36/L34"], "is": {"trouserWaistband": 49, "thigh": 37.8, "legOpening": 24.6, "inseam": 82}},
+    {"size": "38x34", "also": ["38/34", "W38 L34", "W38/L34"], "is": {"trouserWaistband": 51.5, "thigh": 39.2, "legOpening": 25.4, "inseam": 82}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["knitwear"], "fit": ["Russell Classic wool blend sweater", "Russell Crew 60096"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/russell-crew-60096-black", "readAt": "2026-12-17", "says": "Russell Crew 60096, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 53, "sleeveLength": 60}},
+    {"size": "S", "is": {"chest": 55, "sleeveLength": 61}},
+    {"size": "M", "is": {"chest": 57, "sleeveLength": 62}},
+    {"size": "L", "is": {"chest": 59, "sleeveLength": 63}},
+    {"size": "XL", "is": {"chest": 61, "sleeveLength": 64}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 64, "sleeveLength": 65}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jacket"], "fit": ["Gael Two-way zipper wool jacket", "Gael 8267"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/gael-8267-jacket-black", "readAt": "2026-12-17", "says": "Gael 8267, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"sleeveLength": 64.5, "backLength": 70, "chest": 54}},
+    {"size": "S", "is": {"sleeveLength": 65.5, "backLength": 71, "chest": 56}},
+    {"size": "M", "is": {"sleeveLength": 66.5, "backLength": 72, "chest": 58}},
+    {"size": "L", "is": {"sleeveLength": 67.5, "backLength": 73, "chest": 60}},
+    {"size": "XL", "is": {"sleeveLength": 68.5, "backLength": 74, "chest": 62}},
+    {"size": "XXL", "also": ["2XL"], "is": {"sleeveLength": 69.5, "backLength": 75, "chest": 65}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["knitwear"], "fit": ["Ted Lightweight Merino wool sweater", "Ted 6605"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/ted-6605-sweater-black", "readAt": "2026-12-17", "says": "Ted 6605, regular fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50, "sleeveLength": 62}},
+    {"size": "S", "is": {"chest": 52, "sleeveLength": 63}},
+    {"size": "M", "is": {"chest": 54, "sleeveLength": 64}},
+    {"size": "L", "is": {"chest": 56, "sleeveLength": 65}},
+    {"size": "XL", "is": {"chest": 58, "sleeveLength": 66}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 61, "sleeveLength": 67}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["tshirt"], "fit": ["Percy SS 3508"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/percy-ss-3508-white", "readAt": "2026-12-17", "says": "Percy SS 3508, slim fit. Half chest under the armpit, sleeve from the shoulder seam, center back length from the bottom of the collar, flat."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 49, "sleeveLength": 21.5, "backLength": 70}},
+    {"size": "S", "is": {"chest": 51, "sleeveLength": 22, "backLength": 71}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 22.5, "backLength": 72}},
+    {"size": "L", "is": {"chest": 55, "sleeveLength": 23, "backLength": 73}},
+    {"size": "XL", "is": {"chest": 57, "sleeveLength": 23.5, "backLength": 74}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 60, "sleeveLength": 24, "backLength": 75}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["tshirt"], "fit": ["Lionel Mercerised Cotton tee", "Lionel 3525"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/lionel-ls-logo-3525-navy-blue", "readAt": "2026-12-17", "says": "Lionel 3525, relaxed fit. 1/2 chest, sleeve and center back length, flat, as the app read them from this page."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 57, "sleeveLength": 60, "backLength": 71}},
+    {"size": "M", "is": {"chest": 59, "sleeveLength": 61, "backLength": 72}},
+    {"size": "L", "is": {"chest": 61, "sleeveLength": 62, "backLength": 73}},
+    {"size": "XL", "is": {"chest": 63, "sleeveLength": 63, "backLength": 74}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66, "sleeveLength": 64, "backLength": 75}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["tshirt"], "fit": ["Lionel Premium Suvin cotton tee", "Lionel 30041"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/lionel-ss-30041-navy-blue", "readAt": "2026-12-17", "says": "Lionel 30041, relaxed fit. 1/2 chest, sleeve and center back length, flat, as the app read them from this page."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 57, "backLength": 71, "sleeveLength": 20}},
+    {"size": "M", "is": {"chest": 59, "backLength": 72, "sleeveLength": 20.5}},
+    {"size": "L", "is": {"chest": 61, "backLength": 73, "sleeveLength": 21}},
+    {"size": "XL", "is": {"chest": 63, "backLength": 74, "sleeveLength": 21.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66, "backLength": 75, "sleeveLength": 22}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/adam-3209-tee-white", "readAt": "2026-12-17", "says": "Middle of 7 T-shirts that each have their own table (Adam, Clive, David, Jett, Lionel, Percy). No sleeve, because others may be long."}, "basis": "sampled", "pieces": 7, "sizes": [
+    {"size": "XS", "is": {"chest": 52, "backLength": 68.5}},
+    {"size": "S", "is": {"chest": 54.5, "backLength": 71}},
+    {"size": "M", "is": {"chest": 56.5, "backLength": 72}},
+    {"size": "L", "is": {"chest": 58.5, "backLength": 73}},
+    {"size": "XL", "is": {"chest": 60.5, "backLength": 74}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 63.5, "backLength": 75}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/deon-50007-deep-truffle", "readAt": "2026-12-17", "says": "Middle of 6 shirts and overshirts that each have their own table (Colby, Deon, Freddy, Jonas)."}, "basis": "sampled", "pieces": 6, "sizes": [
+    {"size": "XS", "is": {"chest": 55, "sleeveLength": 61, "backLength": 70}},
+    {"size": "S", "is": {"chest": 57, "sleeveLength": 62, "backLength": 73}},
+    {"size": "M", "is": {"chest": 59, "sleeveLength": 63, "backLength": 74}},
+    {"size": "L", "is": {"chest": 61, "sleeveLength": 64, "backLength": 75}},
+    {"size": "XL", "is": {"chest": 63, "sleeveLength": 65, "backLength": 76}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 66, "sleeveLength": 66, "backLength": 77}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/shane-blazer-60004-mable-husk", "readAt": "2026-12-17", "says": "Middle of 8 knitted pieces that each have their own table (Chris, Danny, Jasper, Kevin, Nate, Russell, Shane, Ted)."}, "basis": "sampled", "pieces": 8, "sizes": [
+    {"size": "XS", "is": {"chest": 51, "sleeveLength": 60.5}},
+    {"size": "S", "is": {"chest": 53, "sleeveLength": 61.5}},
+    {"size": "M", "is": {"chest": 55, "sleeveLength": 62.5}},
+    {"size": "L", "is": {"chest": 57, "sleeveLength": 63.5}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 64.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 65.5}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/joe-10006-mable-husk", "readAt": "2026-12-17", "says": "Middle of 4 jackets and coats that each have their own table (Joe, Blake, Kendrick, Gael). No length, because coats are among them."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XS", "is": {"chest": 54, "sleeveLength": 62.5}},
+    {"size": "S", "is": {"chest": 56, "sleeveLength": 63.5}},
+    {"size": "M", "is": {"chest": 58, "sleeveLength": 64.5}},
+    {"size": "L", "is": {"chest": 60, "sleeveLength": 65.5}},
+    {"size": "XL", "is": {"chest": 62, "sleeveLength": 66.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 65, "sleeveLength": 67.5}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/aden-1923-trousers-demitasse", "readAt": "2026-12-17", "says": "Middle of 3 regular models that each have their own table (Aden, Sonny, Bill)."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "28", "is": {"legOpening": 19.5, "thigh": 32.25, "trouserWaistband": 38.5}},
+    {"size": "29", "is": {"legOpening": 19.75, "thigh": 33, "trouserWaistband": 39.75}},
+    {"size": "30", "is": {"legOpening": 20.25, "thigh": 33.5, "trouserWaistband": 41}},
+    {"size": "31", "is": {"legOpening": 20.5, "thigh": 34.25, "trouserWaistband": 42.25}},
+    {"size": "32", "is": {"legOpening": 21, "thigh": 35, "trouserWaistband": 43.5}},
+    {"size": "33", "is": {"legOpening": 21.5, "thigh": 35.75, "trouserWaistband": 44.75}},
+    {"size": "34", "is": {"legOpening": 21.75, "thigh": 36.5, "trouserWaistband": 46}},
+    {"size": "36", "is": {"legOpening": 22.5, "thigh": 37.75, "trouserWaistband": 48.5}},
+    {"size": "38", "is": {"legOpening": 23.5, "thigh": 39.25, "trouserWaistband": 51}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/aden-1923-trousers-demitasse", "readAt": "2026-12-17", "says": "Middle of 3 regular models that each have their own table (Aden, Sonny, Bill)."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "28", "is": {"legOpening": 19.5, "thigh": 32.25, "trouserWaistband": 38.5}},
+    {"size": "29", "is": {"legOpening": 19.75, "thigh": 33, "trouserWaistband": 39.75}},
+    {"size": "30", "is": {"legOpening": 20.25, "thigh": 33.5, "trouserWaistband": 41}},
+    {"size": "31", "is": {"legOpening": 20.5, "thigh": 34.25, "trouserWaistband": 42.25}},
+    {"size": "32", "is": {"legOpening": 21, "thigh": 35, "trouserWaistband": 43.5}},
+    {"size": "33", "is": {"legOpening": 21.5, "thigh": 35.75, "trouserWaistband": 44.75}},
+    {"size": "34", "is": {"legOpening": 21.75, "thigh": 36.5, "trouserWaistband": 46}},
+    {"size": "36", "is": {"legOpening": 22.5, "thigh": 37.75, "trouserWaistband": 48.5}},
+    {"size": "38", "is": {"legOpening": 23.5, "thigh": 39.25, "trouserWaistband": 51}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["trousers"], "fit": ["relaxed fit"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/kay-10006-mable-husk", "readAt": "2026-12-17", "says": "Middle of 3 relaxed models that each have their own table (Kay, Justin, Otis)."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39, "thigh": 35.75, "legOpening": 24}},
+    {"size": "29", "is": {"trouserWaistband": 40.25, "thigh": 36.5, "legOpening": 24.25}},
+    {"size": "30", "is": {"trouserWaistband": 41.5, "thigh": 37, "legOpening": 24.75}},
+    {"size": "31", "is": {"trouserWaistband": 42.75, "thigh": 37.75, "legOpening": 25}},
+    {"size": "32", "is": {"trouserWaistband": 44, "thigh": 38.5, "legOpening": 25.5}},
+    {"size": "33", "is": {"trouserWaistband": 45.25, "thigh": 39.25, "legOpening": 26}},
+    {"size": "34", "is": {"trouserWaistband": 46.5, "thigh": 40, "legOpening": 26.25}},
+    {"size": "36", "is": {"trouserWaistband": 49, "thigh": 41.25, "legOpening": 27}},
+    {"size": "38", "is": {"trouserWaistband": 51.5, "thigh": 42.75, "legOpening": 28}}
+  ]},
+  {"brand": ["NN.07", "NN07"], "garments": ["jeans"], "fit": ["relaxed fit"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.nn07.com/en/us/kay-10006-mable-husk", "readAt": "2026-12-17", "says": "Middle of 3 relaxed models that each have their own table (Kay, Justin, Otis)."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39, "thigh": 35.75, "legOpening": 24}},
+    {"size": "29", "is": {"trouserWaistband": 40.25, "thigh": 36.5, "legOpening": 24.25}},
+    {"size": "30", "is": {"trouserWaistband": 41.5, "thigh": 37, "legOpening": 24.75}},
+    {"size": "31", "is": {"trouserWaistband": 42.75, "thigh": 37.75, "legOpening": 25}},
+    {"size": "32", "is": {"trouserWaistband": 44, "thigh": 38.5, "legOpening": 25.5}},
+    {"size": "33", "is": {"trouserWaistband": 45.25, "thigh": 39.25, "legOpening": 26}},
+    {"size": "34", "is": {"trouserWaistband": 46.5, "thigh": 40, "legOpening": 26.25}},
+    {"size": "36", "is": {"trouserWaistband": 49, "thigh": 41.25, "legOpening": 27}},
+    {"size": "38", "is": {"trouserWaistband": 51.5, "thigh": 42.75, "legOpening": 28}}
+  ]}
+]

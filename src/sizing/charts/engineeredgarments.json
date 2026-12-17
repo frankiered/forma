@@ -1,0 +1,101 @@
+[
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/loiter-jacket-nepenthes-special-black-wool-poly-heavy-tweed", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Middle of its jackets."}, "basis": "sampled", "pieces": 34, "sizes": [
+    {"size": "XS", "is": {"chest": 58, "shoulder": 46, "sleeveLength": 57.5}},
+    {"size": "S", "is": {"chest": 61.9, "shoulder": 49.5, "sleeveLength": 60, "hem": 64.5}},
+    {"size": "M", "is": {"chest": 64, "shoulder": 51.5, "sleeveLength": 61.5, "hem": 69.7}},
+    {"size": "L", "is": {"chest": 67, "shoulder": 52.1, "sleeveLength": 63.9, "hem": 69.7}},
+    {"size": "XL", "is": {"chest": 67, "shoulder": 52.1, "sleeveLength": 66.7}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["jacket"], "fit": ["bedford"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/bedford-jacket-brown-wool-poly-leopard-jq", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Bedford jacket, boxy."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XS", "is": {"shoulder": 46, "chest": 58, "sleeveLength": 58.4}},
+    {"size": "S", "is": {"chest": 59.5, "shoulder": 47, "sleeveLength": 60.8}},
+    {"size": "M", "is": {"chest": 61.5, "shoulder": 48.5, "sleeveLength": 62}},
+    {"size": "L", "is": {"chest": 65, "shoulder": 50.5, "sleeveLength": 63}},
+    {"size": "XL", "is": {"chest": 67.6, "shoulder": 52.2, "sleeveLength": 66.7}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["jacket"], "fit": ["andover"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/andover-jacket-tan-red-wool-poly-glen-plaid", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Andover jacket."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": 56.9, "hem": 61, "shoulder": 46.7, "sleeveLength": 61}},
+    {"size": "M", "is": {"chest": 59.4, "hem": 63.5, "shoulder": 47.9, "sleeveLength": 63.2}},
+    {"size": "L", "is": {"chest": 61.9, "hem": 66, "shoulder": 49.2, "sleeveLength": 65.4}},
+    {"size": "XL", "is": {"chest": 65.1, "hem": 69.2, "shoulder": 50.8, "sleeveLength": 67.6}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["jacket"], "fit": ["loiter"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/loiter-jacket-nepenthes-special-black-wool-poly-heavy-tweed", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Loiter jacket."}, "basis": "sampled", "pieces": 5, "sizes": [
+    {"size": "XS", "is": {"chest": 57, "shoulder": 46.5, "sleeveLength": 55.5}},
+    {"size": "S", "is": {"chest": 59.5, "shoulder": 47.8, "sleeveLength": 57.4}},
+    {"size": "M", "is": {"chest": 61.5, "shoulder": 50.5, "sleeveLength": 58}},
+    {"size": "L", "is": {"chest": 63.8, "shoulder": 51.8, "sleeveLength": 61.6}},
+    {"size": "XL", "is": {"chest": 67, "shoulder": 53, "sleeveLength": 62}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["jacket"], "fit": ["m65", "m 65"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/m65-field-jacket-brown-mammoth-duck-camo-canvas", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. M65 field jacket."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "S", "is": {"chest": 67.7, "shoulder": 54.2, "sleeveLength": 61}},
+    {"size": "M", "is": {"chest": 70.8, "shoulder": 56, "sleeveLength": 62.2}},
+    {"size": "L", "is": {"chest": 73.5, "shoulder": 57.2, "sleeveLength": 64.2}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["jacket"], "fit": ["shop coat"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/shop-coat-black-cotton-4-5w-corduroy", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Shop coat."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "S", "is": {"chest": 71.6, "shoulder": 55, "sleeveLength": 59.5}},
+    {"size": "M", "is": {"chest": 74.1, "shoulder": 57.1, "sleeveLength": 61.5}},
+    {"size": "L", "is": {"chest": 76.7, "shoulder": 58.4, "sleeveLength": 63.8}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/binocular-shirt-nepenthes-special-black-cotton-heavy-shadow-plaid", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Middle of its shirts."}, "basis": "sampled", "pieces": 14, "sizes": [
+    {"size": "XS", "is": {"chest": 57.5, "shoulder": 47.5, "sleeveLength": 57.5}},
+    {"size": "S", "is": {"chest": 64, "shoulder": 51.4, "sleeveLength": 60}},
+    {"size": "M", "is": {"chest": 66, "shoulder": 52.7, "sleeveLength": 62}},
+    {"size": "L", "is": {"chest": 68.3, "shoulder": 53.5, "sleeveLength": 63.5}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["shirt"], "fit": ["work shirt", "workshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/work-shirt-indigo-cotton-denim-shirting", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Work shirt."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"chest": 57.5, "shoulder": 47.5, "sleeveLength": 59}},
+    {"size": "S", "is": {"chest": 59.5, "shoulder": 49, "sleeveLength": 61}},
+    {"size": "M", "is": {"chest": 62.5, "shoulder": 50, "sleeveLength": 62.5}},
+    {"size": "L", "is": {"chest": 64, "shoulder": 51, "sleeveLength": 64}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["shirt"], "fit": ["combo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/combo-short-collar-shirt-indigo-cotton-denim-shirting", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Combo Short Collar shirt."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XXS", "is": {"chest": 65, "shoulder": 51, "sleeveLength": 62}},
+    {"size": "S", "is": {"chest": 65, "hem": 63.8, "shoulder": 51.4, "sleeveLength": 62, "cuff": 11.9}},
+    {"size": "M", "is": {"chest": 66, "hem": 66.3, "shoulder": 52.7, "sleeveLength": 62.9, "cuff": 12.2}},
+    {"size": "L", "is": {"chest": 68.6, "hem": 68.9, "shoulder": 54, "sleeveLength": 65.1, "cuff": 12.6}},
+    {"size": "XL", "is": {"chest": 71.8, "hem": 71.5, "shoulder": 55.6, "sleeveLength": 67.3, "cuff": 12.8}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["shirt"], "fit": ["dayton"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/dayton-shirt-grey-cotton-chambray", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Dayton shirt, oversized."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "S", "is": {"chest": 64.8, "shoulder": 51.8, "sleeveLength": 60}},
+    {"size": "M", "is": {"chest": 66.2, "shoulder": 52.5}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/knit-cardigan-brown-navy-horizontal-stripe-sweater-knit", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Middle of its cardigans and fleece."}, "basis": "sampled", "pieces": 9, "sizes": [
+    {"size": "S", "is": {"frontLength": 61.6, "chest": 62, "shoulder": 53, "sleeveLength": 54}},
+    {"size": "M", "is": {"frontLength": 68, "chest": 63.5, "shoulder": 54, "sleeveLength": 56.5}},
+    {"size": "L", "is": {"frontLength": 70, "chest": 66, "shoulder": 55, "sleeveLength": 58}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["trousers", "jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/carlyle-pant-nepenthes-special-black-wool-poly-heavy-tweed", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Middle of its trousers; the waist is drawn in or has tabs."}, "basis": "sampled", "pieces": 37, "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 39.5, "frontRise": 33, "inseam": 73, "legOpening": 23.5, "thigh": 37.5}},
+    {"size": "S", "is": {"trouserWaistband": 41.5, "frontRise": 34, "inseam": 74, "legOpening": 23.8, "thigh": 39.9}},
+    {"size": "M", "is": {"trouserWaistband": 44, "frontRise": 35, "inseam": 77, "legOpening": 24.1, "thigh": 41.5}},
+    {"size": "L", "is": {"trouserWaistband": 48, "frontRise": 35, "inseam": 78, "legOpening": 24.4, "thigh": 43.1}},
+    {"size": "XL", "is": {"frontRise": 35.8, "inseam": 80, "legOpening": 24.4, "trouserWaistband": 52, "thigh": 44}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["trousers"], "fit": ["fatigue"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/fatigue-pant-black-cotton-double-cloth-1", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Fatigue pant."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 38, "frontRise": 33, "inseam": 71, "legOpening": 23}},
+    {"size": "S", "is": {"trouserWaistband": 41, "frontRise": 33.5, "inseam": 73, "legOpening": 23}},
+    {"size": "M", "is": {"trouserWaistband": 44, "frontRise": 34, "inseam": 75, "legOpening": 23.5}},
+    {"size": "L", "is": {"trouserWaistband": 47.6, "frontRise": 34.5, "inseam": 77.7, "legOpening": 24.2}},
+    {"size": "XL", "is": {"trouserWaistband": 50, "frontRise": 36, "inseam": 77.7, "legOpening": 24.5}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["trousers", "jeans"], "fit": ["rf jeans", "rf"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/rf-jeans-dk-brown-cotton-12w-cord", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. RF jeans."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 41.9, "thigh": 36.5, "frontRise": 31.1, "inseam": 77.5, "legOpening": 23.5}},
+    {"size": "S", "is": {"trouserWaistband": 43, "frontRise": 36, "inseam": 77.5, "legOpening": 23.8}},
+    {"size": "M", "is": {"trouserWaistband": 45.5, "frontRise": 37, "inseam": 81, "legOpening": 24.1}},
+    {"size": "L", "is": {"trouserWaistband": 49.5, "thigh": 41.3, "frontRise": 37, "inseam": 81.9, "legOpening": 24.4}},
+    {"size": "XL", "is": {"trouserWaistband": 52, "thigh": 42.9, "frontRise": 37, "inseam": 82.6, "legOpening": 24.8}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["trousers"], "fit": ["carlyle"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/carlyle-pant-nepenthes-special-black-wool-poly-heavy-tweed", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Carlyle pant."}, "basis": "sampled", "pieces": 10, "sizes": [
+    {"size": "XXS", "is": {"trouserWaistband": 39.4, "thigh": 37.1, "frontRise": 28.6, "inseam": 74.3, "legOpening": 22.5}},
+    {"size": "XS", "is": {"trouserWaistband": 40, "frontRise": 32, "inseam": 74.9, "legOpening": 22.5, "thigh": 38.7}},
+    {"size": "S", "is": {"trouserWaistband": 42, "frontRise": 33, "inseam": 75.8, "legOpening": 22.8}},
+    {"size": "M", "is": {"trouserWaistband": 44.2, "frontRise": 34, "inseam": 78.7, "legOpening": 23.2}},
+    {"size": "L", "is": {"frontRise": 34.4, "inseam": 79.4, "legOpening": 23.8, "trouserWaistband": 49.5, "thigh": 43.5}},
+    {"size": "XL", "is": {"frontRise": 35.2, "inseam": 80, "legOpening": 23.8, "trouserWaistband": 52, "thigh": 45.1}}
+  ]},
+  {"brand": ["Engineered Garments", "ENGINEERED GARMENTS"], "garments": ["trousers"], "fit": ["andover"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://nepenthesny.com/products/andover-pant-brown-black-worsted-wool-plaid", "readAt": "2026-12-17", "says": "Measurements on the product pages of Nepenthes New York, the house of the brand, cm, lying flat. Andover pant."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"trouserWaistband": 42, "frontRise": 29, "inseam": 72, "legOpening": 19}},
+    {"size": "M", "is": {"trouserWaistband": 45, "frontRise": 30, "inseam": 75, "legOpening": 19.5}},
+    {"size": "L", "is": {"trouserWaistband": 47, "frontRise": 31, "inseam": 78, "legOpening": 20}}
+  ]}
+]

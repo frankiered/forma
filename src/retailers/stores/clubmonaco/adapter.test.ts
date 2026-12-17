@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { CategoryId } from '@/domain/categories';
+import { parseChart } from '@/server/import/chart';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
 import { collectionFile, page, productFile } from './fixture';
@@ -54,6 +55,23 @@ describe('Club Monaco', () => {
     expect((await read('jacket')).map((p) => [p.title, p.variants[0]!.colour, p.variants[0]!.size, p.variants[0]!.length])).toEqual([['Sample Blazer', 'Charcoal', '40', 'Regular']]);
     expect((await read('knitwear')).map((p) => p.title)).toEqual(['Merino Crew']);
     expect([...(await read('shirt')), ...(await read('shorts'))]).toEqual([]);
+  });
+  test('the numbers in a description stay with the one size that they are for', async () => {
+    const shop: Net = { get: async (url) => ({ url, status: 200, contentType: 'application/json', text: collectionFile, bytes: new Uint8Array(), fetchedAt: at }) };
+    const [pant] = await adapter.lists!.read(shop, 'trousers');
+    expect(pant!.chart!.rows).toEqual([['Size', 'Rise', 'Inseam', 'Leg opening'], ['32', '10½ in', '31 in', '13.5 in']]);
+    const read = parseChart(pant!.chart!.rows, { category: 'trousers', context: pant!.chart!.about, knownSizes: ['32'] });
+    expect(read.measurements.map((m) => [m.size, m.field, m.cm])).toEqual([['32', 'frontRise', 26.67], ['32', 'inseam', 78.74], ['32', 'legOpening', 17.145]]);
+    const [knit] = await adapter.lists!.read(shop, 'knitwear');
+    expect(knit!.chart!.rows).toEqual([['Size', 'Body Length from High Point Shoulder'], ['M', '27 1/4 in']]);
+    // The blazer comes in 36 to 44, and its number is for a size M. The tee gives none.
+    expect((await adapter.lists!.read(shop, 'jacket'))[0]!.chart).toBeUndefined();
+    expect((await adapter.lists!.read(shop, 'tshirt'))[0]!.chart).toBeUndefined();
+  });
+  test('a product page reads the numbers in its description too', () => {
+    const tee = JSON.stringify({ ...(JSON.parse(productFile) as object), description: '<li>Straight fit with a 27.5&rdquo; length; based on a size M</li>' });
+    const p = adapter.parse([{ url: `${b}/products/${handle}`, text: tee, kind: 'data' }], `${b}/products/${handle}`, at);
+    expect(p.measurements.map((m) => [m.size, m.field, m.cm])).toEqual([['M', 'frontLength', 69.85]]);
   });
   test('a product page gives the same garment as the list', () => {
     const crew = JSON.stringify({ ...(JSON.parse(productFile) as object), title: 'Merino Crew', type: 'Men-Sweaters' });

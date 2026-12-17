@@ -127,7 +127,7 @@ describe('the stand-in API answers as the contract says', () => {
 
   it('shows, corrects and checks out a product', async () => {
     const { items } = await call('GET /products', {});
-    expect(new Set(items.map((i) => i.verdict)).size).toBe(4);
+    expect(new Set(items.map((i) => i.verdict))).toEqual(new Set(['strong', 'try_first', 'skip']));
     const p = await call('GET /products/:id', {}, { id: items[0]!.id });
     const size = p.sizes[1]!;
     const typed = await call('PUT /products/:id/measurements', { rows: [{ size, field: 'chest', value: 53, unit: 'cm' }] }, { id: p.id });

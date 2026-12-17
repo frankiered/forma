@@ -1,0 +1,47 @@
+[
+  {"brand": ["Lululemon", "lululemon athletica"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://shop.lululemon.com/help/size-guide/mens", "readAt": "2026-12-17", "says": "Men's tops, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [35, 36]}},
+    {"size": "S", "is": {"chest": [37, 38]}},
+    {"size": "M", "is": {"chest": [39, 40]}},
+    {"size": "L", "is": {"chest": [41, 42]}},
+    {"size": "XL", "is": {"chest": [43, 45]}},
+    {"size": "XXL", "is": {"chest": [46, 48]}},
+    {"size": "3XL", "is": {"chest": [50, 52]}},
+    {"size": "4XL", "is": {"chest": [53, 55]}},
+    {"size": "5XL", "is": {"chest": [56, 58]}}
+  ]},
+  {"brand": ["Lululemon", "lululemon athletica"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://shop.lululemon.com/help/size-guide/mens", "readAt": "2026-12-17", "says": "Men's bottoms by waist number, body in inches. Your waist is 1 in more than the number up to size 40."}, "basis": "published", "sizes": [
+    {"size": "26", "is": {"waist": 27, "hip": 33.5}},
+    {"size": "27", "is": {"waist": 28, "hip": 34.5}},
+    {"size": "28", "is": {"waist": 29, "hip": 35.5}},
+    {"size": "29", "is": {"waist": 30, "hip": 36.5}},
+    {"size": "30", "is": {"waist": 31, "hip": 37.5}},
+    {"size": "31", "is": {"waist": 32, "hip": 38.5}},
+    {"size": "32", "is": {"waist": 33, "hip": 39.5}},
+    {"size": "33", "is": {"waist": 34, "hip": 40.5}},
+    {"size": "34", "is": {"waist": 35, "hip": 41.5}},
+    {"size": "35", "is": {"waist": 36, "hip": 42.5}},
+    {"size": "36", "is": {"waist": 37, "hip": 43.5}},
+    {"size": "37", "is": {"waist": 38, "hip": 44.5}},
+    {"size": "38", "is": {"waist": 39, "hip": 45.5}},
+    {"size": "39", "is": {"waist": 40, "hip": 46.5}},
+    {"size": "40", "is": {"waist": 41, "hip": 47.5}},
+    {"size": "42", "is": {"waist": 46, "hip": 48}},
+    {"size": "44", "is": {"waist": 48, "hip": 50}},
+    {"size": "46", "is": {"waist": 50, "hip": 52}},
+    {"size": "48", "is": {"waist": 52, "hip": 54}},
+    {"size": "50", "is": {"waist": 54, "hip": 56}}
+  ]},
+  {"brand": ["Lululemon", "lululemon athletica"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://www.lululemon.com.au/en-au/help/size-guide", "readAt": "2026-12-17", "says": "Men's bottoms by letter for US sizes, body in cm."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"waist": [65.4, 67.3], "hip": [81.9, 83.8]}},
+    {"size": "XS", "is": {"waist": [71.1, 73.7], "hip": [87.6, 90.2]}},
+    {"size": "S", "is": {"waist": [76.2, 78.7], "hip": [92.7, 95.3]}},
+    {"size": "M", "is": {"waist": [81.3, 83.8], "hip": [97.8, 100.3]}},
+    {"size": "L", "is": {"waist": [86.4, 88.9], "hip": [102.9, 105.4]}},
+    {"size": "XL", "is": {"waist": [91.4, 96.5], "hip": [108, 113]}},
+    {"size": "XXL", "is": {"waist": [99.1, 104.1], "hip": [115.6, 120.7]}},
+    {"size": "3XL", "is": {"waist": [116.8, 121.9], "hip": [122, 127]}},
+    {"size": "4XL", "is": {"waist": [124.5, 129.5], "hip": [129.5, 134.6]}},
+    {"size": "5XL", "is": {"waist": [132.1, 137.2], "hip": [137.2, 142.2]}}
+  ]}
+]

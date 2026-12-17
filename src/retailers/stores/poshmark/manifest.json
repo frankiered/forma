@@ -38,16 +38,16 @@
     },
     "measurements": {
       "status": "partial",
-      "note": "Seller free text (pit to pit, length and similar) is read only when each number has a written unit or the text states one unit. Tested on invented text only: neither live listing contained measurements. Marked retailer_product, landmark same only for pit to pit.",
-      "checkedAt": "2026-12-16"
+      "note": "More than a third of the sellers write measurements into the description, which comes whole with the list. A number is read only when it names what it measures and has a unit, or the text says one unit for all. A waist that can only go all the way around is halved. Landmark same only for pit to pit.",
+      "checkedAt": "2026-12-17"
     }
   },
   "notes": [
     "Listings are one item each, though a seller may list several of one size; the page says so in a note.",
     "Seller is the public closet name only.",
     "/listing/ pages are allowed by robots.txt; /search, /api and /listings are not.",
-    "The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut.",
+    "The data also holds the names of the sellers. They are never taken into a list, and mail addresses in the description are cut. Measurements go into the chart and not into the words.",
     "Lists come from the data inside the category pages. The seller's own choice of subcategory decides the garment, and a title that clearly names another one leaves the piece out.",
-    "The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut."
+    "The data also holds the names of the sellers. They are never taken into a list, and mail addresses in the description are cut. Measurements go into the chart and not into the words."
   ]
 }

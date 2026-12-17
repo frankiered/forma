@@ -48,17 +48,18 @@ const abercrombie: StoreAdapter = {
       };
     })).slice(0, 400);
     const title = plain(own?.productName);
+    const category = categoryFrom(title) ?? undefined;
     const text = plain(`${own?.fabricDetails ?? ''}. ${own?.longDescription ?? ''}`, 3000);
     const garment = own?.garmentMeasurements;
     const rows = [['Size', ...(garment?.baseShoulderToHemMeasurement ? ['Shoulder to hem'] : []), ...(garment?.baseSleeveLengthMeasurement ? ['Sleeve length'] : [])],
       [garment?.baseMeasurementSize ?? '', ...[garment?.baseShoulderToHemMeasurement, garment?.baseSleeveLengthMeasurement].filter((v): v is string => !!v)]];
     const charts = own?.hasGarmentMeasurements && garment?.baseMeasurementSize && rows[0]!.length > 1
-      ? [parseChart(rows, { context: 'Garment measurements laid flat, in inches', kind: 'garment_flat', unit: 'in', reliability: 'retailer_product' })] : [];
+      ? [parseChart(rows, { category, context: 'Garment measurements laid flat, in inches', kind: 'garment_flat', unit: 'in', reliability: 'retailer_product' })] : [];
     const images = (own?.imageSet?.prod ?? []).map((i) => plain(i.mainImageSrc, 500)).filter((i) => i.startsWith('https://'));
     const notes = title ? [`The shop lists garment measurements for size ${garment?.baseMeasurementSize ?? 'M'} only, and its full size chart is not on the page. Paste the chart here to use it.`] : [];
     return assemble({
       retailer: 'abercrombie', url, title, brand: 'Abercrombie & Fitch', country: 'US', currency: 'USD', variants, fetchedAt, notes, images, imageUrl: images[0] ?? null,
-      category: categoryFrom(title) ?? undefined,
+      category,
     }, text, charts);
   },
 };

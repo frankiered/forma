@@ -1,0 +1,49 @@
+[
+  {"brand": ["AMIRI", "Amiri"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://amiri.com/pages/mens-size-chart", "readAt": "2026-12-17", "says": "Men's size chart, body, inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"shoulder": 17.5, "chest": 34.5, "trouserWaist": 26.5, "hip": 33.5}},
+    {"size": "S", "is": {"shoulder": 18, "chest": 36.5, "trouserWaist": 28.5, "hip": 35.5}},
+    {"size": "M", "is": {"shoulder": 18.5, "chest": 38.5, "trouserWaist": 30.5, "hip": 37.5}},
+    {"size": "L", "is": {"shoulder": 19, "chest": 40.5, "trouserWaist": 32.5, "hip": 39.5}},
+    {"size": "XL", "is": {"shoulder": 19.75, "chest": 42.5, "trouserWaist": 34.5, "hip": 41.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 20.5, "chest": 45.5, "trouserWaist": 37.5, "hip": 44.5}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"shoulder": 21.25, "chest": 48.5, "trouserWaist": 40.5, "hip": 47.5}}
+  ]},
+  {"brand": ["AMIRI", "Amiri"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://amiri.com/pages/mens-size-chart", "readAt": "2026-12-17", "says": "Men's size chart, body, inches."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "FR 40", "UK 34"], "is": {"shoulder": 17.75, "chest": 35.5, "trouserWaist": 27.5, "hip": 34.5}},
+    {"size": "46", "also": ["IT 46", "EU 46", "FR 42", "UK 36"], "is": {"shoulder": 18.125, "chest": 37, "trouserWaist": 29, "hip": 36}},
+    {"size": "48", "also": ["IT 48", "EU 48", "FR 44", "UK 38"], "is": {"shoulder": 18.5, "chest": 38.5, "trouserWaist": 30.5, "hip": 37.5}},
+    {"size": "50", "also": ["IT 50", "EU 50", "FR 46", "UK 40"], "is": {"shoulder": 18.875, "chest": 40, "trouserWaist": 32, "hip": 39}},
+    {"size": "52", "also": ["IT 52", "EU 52", "FR 48", "UK 42"], "is": {"shoulder": 19.25, "chest": 41.5, "trouserWaist": 33.5, "hip": 40.5}},
+    {"size": "54", "also": ["IT 54", "EU 54", "FR 50", "UK 44"], "is": {"shoulder": 19.75, "chest": 43.5, "trouserWaist": 35.5, "hip": 42.5}},
+    {"size": "56", "also": ["IT 56", "EU 56", "FR 52", "UK 46"], "is": {"shoulder": 20.25, "chest": 45.5, "trouserWaist": 37.5, "hip": 44.5}},
+    {"size": "58", "also": ["IT 58", "EU 58", "FR 54", "UK 48"], "is": {"shoulder": 20.75, "chest": 47.5, "trouserWaist": 39.5, "hip": 46.5}}
+  ]},
+  {"brand": ["AMIRI", "Amiri"], "garments": ["trousers", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://amiri.com/pages/mens-size-chart", "readAt": "2026-12-17", "says": "Men's size chart, body, inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaist": 26.5, "hip": 33.5}},
+    {"size": "S", "is": {"trouserWaist": 28.5, "hip": 35.5}},
+    {"size": "M", "is": {"trouserWaist": 30.5, "hip": 37.5}},
+    {"size": "L", "is": {"trouserWaist": 32.5, "hip": 39.5}},
+    {"size": "XL", "is": {"trouserWaist": 34.5, "hip": 41.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaist": 37.5, "hip": 44.5}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"trouserWaist": 40.5, "hip": 47.5}}
+  ]},
+  {"brand": ["AMIRI", "Amiri"], "garments": ["trousers", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://amiri.com/pages/mens-size-chart", "readAt": "2026-12-17", "says": "Men's size chart, body, inches."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "EU 44", "FR 40", "UK 34"], "is": {"trouserWaist": 27.5, "hip": 34.5}},
+    {"size": "46", "also": ["IT 46", "EU 46", "FR 42", "UK 36"], "is": {"trouserWaist": 29, "hip": 36}},
+    {"size": "48", "also": ["IT 48", "EU 48", "FR 44", "UK 38"], "is": {"trouserWaist": 30.5, "hip": 37.5}},
+    {"size": "50", "also": ["IT 50", "EU 50", "FR 46", "UK 40"], "is": {"trouserWaist": 32, "hip": 39}},
+    {"size": "52", "also": ["IT 52", "EU 52", "FR 48", "UK 42"], "is": {"trouserWaist": 33.5, "hip": 40.5}},
+    {"size": "54", "also": ["IT 54", "EU 54", "FR 50", "UK 44"], "is": {"trouserWaist": 35.5, "hip": 42.5}},
+    {"size": "56", "also": ["IT 56", "EU 56", "FR 52", "UK 46"], "is": {"trouserWaist": 37.5, "hip": 44.5}},
+    {"size": "58", "also": ["IT 58", "EU 58", "FR 54", "UK 48"], "is": {"trouserWaist": 39.5, "hip": 46.5}}
+  ]},
+  {"brand": ["AMIRI", "Amiri"], "garments": ["jeans"], "of": "body", "unit": "in", "source": {"url": "https://amiri.com/pages/size-chart-mens-ready-to-wear", "readAt": "2026-12-17", "says": "Men's ready to wear, denim sizes beside IT sizes, waist and hip of the body."}, "basis": "published", "sizes": [
+    {"size": "28/29", "also": ["28", "29", "W28", "W29", "XS", "IT 44", "EU 44", "44"], "is": {"trouserWaist": 27.5, "hip": 34.5}},
+    {"size": "30/31", "also": ["30", "31", "W30", "W31", "S", "IT 46", "EU 46", "46"], "is": {"trouserWaist": 29, "hip": 36}},
+    {"size": "32/33", "also": ["32", "33", "W32", "W33", "M", "IT 48", "EU 48", "48"], "is": {"trouserWaist": 30.5, "hip": 37.5}},
+    {"size": "34", "also": ["W34", "L", "IT 50", "EU 50", "50"], "is": {"trouserWaist": 32, "hip": 39}},
+    {"size": "36", "also": ["W36", "XL", "IT 52", "EU 52", "52"], "is": {"trouserWaist": 33.5, "hip": 40.5}},
+    {"size": "38", "also": ["W38", "XXL", "IT 54", "EU 54", "54"], "is": {"trouserWaist": 35, "hip": 42.5}},
+    {"size": "40", "also": ["W40", "XXXL", "IT 56", "EU 56", "56"], "is": {"trouserWaist": 37, "hip": 44.5}}
+  ]}
+]

@@ -1,0 +1,9 @@
+[
+  {"brand": ["Alex Mill"], "stores": ["shopbop"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.shopbop.com/waffle-henley-alex-mill/vp/v=1/1582763463.htm", "readAt": "2026-12-17", "says": "Alex Mill Size Guide on a henley: Neck, Chest and Waist in inches, ranges."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"neck": [13, 13.5], "chest": [32, 34], "waist": [26, 28]}},
+    {"size": "S", "is": {"neck": [14, 14.5], "chest": [34, 36], "waist": [29, 31]}},
+    {"size": "M", "is": {"neck": [15, 15.5], "chest": [37, 40], "waist": [32, 34]}},
+    {"size": "L", "is": {"neck": [16, 16.5], "chest": [40, 42], "waist": [34, 36]}},
+    {"size": "XL", "is": {"neck": [17, 17.5], "chest": [42, 44], "waist": [36, 38]}}
+  ]}
+]

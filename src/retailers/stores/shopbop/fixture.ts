@@ -16,6 +16,13 @@ const hydrate = {
 const table = `<table data-testid="brand-measurement-table"><tbody><tr><th>Brand Size (US)</th><th>Chest (in)</th><th>Waist (in)</th></tr>
 <tr><td>S</td><td>35 - 37</td><td>29 - 31</td></tr><tr><td>M</td><td>38 - 40</td><td>32 - 34</td></tr><tr><td>L</td><td>41 - 43</td><td>35 - 37</td></tr></tbody></table>`;
 
+/** What the shop measured on the one size in its studio, and its note on the fit. */
+export const measured = (size: string, lines: string[], note = '') => `<dl><div><dt>Fit:</dt><dd data-testid="fit-info-fit"><span><span>${note}</span></span></dd></div><dt>Model measurements:</dt><dd>Size ${size}: Sam (6&#x27;1&quot;) usually wears size ${size}</dd></dl>
+<dl><dt>Measurements from size ${size}</dt><dd>${lines.map((l) => `<span>${l}</span>`).join('<br/>')}</dd></dl>`;
+/** Jeans, sold by the inch, with the maker's table for them. */
+export const jeansPage = (rows: string[][], lines: string[]) => page(measured('31', lines)).replaceAll('Test Crew Tee', 'Test Slim Jeans').replace(table, `<table data-testid="brand-measurement-table"><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`)
+  .replace(/"sizes":\[.*?\]\}\]/, '"sizes":[{"name":"30","sizeSins":["s1"]},{"name":"31","sizeSins":["s2"]},{"name":"32X34","sizeSins":["s3"]}]');
+
 export const page = (extra = '') => `<!doctype html><html><head>
 <meta property="og:title" content="Acme Basics Test Crew Tee | Shopbop"><meta property="og:site_name" content="Shopbop">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>

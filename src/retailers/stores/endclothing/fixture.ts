@@ -35,6 +35,11 @@ export const listing = JSON.stringify({ products: [
   entry('testmaker-womens-tee-tm6', 'Testmaker', 'Testmaker Baby T-Shirt', 'T-Shirts', [['Small', true]], 'Womens'),
 ] });
 
+/** The drawer with the size guide. The shop fills the same one with sizes of other countries, with a body, or with the garment. */
+export const guidePage = (...rows: string[][]) => `<html><head><script>Shopify.currency = {"active":"USD","rate":"1.27"}; Shopify.country = "US";</script></head><body><h1>Testmaker Heavy T-Shirt</h1>
+<p>Model is 6ft/1.83m, with a 37.5/93cm chest, and is wearing a size Medium</p><dialog><div class="drw-SizeGuide"><h2 class="drw-SizeGuide_Title">Testmaker size guide</h2>
+<div class="drw-SizeGuide_Table"><table>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div></div></dialog></body></html>`;
+
 export const conversionPage = `<html><head><script>Shopify.currency = {"active":"USD","rate":"1.27"}; Shopify.country = "US";</script></head><body><h1>Testmaker Heavy T-Shirt</h1><p>Style Code: TM001-BLK</p>
 <table><thead><tr><th></th><th>UK/US</th><th>EU/FR/IT</th></tr></thead>
 <tbody><tr><td>Small</td><td>34-36</td><td>46</td></tr><tr><td>Medium</td><td>38-40</td><td>48</td></tr></tbody></table></body></html>`;

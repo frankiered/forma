@@ -1,0 +1,15 @@
+[
+  {"brand": ["MKI"], "stores": ["endclothing"], "garments": ["tshirt"], "fit": ["uniform t-shirt"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.endclothing.com/en-us/products/mki-uniform-t-shirt-mki-unitshrt-neutl", "readAt": "2026-12-17", "says": "Drawer on the Uniform tee: Shoulder, Chest, Sleeve, Back, no unit. Inches and flat, as MKI's own pages give the same columns in both units."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"shoulder": 21.5, "chest": 22.5, "sleeveLength": 8, "backLength": 25.5}},
+    {"size": "M", "is": {"shoulder": 23, "chest": 24, "sleeveLength": 8.5, "backLength": 26.5}},
+    {"size": "L", "is": {"shoulder": 24, "chest": 25, "sleeveLength": 9, "backLength": 28}},
+    {"size": "XL", "is": {"shoulder": 25.5, "chest": 27, "sleeveLength": 9.5, "backLength": 29}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 26, "chest": 27.5, "sleeveLength": 10, "backLength": 30}}
+  ]},
+  {"brand": ["MKI"], "stores": ["endclothing"], "garments": ["knitwear"], "fit": ["double knit crewneck"], "of": "garment", "unit": "in", "widths": "flat", "source": {"url": "https://www.endclothing.com/en-us/products/mki-double-knit-crewneck-mki-dblknit-crw-brn", "readAt": "2026-12-17", "says": "Drawer on the Double Knit crewneck: Shoulder, Chest, Sleeve, no unit. Inches and flat, as on MKI's own pages."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"shoulder": 24, "chest": 26, "sleeveLength": 23}},
+    {"size": "M", "is": {"shoulder": 24, "chest": 27, "sleeveLength": 23.5}},
+    {"size": "L", "is": {"shoulder": 25, "chest": 29, "sleeveLength": 24}},
+    {"size": "XL", "is": {"shoulder": 25, "chest": 30, "sleeveLength": 24.5}}
+  ]}
+]

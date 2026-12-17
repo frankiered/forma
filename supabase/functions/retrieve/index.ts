@@ -1,7 +1,7 @@
 import type { CategoryId } from '@/domain/categories';
 import { createHandler } from './handler';
 import { createQueue } from './jobs';
-import { leave, refresh, run, runPart, type PartOptions, type Rounds, type Running } from './run';
+import { leave, readOn, refresh, run, runPart, type PartOptions, type Rounds, type Running } from './run';
 import type { Part, PartResult } from './search';
 
 /** Supabase gives every function its own address and keys. The newer keys arrive as a list by name. */
@@ -32,16 +32,17 @@ async function elsewhere(part: Part, signal: AbortSignal): Promise<PartResult> {
     if (last || r.status < 500) throw new Error(`A part of a search ended with ${r.status}.`);
   }
 }
-/** The next garments of the daily round. A request that gets lost would leave them unread until tomorrow. */
-async function handOn(garments: CategoryId[], turn: number): Promise<void> {
+/** The next minute of the daily round. A request that gets lost would leave the rest unread until tomorrow. */
+async function handOn(what: { refresh: CategoryId[]; turn: number } | { pages: { turn: number; without: string[] } }): Promise<void> {
   for (let left = 3; left; left--) {
-    const ok = await ask('retrieve', { refresh: garments, turn }, AbortSignal.timeout(10_000)).then(async (r) => { await r.body?.cancel(); return r.ok; }, () => false);
+    const ok = await ask('retrieve', what, AbortSignal.timeout(10_000)).then(async (r) => { await r.body?.cancel(); return r.ok; }, () => false);
     if (ok) return;
     // Over the limit of calls, the window of a minute has to pass first.
     await new Promise((r) => setTimeout(r, 20_000));
   }
-  console.error(`round could not hand on ${garments.join(', ')}`);
+  console.error(`round could not hand on ${'refresh' in what ? what.refresh.join(', ') : 'its pages'}`);
 }
+const turnMs = Deno.env.get('FORMA_ROUND_TURN_MS') ? Number(Deno.env.get('FORMA_ROUND_TURN_MS')) : undefined;
 const running: Running = new Map();
 /** Names this worker, to see how the platform spreads the work. */
 const worker = crypto.randomUUID().slice(0, 8);
@@ -66,7 +67,10 @@ Deno.serve(createHandler({
   start: (jobId) => later(jobId.slice(0, 8), run(jobId, queue, { ...options, running, elsewhere })),
   refresh: (garments, turn) => later('round', refresh(garments, queue, {
     part: (part) => elsewhere(part, AbortSignal.timeout(50_000)),
-    next: (left) => handOn(left, turn + 1), rounds, turnMs: Deno.env.get('FORMA_ROUND_TURN_MS') ? Number(Deno.env.get('FORMA_ROUND_TURN_MS')) : undefined,
+    next: (left) => handOn({ refresh: left, turn: turn + 1 }), pages: () => handOn({ pages: { turn: 0, without: [] } }), rounds, turnMs,
+  })),
+  pages: (turn, without) => later('pages', readOn(turn, without, queue, {
+    part: (part) => elsewhere(part, AbortSignal.timeout(50_000)), next: (n, left) => handOn({ pages: { turn: n, without: left } }), turnMs,
   })),
   async check() {
     const works = (p: Promise<unknown>) => p.then(() => true, () => false);

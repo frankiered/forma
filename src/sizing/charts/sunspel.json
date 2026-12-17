@@ -1,0 +1,297 @@
+[
+  {"brand": ["Sunspel"], "garments": ["trousers"], "fit": ["Men's Regular Fit Chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-regular-fit-chino-in-navy-mtrs3113-buaa", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half waist, half seat, inside leg. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 37.5, "hip": 49.5, "inseam": [81, 86], "legOpening": 18}},
+    {"size": "30", "is": {"trouserWaistband": 40, "hip": 52, "inseam": [81, 86], "legOpening": 18.5}},
+    {"size": "31", "is": {"trouserWaistband": 41.3, "hip": 53.3, "inseam": [81, 86], "legOpening": 18.8}},
+    {"size": "32", "is": {"trouserWaistband": 42.5, "hip": 54.5, "inseam": [81, 86], "legOpening": 19}},
+    {"size": "33", "is": {"trouserWaistband": 43.8, "hip": 55.8, "inseam": [81, 86], "legOpening": 19.3}},
+    {"size": "34", "is": {"trouserWaistband": 45, "hip": 57, "inseam": [81, 86], "legOpening": 19.5}},
+    {"size": "35", "is": {"trouserWaistband": 46.3, "hip": 58.3, "inseam": [81, 86], "legOpening": 19.8}},
+    {"size": "36", "is": {"trouserWaistband": 47.5, "hip": 59.5, "inseam": [81, 86], "legOpening": 20}},
+    {"size": "38", "is": {"trouserWaistband": 50, "hip": 62, "inseam": [81, 86], "legOpening": 20.5}},
+    {"size": "40", "is": {"trouserWaistband": 52.5, "hip": 64.5, "inseam": [81, 86], "legOpening": 21}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["jacket"], "fit": ["Men's Corduroy Harrington Jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-corduroy-harrington-jacket-in-dark-chocolate-mjac7242-brgs", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 52.5, "sleeveLength": 63, "backLength": 68.5}},
+    {"size": "S", "is": {"chest": 55, "sleeveLength": 64, "backLength": 69.5}},
+    {"size": "M", "is": {"chest": 57.5, "sleeveLength": 65, "backLength": 70.5}},
+    {"size": "L", "is": {"chest": 60, "sleeveLength": 66, "backLength": 71.5}},
+    {"size": "XL", "is": {"chest": 62.5, "sleeveLength": 67, "backLength": 72.5}},
+    {"size": "XXL", "is": {"chest": 65, "sleeveLength": 68, "backLength": 73.5}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["shirt"], "fit": ["Men's Button Down Oxford Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-button-down-oxford-shirt-in-light-khaki-msht2165-gndx", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 50.5, "sleeveLength": 63, "backLength": 75.8}},
+    {"size": "S", "is": {"chest": 53, "sleeveLength": 64, "backLength": 76.8}},
+    {"size": "M", "is": {"chest": 55, "sleeveLength": 65, "backLength": 77.8}},
+    {"size": "L", "is": {"chest": 58, "sleeveLength": 66, "backLength": 78.8}},
+    {"size": "XL", "is": {"chest": 60.5, "sleeveLength": 67, "backLength": 79.8}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 63, "sleeveLength": 68, "backLength": 80.8}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["shirt"], "fit": ["Men's Button Down Flannel Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-button-down-flannel-shirt-in-loden-green-msht2131-gnjj", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 49.5, "sleeveLength": 63, "backLength": 75.8}},
+    {"size": "S", "is": {"chest": 52, "sleeveLength": 64, "backLength": 76.8}},
+    {"size": "M", "is": {"chest": 54.5, "sleeveLength": 65, "backLength": 77.8}},
+    {"size": "L", "is": {"chest": 57, "sleeveLength": 66, "backLength": 78.8}},
+    {"size": "XL", "is": {"chest": 59.5, "sleeveLength": 67, "backLength": 79.8}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 68, "backLength": 80.8}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 64.5, "sleeveLength": 69, "backLength": 81.8}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["shirt"], "fit": ["Men's Linen Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-linen-shirt-in-cool-blue-msht2106-buwh", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 49.5, "sleeveLength": 63, "backLength": 75.8}},
+    {"size": "S", "is": {"chest": 52, "sleeveLength": 64, "backLength": 76.8}},
+    {"size": "M", "is": {"chest": 54.5, "sleeveLength": 65, "backLength": 77.8}},
+    {"size": "L", "is": {"chest": 57, "sleeveLength": 66, "backLength": 78.8}},
+    {"size": "XL", "is": {"chest": 59.5, "sleeveLength": 67, "backLength": 79.8}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 68, "backLength": 80.8}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 64.5, "sleeveLength": 69, "backLength": 81.8}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["shorts"], "fit": ["Men's Chino Shorts"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-chino-shorts-in-dark-stone-mshr3517-whdc", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half waist, half seat, inside leg."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 37.5, "hip": 49.5, "inseam": 23, "legOpening": 25}},
+    {"size": "30", "is": {"trouserWaistband": 40, "hip": 52, "inseam": 23, "legOpening": 25.5}},
+    {"size": "32", "is": {"trouserWaistband": 42.5, "hip": 54.5, "inseam": 23, "legOpening": 26}},
+    {"size": "34", "is": {"trouserWaistband": 45, "hip": 57, "inseam": 23, "legOpening": 26.5}},
+    {"size": "36", "is": {"trouserWaistband": 47.5, "hip": 59.5, "inseam": 23, "legOpening": 27}},
+    {"size": "38", "is": {"trouserWaistband": 50, "hip": 62, "inseam": 23, "legOpening": 27.5}},
+    {"size": "40", "is": {"trouserWaistband": 52.5, "hip": 64.5, "inseam": 23, "legOpening": 28}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["polo"], "fit": ["Men's Riviera Polo Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-cotton-riviera-polo-shirt-navy-mpol1026", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Slim fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 45, "sleeveLength": 21, "backLength": 68}},
+    {"size": "S", "is": {"chest": 48, "sleeveLength": 22, "backLength": 70}},
+    {"size": "M", "is": {"chest": 51.5, "sleeveLength": 22, "backLength": 72}},
+    {"size": "L", "is": {"chest": 55, "sleeveLength": 23, "backLength": 74}},
+    {"size": "XL", "is": {"chest": 58.5, "sleeveLength": 24, "backLength": 76}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 25, "backLength": 78}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 65, "sleeveLength": 26, "backLength": 80}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["trousers"], "fit": ["Men's Slim Fit Chino"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-slim-fit-chino-in-slate-blue-mtrs3102-buua", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half waist, half seat, inside leg. Slim fit."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 37.5, "hip": 48.5, "inseam": [81, 86], "legOpening": 16.5}},
+    {"size": "30", "is": {"trouserWaistband": 40, "hip": 50.5, "inseam": [81, 86], "legOpening": 17}},
+    {"size": "31", "is": {"trouserWaistband": 41.3, "hip": 51.8, "inseam": [81, 86], "legOpening": 17.3}},
+    {"size": "32", "is": {"trouserWaistband": 42.5, "hip": 53, "inseam": [81, 86], "legOpening": 17.5}},
+    {"size": "33", "is": {"trouserWaistband": 43.8, "hip": 54.3, "inseam": [81, 86], "legOpening": 17.8}},
+    {"size": "34", "is": {"trouserWaistband": 45, "hip": 55.5, "inseam": [81, 86], "legOpening": 18}},
+    {"size": "35", "is": {"trouserWaistband": 46.3, "hip": 56.8, "inseam": [81, 86], "legOpening": 18.3}},
+    {"size": "36", "is": {"trouserWaistband": 47.5, "hip": 58, "inseam": [81, 86], "legOpening": 18.5}},
+    {"size": "38", "is": {"trouserWaistband": 50, "hip": 60.5, "inseam": [81, 86], "legOpening": 19}},
+    {"size": "40", "is": {"trouserWaistband": 52.5, "hip": 63, "inseam": [81, 86], "legOpening": 19.5}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["knitwear"], "fit": ["Men's Loopback Sweatshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-loopback-sweatshirt-in-salt-blue-mswe1516-buyd", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": 45, "sleeveLength": 63}},
+    {"size": "XS", "is": {"chest": 48, "sleeveLength": 64}},
+    {"size": "S", "is": {"chest": 51, "sleeveLength": 65}},
+    {"size": "M", "is": {"chest": 54, "sleeveLength": 66}},
+    {"size": "L", "is": {"chest": 57, "sleeveLength": 67}},
+    {"size": "XL", "is": {"chest": 60, "sleeveLength": 68}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 63, "sleeveLength": 69}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["polo"], "fit": ["Men's Cashmere Knitted Polo Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-cashmere-knitted-polo-shirt-in-swansdown-mpol8293-whii", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 47, "sleeveLength": 62, "backLength": 66}},
+    {"size": "S", "is": {"chest": 50, "sleeveLength": 63, "backLength": 67}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 64, "backLength": 68}},
+    {"size": "L", "is": {"chest": 56, "sleeveLength": 65, "backLength": 69}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 66, "backLength": 70}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 67, "backLength": 71}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["knitwear"], "fit": ["Men's Cashmere Half Zip Jumper"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-cashmere-half-zip-jumper-in-taupe-mjum8299-brhi", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 47, "sleeveLength": 62}},
+    {"size": "S", "is": {"chest": 50, "sleeveLength": 63}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 64}},
+    {"size": "L", "is": {"chest": 56, "sleeveLength": 65}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 66}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 67}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["jacket"], "fit": ["Men's Linen Blazer"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-linen-blazer-in-light-navy-mjac7186-buaf", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "36", "is": {"chest": 49.5, "sleeveLength": 62, "backLength": 73.5}},
+    {"size": "38", "is": {"chest": 52, "sleeveLength": 63, "backLength": 74.5}},
+    {"size": "40", "is": {"chest": 54.5, "sleeveLength": 64, "backLength": 75.5}},
+    {"size": "42", "is": {"chest": 57, "sleeveLength": 65, "backLength": 76.5}},
+    {"size": "44", "is": {"chest": 59.5, "sleeveLength": 66, "backLength": 77.5}},
+    {"size": "46", "is": {"chest": 62, "sleeveLength": 67, "backLength": 78.5}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["knitwear"], "fit": ["Men's Cashmere Crew Neck Jumper"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-cashmere-crew-neck-jumper-in-chestnut-melange-mjum8291-brhk", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 47, "sleeveLength": 62}},
+    {"size": "S", "is": {"chest": 50, "sleeveLength": 63}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 64}},
+    {"size": "L", "is": {"chest": 56, "sleeveLength": 65}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 66}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 67}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["knitwear"], "fit": ["Men's Lambswool Crew Neck Jumper"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-lambswool-crew-neck-jumper-in-denim-twist-mjum8066-buxl", "readAt": "2026-12-17", "says": "Product measurements, flat: half chest from underarm to underarm. The sleeve is a raglan, measured from the neckline (76 cm for M), so it is left out. Regular fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 47}},
+    {"size": "S", "is": {"chest": 50}},
+    {"size": "M", "is": {"chest": 53}},
+    {"size": "L", "is": {"chest": 56}},
+    {"size": "XL", "is": {"chest": 59}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["tshirt"], "fit": ["Men's Long Sleeve Heavyweight T-shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-long-sleeve-heavyweight-tshirt-in-bakelite-mtsh0182-rdel", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Relaxed fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 47, "sleeveLength": 63, "backLength": 70}},
+    {"size": "S", "is": {"chest": 50, "sleeveLength": 64, "backLength": 71}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 65, "backLength": 72}},
+    {"size": "L", "is": {"chest": 56, "sleeveLength": 66, "backLength": 74}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 67, "backLength": 76}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 68, "backLength": 78}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["polo"], "fit": ["Men's Piqué Polo Shirt", "Men's Pique Polo Shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-pique-polo-shirt-in-ink-blue-mpol1028-buwx", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat: half chest from underarm to underarm, sleeve from the top of its head, back length from the highest point of the shoulder seam. Slim fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 45.5, "sleeveLength": 21, "backLength": 70}},
+    {"size": "S", "is": {"chest": 48.5, "sleeveLength": 21.5, "backLength": 71}},
+    {"size": "M", "is": {"chest": 51.5, "sleeveLength": 22, "backLength": 72}},
+    {"size": "L", "is": {"chest": 54.5, "sleeveLength": 22.5, "backLength": 74}},
+    {"size": "XL", "is": {"chest": 57.5, "sleeveLength": 23, "backLength": 76}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 60.5, "sleeveLength": 23.5, "backLength": 78}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 63.5, "sleeveLength": 24, "backLength": 80}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["shorts"], "fit": ["Men's Drawstring Swim Shorts"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-upcycled-marine-plastic-drawstring-swim-short-in-navy-1", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat, as the app read them from its page: 1/2 waist."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 37}},
+    {"size": "S", "is": {"trouserWaistband": 39.5}},
+    {"size": "M", "is": {"trouserWaistband": 42}},
+    {"size": "L", "is": {"trouserWaistband": 44.5}},
+    {"size": "XL", "is": {"trouserWaistband": 47}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 49.5}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["tshirt"], "fit": ["Men's Classic T-shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-short-sleeve-crew-neck-t-shirt-white", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat, as the app read them from its page: 1/2 chest, sleeve length and back length. Slim fit."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": 42, "sleeveLength": 21, "backLength": 66.5}},
+    {"size": "XS", "is": {"chest": 45, "sleeveLength": 21.5, "backLength": 68.5}},
+    {"size": "S", "is": {"chest": 48, "sleeveLength": 22, "backLength": 70.5}},
+    {"size": "M", "is": {"chest": 51, "sleeveLength": 22.5, "backLength": 71.5}},
+    {"size": "L", "is": {"chest": 54, "sleeveLength": 23, "backLength": 73.5}},
+    {"size": "XL", "is": {"chest": 57, "sleeveLength": 23.5, "backLength": 75.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 60, "sleeveLength": 24, "backLength": 77.5}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 63, "sleeveLength": 24.5, "backLength": 79.5}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["tshirt"], "fit": ["Men's Brushed Cotton T-shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-brushed-cotton-tshirt-in-midnight-navy-mtsh0199-buvn", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat, as the app read them from its page: 1/2 chest, sleeve length and back length. Relaxed fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 47, "sleeveLength": 23, "backLength": 69}},
+    {"size": "S", "is": {"chest": 50, "sleeveLength": 23.5, "backLength": 70}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 24, "backLength": 71}},
+    {"size": "L", "is": {"chest": 56, "sleeveLength": 24.5, "backLength": 73}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 25, "backLength": 75}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 25.5, "backLength": 76}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["tshirt"], "fit": ["Men's Riviera Midweight T-shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-riviera-midweight-tshirt-in-navy-mtsh0007r-buaa", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat, as the app read them from its page: 1/2 chest, sleeve length and back length."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 46.5, "sleeveLength": 20.5, "backLength": 68}},
+    {"size": "S", "is": {"chest": 49.5, "sleeveLength": 21, "backLength": 69}},
+    {"size": "M", "is": {"chest": 52.5, "sleeveLength": 21.5, "backLength": 70}},
+    {"size": "L", "is": {"chest": 55.5, "sleeveLength": 22, "backLength": 72}},
+    {"size": "XL", "is": {"chest": 58.5, "sleeveLength": 22.5, "backLength": 74}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 61.5, "sleeveLength": 23, "backLength": 76}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": 64.5, "sleeveLength": 23.5, "backLength": 78}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["tshirt"], "fit": ["Men's Classic Long Sleeve T-shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-long-staple-cotton-long-sleeve-t-shirt-in-black", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat, as the app read them from its page: 1/2 chest, sleeve length and back length. Slim fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 45, "sleeveLength": 62, "backLength": 69.5}},
+    {"size": "S", "is": {"chest": 48, "sleeveLength": 63, "backLength": 70.5}},
+    {"size": "M", "is": {"chest": 51, "sleeveLength": 64, "backLength": 71.5}},
+    {"size": "L", "is": {"chest": 54, "sleeveLength": 65, "backLength": 73.5}},
+    {"size": "XL", "is": {"chest": 57, "sleeveLength": 66, "backLength": 75.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 60, "sleeveLength": 67, "backLength": 77.5}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["tshirt"], "fit": ["Men's Relaxed Fit Heavyweight T-shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-relaxed-fit-heavyweight-tshirt-in-midnight-navy-mtsh0181-buvn", "readAt": "2026-12-17", "says": "Product measurements of this piece, flat, as the app read them from its page: 1/2 chest, sleeve length and back length. Relaxed fit."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 47, "sleeveLength": 23, "backLength": 70}},
+    {"size": "S", "is": {"chest": 50, "sleeveLength": 23.5, "backLength": 71}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 24, "backLength": 72}},
+    {"size": "L", "is": {"chest": 56, "sleeveLength": 24.5, "backLength": 74}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 25, "backLength": 76}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 62, "sleeveLength": 25.5, "backLength": 78}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-short-sleeve-crew-neck-t-shirt-white", "readAt": "2026-12-17", "says": "Middle of the Classic, Brushed Cotton, Riviera Midweight and Relaxed Fit Heavyweight T-shirts, each with its own table. No sleeve, because others may be long."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XS", "is": {"chest": 46.75, "backLength": 68.75}},
+    {"size": "S", "is": {"chest": 49.75, "backLength": 70.25}},
+    {"size": "M", "is": {"chest": 52.75, "backLength": 71.25}},
+    {"size": "L", "is": {"chest": 55.75, "backLength": 73.25}},
+    {"size": "XL", "is": {"chest": 58.75, "backLength": 75.25}},
+    {"size": "XXL", "is": {"chest": 61.75, "backLength": 76.75}},
+    {"size": "XXXL", "is": {"chest": 63.75, "backLength": 78.75}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["tshirt"], "fit": ["Long Sleeve", "Long-Sleeve", "Long-Sleeved"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-long-staple-cotton-long-sleeve-t-shirt-in-black", "readAt": "2026-12-17", "says": "Middle of the Classic Long Sleeve and the Long Sleeve Heavyweight T-shirt, each with its own table."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"chest": 46, "sleeveLength": 62.5, "backLength": 69.75}},
+    {"size": "S", "is": {"chest": 49, "sleeveLength": 63.5, "backLength": 70.75}},
+    {"size": "M", "is": {"chest": 52, "sleeveLength": 64.5, "backLength": 71.75}},
+    {"size": "L", "is": {"chest": 55, "sleeveLength": 65.5, "backLength": 73.75}},
+    {"size": "XL", "is": {"chest": 58, "sleeveLength": 66.5, "backLength": 75.75}},
+    {"size": "XXL", "is": {"chest": 61, "sleeveLength": 67.5, "backLength": 77.75}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["polo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-cotton-riviera-polo-shirt-navy-mpol1026", "readAt": "2026-12-17", "says": "Middle of the Riviera and Piqué polo shirts, both slim. No sleeve, because others may be long."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "XS", "is": {"chest": 45.25, "backLength": 69}},
+    {"size": "S", "is": {"chest": 48.25, "backLength": 70.5}},
+    {"size": "M", "is": {"chest": 51.5, "backLength": 72}},
+    {"size": "L", "is": {"chest": 54.75, "backLength": 74}},
+    {"size": "XL", "is": {"chest": 58, "backLength": 76}},
+    {"size": "XXL", "is": {"chest": 61.25, "backLength": 78}},
+    {"size": "XXXL", "is": {"chest": 64.25, "backLength": 80}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-button-down-oxford-shirt-in-light-khaki-msht2165-gndx", "readAt": "2026-12-17", "says": "Middle of the Button Down Oxford, Button Down Flannel and Linen shirts, all regular fit, each with its own table."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"chest": 49.5, "sleeveLength": 63, "backLength": 75.75}},
+    {"size": "S", "is": {"chest": 52, "sleeveLength": 64, "backLength": 76.75}},
+    {"size": "M", "is": {"chest": 54.5, "sleeveLength": 65, "backLength": 77.75}},
+    {"size": "L", "is": {"chest": 57, "sleeveLength": 66, "backLength": 78.75}},
+    {"size": "XL", "is": {"chest": 59.5, "sleeveLength": 67, "backLength": 79.75}},
+    {"size": "XXL", "is": {"chest": 62, "sleeveLength": 68, "backLength": 80.75}},
+    {"size": "XXXL", "is": {"chest": 64.5, "sleeveLength": 69, "backLength": 81.75}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["shirt"], "fit": ["Short Sleeve", "Short-Sleeve", "Camp Collar"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-button-down-oxford-shirt-in-light-khaki-msht2165-gndx", "readAt": "2026-12-17", "says": "The middle of three long-sleeved shirts without its sleeve, for shirts with short sleeves."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"chest": 49.5, "backLength": 75.75}},
+    {"size": "S", "is": {"chest": 52, "backLength": 76.75}},
+    {"size": "M", "is": {"chest": 54.5, "backLength": 77.75}},
+    {"size": "L", "is": {"chest": 57, "backLength": 78.75}},
+    {"size": "XL", "is": {"chest": 59.5, "backLength": 79.75}},
+    {"size": "XXL", "is": {"chest": 62, "backLength": 80.75}},
+    {"size": "XXXL", "is": {"chest": 64.5, "backLength": 81.75}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-cashmere-crew-neck-jumper-in-chestnut-melange-mjum8291-brhk", "readAt": "2026-12-17", "says": "Middle of the Cashmere Crew Neck, Cashmere Half Zip and Lambswool Crew Neck jumpers. All three have the same half chest."}, "basis": "sampled", "pieces": 3, "sizes": [
+    {"size": "XS", "is": {"chest": 47, "sleeveLength": 62}},
+    {"size": "S", "is": {"chest": 50, "sleeveLength": 63}},
+    {"size": "M", "is": {"chest": 53, "sleeveLength": 64}},
+    {"size": "L", "is": {"chest": 56, "sleeveLength": 65}},
+    {"size": "XL", "is": {"chest": 59, "sleeveLength": 66}},
+    {"size": "XXL", "is": {"chest": 62, "sleeveLength": 67}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://us.sunspel.com/products/mens-regular-fit-chino-in-navy-mtrs3113-buaa", "readAt": "2026-12-17", "says": "Middle of the Regular Fit and the Slim Fit Chino. Their waists are the same, seat and leg opening differ by 1.5 cm."}, "basis": "sampled", "pieces": 2, "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 37.5, "hip": 49, "inseam": 83.5, "legOpening": 17.25}},
+    {"size": "30", "is": {"trouserWaistband": 40, "hip": 51.25, "inseam": 83.5, "legOpening": 17.75}},
+    {"size": "31", "is": {"trouserWaistband": 41.25, "hip": 52.5, "inseam": 83.5, "legOpening": 18}},
+    {"size": "32", "is": {"trouserWaistband": 42.5, "hip": 53.75, "inseam": 83.5, "legOpening": 18.25}},
+    {"size": "33", "is": {"trouserWaistband": 43.75, "hip": 55, "inseam": 83.5, "legOpening": 18.5}},
+    {"size": "34", "is": {"trouserWaistband": 45, "hip": 56.25, "inseam": 83.5, "legOpening": 18.75}},
+    {"size": "35", "is": {"trouserWaistband": 46.25, "hip": 57.5, "inseam": 83.5, "legOpening": 19}},
+    {"size": "36", "is": {"trouserWaistband": 47.5, "hip": 58.75, "inseam": 83.5, "legOpening": 19.25}},
+    {"size": "38", "is": {"trouserWaistband": 50, "hip": 61.25, "inseam": 83.5, "legOpening": 19.75}},
+    {"size": "40", "is": {"trouserWaistband": 52.5, "hip": 63.75, "inseam": 83.5, "legOpening": 20.25}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["tshirt", "polo", "knitwear"], "of": "body", "unit": "cm", "source": {"url": "https://us.sunspel.com/products/mens-cotton-riviera-polo-shirt-navy-mpol1026", "readAt": "2026-12-17", "says": "Body measurements on the piece's page, with no word on how they are taken."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": [83.8, 86.4], "waist": [68.6, 71.1], "hip": [86.4, 88.9]}},
+    {"size": "XS", "is": {"chest": [88.9, 91.4], "waist": [73.7, 76.2], "hip": [91.4, 94]}},
+    {"size": "S", "is": {"chest": [94, 96.5], "waist": [78.7, 81.3], "hip": [96.5, 99]}},
+    {"size": "M", "is": {"chest": [99, 101.6], "waist": [83.8, 86.4], "hip": [101.6, 104.1]}},
+    {"size": "L", "is": {"chest": [104.1, 106.7], "waist": [88.9, 91.4], "hip": [106.7, 109.1]}},
+    {"size": "XL", "is": {"chest": [109.1, 111.8], "waist": [94, 96.5], "hip": [111.8, 114.2]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [114.2, 116.8], "waist": [99, 101.6], "hip": [116.8, 119.4]}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": [119.4, 121.9], "waist": [104.1, 106.7], "hip": [121.9, 124.5]}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["shirt"], "of": "body", "unit": "cm", "source": {"url": "https://us.sunspel.com/products/mens-button-down-oxford-shirt-in-light-khaki-msht2165-gndx", "readAt": "2026-12-17", "says": "Body measurements on the piece's page, with no word on how they are taken. Single numbers here: the upper end of the ranges on jumpers and polos."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"neck": 35.5, "chest": 86.4, "waist": 71.1, "hip": 88.9}},
+    {"size": "XS", "is": {"neck": 37, "chest": 91.4, "waist": 76.2, "hip": 94}},
+    {"size": "S", "is": {"neck": 38, "chest": 96.5, "waist": 81.3, "hip": 99}},
+    {"size": "M", "is": {"neck": 40.5, "chest": 101.6, "waist": 86.4, "hip": 104.1}},
+    {"size": "L", "is": {"neck": 42, "chest": 106.7, "waist": 91.4, "hip": 109.1}},
+    {"size": "XL", "is": {"neck": 43, "chest": 111.8, "waist": 96.5, "hip": 114.2}},
+    {"size": "XXL", "also": ["2XL"], "is": {"neck": 44.5, "chest": 116.8, "waist": 101.6, "hip": 119.4}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"neck": 46, "chest": 121.9, "waist": 106.7, "hip": 124.5}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["jacket"], "of": "body", "unit": "cm", "source": {"url": "https://us.sunspel.com/products/mens-linen-blazer-in-light-navy-mjac7186-buaf", "readAt": "2026-12-17", "says": "Body measurements on the piece's page, with no word on how they are taken. The blazer table gives each letter with its number."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["36", "XS/36"], "is": {"chest": 91.4, "waist": 76.2, "hip": 94}},
+    {"size": "S", "also": ["38", "S/38"], "is": {"chest": 96.5, "waist": 81.3, "hip": 99}},
+    {"size": "M", "also": ["40", "M/40"], "is": {"chest": 101.6, "waist": 86.4, "hip": 104.1}},
+    {"size": "L", "also": ["42", "L/42"], "is": {"chest": 106.7, "waist": 91.4, "hip": 109.1}},
+    {"size": "XL", "also": ["44", "XL/44"], "is": {"chest": 111.8, "waist": 96.5, "hip": 114.2}},
+    {"size": "XXL", "also": ["46", "XXL/46", "2XL"], "is": {"chest": 116.8, "waist": 101.6, "hip": 119.4}}
+  ]},
+  {"brand": ["Sunspel"], "garments": ["trousers", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://us.sunspel.com/products/mens-regular-fit-chino-in-navy-mtrs3113-buaa", "readAt": "2026-12-17", "says": "Body measurements on the piece's page, with no word on how they are taken. Letters only: the page does not say which waist size each letter is."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"trouserWaist": 71.1, "hip": 88.9}},
+    {"size": "XS", "is": {"trouserWaist": 76.2, "hip": 94}},
+    {"size": "S", "is": {"trouserWaist": 81.3, "hip": 99}},
+    {"size": "M", "is": {"trouserWaist": 86.4, "hip": 104.1}},
+    {"size": "L", "is": {"trouserWaist": 91.4, "hip": 109.1}},
+    {"size": "XL", "is": {"trouserWaist": 96.5, "hip": 114.2}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaist": 101.6, "hip": 119.4}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"trouserWaist": 106.7, "hip": 124.5}}
+  ]}
+]

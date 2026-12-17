@@ -1,0 +1,10 @@
+[
+  {"brand": ["RAILS"], "stores": ["shopbop"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.shopbop.com/gracy-rails/vp/v=1/1501773903.htm", "readAt": "2026-12-17", "says": "RAILS Size Guide on a shirt: Neck, Chest and Waist in inches. The waist of XS is printed as 28-39, a slip, and is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"neck": 13.5, "chest": [34, 36]}},
+    {"size": "S", "is": {"neck": 14.5, "chest": [36, 38], "waist": [30, 31]}},
+    {"size": "M", "is": {"neck": 15.5, "chest": [38, 40], "waist": [32, 34]}},
+    {"size": "L", "is": {"neck": 16.5, "chest": [42, 44], "waist": [35, 38]}},
+    {"size": "XL", "is": {"neck": 17.5, "chest": [46, 48], "waist": [39, 43]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"neck": 18.5, "chest": [50, 52], "waist": [44, 48]}}
+  ]}
+]

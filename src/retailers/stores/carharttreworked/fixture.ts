@@ -10,7 +10,7 @@ export const jackets = JSON.stringify({ products: [
 ] });
 export const pants = JSON.stringify({ products: [
   listed('test-twill-dungaree_1_blk', 'Test Twill Dungaree', ['Bottoms', 'Black'], 'W36-L34'), listed('test-denim-dungaree_2_491', 'Test Double-Front Denim Dungaree', ['Bottoms', 'Blue', 'Erie'], 'W42 L34'), listed('test-five-pocket-jean_3_491', 'Test Five Pocket Jean', ['Bottoms', 'Blue'], 'W32 L30'),
-  listed('test-cargo-short_4_des', 'Test Cargo Short', ['Bottoms', 'Desert'], 'W34'), listed('test-bib_5_brn', 'Test Duck Bib Overall', ['Bottoms', 'Brown'], 'W34 L32'), listed('test-waist-overall_6_brn', 'Test Waist Overall', ['Bottoms', 'Brown'], 'W40 L28'),
+  listed('test-cargo-short_4_des', 'Test 11" Cargo Short', ['Bottoms', 'Desert'], 'W34'), listed('test-bib_5_brn', 'Test Duck Bib Overall', ['Bottoms', 'Brown'], 'W34 L32'), listed('test-waist-overall_6_brn', 'Test Waist Overall', ['Bottoms', 'Brown'], 'W40 L28'),
 ] });
 export const tops = JSON.stringify({ products: [
   listed('test-plaid-shirt_1_bb9', 'Test LS Plaid Shirt', ['Tops', 'Brown', 'Sepia'], 'TLL L'), listed('test-shirt-jac_2_gi5', 'Test Sherpa-Lined Shirt Jac', ['Tops', 'Green'], 'REG MED'), listed('test-crew_3_645', 'Test Crewneck Sweatshirt', ['Tops', 'Red'], 'REG SML'),

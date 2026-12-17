@@ -21,7 +21,7 @@ export function toRow(p: ListedPiece, place: number): CatalogRow {
 }
 
 interface Stored { url: string; store: string; words: string; piece: ListedPiece; seen_at: string; page: ParsedProduct | null; page_at: string | null }
-export interface Known { product: ParsedProduct; words: string; /** Its own page was read, or tried. */ opened: boolean }
+export interface Known { product: ParsedProduct; /** The same piece as it stays in memory, whatever picture is shown. What is worked out about it can be kept beside it. */ kept: ParsedProduct; words: string; /** Its own page was read, or tried. */ opened: boolean }
 
 /** The picture in the color that was asked for, where the store has one. */
 const pictureFor = (p: ListedPiece, colours: string[]) => (colours.length ? p.pictures?.find((x) => colours.some((c) => colourMatches(c, x.colour)))?.imageUrl : undefined);
@@ -52,15 +52,15 @@ export const spelled = (size: string): string => { const s = readSize(size); ret
 export const sizesOffered = (p: Pick<ParsedProduct, 'variants'>): string[] => [...new Set(p.variants.filter((v) => v.availability !== 'out_of_stock' && v.size).map((v) => spelled(v.size)))];
 
 /** The list is newer and knows price, stock and the kind of garment. The page knows the measurements. */
-function known({ url, store, piece: p, seen_at, page, page_at }: Stored): ParsedProduct {
+export function known({ url, store, piece: p, seen_at, page, page_at }: Stored): ParsedProduct {
   const condition = p.condition ? { condition: p.condition } : {};
-  const charts = p.chart ? [parseChart(p.chart.rows, { context: p.chart.about, knownSizes: [...new Set(p.variants.map((v) => v.size).filter(Boolean))], reliability: 'retailer_product' })] : [];
+  const charts = p.chart ? [parseChart(p.chart.rows, { category: p.category, context: p.chart.about, knownSizes: [...new Set(p.variants.map((v) => v.size).filter(Boolean))], reliability: 'retailer_product' })] : [];
   if (page && page_at) return { ...renewed(page, page_at, p, seen_at, url), category: p.category, ...(page.measurements.length ? {} : { measurements: charts.flatMap((c) => c.measurements) }), ...condition };
   const variants = p.variants.map((v) => ({ ...v, currency: p.currency, note: '', url }));
   return { ...assemble({ retailer: store, url, title: p.title, brand: p.brand, category: p.category, composition: p.composition, currency: p.currency, imageUrl: p.imageUrl, fitText: p.text ?? '', variants, fetchedAt: seen_at }, p.text ?? '', charts, 'retailer_generic'), ...condition };
 }
 
-interface OnShelf extends Known { piece: ListedPiece; store: string; colours: string; price: number | null; currency: string; names: string; sizes: string[] }
+interface OnShelf extends Omit<Known, 'kept'> { piece: ListedPiece; store: string; colours: string; price: number | null; currency: string; names: string; sizes: string[] }
 /** Shop data only, the same for everyone, so it may stay in memory between two requests. `version` changes with every write. */
 const shelves = new Map<CategoryId, { version: string; until: number; pieces: OnShelf[] }>();
 const KEEP_MS = 10 * 60_000;
@@ -93,7 +93,7 @@ export async function fromCatalog(db: Db, q: ShoppingQuery, stores: string[], co
     && (!brands.length || !p.piece.brand || brands.some((b) => p.names.includes(b))))
     .map(({ product, words, opened, sizes, piece }) => {
       const imageUrl = pictureFor(piece, wanted);
-      return { product: imageUrl ? { ...product, imageUrl } : product, words, opened, sizes };
+      return { product: imageUrl ? { ...product, imageUrl } : product, kept: product, words, opened, sizes };
     });
 }
 /** One piece by its address, for a store whose pages the server may not open. `whole` says that the list had sizes, so that the page has little to add. */
@@ -103,6 +103,12 @@ export async function pieceAt(db: Db, url: string): Promise<{ product: ParsedPro
   const product = known(row);
   return { product, whole: product.variants.some((v) => v.size) && (product.measurements.length > 0 || !!row.page) };
 }
+
+/**
+ * Stores that say how a piece measures only on its own page, so the daily round goes on to these pages. A store stands here when its pages were
+ * seen to have garment numbers that its lists lack, and when it lets an ordinary request in.
+ */
+export const PAGES_SAY_MORE = ['marrkt', 'shopbop', 'endclothing', 'buckmason', 'sunspel', 'nn07', 'lucafaloni', 'everlane', 'ragandbone'];
 
 const FRESH_HOURS = 30;
 const LEAVE_IN_PEACE_MINUTES = 60;

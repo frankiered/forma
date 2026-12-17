@@ -1,0 +1,35 @@
+[
+  {"brand": ["Banana Republic"], "garments": ["tshirt", "polo", "shirt", "knitwear"], "of": "body", "unit": "in", "source": {"url": "https://bananarepublic.gap.com/Asset_Archive/AllBrands/sizeChart/v3/data/br/current/menShirts.js", "readAt": "2026-12-17", "says": "Shirts & Sweaters, regular. Sleeve: from the middle of the back of your neck, across your shoulder and down your arm to the wrist."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": [32, 33], "waist": [25, 26], "neck": [13, 13.5], "sleeve": 31}},
+    {"size": "XS", "is": {"chest": [34, 35], "waist": [27, 28], "neck": [13, 13.5], "sleeve": 32}},
+    {"size": "S", "is": {"chest": [36, 37], "waist": [29, 31], "neck": [14, 14.5], "sleeve": 33}},
+    {"size": "M", "is": {"chest": [38, 40], "waist": [32, 33], "neck": [15, 15.5], "sleeve": 34}},
+    {"size": "L", "is": {"chest": [41, 44], "waist": [34, 35], "neck": [16, 16.5], "sleeve": 35}},
+    {"size": "XL", "is": {"chest": [45, 48], "waist": [36, 37], "neck": [17, 17.5], "sleeve": 35.5}},
+    {"size": "XXL", "is": {"chest": [49, 52], "waist": [38, 39], "neck": [18, 18.5], "sleeve": 36}}
+  ]},
+  {"brand": ["Banana Republic"], "garments": ["tshirt", "polo", "shirt", "knitwear"], "fit": ["tall"], "of": "body", "unit": "in", "source": {"url": "https://bananarepublic.gap.com/Asset_Archive/AllBrands/sizeChart/v3/data/br/current/menShirts.js", "readAt": "2026-12-17", "says": "Shirts & Sweaters, tall. Sleeve: from the middle of the back of your neck, across your shoulder and down your arm to the wrist."}, "basis": "published", "sizes": [
+    {"size": "M", "is": {"chest": [38, 40], "waist": [32, 33], "neck": [15, 15.5], "sleeve": 35.5}},
+    {"size": "L", "is": {"chest": [41, 44], "waist": [34, 35], "neck": [16, 16.5], "sleeve": 36.5}},
+    {"size": "XL", "is": {"chest": [45, 48], "waist": [36, 37], "neck": [17, 17.5], "sleeve": 37}},
+    {"size": "XXL", "is": {"chest": [49, 52], "waist": [38, 39], "neck": [18, 18.5], "sleeve": 37.5}}
+  ]},
+  {"brand": ["Banana Republic"], "garments": ["jacket"], "of": "body", "unit": "in", "source": {"url": "https://bananarepublic.gap.com/Asset_Archive/AllBrands/sizeChart/v3/data/br/current/menOuterwear.js", "readAt": "2026-12-17", "says": "Outerwear, men's regular. Sleeve: from the middle of the back of your neck, across your shoulder and down your arm to the wrist."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"chest": [32, 33], "waist": [25, 26], "neck": [13, 13.5], "sleeve": 31}},
+    {"size": "XS", "is": {"chest": [34, 35], "waist": [27, 28], "neck": [13, 13.5], "sleeve": 32}},
+    {"size": "S", "is": {"chest": [36, 37], "waist": [29, 31], "neck": [14, 14.5], "sleeve": 33}},
+    {"size": "M", "is": {"chest": [38, 40], "waist": [32, 34], "neck": [15, 15.5], "sleeve": 34}},
+    {"size": "L", "is": {"chest": [41, 44], "waist": [36, 38], "neck": [16, 16.5], "sleeve": 35}},
+    {"size": "XL", "is": {"chest": [45, 48], "waist": [40, 42], "neck": [17, 17.5], "sleeve": 36}},
+    {"size": "XXL", "is": {"chest": [49, 52], "waist": [44, 46], "neck": [18, 18.5], "sleeve": 37}}
+  ]},
+  {"brand": ["Banana Republic"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://bananarepublic.gap.com/Asset_Archive/AllBrands/sizeChart/v3/data/br/current/menPants.js", "readAt": "2026-12-17", "says": "Measure around your waist where your pants usually fall. Keep one finger between the tape and your body."}, "basis": "published", "sizes": [
+    {"size": "XXS", "is": {"trouserWaist": [25, 26]}},
+    {"size": "XS", "is": {"trouserWaist": [27, 28]}},
+    {"size": "S", "is": {"trouserWaist": [29, 31]}},
+    {"size": "M", "is": {"trouserWaist": [32, 34]}},
+    {"size": "L", "is": {"trouserWaist": [36, 38]}},
+    {"size": "XL", "is": {"trouserWaist": [40, 42]}},
+    {"size": "XXL", "is": {"trouserWaist": [44, 46]}}
+  ]}
+]

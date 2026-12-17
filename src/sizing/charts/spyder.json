@@ -1,0 +1,20 @@
+[
+  {"brand": ["Spyder"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.spyder.com/pages/size-charts", "readAt": "2026-12-17", "says": "Men's jackets, body in inches. The page does not say how the sleeve is measured, so it is left out."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": [34, 35], "hip": [33, 34]}},
+    {"size": "S", "is": {"chest": [36, 38], "hip": [35, 37]}},
+    {"size": "M", "is": {"chest": [39, 41], "hip": [38, 40]}},
+    {"size": "L", "is": {"chest": [42, 44], "hip": [41, 43]}},
+    {"size": "XL", "is": {"chest": [45, 48], "hip": [44, 47]}},
+    {"size": "XXL", "is": {"chest": [49, 52], "hip": [48, 51]}},
+    {"size": "XXXL", "is": {"chest": [53, 56], "hip": [52, 55]}}
+  ]},
+  {"brand": ["Spyder"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.spyder.com/pages/size-charts", "readAt": "2026-12-17", "says": "Men's pants and bibs, body in inches."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"waist": [28, 30], "hip": [33, 34], "inseam": 31}},
+    {"size": "S", "is": {"waist": [31, 32], "hip": [35, 37], "inseam": 31}},
+    {"size": "M", "is": {"waist": [33, 35], "hip": [38, 40], "inseam": 32}},
+    {"size": "L", "is": {"waist": [36, 38], "hip": [41, 43], "inseam": 32}},
+    {"size": "XL", "is": {"waist": [39, 42], "hip": [44, 47], "inseam": 33}},
+    {"size": "XXL", "is": {"waist": [43, 46], "hip": [48, 51], "inseam": 33}},
+    {"size": "XXXL", "is": {"waist": [47, 50], "hip": [52, 55], "inseam": 33}}
+  ]}
+]

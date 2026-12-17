@@ -1,0 +1,50 @@
+[
+  {"brand": ["Portuguese Flannel"], "garments": ["shirt", "jacket"], "fit": ["overshirt", "overshirts"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://portugueseflannel.com/products.json?limit=250", "readAt": "2026-12-17", "says": "Middle of the size tables on the product pages (products.json), cm, garment lying flat. The brand's overshirts (tag overshirts)."}, "basis": "sampled", "pieces": 14, "sizes": [
+    {"size": "XS", "is": {"shoulder": 45, "chest": 53, "backLength": 72, "sleeveLength": 63}},
+    {"size": "S", "is": {"shoulder": 47, "chest": 56, "backLength": 74, "sleeveLength": 64}},
+    {"size": "M", "is": {"shoulder": 49, "chest": 59, "backLength": 76, "sleeveLength": 65}},
+    {"size": "L", "is": {"shoulder": 51, "chest": 62, "backLength": 78, "sleeveLength": 67}},
+    {"size": "XL", "is": {"shoulder": 53, "chest": 65, "backLength": 80, "sleeveLength": 68}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 55, "chest": 68, "backLength": 82, "sleeveLength": 69}}
+  ]},
+  {"brand": ["Portuguese Flannel"], "garments": ["shirt"], "fit": ["relaxed", "oversized", "plura", "serena"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://portugueseflannel.com/products.json?limit=250", "readAt": "2026-12-17", "says": "Middle of the size tables on the product pages (products.json), cm, garment lying flat. The relaxed fit shirts."}, "basis": "sampled", "pieces": 7, "sizes": [
+    {"size": "XS", "is": {"shoulder": 42, "chest": 54, "backLength": 73, "sleeveLength": 61}},
+    {"size": "S", "is": {"shoulder": 45, "chest": 58, "backLength": 76, "sleeveLength": 62}},
+    {"size": "M", "is": {"shoulder": 48, "chest": 62, "backLength": 79, "sleeveLength": 63}},
+    {"size": "L", "is": {"shoulder": 51, "chest": 66, "backLength": 82, "sleeveLength": 64}},
+    {"size": "XL", "is": {"shoulder": 54, "chest": 70, "backLength": 85, "sleeveLength": 65}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 57, "chest": 74, "backLength": 88, "sleeveLength": 66}}
+  ]},
+  {"brand": ["Portuguese Flannel"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://portugueseflannel.com/products.json?limit=250", "readAt": "2026-12-17", "says": "Middle of the size tables on the product pages (products.json), cm, garment lying flat. The usual shirt: 53 of 69 styles have the same chart."}, "basis": "sampled", "pieces": 53, "sizes": [
+    {"size": "XS", "is": {"shoulder": 43, "chest": 50.5, "backLength": 72, "sleeveLength": 62}},
+    {"size": "S", "is": {"shoulder": 45, "chest": 53, "backLength": 74, "sleeveLength": 63}},
+    {"size": "M", "is": {"shoulder": 47, "chest": 56, "backLength": 76, "sleeveLength": 64}},
+    {"size": "L", "is": {"shoulder": 49, "chest": 58.5, "backLength": 78, "sleeveLength": 65}},
+    {"size": "XL", "is": {"shoulder": 50, "chest": 61, "backLength": 80, "sleeveLength": 67}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 53, "chest": 64, "backLength": 82, "sleeveLength": 68}}
+  ]},
+  {"brand": ["Portuguese Flannel"], "garments": ["jacket"], "fit": ["sport jacket", "sports jacket", "blazer"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://portugueseflannel.com/products.json?limit=250", "readAt": "2026-12-17", "says": "Middle of the size tables on the product pages (products.json), cm, garment lying flat. Sport jackets."}, "basis": "sampled", "pieces": 5, "sizes": [
+    {"size": "XS", "is": {"shoulder": 44, "chest": 50, "backLength": 75, "sleeveLength": 62}},
+    {"size": "S", "is": {"shoulder": 45.5, "chest": 52, "backLength": 76, "sleeveLength": 63}},
+    {"size": "M", "is": {"shoulder": 47, "chest": 54, "backLength": 77, "sleeveLength": 64}},
+    {"size": "L", "is": {"shoulder": 48.5, "chest": 56, "backLength": 78, "sleeveLength": 65}},
+    {"size": "XL", "is": {"shoulder": 50, "chest": 58, "backLength": 79, "sleeveLength": 66}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 52, "chest": 60, "backLength": 80, "sleeveLength": 68}}
+  ]},
+  {"brand": ["Portuguese Flannel"], "garments": ["jacket"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://portugueseflannel.com/products.json?limit=250", "readAt": "2026-12-17", "says": "Middle of the size tables on the product pages (products.json), cm, garment lying flat. Short jackets."}, "basis": "sampled", "pieces": 7, "sizes": [
+    {"size": "XS", "is": {"shoulder": 45, "chest": 53, "backLength": 72, "sleeveLength": 63}},
+    {"size": "S", "is": {"shoulder": 47, "chest": 56, "backLength": 74, "sleeveLength": 64}},
+    {"size": "M", "is": {"shoulder": 49, "chest": 59, "backLength": 76, "sleeveLength": 64.9}},
+    {"size": "L", "is": {"shoulder": 51, "chest": 62, "backLength": 78, "sleeveLength": 65.5}},
+    {"size": "XL", "is": {"shoulder": 53, "chest": 65, "backLength": 80, "sleeveLength": 67}},
+    {"size": "XXL", "also": ["2XL"], "is": {"shoulder": 55, "chest": 68, "backLength": 82, "sleeveLength": 68}}
+  ]},
+  {"brand": ["Portuguese Flannel"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://portugueseflannel.com/products.json?limit=250", "readAt": "2026-12-17", "says": "Middle of the size tables on the product pages (products.json), cm, garment lying flat. "}, "basis": "sampled", "pieces": 5, "sizes": [
+    {"size": "28", "also": ["38/28", "EU 38"], "is": {"trouserWaistband": 38, "hip": 52, "thigh": 33.5, "frontRise": 23, "inseam": 77, "legOpening": 22}},
+    {"size": "30", "also": ["40/30", "EU 40"], "is": {"trouserWaistband": 40, "hip": 54, "thigh": 34.5, "frontRise": 24, "inseam": 78, "legOpening": 22.5}},
+    {"size": "32", "also": ["42/32", "EU 42"], "is": {"trouserWaistband": 42, "hip": 56, "thigh": 35.5, "frontRise": 25, "inseam": 79, "legOpening": 23}},
+    {"size": "34", "also": ["44/34", "EU 44"], "is": {"trouserWaistband": 44, "hip": 58, "thigh": 36.5, "frontRise": 26, "inseam": 80, "legOpening": 23.5}},
+    {"size": "36", "also": ["46/36", "EU 46"], "is": {"trouserWaistband": 46, "hip": 60, "thigh": 37.5, "frontRise": 27, "inseam": 81, "legOpening": 24}},
+    {"size": "38", "also": ["48/38", "EU 48"], "is": {"trouserWaistband": 48, "hip": 62, "thigh": 38.5, "frontRise": 28, "inseam": 82, "legOpening": 24.5}}
+  ]}
+]

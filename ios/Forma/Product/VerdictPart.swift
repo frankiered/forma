@@ -15,7 +15,8 @@ struct VerdictPart: View {
             }
             Headline(product.line(for: page.size), size: .verdict).accessibilityIdentifier("product.verdict")
             if let size = page.current {
-                Text("\(size.size): \(size.verdict.words)").font(.body.weight(.medium)).foregroundStyle(size.verdict.color)
+                Text("\(size.size): \(size.verdictText)").font(.body.weight(.medium)).foregroundStyle(size.verdict.color(size.likelihood))
+                if let basis = size.basis { Quiet("\(basis.words).") }
                 if !size.compromise.isEmpty { Text(size.compromise).fixedSize(horizontal: false, vertical: true) }
                 if let reason = size.withheldBecause { Quiet(reason) }
                 owned(size)

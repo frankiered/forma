@@ -1,0 +1,9 @@
+[
+  {"brand": ["Marine Layer"], "stores": ["shopbop"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.shopbop.com/waffle-henley-marine-layer/vp/v=1/1523969141.htm", "readAt": "2026-12-17", "says": "Marine Layer Size Guide on a henley: Chest in inches, ranges."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": [36, 37]}},
+    {"size": "M", "is": {"chest": [38, 40]}},
+    {"size": "L", "is": {"chest": [41, 43]}},
+    {"size": "XL", "is": {"chest": [44, 46]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [47, 49]}}
+  ]}
+]

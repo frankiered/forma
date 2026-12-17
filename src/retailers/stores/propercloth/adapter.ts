@@ -19,7 +19,7 @@ const properCloth: StoreAdapter = {
     return assemble({
       retailer: 'propercloth', url, title: linked?.name ?? '', brand: linked ? 'Proper Cloth' : '', variants, fetchedAt, notes, condition: 'new',
       composition: linked?.composition || undefined, imageUrl: linked?.image ?? null, fitText: linked?.description.slice(0, 400) ?? '',
-    }, linked ? `${linked.description}\n${visibleText($)}` : '', linked ? tableCharts($, sizesOf(variants)) : []);
+    }, linked ? `${linked.description}\n${visibleText($)}` : '', linked ? tableCharts($, sizesOf(variants), linked.name) : []);
   },
 };
 

@@ -50,6 +50,8 @@ Searches are answered from a shared list of what the stores sell, so that nobody
 
 A search still works without it: it shows what is known and has lists older than 30 hours read again while the person looks at the results.
 
+After the lists comes the page round, for the stores in `PAGES_SAY_MORE` (`src/server/search/catalog.ts`). It opens four pages of each store a minute for an hour, those never read first. A store that refuses is left alone until the next day.
+
 ```
 npx tsx scripts/check-live-round.mts <secrets file> <app.env file> https://<site>
 npx tsx scripts/check-live-lists.mts <secrets file> all

@@ -109,10 +109,9 @@ private struct HitCell: View {
                     Text(hit.title).font(.subheadline.weight(.medium)).lineLimit(3).multilineTextAlignment(.leading)
                     Quiet([hit.store?.name ?? hit.brand, Words.money(hit.priceFrom, hit.currency)].joined(separator: ", "))
                     if hit.condition == .used { Quiet("Used") }
-                    if let verdict = hit.verdict {
-                        Text(sized(verdict)).font(.footnote.weight(.medium)).foregroundStyle(verdict.color)
-                    } else if let start = hit.start {
-                        Quiet(start.soldOut ? "\(start.size) is sold out" : "Start with \(start.size)")
+                    if let fit = hit.fit {
+                        Text(fit.text).font(.footnote.weight(.medium)).foregroundStyle((hit.verdict ?? .tryFirst).color(fit.likelihood)).multilineTextAlignment(.leading)
+                        Quiet(fit.rests)
                     } else if hit.availability == .outOfStock {
                         Quiet("Sold out")
                     }
@@ -126,10 +125,6 @@ private struct HitCell: View {
         }
     }
 
-    private func sized(_ verdict: Verdict) -> String {
-        guard let size = hit.closestSize else { return verdict.words }
-        return "\(verdict.words) in \(size)"
-    }
     private static func filter(_ name: String) -> String { name == "colour" ? "color" : name }
 
     /// A result that is already stored opens at once. Another one is read first.

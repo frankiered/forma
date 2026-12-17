@@ -1,0 +1,53 @@
+[
+  {"brand": ["TOM FORD", "Tom Ford"], "garments": ["shirt"], "of": "body", "unit": "in", "source": {"url": "https://www.tomfordfashion.com/on/demandware.store/Sites-tomford-Site/en_US/Product-SizeChart?cid=UPDATED_mens-size-guide_sizeChartRTW", "readAt": "2026-12-17", "says": "Neck: around the base with a finger under the tape. Chest: fullest part. Arms: from the center back neck over the shoulder and the elbow to the wrist."}, "basis": "published", "sizes": [
+    {"size": "37", "also": ["EU 37", "14.5"], "is": {"neck": 14.5, "chest": 34, "sleeve": 32}},
+    {"size": "38", "also": ["EU 38", "15"], "is": {"neck": 15, "chest": 36, "sleeve": 33}},
+    {"size": "39", "also": ["EU 39", "15.5"], "is": {"neck": 15.5, "chest": 38, "sleeve": 33}},
+    {"size": "40", "also": ["EU 40", "15.75"], "is": {"neck": 15.75, "chest": 40, "sleeve": 34}},
+    {"size": "41", "also": ["EU 41", "16"], "is": {"neck": 16, "chest": 42, "sleeve": 34}},
+    {"size": "42", "also": ["EU 42", "16.5"], "is": {"neck": 16.5, "chest": 44, "sleeve": 35}},
+    {"size": "43", "also": ["EU 43", "17"], "is": {"neck": 17, "chest": 46, "sleeve": 36}},
+    {"size": "44", "also": ["EU 44", "17.5"], "is": {"neck": 17.5, "chest": 48, "sleeve": 37}},
+    {"size": "45", "also": ["EU 45", "18"], "is": {"neck": 18, "chest": 50, "sleeve": 37}}
+  ]},
+  {"brand": ["TOM FORD", "Tom Ford"], "garments": ["jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.tomfordfashion.com/on/demandware.store/Sites-tomford-Site/en_US/Product-SizeChart?cid=UPDATED_mens-size-guide_sizeChartRTW", "readAt": "2026-12-17", "says": "Suits and jackets: US/UK chest and waist for each Italian size. The waist is taken slightly below the natural waist, where trousers are worn."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "US 34", "UK 34", "XS"], "is": {"chest": 34, "trouserWaist": 28}},
+    {"size": "46", "also": ["IT 46", "US 36", "UK 36", "S"], "is": {"chest": 36, "trouserWaist": 30}},
+    {"size": "48", "also": ["IT 48", "US 38", "UK 38", "M"], "is": {"chest": 38, "trouserWaist": 32}},
+    {"size": "50", "also": ["IT 50", "US 40", "UK 40", "L"], "is": {"chest": 40, "trouserWaist": 34}},
+    {"size": "52", "also": ["IT 52", "US 42", "UK 42", "XL"], "is": {"chest": 42, "trouserWaist": 36}},
+    {"size": "54", "also": ["IT 54", "US 44", "UK 44", "XXL"], "is": {"chest": 44, "trouserWaist": 38}},
+    {"size": "56", "also": ["IT 56", "US 46", "UK 46", "3XL"], "is": {"chest": 46, "trouserWaist": 40}},
+    {"size": "58", "also": ["IT 58", "US 48", "UK 48", "4XL"], "is": {"chest": 48, "trouserWaist": 42}},
+    {"size": "60", "also": ["IT 60", "US 50", "UK 50", "5XL"], "is": {"chest": 50, "trouserWaist": 44}}
+  ]},
+  {"brand": ["TOM FORD", "Tom Ford"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.tomfordfashion.com/on/demandware.store/Sites-tomford-Site/en_US/Product-SizeChart?cid=UPDATED_mens-size-guide_sizeChartRTW", "readAt": "2026-12-17", "says": "Trousers, jeans, shorts, swimwear: US/UK waist for each Italian size, taken slightly below the natural waist, where trousers are worn."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "US 28", "FR 36", "XS", "28"], "is": {"trouserWaist": 28}},
+    {"size": "46", "also": ["IT 46", "US 30", "FR 38", "S", "30"], "is": {"trouserWaist": 30}},
+    {"size": "48", "also": ["IT 48", "US 32", "FR 40", "M", "32"], "is": {"trouserWaist": 32}},
+    {"size": "50", "also": ["IT 50", "US 34", "FR 42", "L", "34"], "is": {"trouserWaist": 34}},
+    {"size": "52", "also": ["IT 52", "US 36", "FR 44", "XL", "36"], "is": {"trouserWaist": 36}},
+    {"size": "54", "also": ["IT 54", "US 38", "FR 46", "XXL", "38"], "is": {"trouserWaist": 38}},
+    {"size": "56", "also": ["IT 56", "US 40", "FR 48", "3XL", "40"], "is": {"trouserWaist": 40}},
+    {"size": "58", "also": ["IT 58", "US 42", "FR 50", "4XL", "42"], "is": {"trouserWaist": 42}},
+    {"size": "60", "also": ["IT 60", "US 44", "FR 52", "5XL"], "is": {"trouserWaist": 44}},
+    {"size": "62", "also": ["IT 62", "US 46", "FR 54", "6XL"], "is": {"trouserWaist": 46}}
+  ]},
+  {"brand": ["TOM FORD", "Tom Ford"], "garments": ["tshirt", "polo", "knitwear"], "of": "body", "unit": "in", "source": {"url": "https://www.tomfordfashion.com/on/demandware.store/Sites-tomford-Site/en_US/Product-SizeChart?cid=UPDATED_mens-size-guide_sizeChartRTW", "readAt": "2026-12-17", "says": "The ready-to-wear table only converts sizes (IT 48 is UK/US 38). The chest is that of the same Italian size in the suit table."}, "basis": "published", "sizes": [
+    {"size": "44", "also": ["IT 44", "US 34", "UK 34"], "is": {"chest": 34}},
+    {"size": "46", "also": ["IT 46", "US 36", "UK 36"], "is": {"chest": 36}},
+    {"size": "48", "also": ["IT 48", "US 38", "UK 38"], "is": {"chest": 38}},
+    {"size": "50", "also": ["IT 50", "US 40", "UK 40"], "is": {"chest": 40}},
+    {"size": "52", "also": ["IT 52", "US 42", "UK 42"], "is": {"chest": 42}},
+    {"size": "54", "also": ["IT 54", "US 44", "UK 44"], "is": {"chest": 44}},
+    {"size": "56", "also": ["IT 56", "US 46", "UK 46"], "is": {"chest": 46}},
+    {"size": "58", "also": ["IT 58", "US 48", "UK 48"], "is": {"chest": 48}},
+    {"size": "60", "also": ["IT 60", "US 50", "UK 50"], "is": {"chest": 50}}
+  ]},
+  {"brand": ["TOM FORD", "Tom Ford"], "garments": ["tshirt", "polo", "knitwear", "shirt"], "of": "body", "unit": "in", "source": {"url": "https://www.tomfordfashion.com/on/demandware.store/Sites-tomford-Site/en_US/Product-SizeChart?cid=UPDATED_mens-size-guide_sizeChartRTW", "readAt": "2026-12-17", "says": "Ready-to-wear letters stand for two or three Italian sizes (S 44-46, M 48-50, L 52-54, XL 56-60). The chest is that of those sizes in the suit table."}, "basis": "published", "sizes": [
+    {"size": "S", "is": {"chest": [34, 36]}},
+    {"size": "M", "is": {"chest": [38, 40]}},
+    {"size": "L", "is": {"chest": [42, 44]}},
+    {"size": "XL", "is": {"chest": [46, 50]}}
+  ]}
+]

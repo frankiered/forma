@@ -1,0 +1,73 @@
+[
+  {"brand": ["Cole Buxton"], "garments": ["tshirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://colebuxton.com/products/cb-initial-t-shirt-white-aw26emlts320-100", "readAt": "2026-12-17", "says": "The brand's own chart \"Pre-Autumn Capsule T-shirts\", cm, garment lying flat. The width is wide on purpose."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 57.5, "frontLength": 66, "shoulder": 54.5, "sleeveLength": 19.5}},
+    {"size": "S", "is": {"chest": 59, "frontLength": 67.5, "shoulder": 56.5, "sleeveLength": 20}},
+    {"size": "M", "is": {"chest": 60.5, "frontLength": 69, "shoulder": 58.5, "sleeveLength": 20.5}},
+    {"size": "L", "is": {"chest": 62, "frontLength": 70.5, "shoulder": 60.5, "sleeveLength": 21}},
+    {"size": "XL", "is": {"chest": 63.5, "frontLength": 72, "shoulder": 62.5, "sleeveLength": 21.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 65, "frontLength": 73.5, "shoulder": 64.5, "sleeveLength": 22}}
+  ]},
+  {"brand": ["Cole Buxton"], "garments": ["knitwear"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://colebuxton.com/products/cb-fender-zipped-hoodie-vintage-black-cbfndrh290-001", "readAt": "2026-12-17", "says": "The brand's own chart \"SS26 Resort Zip Hoodies\", cm, garment lying flat. The width is wide on purpose."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 59, "frontLength": 59.5, "shoulder": 58.5, "sleeveLength": 54.5}},
+    {"size": "S", "is": {"chest": 61, "frontLength": 62, "shoulder": 60.5, "sleeveLength": 55.5}},
+    {"size": "M", "is": {"chest": 63, "frontLength": 64.5, "shoulder": 62.5, "sleeveLength": 56.5}},
+    {"size": "L", "is": {"chest": 65, "frontLength": 67, "shoulder": 64.5, "sleeveLength": 57.5}},
+    {"size": "XL", "is": {"chest": 67, "frontLength": 69.5, "shoulder": 66.5, "sleeveLength": 58.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 69, "frontLength": 72, "shoulder": 68.5, "sleeveLength": 59.5}}
+  ]},
+  {"brand": ["Cole Buxton"], "garments": ["knitwear"], "fit": ["knit", "knitted"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://colebuxton.com/products/cole-knit-zip-hoodie-brown-clkzhood390-300", "readAt": "2026-12-17", "says": "The brand's own chart \"COLE LINE KNIT ZIP HOODIE\", cm, garment lying flat. The width is wide on purpose."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 55, "frontLength": 57.5, "shoulder": 56.5, "sleeveLength": 51.5}},
+    {"size": "S", "is": {"chest": 57, "frontLength": 59.5, "shoulder": 57.5, "sleeveLength": 53}},
+    {"size": "M", "is": {"chest": 59, "frontLength": 61.5, "shoulder": 58.5, "sleeveLength": 54.5}},
+    {"size": "L", "is": {"chest": 61, "frontLength": 63.5, "shoulder": 59.5, "sleeveLength": 56}},
+    {"size": "XL", "is": {"chest": 63, "frontLength": 65.5, "shoulder": 60.5, "sleeveLength": 57.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 65, "frontLength": 67.5, "shoulder": 61.5, "sleeveLength": 58.3}}
+  ]},
+  {"brand": ["Cole Buxton"], "garments": ["shirt"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://colebuxton.com/products/dappled-check-shirt-blue-dd2dcs310-400", "readAt": "2026-12-17", "says": "The brand's own chart \"SS26 Shirts\", cm, garment lying flat. The width is wide on purpose."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 63, "shoulder": 53.5, "sleeveLength": 59.5}},
+    {"size": "S", "is": {"chest": 65, "shoulder": 55.5, "sleeveLength": 60.5}},
+    {"size": "M", "is": {"shoulder": 57.5, "sleeveLength": 61.5}},
+    {"size": "L", "is": {"chest": 69, "shoulder": 59.5, "sleeveLength": 62.5}},
+    {"size": "XL", "is": {"chest": 71, "shoulder": 61.5, "sleeveLength": 63.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": 73, "shoulder": 63.5, "sleeveLength": 64.5}}
+  ]},
+  {"brand": ["Cole Buxton"], "garments": ["trousers"], "fit": ["track pants", "track pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://colebuxton.com/products/cb92-track-pants-black-aw26pntt230-000", "readAt": "2026-12-17", "says": "The brand's own chart \"CB 92 TRACK PANTS\", cm, garment lying flat. The width is wide on purpose. One style."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 35, "thigh": 32.8, "inseam": 74.5}},
+    {"size": "S", "is": {"trouserWaistband": 37.5, "thigh": 34, "inseam": 75.5}},
+    {"size": "M", "is": {"trouserWaistband": 40, "thigh": 35.2, "inseam": 76.5}},
+    {"size": "L", "is": {"trouserWaistband": 42.5, "thigh": 36.5, "inseam": 77.5}},
+    {"size": "XL", "is": {"trouserWaistband": 45, "thigh": 37.8, "inseam": 78.5}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 47.5, "thigh": 39, "inseam": 79.5}}
+  ]},
+  {"brand": ["Cole Buxton"], "garments": ["trousers"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://colebuxton.com/products/london-sweatpants-navy-aw26ldnsp180-420", "readAt": "2026-12-17", "says": "Middle of the sweatpants on the product pages, cm, garment lying flat."}, "basis": "sampled", "pieces": 4, "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 36, "thigh": 30.5, "inseam": 74}},
+    {"size": "S", "is": {"trouserWaistband": 38, "thigh": 32, "inseam": 75}},
+    {"size": "M", "is": {"trouserWaistband": 40, "thigh": 33.5, "inseam": 76}},
+    {"size": "L", "is": {"trouserWaistband": 42, "thigh": 35, "inseam": 77}},
+    {"size": "XL", "is": {"trouserWaistband": 44, "thigh": 36.5, "inseam": 78}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 46, "thigh": 38, "inseam": 79}}
+  ]},
+  {"brand": ["Cole Buxton"], "garments": ["trousers"], "fit": ["cargo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://colebuxton.com/products/ripstop-camo-cargo-trouser", "readAt": "2026-12-17", "says": "The brand's own chart \"RIPSTOP CAMO CARGOS\", cm, garment lying flat. The width is wide on purpose. One style."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 40, "thigh": 33, "inseam": 76}},
+    {"size": "30", "is": {"trouserWaistband": 42, "thigh": 34, "inseam": 77}},
+    {"size": "32", "is": {"trouserWaistband": 44, "thigh": 35, "inseam": 78}},
+    {"size": "34", "is": {"trouserWaistband": 46, "thigh": 36, "inseam": 79}},
+    {"size": "36", "is": {"trouserWaistband": 48, "thigh": 37, "inseam": 80}},
+    {"size": "38", "is": {"trouserWaistband": 50, "thigh": 38, "inseam": 81}}
+  ]},
+  {"brand": ["Cole Buxton"], "garments": ["jeans"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://colebuxton.com/products/evening-jeans-washed-black-aw26ej190-004", "readAt": "2026-12-17", "says": "The brand's own chart \"AW26 JEANS\", cm, garment lying flat. The width is wide on purpose."}, "basis": "published", "sizes": [
+    {"size": "28", "is": {"trouserWaistband": 39, "thigh": 29, "inseam": 80.5}},
+    {"size": "30", "is": {"trouserWaistband": 41, "thigh": 30, "inseam": 80.5}},
+    {"size": "32", "is": {"trouserWaistband": 43, "thigh": 31, "inseam": 81.5}},
+    {"size": "34", "is": {"trouserWaistband": 45, "thigh": 32, "inseam": 81.5}},
+    {"size": "36", "is": {"trouserWaistband": 47, "thigh": 33, "inseam": 82.5}}
+  ]},
+  {"brand": ["Cole Buxton"], "garments": ["shorts"], "fit": ["angelo"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://colebuxton.com/products/angelo-shorts-white-red-dd2as265-105", "readAt": "2026-12-17", "says": "The brand's own chart \"ANGELO SHORTS\", cm, garment lying flat. The width is wide on purpose. One style."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaistband": 34.5, "thigh": 36}},
+    {"size": "S", "is": {"trouserWaistband": 36.5, "thigh": 37.5}},
+    {"size": "M", "is": {"trouserWaistband": 39, "thigh": 39}},
+    {"size": "L", "is": {"trouserWaistband": 41, "thigh": 40.5}},
+    {"size": "XL", "is": {"trouserWaistband": 43, "thigh": 42}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaistband": 45, "thigh": 43.5}}
+  ]}
+]

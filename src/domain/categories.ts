@@ -42,6 +42,7 @@ const legs: CategoryField[] = [
   { key: 'thigh', label: 'Thigh', how: 'Across the leg at the crotch.', loop: true },
   { key: 'frontRise', label: 'Front rise', how: 'Crotch seam to the top of the waistband.' },
   { key: 'inseam', label: 'Inseam', how: 'Crotch seam to the hem.' },
+  { key: 'outseam', label: 'Full length', how: 'Along the side, top of the waistband to the hem.' },
   { key: 'legOpening', label: 'Leg opening', how: 'Across the hem, flat.', loop: true },
 ];
 
@@ -51,10 +52,10 @@ export const CATEGORIES = {
   polo: { label: 'Polo', calibrated: false, fields: tops('shoulder', 'chest', 'waist', 'hem', 'frontLength', 'backLength', 'sleeveLength', 'sleeveOpening', 'collar') },
   shirt: {
     label: 'Shirt', calibrated: false,
-    fields: [...tops('shoulder', 'chest', 'waist', 'hem', 'backLength', 'sleeveLength', 'upperSleeve'), { key: 'neck', label: 'Neck', how: 'Button to buttonhole.' }, { key: 'cuff', label: 'Cuff', how: 'Across the buttoned cuff.', loop: true }],
+    fields: [...tops('shoulder', 'chest', 'waist', 'hem', 'frontLength', 'backLength', 'sleeveLength', 'upperSleeve'), { key: 'neck', label: 'Neck', how: 'Button to buttonhole.' }, { key: 'cuff', label: 'Cuff', how: 'Across the buttoned cuff.', loop: true }],
   },
-  knitwear: { label: 'Knitwear', calibrated: false, fields: tops('shoulder', 'chest', 'waist', 'hem', 'frontLength', 'sleeveLength', 'upperSleeve') },
-  jacket: { label: 'Jacket', calibrated: false, fields: [...tops('shoulder', 'chest', 'waist', 'hem', 'backLength', 'sleeveLength'), { key: 'lapel', label: 'Lapel', how: 'Widest point, straight across.' }] },
+  knitwear: { label: 'Knitwear', calibrated: false, fields: tops('shoulder', 'chest', 'waist', 'hem', 'frontLength', 'backLength', 'sleeveLength', 'upperSleeve') },
+  jacket: { label: 'Jacket', calibrated: false, fields: [...tops('shoulder', 'chest', 'waist', 'hem', 'frontLength', 'backLength', 'sleeveLength'), { key: 'lapel', label: 'Lapel', how: 'Widest point, straight across.' }] },
   trousers: { label: 'Trousers', calibrated: false, fields: legs },
   jeans: { label: 'Jeans', calibrated: false, fields: [...legs, { key: 'knee', label: 'Knee', how: 'Across the leg, halfway down the inseam.', loop: true }] },
   shorts: { label: 'Shorts', calibrated: false, fields: legs },

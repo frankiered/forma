@@ -105,6 +105,17 @@ describe('poshmark lists', () => {
   test('never passes on the seller or the measurements', async () => {
     expect(JSON.stringify(await adapter.lists!.read(net, 'tshirt'))).not.toMatch(/Invented Person|demo_closet|closet\.example|pit to|length 28/i);
   });
+  test('brings the seller\'s own tape as a chart, because the whole description comes with the list', async () => {
+    const own = poshCategory([
+      { id: id(30), title: 'Demo Wool Sweater', category: 'Sweaters', kind: 'Crewneck', condition: 'ug', description: 'Warm knit. Tagged XL but has shrunk and fits like a medium. Measurements:\n• Pit to Pit: 22" (44" doubled)\n• Length: 27.5"\nWrite to demo@closet.example' },
+      { id: id(31), title: 'Demo Plain Sweater', category: 'Sweaters', kind: 'Crewneck', condition: 'ug', description: 'Chest 44 inches.' },
+    ]);
+    const [taped, body] = await adapter.lists!.read(answers({ 'Men-Sweaters': own }), 'knitwear');
+    expect(taped!.chart).toEqual({ rows: [['Size', 'Pit to pit', 'Length'], ['L', '22 in', '27.5 in']], about: expect.stringMatching(/lying flat/) });
+    expect(taped!.text).toMatch(/has shrunk and fits like a medium/);
+    expect(JSON.stringify(taped)).not.toMatch(/closet\.example/);
+    expect(body).not.toHaveProperty('chart');
+  });
   test('a page without its state, or a refusal, is said and not hidden', async () => {
     const said: string[] = [];
     await expect(adapter.lists!.read(answers({ 'Men-Pants': '<html>Are you a person?</html>' }), 'trousers', (why) => said.push(why))).rejects.toThrow(/could not be understood/);

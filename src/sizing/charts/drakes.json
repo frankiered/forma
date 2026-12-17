@@ -1,0 +1,36 @@
+[
+  {"brand": ["Drake's", "Drakes"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.drakes.com/pages/size-guide", "readAt": "2026-12-17", "says": "Our sizes are cut to fit body measurements. All measurements are of the body, not the garment. Waist where you normally wear your trousers."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"chest": 81.5, "trouserWaist": 67, "hip": 75, "shoulder": 39.4, "neck": 36}},
+    {"size": "S", "is": {"chest": [86.5, 91.5], "trouserWaist": [72, 77], "hip": [80, 85], "shoulder": [40.6, 41.8], "neck": [37, 38]}},
+    {"size": "M", "is": {"chest": [96.5, 101.5], "trouserWaist": [82, 87], "hip": [90, 95], "shoulder": [43, 44.2], "neck": [39, 40]}},
+    {"size": "L", "is": {"chest": [106.5, 111.5], "trouserWaist": [92, 97], "hip": [100, 105], "shoulder": [45.4, 46.6], "neck": [41, 42]}},
+    {"size": "XL", "is": {"chest": [116.5, 121.5], "trouserWaist": [102, 107], "hip": [110, 115], "shoulder": [47.8, 49], "neck": [43, 44]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"chest": [126.5, 131.5], "trouserWaist": [112, 117], "hip": [120, 125], "shoulder": [50.2, 51.4], "neck": [45, 46]}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"chest": [136.5, 141.5], "trouserWaist": [122, 127], "hip": [130, 135], "shoulder": [52.6, 53.8], "neck": [47, 48]}}
+  ]},
+  {"brand": ["Drake's", "Drakes"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "cm", "source": {"url": "https://www.drakes.com/pages/size-guide", "readAt": "2026-12-17", "says": "Our sizes are cut to fit body measurements. All measurements are of the body, not the garment. Waist where you normally wear your trousers."}, "basis": "published", "sizes": [
+    {"size": "32", "also": ["UK 32", "US 32", "EU 42"], "is": {"chest": 81.5, "trouserWaist": 67, "hip": 75, "shoulder": 39.4, "neck": 36}},
+    {"size": "34", "also": ["UK 34", "US 34", "EU 44", "37"], "is": {"chest": 86.5, "trouserWaist": 72, "hip": 80, "shoulder": 40.6, "neck": 37}},
+    {"size": "36", "also": ["UK 36", "US 36", "EU 46"], "is": {"chest": 91.5, "trouserWaist": 77, "hip": 85, "shoulder": 41.8, "neck": 38}},
+    {"size": "38", "also": ["UK 38", "US 38", "EU 48", "39"], "is": {"chest": 96.5, "trouserWaist": 82, "hip": 90, "shoulder": 43, "neck": 39}},
+    {"size": "40", "also": ["UK 40", "US 40", "EU 50"], "is": {"chest": 101.5, "trouserWaist": 87, "hip": 95, "shoulder": 44.2, "neck": 40}},
+    {"size": "42", "also": ["UK 42", "US 42", "EU 52", "41"], "is": {"chest": 106.5, "trouserWaist": 92, "hip": 100, "shoulder": 45.4, "neck": 41}},
+    {"size": "44", "also": ["UK 44", "US 44", "EU 54"], "is": {"chest": 111.5, "trouserWaist": 97, "hip": 105, "shoulder": 46.6, "neck": 42}},
+    {"size": "46", "also": ["UK 46", "US 46", "EU 56", "43"], "is": {"chest": 116.5, "trouserWaist": 102, "hip": 110, "shoulder": 47.8, "neck": 43}},
+    {"size": "48", "also": ["UK 48", "US 48", "EU 58"], "is": {"chest": 121.5, "trouserWaist": 107, "hip": 115, "shoulder": 49, "neck": 44}},
+    {"size": "50", "also": ["UK 50", "US 50", "EU 60", "45"], "is": {"chest": 126.5, "trouserWaist": 112, "hip": 120, "shoulder": 50.2, "neck": 45}},
+    {"size": "52", "also": ["UK 52", "US 52", "EU 62"], "is": {"chest": 131.5, "trouserWaist": 117, "hip": 125, "shoulder": 51.4, "neck": 46}}
+  ]},
+  {"brand": ["Drake's", "Drakes"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "cm", "source": {"url": "https://www.drakes.com/pages/size-guide", "readAt": "2026-12-17", "says": "Our sizes are cut to fit body measurements. All measurements are of the body, not the garment. Waist where you normally wear your trousers."}, "basis": "published", "sizes": [
+    {"size": "26", "also": ["W26", "XS", "EU 42"], "is": {"trouserWaist": 67, "hip": 75, "inseam": 82}},
+    {"size": "28", "also": ["W28", "EU 44"], "is": {"trouserWaist": 72, "hip": 80, "inseam": 82}},
+    {"size": "30", "also": ["W30", "EU 46", "S"], "is": {"trouserWaist": 77, "hip": 85, "inseam": 82}},
+    {"size": "32", "also": ["W32", "EU 48", "M"], "is": {"trouserWaist": 82, "hip": 90, "inseam": 82}},
+    {"size": "34", "also": ["W34", "EU 50"], "is": {"trouserWaist": 87, "hip": 95, "inseam": 82}},
+    {"size": "36", "also": ["W36", "EU 52", "L"], "is": {"trouserWaist": 92, "hip": 100, "inseam": 82}},
+    {"size": "38", "also": ["W38", "EU 54"], "is": {"trouserWaist": 97, "hip": 105, "inseam": 82}},
+    {"size": "40", "also": ["W40", "EU 56", "XL"], "is": {"trouserWaist": 102, "hip": 110, "inseam": 82}},
+    {"size": "42", "also": ["W42", "EU 58"], "is": {"trouserWaist": 107, "hip": 115, "inseam": 82}},
+    {"size": "44", "also": ["W44", "EU 60", "XXL", "2XL"], "is": {"trouserWaist": 112, "hip": 120, "inseam": 82}}
+  ]}
+]

@@ -1,0 +1,60 @@
+[
+  {"brand": ["Tommy Hilfiger"], "garments": ["trousers", "shorts", "jeans"], "of": "body", "unit": "in", "source": {"url": "https://usa.tommy.com/en/size-guide-men.html", "readAt": "2026-12-17", "says": "All body measurements are in inches. All sizes are approximate. Men's Bottoms."}, "basis": "published", "sizes": [
+    {"size": "28", "also": ["W28"], "is": {"trouserWaist": 29.5, "hip": 35.5, "thigh": 20.5}},
+    {"size": "29", "also": ["W29"], "is": {"trouserWaist": 30.5, "hip": 36.5, "thigh": 21.25}},
+    {"size": "30", "also": ["W30"], "is": {"trouserWaist": 31.5, "hip": 37.5, "thigh": 22}},
+    {"size": "31", "also": ["W31"], "is": {"trouserWaist": 32.5, "hip": 38.5, "thigh": 22.5}},
+    {"size": "32", "also": ["W32"], "is": {"trouserWaist": 33.5, "hip": 39.5, "thigh": 23.25}},
+    {"size": "33", "also": ["W33"], "is": {"trouserWaist": 34.5, "hip": 40.5, "thigh": 23.75}},
+    {"size": "34", "also": ["W34"], "is": {"trouserWaist": 35.5, "hip": 41.5, "thigh": 24.5}},
+    {"size": "35", "also": ["W35"], "is": {"trouserWaist": 36.5, "hip": 42.5, "thigh": 25}},
+    {"size": "36", "also": ["W36"], "is": {"trouserWaist": 37.5, "hip": 43.5, "thigh": 25.75}},
+    {"size": "38", "also": ["W38"], "is": {"trouserWaist": 39.5, "hip": 45.5, "thigh": 27}},
+    {"size": "40", "also": ["W40"], "is": {"trouserWaist": 41.5, "hip": 47.5, "thigh": 28.25}},
+    {"size": "42", "also": ["W42"], "is": {"trouserWaist": 43.5, "hip": 49.5, "thigh": 29.5}},
+    {"size": "44", "also": ["W44"], "is": {"trouserWaist": 45.5, "hip": 51.5, "thigh": 30.75}},
+    {"size": "46", "also": ["W46"], "is": {"trouserWaist": 47.5, "hip": 53.5, "thigh": 32}},
+    {"size": "48", "also": ["W48"], "is": {"trouserWaist": 49.5, "hip": 55.5, "thigh": 33.25}},
+    {"size": "50", "also": ["W50"], "is": {"trouserWaist": 51.5, "hip": 57.5, "thigh": 34.5}}
+  ]},
+  {"brand": ["Tommy Hilfiger"], "garments": ["trousers", "shorts", "jeans"], "of": "body", "unit": "in", "source": {"url": "https://usa.tommy.com/en/size-guide-men.html", "readAt": "2026-12-17", "says": "All body measurements are in inches. All sizes are approximate. Men's Bottoms."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"trouserWaist": [29.5, 30.5], "hip": [35.5, 36.5], "thigh": [20.5, 21.25]}},
+    {"size": "S", "is": {"trouserWaist": [31.5, 32.5], "hip": [37.5, 38.5], "thigh": [22, 22.5]}},
+    {"size": "M", "is": {"trouserWaist": [33.5, 34.5], "hip": [39.5, 40.5], "thigh": [23.25, 23.75]}},
+    {"size": "L", "is": {"trouserWaist": [35.5, 36.5], "hip": [41.5, 42.5], "thigh": [24.5, 25]}},
+    {"size": "XL", "is": {"trouserWaist": [37.5, 39.5], "hip": [43.5, 45.5], "thigh": [25.75, 27]}},
+    {"size": "XXL", "also": ["2XL"], "is": {"trouserWaist": [41.5, 43.5], "hip": [47.5, 49.5], "thigh": [28.25, 29.5]}},
+    {"size": "XXXL", "also": ["3XL"], "is": {"trouserWaist": [45.5, 47.5], "hip": [51.5, 53.5], "thigh": [30.75, 32]}},
+    {"size": "XXXXL", "is": {"trouserWaist": [49.5, 51.5], "hip": [55.5, 57.5], "thigh": [33.25, 34.5]}}
+  ]},
+  {"brand": ["Tommy Hilfiger"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://usa.tommy.com/en/size-guide-men.html", "readAt": "2026-12-17", "says": "All body measurements are in inches. All sizes are approximate. Men's Outerwear, the only letter chart for tops that names one size in each column."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44"], "is": {"chest": [34.6, 36.2], "waist": [30.7, 32.2], "sleeve": [33, 33.4], "neck": [14.5, 14.9]}},
+    {"size": "S", "also": ["EU 46", "EU 48"], "is": {"chest": [36.6, 38.1], "waist": [32.6, 34.2], "sleeve": [33.8, 34.2], "neck": [14.9, 15.3]}},
+    {"size": "M", "also": ["EU 50"], "is": {"chest": [38.5, 40.1], "waist": [34.6, 36.2], "sleeve": [34.6, 35], "neck": [15.7, 16.1]}},
+    {"size": "L", "also": ["EU 52"], "is": {"chest": [40.5, 42.5], "waist": [36.6, 38.5], "sleeve": [35.4, 35.8], "neck": [16.5, 16.9]}},
+    {"size": "XL", "also": ["EU 54"], "is": {"chest": [42.9, 44.8], "waist": [38.9, 40.9], "sleeve": [36.2, 36.6], "neck": [17.3, 17.7]}},
+    {"size": "XXL", "also": ["2XL", "EU 56"], "is": {"chest": [45.2, 47.2], "waist": [41.3, 43.3], "sleeve": [37, 37.4], "neck": [17.7, 18.1]}},
+    {"size": "3XL", "also": ["EU 58"], "is": {"chest": [47.6, 49.6], "waist": [43.7, 45.6], "sleeve": [37.7, 38.1], "neck": [18.1, 18.5]}}
+  ]},
+  {"brand": ["Tommy Jeans"], "garments": ["jeans", "trousers"], "of": "body", "unit": "in", "source": {"url": "https://usa.tommy.com/en/size-guide-men.html", "readAt": "2026-12-17", "says": "All body measurements are in inches. All sizes are approximate. Tommy Jeans Bottoms."}, "basis": "published", "sizes": [
+    {"size": "27", "is": {"trouserWaist": 28, "hip": 34.5}},
+    {"size": "28", "is": {"trouserWaist": 29, "hip": 35.5}},
+    {"size": "29", "is": {"trouserWaist": 30, "hip": 36.5}},
+    {"size": "30", "is": {"trouserWaist": 31, "hip": 37.5}},
+    {"size": "31", "is": {"trouserWaist": 32, "hip": 38.5}},
+    {"size": "32", "is": {"trouserWaist": 33, "hip": 39.5}},
+    {"size": "33", "is": {"trouserWaist": 34, "hip": 40.5}},
+    {"size": "34", "is": {"trouserWaist": 35, "hip": 41.5}},
+    {"size": "36", "is": {"trouserWaist": 37, "hip": 43.5}},
+    {"size": "38", "is": {"trouserWaist": 39, "hip": 45.5}},
+    {"size": "40", "is": {"trouserWaist": 41, "hip": 47.5}}
+  ]},
+  {"brand": ["Tommy Jeans"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://usa.tommy.com/en/size-guide-men.html", "readAt": "2026-12-17", "says": "All body measurements are in inches. All sizes are approximate. Tommy Jeans Tops."}, "basis": "published", "sizes": [
+    {"size": "XS", "also": ["EU 44"], "is": {"chest": 37, "neck": 15}},
+    {"size": "S", "also": ["EU 46"], "is": {"chest": 38.5, "neck": 16}},
+    {"size": "M", "also": ["EU 48"], "is": {"chest": 40, "neck": 16}},
+    {"size": "L", "also": ["EU 50"], "is": {"chest": 41.75, "neck": 16.25}},
+    {"size": "XL", "also": ["EU 52"], "is": {"chest": 43.25, "neck": 16.5}},
+    {"size": "XXL", "also": ["EU 54", "2XL"], "is": {"chest": 45, "neck": 16.75}}
+  ]}
+]

@@ -1,0 +1,9 @@
+[
+  {"brand": ["Gramicci"], "stores": ["endclothing"], "garments": ["trousers"], "fit": ["core pant"], "of": "garment", "unit": "cm", "widths": "flat", "source": {"url": "https://www.endclothing.com/en-us/products/gramicci-core-pant-g102-ogt-blk", "readAt": "2026-12-17", "says": "Drawer on the Core Pant in cm. Its hip is around and is halved here. The waist is left out: it gives the stretch of an elastic, 64 to 88."}, "basis": "published", "sizes": [
+    {"size": "XS", "is": {"hip": 50.5, "frontRise": 24.5, "inseam": 82, "legOpening": 19}},
+    {"size": "S", "is": {"hip": 53.5, "frontRise": 25.5, "inseam": 82, "legOpening": 20}},
+    {"size": "M", "is": {"hip": 56.5, "frontRise": 26.5, "inseam": 82, "legOpening": 21}},
+    {"size": "L", "is": {"hip": 59.5, "frontRise": 27.5, "inseam": 82, "legOpening": 22}},
+    {"size": "XL", "is": {"hip": 62.5, "frontRise": 28.5, "inseam": 82, "legOpening": 23}}
+  ]}
+]

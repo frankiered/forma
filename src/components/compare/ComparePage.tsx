@@ -11,7 +11,7 @@ import { money } from '@/domain/words';
 import type { Unit } from '@/engine/types';
 import { formatDifference, formatNumber } from '@/engine/units';
 import { useApi, useUnit } from '@/lib/data';
-import { sizeWord, TONE, verdictSize } from '@/lib/verdict';
+import { sizeWord, toneOf, verdictSize } from '@/lib/verdict';
 import { readAt } from '@/lib/when';
 
 type Row = Comparison['rows'][number];
@@ -68,7 +68,7 @@ export function ComparePage() {
           <section key={key} aria-label={side.product.title}>
             <Link href={`/products/${side.product.id}?size=${encodeURIComponent(side.size)}`}><div className="mat"><Picture src={side.product.imageUrl} alt={side.product.title} eager cut={{ category: side.product.category }} /></div></Link>
             <h2>{side.product.title}</h2>
-            <p className="small"><span className={TONE[side.analysis.verdict]}>{side.analysis.verdictText}.</span></p>
+            <p className="small"><span className={toneOf(side.analysis.verdict, side.analysis.likelihood)}>{side.analysis.verdictText}.</span></p>
             <p className="fine soft figures">{money(side.product.priceFrom, side.product.currency)}. {readAt(side.product.checkedAt)}.</p>
             {product && product.sizes.length > 1 && <Select label="Size" value={side.size} onChange={(e) => change(sizeKey, e.target.value)} options={product.sizes.map((s) => [s, sizeWord(s)] as const)} />}
           </section>

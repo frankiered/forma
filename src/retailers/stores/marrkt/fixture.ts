@@ -15,6 +15,7 @@ export const shirts = JSON.stringify({ products: [
   listed('test-tagged-shirt', 'Test Tagged Shirt', 'shirts', { tags: ['condition:New With Tags'], options: ['Color', 'Size'], values: ['Green', 'L'] }),
   listed('test-silent-shirt', 'Test Silent Shirt', 'shirts', { tags: ['condition:'] }),
   listed('test-polo', 'Test Polo Shirt', 'polo shirts'),
+  listed('test-odd-polo', 'Test Odd Polo Shirt', 'polo shirts', { values: ['3', 'Navy'] }), listed('test-french-polo', 'Test French Polo Shirt', 'polo shirts', { values: ['EU 50', 'Navy'] }),
 ] });
 export const denim = JSON.stringify({ products: [
   listed('test-selvedge-jeans', 'Test Selvedge Jeans (32W X 30L)', 'denim', { values: ['3', 'Indigo'] }),
@@ -30,3 +31,11 @@ export const dataFile = JSON.stringify({
   variants: [{ id: 11, option1: 'M', option2: 'Navy', option3: null, price: 9600, available: true }],
 });
 export const page = home('USD');
+/** The shop's own tape stands on the piece's page alone, in a table without a head, above how it was taken. */
+export const measured = (rows: [name: string, inches: string][]) => page.replace('</body>', `<div class="accordion"><input type="checkbox" id="size-guide" hidden><label class="accordion-header" for="size-guide"> Size guide </label><div class="accordion-body">
+  <table class="size-guide-table">${rows.map(([name, n]) => `<tr> <td>${name}</td> <td>${n} inches</td> </tr>`).join('\n\n')}</table>
+  <p>How we measure:<br> Chest - Armpit to Armpit<br> Sleeve - Armpit to Cuff<br> Length - Collar seam to Hem (not including collar height)</p></div></div>
+  <table><tr><td>Chest</td><td>99 inches</td></tr></table></body>`);
+/** A piece whose label says 3, and which the shop files under M. */
+export const jeansFile = JSON.stringify({ ...JSON.parse(dataFile) as object, title: 'Test Selvedge Jeans (32W X 30L)', type: 'Bottoms', description: '<p>Test Selvedge Jeans by Test Maker.</p>', tags: ['brand:Test Maker', 'Clothing Size:M', 'condition:Good', 'Item:denim'],
+  variants: [{ id: 12, option1: '3', option2: 'Indigo', option3: null, price: 9600, available: true }] });

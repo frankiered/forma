@@ -73,8 +73,9 @@ describe('Boggi Milano', () => {
     expect(p.composition).toBe('70% wool, 30% silk');
     expect((await read(product({ composition: 'See label' }))).composition).toBe('See label');
   });
-  test('a long-sleeved title is an unusual cut', async () => {
-    expect((await read(product({ title: 'Long-sleeved Sample T-shirt' }))).cut).toBe('unusual');
+  test('a long sleeve is no unusual cut, a raglan is one', async () => {
+    expect((await read(product({ title: 'Long-sleeved Sample T-shirt' }))).cut).toBe('standard');
+    expect((await read(product({ title: 'Raglan Sample T-shirt' }))).cut).toBe('unusual');
   });
   const section = (name: string, start = 0) => `${b}/en_US/clothing/${name}/?start=${start}&sz=12&format=page-element`;
   test('the shirt list gives each color as a piece of its own, and leaves a polo out', async () => {

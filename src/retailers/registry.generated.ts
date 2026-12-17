@@ -217,8 +217,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       },
       "measurements": {
         "status": "unavailable",
-        "note": "The size guide is loaded by a script chunk and is not in the page or product file. Review fit-model text is not used. No garment or body numbers were taken.",
-        "checkedAt": "2026-12-16"
+        "note": "The size guide is loaded by a script from another service and is not in the page or the product file. Looked at again on 2026-12-17 on five pages, with no table on any. Descriptions name an inseam for many shorts but no size for it. Review text is not used.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -317,9 +317,9 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-17"
       },
       "measurements": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
-        "checkedAt": null
+        "status": "partial",
+        "note": "One product page was read and holds no measurements of single pieces, because one product stands for many. Only shorts say their inseam, in the name of the style.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -365,9 +365,9 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "measurements": {
-        "status": "untested",
-        "note": "The size chart is drawn by a script from a data file and was not read.",
-        "checkedAt": null
+        "status": "unavailable",
+        "note": "The shop's size chart files for shirts, outerwear and pants were read on 2026-12-17. They hold body measurements only, and they are kept with the size charts of the brands. No garment measurements were found.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -561,8 +561,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       },
       "measurements": {
         "status": "verified",
-        "note": "Garment chest, sleeve and length in inches on colour pages (retailer_product). Body chart present only on some products. Hem type not stated on the boxy tee, so unknown.",
-        "checkedAt": "2026-12-16"
+        "note": "Garment sheets in inches on color pages and line pages: across for tees, polos and knits, all around for shirts, jackets and trousers. A sleeve from the center back is counted from the shoulder, or left out when no shoulder is given. No body chart was found. The lists carry no numbers, and a full reading takes one small page for each of 138 lines.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -609,9 +609,9 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-17"
       },
       "measurements": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
-        "checkedAt": null
+        "status": "partial",
+        "note": "One product page was read and holds no measurements of single pieces, because one product stands for many. Only shorts say their inseam, in the name of the style.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -658,9 +658,9 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "measurements": {
-        "status": "unavailable",
-        "note": "The product page and the product file carry no size table or garment measurements (no table and no size guide text in the page HTML).",
-        "checkedAt": "2026-12-16"
+        "status": "partial",
+        "note": "One size per piece. The description names a length, an inseam, a leg opening or a front rise \"based on a size M\" (or 32, or 38), and this is kept for that size only. 136 of 149 listed pieces had at least one number on 2026-12-17, and the lists carry them too. No size table: the size guide is an app, and its data came back empty.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -755,9 +755,9 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "measurements": {
-        "status": "untested",
-        "note": "The page's embedded data holds size charts for every product type, not tied to this product by anything the adapter could rely on, so none is used.",
-        "checkedAt": null
+        "status": "partial",
+        "note": "No garment chart in general. The size guides in the page data are body tables, the same for all tops and for all bottoms, and they are kept with the size charts of the brands. Of ten pages read, two had lengths for each size (Riviera Knit Button Up, AO Short); the product reader does not use them yet.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -853,18 +853,18 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "measurements": {
-        "status": "unavailable",
-        "note": "The tee tested had no garment measurements, only a size-conversion table. Other products were not checked.",
-        "checkedAt": "2026-12-16"
+        "status": "partial",
+        "note": "The size guide in the page of a piece. Of 22 pieces on 2026-12-17, 3 gave the garment itself (MKI without a unit, read as inches, and Gramicci), 4 the body that the maker cuts for (Nike, adidas, Polo Ralph Lauren), and 1 a body table whose sizes are not the ones sold (Barbour, UK 36 to 42). The other 14 gave only sizes of other countries or ranges, which are not used.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
       "Shopify storefront; robots.txt allows product and collection pages. Uses the product .js file and the page.",
       "Vendor is the brand. The maker style code is read only from a \"Style Code:\" line on the page.",
-      "The page's size table converts UK/US, EU and JP size labels. It is not a measurement table and is not used.",
       "Search address left empty: not confirmed from the site's own search form.",
       "The plain address answers price files and lists in pounds while its page shows dollars. Until 2026-12-16 this reader joined the two and called 20 pounds 20 dollars, as the two oldest checks in evidence.json still show. Every address now goes to www.endclothing.com/en-us, where list, file and page agree.",
-      "The garment comes from the shop's own group tag, because makers such as Polo Ralph Lauren or Nudie Jeans carry a garment in their name. Sizes such as \"28 inch Waist x 32 inch Leg\" are kept as size and length."
+      "The garment comes from the shop's own group tag, because makers such as Polo Ralph Lauren or Nudie Jeans carry a garment in their name. Sizes such as \"28 inch Waist x 32 inch Leg\" are kept as size and length.",
+      "The size guide is in the page only: neither the lists nor the product files name it, so each piece needs its own page. The same table of UK, EU, FR and JP sizes stands with many makers that have no guide of their own. It is not about the maker and is not used."
     ]
   },
   {
@@ -905,9 +905,9 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "measurements": {
-        "status": "verified",
-        "note": "The size guide has a body table (chest and neck ranges, kept as body ranges) and a garment table (neck, length, shoulder, chest, bottom opening, sleeve, bicep), both read in inches. Garment chest is halved by the chart reader.",
-        "checkedAt": "2026-12-16"
+        "status": "partial",
+        "note": "The size guide on the product page has a body table and, on most pages read but not on all, a garment table in inches. Widths are across on some pages and all around on others, which the reader tells from the numbers. Sleeves are given from the center back: half the shoulder is taken off, and without a shoulder the sleeve is not used. A page with several fits side by side gives the block of the piece's own fit. The lists carry no numbers.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -1052,9 +1052,9 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-17"
       },
       "measurements": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Numbers in the text are read only when the seller names the measurement and writes the unit.",
-        "checkedAt": null
+        "status": "partial",
+        "note": "About one piece in six has numbers among its facts in the list: an inseam, a back length, and for a few a chest and a sleeve. They are read with their unit, and only when they are said of the size for sale.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -1249,15 +1249,15 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "measurements": {
-        "status": "blocked",
-        "note": "The size chart module is disallowed by the shop's robots file, and the page itself holds no chart.",
-        "checkedAt": "2026-12-16"
+        "status": "partial",
+        "note": "Trouser and jean pages give a front rise and a leg opening for size 32/32 only, and these are kept for that size. Tees, shirts and shorts give no garment numbers. The size chart module is disallowed by the shop's robots file, so no size chart of the shop is used, also not from another address.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
       "Slim and Tall fits of a style are separate pages and separate addresses.",
       "The pictures come from the lists. Those of the product page are not read.",
-      "A page for several fits (its code begins with M) holds each fit under its own address. Some of these pages come without product data, and then only the list's facts are known."
+      "A page for several fits (its code begins with M) holds each fit and each wash under its own address, and the reader takes the one of the address."
     ]
   },
   {
@@ -1346,8 +1346,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-17"
       },
       "measurements": {
-        "status": "partial",
-        "note": "The waist of one piece was read from the shop's words. Rise, inseam and leg opening are not read.",
+        "status": "verified",
+        "note": "The shop measures nearly every piece lying flat, in inches, and writes it into the text that comes with the list: pit to pit, top to bottom, shoulder and sleeve, or waist, rise, inseam and leg opening. Read from 896 of 900 listed pieces.",
         "checkedAt": "2026-12-17"
       }
     },
@@ -1394,9 +1394,9 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-17"
       },
       "measurements": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
-        "checkedAt": null
+        "status": "partial",
+        "note": "One product page was read and holds no measurements of single pieces, because one product stands for many. Only shorts say their inseam, in the name of the style.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -1636,9 +1636,9 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-17"
       },
       "measurements": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Numbers in the text are read only when the seller names the measurement and writes the unit.",
-        "checkedAt": null
+        "status": "partial",
+        "note": "Four product pages were read. The shop measures each piece itself and prints it in a table on the page: chest, shoulder, inner sleeve and length, or waist, inseam, hem, rise and thigh, lying flat and in inches. The inner sleeve runs from the armpit and is not compared. Lists carry only the waist and the inseam that stand in the name of trousers. The table is proven by tests with invented pages.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -2079,17 +2079,17 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       },
       "measurements": {
         "status": "partial",
-        "note": "Seller free text (pit to pit, length and similar) is read only when each number has a written unit or the text states one unit. Tested on invented text only: neither live listing contained measurements. Marked retailer_product, landmark same only for pit to pit.",
-        "checkedAt": "2026-12-16"
+        "note": "More than a third of the sellers write measurements into the description, which comes whole with the list. A number is read only when it names what it measures and has a unit, or the text says one unit for all. A waist that can only go all the way around is halved. Landmark same only for pit to pit.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
       "Listings are one item each, though a seller may list several of one size; the page says so in a note.",
       "Seller is the public closet name only.",
       "/listing/ pages are allowed by robots.txt; /search, /api and /listings are not.",
-      "The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut.",
+      "The data also holds the names of the sellers. They are never taken into a list, and mail addresses in the description are cut. Measurements go into the chart and not into the words.",
       "Lists come from the data inside the category pages. The seller's own choice of subcategory decides the garment, and a title that clearly names another one leaves the piece out.",
-      "The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut."
+      "The data also holds the names of the sellers. They are never taken into a list, and mail addresses in the description are cut. Measurements go into the chart and not into the words."
     ]
   },
   {
@@ -2372,13 +2372,15 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       },
       "measurements": {
         "status": "partial",
-        "note": "The maker's size table became body ranges, on both pages. No flat garment chart was seen.",
-        "checkedAt": "2026-12-16"
+        "note": "Each of 16 men's pieces read on 2026-12-17 gives the garment in one size (\"Measurements from size M\"): chest, length and sleeve, or rise, inseam and leg opening. Chest and leg opening go around and are halved, and a sleeve from the center of the back is kept apart. The maker's size table is read as a body only where it surely is one: 8 of 16.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
       "The maker (brand) is kept apart from the shop. \"Style #\" on the page is stored as styleCode; the number in the address goes in reference.",
-      "Reads the hydration JSON as data only, never runs it."
+      "Reads the hydration JSON as data only, never runs it.",
+      "A maker's table with one number an inch or two above the size (FRAME, PAIGE, rag & bone jeans) can be the waistband and is left out. So is Theory, which gives one chest for each size and no range.",
+      "What the model measures is never stored. The lists carry no measurements, so each piece needs its own page of 1.1 to 1.6 MB."
     ]
   },
   {
@@ -2420,16 +2422,16 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       },
       "measurements": {
         "status": "partial",
-        "note": "Per-size chest, length, shoulder and sleeve length read in cm (20 values for 5 sizes). The page does not say whether chest is flat or doubled, and gives no landmark for length.",
-        "checkedAt": "2026-12-16"
+        "note": "Chest, length, shoulder and sleeve in cm for every size, seen on 5 tops of 5 makers. Other names, such as those on trousers, go through the same reader, but no page of trousers was read: the shop refused the reader on 2026-12-17.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
       "robots.txt allows product and men's listing pages, but disallows search queries (?q=), so no search address is used.",
       "Reads schema.org data plus the page's Next.js data chunks, which carry stock, barcode and garment measurements per size.",
       "Maker (brand) and the shop's own product code are kept apart. The shop code is stored as reference, never as styleCode: the page does not give a maker style code.",
-      "Garment sheet labels chest, length, shoulder and sleeve length in cm without saying flat or doubled. Values are plausible flat widths, so they are read as flat, which is the shop's unstated convention.",
-      "Model size and body measurements on the page are ignored."
+      "Model size and body measurements on the page are ignored.",
+      "Widths lie flat. The page does not say so. Chests of 45 to 68 cm fit nobody all the way around, and a mfpen tee here has the chest, shoulder and sleeve that another shop states as \"flat chest width\", within 1.5 cm. The length was 2 to 5 cm shorter here, so where it starts stays unknown."
     ]
   },
   {
@@ -2618,8 +2620,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       },
       "measurements": {
         "status": "unavailable",
-        "note": "No garment or body table on the page. 'Model is 185cm and is wearing a Medium' is not used as a measurement. Composition was not stated for the tee checked.",
-        "checkedAt": "2026-12-16"
+        "note": "No garment or body table on any page read, 12 of them on 2026-12-17: the field for a size guide is empty. The shop's advice on the fit (\"Fits small to size, take one size larger than normal\") stands with each size and is kept as text. What it says about the model is left out.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -2813,8 +2815,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       },
       "measurements": {
         "status": "unavailable",
-        "note": "The size guide recommends a size from body weight and height. It has no chest or garment numbers, so nothing is used as a body or garment chart.",
-        "checkedAt": null
+        "note": "Product pages hold only a weight and height table. One page, for a pack of tees, has a body chart (chest, waist, hips), which is kept with the size charts of the brands. The chart for bottoms is a picture. Descriptions name a sleeve or an inseam without a size, so it is not used.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -3007,8 +3009,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       },
       "measurements": {
         "status": "partial",
-        "note": "Only a men's body chart (chest, inches and cm) for the whole range, stored in bodyRanges as retailer_generic. No garment measurements are published. The '29 in body length' fit note is not used as a measurement.",
-        "checkedAt": "2026-12-16"
+        "note": "Body charts only: chest for all tops, and waist and hips for bottoms by letter and by number. They are kept with the size charts of the brands. No garment measurements are published. The \"29 in body length\" fit note is not used as a measurement.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [

@@ -1,0 +1,16 @@
+[
+  {"brand": ["RAILS", "Rails"], "garments": ["tshirt", "polo", "shirt", "knitwear", "jacket"], "of": "body", "unit": "in", "source": {"url": "https://www.rails.com/products/warren-overshirt-oat-meridian-chenille", "readAt": "2026-12-17", "says": "Men's Size Chart on the product page (kept with Kiwi Sizing)."}, "basis": "published", "sizes": [
+    {"size": "S", "also": ["46", "EU 46", "IT 46"], "is": {"neck": 14.5, "chest": [36, 38], "waist": [30, 31]}},
+    {"size": "M", "also": ["48", "EU 48", "IT 48"], "is": {"neck": 15.5, "chest": [38, 40], "waist": [32, 34]}},
+    {"size": "L", "also": ["50", "EU 50", "IT 50"], "is": {"neck": 16.5, "chest": [42, 44], "waist": [35, 38]}},
+    {"size": "XL", "also": ["52", "EU 52", "IT 52"], "is": {"neck": 17.5, "chest": [46, 48], "waist": [39, 43]}},
+    {"size": "XXL", "also": ["2XL", "54", "EU 54", "IT 54"], "is": {"neck": 18.5, "chest": [50, 52], "waist": [44, 48]}}
+  ]},
+  {"brand": ["RAILS", "Rails"], "garments": ["trousers", "jeans", "shorts"], "of": "body", "unit": "in", "source": {"url": "https://www.rails.com/products/warren-overshirt-oat-meridian-chenille", "readAt": "2026-12-17", "says": "Men's Size Chart on the product page (kept with Kiwi Sizing)."}, "basis": "published", "sizes": [
+    {"size": "S", "also": ["46", "EU 46", "IT 46", "30"], "is": {"trouserWaist": [30, 31]}},
+    {"size": "M", "also": ["48", "EU 48", "IT 48", "32", "33"], "is": {"trouserWaist": [32, 34]}},
+    {"size": "L", "also": ["50", "EU 50", "IT 50", "36"], "is": {"trouserWaist": [35, 38]}},
+    {"size": "XL", "also": ["52", "EU 52", "IT 52", "40"], "is": {"trouserWaist": [39, 43]}},
+    {"size": "XXL", "also": ["2XL", "54", "EU 54", "IT 54"], "is": {"trouserWaist": [44, 48]}}
+  ]}
+]

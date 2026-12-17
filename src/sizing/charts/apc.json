@@ -1,0 +1,17 @@
+[
+  {"brand": ["A.P.C.", "APC"], "garments": ["jeans"], "fit": ["Petit Standard", "Standard Jeans", "Jean Standard"], "of": "garment", "unit": "in", "widths": "around", "source": {"url": "https://www.apc-us.com/pages/size-guide", "readAt": "2026-12-17", "says": "\"petit standard, standard\": waist, rise, inseam in inches. Size 32 has a waist of 34.4 in, so this is the jeans measured around, not a body. The only table of numbers the shop has."}, "basis": "published", "sizes": [
+    {"size": "24", "is": {"trouserWaistband": 26.5, "frontRise": 9, "inseam": 32.5}},
+    {"size": "25", "is": {"trouserWaistband": 27.5, "frontRise": 9, "inseam": 32.5}},
+    {"size": "26", "is": {"trouserWaistband": 28.5, "frontRise": 9.2, "inseam": 32.5}},
+    {"size": "27", "is": {"trouserWaistband": 29.5, "frontRise": 9.4, "inseam": 32.5}},
+    {"size": "28", "is": {"trouserWaistband": 30.5, "frontRise": 9.4, "inseam": 32.5}},
+    {"size": "29", "is": {"trouserWaistband": 31.5, "frontRise": 9.6, "inseam": 32.5}},
+    {"size": "30", "is": {"trouserWaistband": 32.4, "frontRise": 9.6, "inseam": 34}},
+    {"size": "31", "is": {"trouserWaistband": 33.4, "frontRise": 9.8, "inseam": 34}},
+    {"size": "32", "is": {"trouserWaistband": 34.4, "frontRise": 10, "inseam": 34}},
+    {"size": "33", "is": {"trouserWaistband": 35.4, "frontRise": 10, "inseam": 34}},
+    {"size": "34", "is": {"trouserWaistband": 36.4, "frontRise": 10.2, "inseam": 34}},
+    {"size": "35", "is": {"trouserWaistband": 37.4, "frontRise": 10.4, "inseam": 34}},
+    {"size": "36", "is": {"trouserWaistband": 38.4, "frontRise": 10.6, "inseam": 34}}
+  ]}
+]
