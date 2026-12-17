@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { adapterFor, storeById } from '@/retailers';
 import { parseChart } from '@/server/import/chart';
-import { massimoFixture, massimoGuide, massimoPiece, massimoSection } from './fixture';
+import { massimoFixture, massimoGuide, massimoPiece, massimoSection, massimoWritten } from './fixture';
 
 const url = 'https://www.massimodutti.com/us/demo-polo-l77?colorId=800';
 const adapter = adapterFor(new URL(url));
@@ -78,6 +78,20 @@ describe('the sections, as the window saw them', () => {
     const one = massimoPiece('Cotton T-shirt', [['WHITE', [['M', 'SHOW']]]]);
     const all = [one, one, massimoPiece('Silk T-shirt', [['WHITE', [['M', 'SHOW']]]], { id: '2', section: 'WOMEN' }), massimoPiece('Boots', [['BLACK', [['42', 'SHOW']]]], { id: '3', type: 'Footwear' }), massimoPiece('Linen polo shirt', [['WHITE', [['M', 'SHOW']]]], { id: '4' })];
     expect(lists.read(massimoSection(all), 'tshirt').map((p) => p.title)).toEqual(['Cotton T-shirt']);
+  });
+  test('a section that carries its first pieces in the page gives the same as one that loads them', () => {
+    const coat = massimoPiece('Wool coat', [['NAVY', [['M', 'SHOW', { 'CHEST/BUST': 120 }], ['L', 'SOLD_OUT', { 'CHEST/BUST': 126 }]]]], { id: '02890363', price: '59000' });
+    const inPage = massimoWritten([coat]);
+    const loaded = lists.read(massimoSection([coat]), 'jacket');
+    expect(loaded).toHaveLength(1);
+    expect(lists.read(inPage, 'jacket')).toEqual(loaded);
+    expect(lists.inPage!(inPage.html)).not.toBeNull();
+    expect(lists.inPage!('<script id="mdfrontw-state" type="application/json">{"FOOTER_STRUCTURE":[]}</script>')).toBeNull();
+    expect(lists.inPage!('<script id="mdfrontw-state" type="application/json">{"TRANSFER</script>')).toBeNull();
+    expect(lists.inPage!('<p>Nothing</p>')).toBeNull();
+    // What was loaded afterwards is added to what the page began with.
+    const more = massimoSection([massimoPiece('Long coat', [['GREY', [['M', 'SHOW']]]], { id: '02890364' })]);
+    expect(lists.read({ ...inPage, answers: more.answers }, 'jacket').map((x) => x.title).sort()).toEqual(['Long coat', 'Wool coat']);
   });
   test('a section in other money, or without a list, is an error and never a guess', () => {
     expect(() => lists.read(massimoSection([], { currency: 'EUR' }), 'tshirt')).toThrow(/dollars/);

@@ -16,6 +16,30 @@ interface Bundle {
   } }[];
 }
 type Detail = NonNullable<NonNullable<Bundle['bundleProductSummaries']>[number]['detail']>;
+interface Written {
+  name?: string; sectionNameEN?: string; familyNameEN?: string; productType?: string; locationPath?: string; detail?: Pick<Detail, 'longDescription' | 'xmedia'>;
+  colors?: (NonNullable<Detail['colors']>[number] & { compositionDetail?: { parts?: { areas?: { components?: { material?: string; percentage?: string }[] }[] }[] } })[];
+}
+/** The first pieces of a section stand in the page itself, in another order. Some sections load nothing after that. */
+function written(html: string): { products: Bundle[] } | null {
+  const body = /<script id="mdfrontw-state"[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1];
+  if (!body) return null;
+  let products: Written[] | undefined;
+  try {
+    products = (JSON.parse(body) as { TRANSFER_PRODUCTS_WITH_IDS?: { products?: Written[] } }).TRANSFER_PRODUCTS_WITH_IDS?.products;
+  } catch {
+    return null;
+  }
+  if (!products?.length) return null;
+  return {
+    products: products.map(({ locationPath = '', colors = [], detail, ...p }) => {
+      const composition = (colors[0]?.compositionDetail?.parts ?? []).flatMap((part) => (part.areas ?? []).map((area) => ({
+        composition: (area.components ?? []).map((c) => ({ name: c.material, percentage: c.percentage?.replace('%', '') })),
+      })));
+      return { ...p, productUrl: locationPath.replace(/^\/us\//, '').replace(/\?.*$/, ''), bundleProductSummaries: [{ name: p.name, detail: { ...detail, colors, composition } }] };
+    }),
+  };
+}
 const section = (path: string) => `https://www.massimodutti.com/us/men/${path}`;
 /** What the shop writes under every size guide. Its chest is the way round, not the width. */
 const ABOUT = 'Garment measurements. The contours have been calculated by measuring the garment flat and multiplying each measurement by two.';
@@ -52,6 +76,7 @@ const windowLists: WindowLists = {
     jacket: [section('jackets-n1372'), section('coats-n1344'), section('jackets/leather-n1375')], trousers: [section('trousers-n1399')], jeans: [section('trousers/jeans-n1405')], shorts: [section('trousers/shorts-n1401')],
   },
   holds: (url) => url.hostname === 'www.massimodutti.com' && /^\/itxrest\/\d+\/catalog\/store\/\d+\/\d+\/productsArray$/.test(url.pathname),
+  inPage: written,
   read(seen, category) {
     const pieces = new Map<string, ListedPiece>();
     for (const b of answersOf<{ products?: Bundle[] }>(windowLists, seen).flatMap((a) => a.products ?? [])) {

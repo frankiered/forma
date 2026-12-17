@@ -35,6 +35,6 @@ It reads the project's address and secret key from `%LOCALAPPDATA%\forma-secrets
 | It says | Do this |
 |---|---|
 | The file with the address and the key was not found | Check the path above |
-| The page did not load its list | Nothing. What was known stays. If it goes on for days, the store changed its site, and `src/retailers/stores/<store>/adapter.ts` needs a look |
+| The page did not load its list | Nothing. It waits 25 seconds for a list, then goes on. It tries that garment again about three hours later, or the next time it starts. What was known stays. If it goes on for days, the store changed its site, and `src/retailers/stores/<store>/adapter.ts` needs a look |
 | … is left alone for a day | Nothing, or open the store in your own browser and see whether it works there |
 | The page did not show its prices in dollars | The store sent another country's shop. Its prices were not kept |

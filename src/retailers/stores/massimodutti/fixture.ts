@@ -32,3 +32,12 @@ export const massimoPiece = (name: string, colours: [name: string, sizes: Size[]
 export const massimoSection = (products: unknown[], { currency = 'USD', url = 'https://www.massimodutti.com/us/men/t-shirts-n1369' } = {}) => ({
   url, html: `<html><script>{"currencyCode":"${currency}"}</script></html>`, answers: [{ url: 'https://www.massimodutti.com/itxrest/3/catalog/store/1/2/productsArray?languageId=-1', text: JSON.stringify({ products }) }],
 });
+/** The same pieces as they stand in the page itself, where the first of a section are written before it is sent. Another order of things, the same facts. */
+export const massimoWritten = (products: ReturnType<typeof massimoPiece>[], { currency = 'USD', url = 'https://www.massimodutti.com/us/men/coats-n1344' } = {}) => {
+  const inside = products.flatMap(({ bundleProductSummaries, productUrl, sectionNameEN, productType, name }) => bundleProductSummaries.map(({ detail }) => ({
+    id: 9, type: 'ProductBean', name, sectionNameEN, productType, locationPath: `/us/${productUrl}?pelement=9`, colors: detail.colors.map((c) => ({
+      ...c, compositionDetail: { parts: detail.composition.map((p) => ({ id: p.part, description: 'OUTER SHELL', areas: [{ id: '1', components: p.composition.map((x) => ({ material: x.name, percentage: `${x.percentage}%` })) }], components: [] })) },
+    })), bundleProducts: [], detail: { longDescription: detail.longDescription, xmedia: detail.xmedia },
+  })));
+  return { url, html: `<html><script>{"currencyCode":"${currency}"}</script><script id="mdfrontw-state" type="application/json">${JSON.stringify({ TRANSFER_PRODUCTS_WITH_IDS: { categoryId: '1', ids: '9', products: inside } })}</script></html>`, answers: [] as { url: string; text: string }[] };
+};
