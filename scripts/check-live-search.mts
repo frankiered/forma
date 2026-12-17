@@ -29,6 +29,10 @@ await withCleanUp(async () => {
     for (const u of found.unverified) console.log(`        not shown: ${u.store?.name ?? new URL(u.url).hostname}: ${u.reason}`);
     for (const m of found.messages) console.log(`        "${m}"`);
     console.log(`        links to the stores' own search: ${found.openAtStore.map((o) => o.store.name).join(', ') || 'none'}`);
+    if (found.understood.category !== 'tshirt') {
+      check(`"${text}" is not a tee, and the answer says so at once`, found.messages.some((m) => m.includes('for nothing else yet')) && found.live.length === 0, found.messages);
+      continue;
+    }
     check(`"${text}" brings a page of pieces from several stores`, found.live.length >= 8 && stores.size >= 3, { pieces: found.live.length, stores: stores.size });
   }
 });
