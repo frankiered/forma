@@ -43,7 +43,8 @@ const usualFor = (category: string, parts: Parts, kind?: GarmentInput['kind']): 
     // How long a coat should be is a matter of taste, so only the coats a person owns say it.
     if (kind === 'coat' && (field === 'backLength' || field === 'frontLength')) continue;
     const t = around(rooms, parts);
-    if (t) out[field] = shifted(t, more[field] ?? 0);
+    const [low, high] = more[field] ?? [0, 0];
+    if (t) out[field] = { ...t, min: t.min + low, max: t.max + high };
   }
   return out;
 };
@@ -111,7 +112,10 @@ export function ownRanges(ctx: EngineContext, fabric: FabricGroup, fit: GarmentI
   return out;
 }
 
-/** The taste in tees, carried over: as much more or less room as this garment usually has over a tee. */
+/**
+ * The taste in tees, carried over: as much more or less room as this garment usually has over a tee.
+ * Each end moves by itself, because a coat or a shirt may differ more in width than a tee and still be right.
+ */
 function fromTees(category: string, ctx: EngineContext, group: FabricGroup | null, parts: Parts, usual: Targets, kind: GarmentInput['kind']): Targets {
   const tees = (group && ownRanges(ctx, group)) || ownRanges(ctx, 'low') || ownRanges(ctx, 'medium') || (category === 'tshirt' ? {} : fromWardrobe('tshirt', ctx, group, null));
   const out: Targets = {};
@@ -119,7 +123,9 @@ function fromTees(category: string, ctx: EngineContext, group: FabricGroup | nul
   const [here, there] = parts.chest && parts.height ? [usual, category === 'tshirt' ? usual : usualFor('tshirt', parts)] : [usualFor(category, MEDIUM, kind), usualFor('tshirt', MEDIUM)];
   const carry = (field: RoomField, tee: GarmentField) => {
     const [t, mine, theirs] = [tees[tee], here[field], there[tee as RoomField]];
-    if (t && mine && theirs) out[field] = { ...shifted(t, middle(mine) - middle(theirs)), sd: Math.hypot(t.sd, 1.2), from: 'tees' };
+    if (!t || !mine || !theirs) return;
+    const [min, max, mid] = [t.min + mine.min - theirs.min, t.max + mine.max - theirs.max, middle(t) + middle(mine) - middle(theirs)];
+    out[field] = { ...t, min: Math.min(min, mid), max: Math.max(max, mid), sd: Math.hypot(t.sd, 1.2), from: 'tees' };
   };
   for (const field of ALIKE) carry(field, field);
   carry('backLength', 'frontLength');

@@ -1,5 +1,6 @@
 import { basisOf, explain, hold, prepare, type Held, type Ready } from './evaluate';
 import { knownAt, partsOfPiece, type Part } from './judge';
+import { chestOfLetter } from './room';
 import { sizeName } from './say';
 import { coverageOf, orderingScore, scorable } from './score';
 import { PART_LABELS, isOnLegs } from './settings';
@@ -111,12 +112,24 @@ const WORTH_CHOOSING = 0.3;
 const SAME_WIDTH_CM = 0.3;
 const named = (list: string[]): string => `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
 
+/** A letter is cut for another chest when it lies two sizes off. */
+const OTHER_CHEST_CM = 9;
+const forAnotherChest = ({ category, label }: GarmentInput, chest: number | null | undefined): boolean => {
+  const meant = isOnLegs(category) ? null : chestOfLetter(label);
+  return !!chest && meant !== null && Math.abs(meant - chest) > OTHER_CHEST_CM;
+};
+/** Where the numbers cannot tell sizes apart, the letters can: an XL that would fit is no advice for someone whom the M or L fits as well. */
+function ownLettersFirst(ranked: Placed[], chest: number | null | undefined): Placed[] {
+  const near = ranked.filter((r) => ranked[0]!.chance - r.chance <= SAME_CHANCE);
+  const own = near.filter((r) => !forAnotherChest(r.c.g, chest));
+  return own.length && own.length < near.length ? [...own, ...ranked.filter((r) => !own.includes(r))] : ranked;
+}
 const sameName = (label: string): string => sizeName(label).toUpperCase();
 /** The best size and the ones beside it that the numbers cannot tell from it. */
-function nearlyEqual(ranked: Placed[], byScore: boolean): Between | null {
+function nearlyEqual(ranked: Placed[], byScore: boolean, chest: number | null | undefined): Between | null {
   const first = ranked[0]!;
   if (first.chance < WORTH_CHOOSING) return null;
-  const near = ranked.filter((r) => r.restricted === first.restricted && first.chance - r.chance <= SAME_CHANCE && (!byScore || (first.commonScore ?? 0) - (r.commonScore ?? 0) < SAME_SCORE));
+  const near = ranked.filter((r) => r === first || (byScore || !forAnotherChest(r.c.g, chest)) && r.restricted === first.restricted && first.chance - r.chance <= SAME_CHANCE && (!byScore || (first.commonScore ?? 0) - (r.commonScore ?? 0) < SAME_SCORE));
   if (near.length < 2) return null;
   const { verdict } = first.c.evaluation();
   // `Medium` and `M` are one size under two names.
@@ -163,11 +176,12 @@ export function rankSizes(inputs: GarmentInput[], ctx: EngineContext, ready: Rea
   const measured = SCORED_FIELDS.filter((f) => usable.length > 0 && usable.every((x) => scorable(x.g, settings).includes(f)));
   const byScore = candidates.length > 0 && candidates.every((c) => c.held.own && !isCutWide(c.g)) && FRAME.every((f) => measured.includes(f)) && coverageOf(measured, settings, usable[0]!.g) >= settings.minCoverage;
   const inOrder = (fabric?: FabricGroup) => (byScore ? orderByScore(candidates, measured, ctx, fabric) : orderByChance(candidates, fabric));
-  const ranked = inOrder();
+  const chest = ctx.body?.fullChestCm;
+  const ranked = byScore ? inOrder() : ownLettersFirst(inOrder(), chest);
 
   const first = ranked[0];
   const canOrder = !!first && first.commonScore !== null && commonFields.length > 0;
-  const between = canOrder ? nearlyEqual(ranked, byScore) : null;
+  const between = canOrder ? nearlyEqual(ranked, byScore, chest) : null;
   // What someone always takes decides where nothing else does.
   const usual = between && ctx.usualSize && sameName(ctx.usualSize);
   const closest = canOrder ? ((usual && ranked.find((r) => between.sizes.includes(r.c.g.id) && sameName(r.c.g.label) === usual)) || first) : null;

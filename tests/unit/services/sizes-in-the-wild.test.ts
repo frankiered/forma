@@ -27,7 +27,8 @@ describe('kinds of jacket', () => {
     for (const title of ['Wool Overcoat', 'The Parka', 'Belted Trench Coat']) {
       const { fit, verdict } = ask('jacket', title, LETTERS, {}, ranges);
       expect(verdict, title).toBe('try_first');
-      expect(fit!.size, title).toMatch(/\b[ML]\b/);
+      // The trial ranges of the fixtures are very trim, with a centimeter of room in a tee. Who likes that wants a trimmer coat too.
+      expect(fit!.size, title).toMatch(ranges ? /\b[SM]\b/ : /\b[ML]\b/);
       expect(fit!.why, title).not.toMatch(/longer in the body/);
     }
   });
@@ -91,6 +92,20 @@ test('a set-in shoulder on a sweater is no reason for a larger size', () => {
   const measurements = Object.entries(rows).flatMap(([size, [shoulder, chest]]) => Object.entries({ shoulder, chest }).map(([field, cm]) => (
     { size, field, cm, originalValue: cm, originalUnit: 'cm', method: 'flat_retailer', landmark: 'similar', reliability: 'retailer_product', excerpt: `${field} ${cm}` })));
   expect(ask('knitwear', 'Cashmere Crewneck Sweater', LETTERS, { measurements } as unknown as Partial<ParsedProduct>).fit!.size).toMatch(/\bM\b/);
+});
+
+test.each<[string, string, Record<string, number>, RegExp]>([
+  // As brands that cut slim measure their clothes. Their own charts name this size for a chest of 100.
+  ['shirt', 'Flannel Shirt', { S: 52, M: 54.5, L: 57, XL: 59.5 }, /\bM\b/],
+  ['polo', 'Jersey Polo', { S: 49.5, M: 52.5, L: 55.5, XL: 58.5 }, /\bM\b/],
+  ['tshirt', 'Midweight T-shirt', { S: 49.5, M: 52.5, L: 55.5, XL: 58.5 }, /\bM\b/],
+  ['jacket', 'Boiled Wool Overcoat', { S: 55, M: 57.5, L: 60, XL: 62.5, XXL: 65 }, /\b[ML]\b/],
+  ['jacket', 'Corduroy Blazer', { 36: 49.5, 38: 52, 40: 54.5, 42: 57, 44: 59.5, 46: 62 }, /\b40\b/],
+])('a measured %s that is cut slim still fits in the size it was cut for: %s', (category, title, chests, own) => {
+  const measurements = Object.entries(chests).map(([size, cm]) => ({ size, field: 'chest', cm, originalValue: cm, originalUnit: 'cm', method: 'flat_retailer', landmark: 'similar', reliability: 'retailer_product', excerpt: `chest ${cm}` }));
+  const { fit } = ask(category, title, Object.keys(chests), { measurements } as unknown as Partial<ParsedProduct>);
+  expect(fit!.size).toMatch(own);
+  expect(fit!.size).not.toMatch(/X/);
 });
 
 test('what the model expects in exactly your size lies inside the range it is held against', () => {

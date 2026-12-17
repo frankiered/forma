@@ -24,12 +24,12 @@ const of = (part: BodyPart, share: number, add: [number, number], sd: number): R
 
 const TEE: Rooms = {
   // M 53 flat over 8 stores, half of them between 52 and 54.5. 55 over 121 brands, with the boxy ones.
-  chest: [of('chest', 0.5, [2.5, 5.5], 1.4)],
+  chest: [of('chest', 0.5, [1.5, 5.5], 1.4)],
   // M 45 in the same 8 stores and 47 over 22 brands, and 2 cm more for each size, which is 0.3 of the chest. The seam of a set-in sleeve sits at the end of the shoulder bone (assumed).
-  shoulder: [of('chest', 0.3, [14.5, 17], 1.5), of('shoulder', 1, [-1.5, 1], 2)],
-  // No store gives it. Assumed: up to 3.5 cm narrower than the chest, or that much room around the waist.
-  waist: [of('chest', 0.5, [0.5, 3.5], 2), of('waist', 0.5, [5.5, 9.5], 2.5)],
-  hem: [of('chest', 0.5, [1, 4], 2), of('hip', 0.5, [0.5, 4], 2)],
+  shoulder: [of('chest', 0.3, [14, 17], 1.5), of('shoulder', 1, [-2, 1], 2)],
+  // No store gives it. Assumed: a little narrower than the chest, or that much room around the waist.
+  waist: [of('chest', 0.5, [-0.5, 3.5], 2), of('waist', 0.5, [4.5, 9.5], 2.5)],
+  hem: [of('chest', 0.5, [0, 4], 2), of('hip', 0.5, [-0.5, 4], 2)],
   // M 69 to 70.5 from the shoulder and 70 at the back. That a medium is 178 cm tall is assumed, here and in every other length.
   frontLength: [of('height', 0.39, [-1.5, 2.5], 2)],
   backLength: [of('height', 0.39, [-1.5, 2.5], 2)],
@@ -50,21 +50,27 @@ const LEGS: Rooms = {
   inseam: [of('inseam', 1, [-3, 1], 1), of('height', 0.44, [-2, 2], 2.5)],
 };
 
+/**
+ * A chest range ends where a regular cut ends at many brands, and begins where the slimmer ones begin, so that the size a brand cuts for someone is never called too tight.
+ * The beginnings come from 211 measured pieces whose brand also says which body each size is for, one figure for each brand: the width less half the chest.
+ * Half of the brands give 3.5 to 7 cm in a shirt (11 brands), 2 to 4 in a polo (6), 0.5 to 2.5 in a tee (8), 6 to 11 in a jacket (12) and 4.5 to 10.5 in a knit (9).
+ * Shoulders, waist and hem begin lower with it. They are mostly worked out from the chest, so they would otherwise count the same centimeter twice.
+ */
 export const USUAL_ROOM: Record<string, Rooms> = {
   tshirt: TEE,
   // M 54 in the chest, 44 in the shoulder, 67 long, sleeve 24.5. Over 24 brands 55.5 in the chest, over 9 of them 46 in the shoulder.
   polo: {
-    ...TEE, chest: [of('chest', 0.5, [3.5, 6], 1.4)], shoulder: [of('chest', 0.3, [14, 16.5], 1.5), of('shoulder', 1, [-2, 0.5], 2)],
-    waist: [of('chest', 0.5, [1, 4], 2), of('waist', 0.5, [6, 10], 2.5)], hem: [of('chest', 0.5, [1.5, 4.5], 2), of('hip', 0.5, [1, 4.5], 2)],
+    ...TEE, chest: [of('chest', 0.5, [2, 6], 1.4)], shoulder: [of('chest', 0.3, [13, 16.5], 1.5), of('shoulder', 1, [-3, 0.5], 2)],
+    waist: [of('chest', 0.5, [-0.5, 4], 2), of('waist', 0.5, [4.5, 10], 2.5)], hem: [of('chest', 0.5, [0, 4.5], 2), of('hip', 0.5, [-0.5, 4.5], 2)],
   },
   shirt: {
     // M 58 regular and 56 slim, 58.5 over 65 brands. A collar of 39 has 54.5 on a chest of 96.5 (Zegna's chart).
-    chest: [of('chest', 0.5, [5.5, 9.5], 1.6)],
+    chest: [of('chest', 0.5, [4, 9.5], 1.6)],
     // 48.5 over 38 brands.
-    shoulder: [of('chest', 0.3, [16, 19], 1.5), of('shoulder', 1, [0, 2.5], 2)],
-    waist: [of('chest', 0.5, [1, 5], 2.2), of('waist', 0.5, [6, 11], 2.5)],
+    shoulder: [of('chest', 0.3, [15, 19], 1.5), of('shoulder', 1, [-1, 2.5], 2)],
+    waist: [of('chest', 0.5, [-0.5, 5], 2.2), of('waist', 0.5, [4.5, 11], 2.5)],
     // 58 over 3 brands. No more is known, so the range is wide.
-    hem: [of('chest', 0.5, [5.5, 10], 2.5), of('hip', 0.5, [4, 9], 2.5)],
+    hem: [of('chest', 0.5, [4, 10], 2.5), of('hip', 0.5, [2.5, 9], 2.5)],
     // M 74 to 76.
     backLength: [of('height', 0.42, [-2, 2], 2)],
     // M 65, and 63.5 over 51 brands. Assumed for an arm from the tape: 1 to 3 cm past the wrist, less half the shoulder.
@@ -88,11 +94,11 @@ export const USUAL_ROOM: Record<string, Rooms> = {
   },
   jacket: {
     // M 60.5, half of them between 59.5 and 62.5. Most are outerwear. A blazer has less, so the range starts low.
-    chest: [of('chest', 0.5, [6.5, 12], 1.8)],
+    chest: [of('chest', 0.5, [5.5, 12], 1.8)],
     // M 50 from 48 to 52.
-    shoulder: [of('chest', 0.3, [17, 21], 1.8), of('shoulder', 1, [0.5, 4.5], 2.2)],
-    waist: [of('chest', 0.5, [3, 10], 2.5), of('waist', 0.5, [8, 16], 2.5)],
-    hem: [of('chest', 0.5, [4, 11], 2.5), of('hip', 0.5, [2, 9], 2.5)],
+    shoulder: [of('chest', 0.3, [16.5, 21], 1.8), of('shoulder', 1, [0, 4.5], 2.2)],
+    waist: [of('chest', 0.5, [2, 10], 2.5), of('waist', 0.5, [7, 16], 2.5)],
+    hem: [of('chest', 0.5, [3, 11], 2.5), of('hip', 0.5, [1, 9], 2.5)],
     // M 67, from 65 for a blouson to 71 and more.
     backLength: [of('height', 0.385, [-4, 5], 3)],
     // M 64.
@@ -114,10 +120,13 @@ export const DRAWN_WAISTBAND: Room = of('trouserWaist', 0.5, [-5, 1], 1.2);
  * The same with a waist in inches on the label. Measured trousers with a cord are a centimeter narrower than others (`src/sizing/model.generated.ts`). That the cord makes up for about one size is assumed.
  */
 export const CORDED_WAISTBAND: Room = of('trouserWaist', 0.5, [-1.5, 2], 1);
-/** Centimeters flat that a kind of jacket has more or less than outerwear in the same size, as `src/sizing/model.generated.ts` has learned it from measured pieces. */
-export const KIND_ROOM: Record<JacketKind, Partial<Record<RoomField, number>>> = {
-  blazer: { chest: -3, shoulder: -1.5, waist: -4.5, hem: -2, backLength: 5, frontLength: 4 },
-  coat: { chest: 2.5, shoulder: 1.5, waist: 1, hem: 4 },
+/**
+ * Centimeters flat that a kind of jacket has more or less than outerwear in the same size, at the lower and at the upper end. `src/sizing/model.generated.ts` has learned it from measured pieces.
+ * Designers cut their coats wide, and that only moves the upper end: eight plain ones of two stores have 57 to 60 in M, hardly more than a jacket.
+ */
+export const KIND_ROOM: Record<JacketKind, Partial<Record<RoomField, [number, number]>>> = {
+  blazer: { chest: [-3, -3], shoulder: [-1.5, -1.5], waist: [-4.5, -4.5], hem: [-2, -2], backLength: [5, 5], frontLength: [4, 4] },
+  coat: { chest: [1, 2.5], shoulder: [0, 1.5], waist: [0, 1], hem: [2, 4] },
 };
 const LETTERED = /^\s*(?:\d{1,2}x[ -]?|x+[ -]?)?(?:s|m|l|small|medium|large)\b/i;
 /** Some designers count 1, 2, 3 instead, and cut the same soft waistband. */

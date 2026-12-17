@@ -54,7 +54,11 @@ So the label is enough to rule sizes out and to say which one to try first. It i
 
 On 2026-12-17, 20,363 of 20,394 pieces got an answer. Before, it was 14,366. The other 31 have no size, or one that says nothing about a grown person's body, such as `TIR`, `IV`, `O/S` or `Boys L`. For those Forma claims nothing.
 
-A second comparison asks which size Forma picks and which one the brand's own size chart names for the same chest or waist. Over 5,802 pieces with such a chart and an invented person of medium build, 69% were the same size and nearly all the others the one beside it. For a small and a large build the same size came out for 65% and 63%. Being one size apart is not always a mistake: many of those pieces have a garment chart that shows them cut slim or wide. This says that the answers are consistent, not that the clothes fit.
+A second comparison asks which size Forma picks and which one the brand's own size chart names for the same chest or waist. Over 5,802 pieces with such a chart and an invented person of medium build, 73% were the same size and nearly all the others the one beside it. For a small and a large build the same size came out for 68% and 65%. Being one size apart is not always a mistake: many of those pieces have a garment chart that shows them cut slim or wide. This says that the answers are consistent, not that the clothes fit.
+
+**How much room brands give.** 211 measured pieces have a brand that also says which body each size is for, so the room is the width less half the chest. Half of the brands give 3.5 to 7 cm in a shirt, 2 to 4 in a polo, 0.5 to 2.5 in a tee, 6 to 11 in a jacket and 4.5 to 10.5 in a knit. The ranges in `room.ts` begin there and end where other brands' regular cuts end, so the size a brand cuts for someone is not called too tight. Most of these pieces are Sunspel's, so each brand counts once.
+
+**Two sizes that fit equally well** are both named, the trimmer first. A letter that is cut for a chest two sizes off is not offered as one of them.
 
 **Keep the model and the ranges together.** `room.ts` says how much room clothes should have, and the model says how large they are. Where the two disagree, every piece leans to another size, and no single answer looks wrong. `sizes-in-the-wild.test.ts` holds them against each other for eleven kinds of piece.
 
