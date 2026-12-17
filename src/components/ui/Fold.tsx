@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 /** A section that stays folded until it is wanted. A link to its id opens it. Its content is only built once opened. */
-export function Fold({ id, title, hint, broad, children }: { id: string; title: string; hint?: string; broad?: boolean; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
+export function Fold({ id, title, hint, broad, unfolded = false, children }: { id: string; title: string; hint?: string; broad?: boolean; unfolded?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(unfolded);
   const box = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const look = () => {

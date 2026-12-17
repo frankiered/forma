@@ -39,7 +39,7 @@ export function WardrobePage() {
       </div>
       {!data && (error ? <Trouble error={error} retry={() => void reload()} /> : <Loading what="Opening your wardrobe" />)}
       {data?.items.length === 0 && (
-        <State title="Start with one tee that fits" actions={<Link className="button" href="/wardrobe/new">Measure a piece</Link>}>
+        <State plate title="Start with one tee that fits" actions={<Link className="button" href="/wardrobe/new">Measure a piece</Link>}>
           Lay your best tee flat, measure it, and say how each part feels. Forma then has something real to hold new pieces against.
         </State>
       )}

@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import type { ApiError } from '@/contract/client';
+import { Drawing } from './Drawing';
 
 /** A page with nothing to show still says what is going on and what to do. */
-export function State({ title, children, actions, alert }: { title: string; children?: ReactNode; actions?: ReactNode; alert?: boolean }) {
+export function State({ title, children, actions, alert, plate }: { title: string; children?: ReactNode; actions?: ReactNode; alert?: boolean; /** An empty plate beside the words, for a page that will hold pictures. */ plate?: boolean }) {
   return (
-    <section className="state" role={alert ? 'alert' : undefined}>
+    <section className={`state${plate ? ' plated' : ''}`} role={alert ? 'alert' : undefined}>
+      {plate && <div className="mat"><Drawing /></div>}
       <h2>{title}</h2>
       {children && <p>{children}</p>}
       {actions && <div className="row">{actions}</div>}

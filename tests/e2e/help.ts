@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test as plain, type Page } from '@playwright/test';
+import { expect, test as plain, type BrowserContext, type Page } from '@playwright/test';
 import type { EndpointName, Output } from '../../src/contract/v1';
 
 /** Every test also fails when a page breaks its own content policy, in any tab it opened. */
@@ -13,8 +13,8 @@ export const test = plain.extend<{ policy: void }>({
 });
 
 let count = 0;
-/** A new person each time, so no test sees what another one changed. `empty` gives an account with nothing in it. */
-export const someone = (kind: 'full' | 'empty' = 'full') => `${kind}-${Date.now()}-${(count += 1)}@example.com`;
+/** A new person each time, so no test sees what another one changed. `empty` gives an account with nothing in it, `untidy` one with pieces as messy as real ones. */
+export const someone = (kind: 'full' | 'empty' | 'untidy' = 'full') => `${kind}-${Date.now()}-${(count += 1)}@example.com`;
 
 export async function signIn(page: Page, email = someone()) {
   const r = await page.request.post('/api/v1/auth/verify', { data: { email, code: '123456', client: 'web' } });
@@ -26,6 +26,15 @@ export async function ask<N extends EndpointName>(page: Page, name: N, path = na
   const r = await page.request.fetch(`/api/v1${path}`, { method: name.split(' ')[0], ...(data ? { data } : {}) });
   expect(r.ok(), `${name} answered ${r.status()}`).toBe(true);
   return (await r.json()) as Output<N>;
+}
+/** Cuts the connection. Playwright's switch does not reach what the service worker asks for, so that is cut as well. */
+export async function goOffline(context: BrowserContext) {
+  await context.setOffline(true);
+  for (const worker of context.serviceWorkers()) await worker.evaluate(() => { Object.assign(globalThis, { before: globalThis.fetch, fetch: () => Promise.reject(new TypeError('Failed to fetch')) }); });
+}
+export async function comeBack(context: BrowserContext) {
+  for (const worker of context.serviceWorkers()) await worker.evaluate(() => { globalThis.fetch = (globalThis as unknown as { before: typeof fetch }).before; });
+  await context.setOffline(false);
 }
 /** Every rule of WCAG 2.2 A and AA that a machine can check. */
 export async function checkAccess(page: Page) {

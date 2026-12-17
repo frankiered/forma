@@ -57,6 +57,25 @@ describe('the stand-in API answers as the contract says', () => {
     await call('GET /realtime', {});
   });
 
+  it('can be as untidy as real shops, and still keeps to the contract', async () => {
+    await signIn('untidy@example.com');
+    const { items } = await call('GET /products', {});
+    const whole = await Promise.all(items.slice(0, 3).map((p) => call('GET /products/:id', {}, { id: p.id })));
+    const [everything, bare, broken] = whole;
+    expect([everything!.images.length, everything!.colours.length, everything!.sizes.length, everything!.importNotes.length, everything!.brand]).toEqual([9, 24, 14, 40, '']);
+    expect(everything!.title.length).toBeGreaterThanOrEqual(110);
+    expect([bare!.images, bare!.measurements, bare!.priceFrom]).toEqual([[], [], null]);
+    expect([broken!.currency, broken!.priceFrom! > 1000]).toEqual(['JPY', true]);
+    expect((await call('GET /saved', {})).items.length).toBeGreaterThan(5);
+    await call('GET /garments', {});
+    // Someone new has nothing to be judged against yet.
+    await signIn('empty@example.com');
+    const typed = await call('POST /products', { title: 'Plain crew tee', category: 'tshirt' } as Input<'POST /products'>);
+    expect([typed.analysis.headline, typed.analysis.calibrated, (await call('GET /fit', {})).current.settings.bands.low]).toEqual(['Set your trial ranges first.', false, null]);
+    cookie = '';
+    await signIn('one@example.com');
+  });
+
   it('answers preferences, body and wardrobe, with versions', async () => {
     const p = await call('GET /preferences', {});
     expect((await call('PATCH /preferences', { unit: 'in', version: p.version })).unit).toBe('in');

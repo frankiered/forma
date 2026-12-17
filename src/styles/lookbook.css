@@ -14,16 +14,17 @@
 
 .mat .drawing {
   position: absolute;
-  inset: 12%;
+  inset: 9% 12% auto;
   width: 76%;
-  height: 76%;
+  height: 66%;
 }
 
 .mat .none {
   position: absolute;
-  inset: auto 16px 14px;
+  inset: auto 14px 12px;
   color: var(--soft);
   font-size: var(--t13);
+  line-height: 1.35;
 }
 
 /* The oxblood mark: a ribbon laid into the book. Only ever means saved. */
@@ -87,6 +88,25 @@
   line-height: 1.4;
   letter-spacing: 0;
   text-wrap: wrap;
+}
+
+/* Some shops put a whole paragraph in a title. The piece's own page shows all of it. */
+.look .advice,
+.look .name,
+.look .cloth {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+.look .facts.which {
+  color: var(--ink);
+}
+
+.look .cloth {
+  -webkit-line-clamp: 2;
 }
 
 .look .facts {

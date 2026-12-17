@@ -37,7 +37,7 @@ export function SharePage() {
       {link && !me && (error && error.code !== 'signed_out' ? <Trouble error={error} retry={() => void reload()} /> : <Loading what="Checking that you are signed in" />)}
       {link && me && (
         <section className="asked-for">
-          <h2>Read this page from {host(link)}?</h2>
+          <h2>Read this page from <span className="host">{host(link)}?</span></h2>
           <p className="address">{link}</p>
           <p className="soft">Forma reads its price, sizes and measurements, and keeps it among your pieces.</p>
           <div className="row"><button type="button" className="button" disabled={busy} onClick={read}>Read it</button><button type="button" className="plain" onClick={leave}>Leave it</button></div>

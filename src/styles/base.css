@@ -108,6 +108,7 @@ p,
 li,
 dd {
   max-width: var(--measure);
+  text-wrap: pretty;
 }
 
 a {
@@ -229,6 +230,13 @@ dd.figures {
 .page-head h1:not(:has(+ .button)),
 .page-head .lead {
   grid-column: 1 / -1;
+}
+
+@media (max-width: 359px) {
+  .page-head {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
 }
 
 .page-head .lead {

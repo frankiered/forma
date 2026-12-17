@@ -2,6 +2,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { labelOf } from './analysis.mjs';
+import { UNTIDY } from './untidy.mjs';
 
 const root = new URL('../../../', import.meta.url);
 const json = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
@@ -88,9 +89,10 @@ export const measurement = (m, rest = {}) => ({
 });
 
 export function makeProduct(key, hours = 3) {
-  const c = CATALOG[key];
+  const c = CATALOG[key] ?? UNTIDY[key];
   const shop = SHOPS[c.shop];
-  const url = `https://${shop.host}/${key}`;
+  const url = shop ? `https://${shop.host}/${key}` : null;
+  const currency = c.currency ?? 'USD';
   const checkedAt = ago(c.staleHours ?? hours);
   const measurements = grid(c.sizes, c.cm).map((m) => measurement(m, { sourceUrl: url, fetchedAt: checkedAt }));
   const disagreements = [];
@@ -103,12 +105,12 @@ export function makeProduct(key, hours = 3) {
   }
   const fact = (field, value, excerpt) => ({ field, value, excerpt, sourceUrl: url, reliability: 'retailer_product', fetchedAt: checkedAt, editedByYou: false });
   return {
-    ...row(hours), key, title: c.title, brand: c.brand, store: ref(c.shop), url, category: c.category ?? 'tshirt', condition: c.condition ?? 'new', seller: c.seller ?? null, imageUrl: picture(c.pictures[0]),
-    priceFrom: c.price, priceTo: c.price, currency: 'USD', availability: 'in_stock', checkedAt, stale: !!c.staleHours, reference: '', styleCode: `${c.shop.toUpperCase()}-${c.price}${c.sizes.length}`, composition: c.composition, stretch: c.stretch, cut: 'standard', hemType: c.hemType, fitText: c.fitText, notes: '', country: c.country,
+    ...row(hours), key, title: c.title, brand: c.brand, store: ref(c.shop) ?? null, url, category: c.category ?? 'tshirt', condition: c.condition ?? 'new', seller: c.seller ?? null, imageUrl: c.pictures[0] ? picture(c.pictures[0]) : null,
+    priceFrom: c.price, priceTo: c.price, currency, availability: c.sizes.length && c.sizes.every((s) => c.sold.includes(s)) ? 'out_of_stock' : 'in_stock', checkedAt, stale: !!c.staleHours, reference: '', styleCode: `${(c.shop ?? 'typed').toUpperCase()}-${c.price}${c.sizes.length}`, composition: c.composition, stretch: c.stretch, cut: 'standard', hemType: c.hemType, fitText: c.fitText, notes: '', country: c.country,
     images: c.pictures.map(picture), colours: c.colours, sizes: c.sizes, measurements, disagreements, bodyRanges: [],
-    variants: c.colours.flatMap((colour) => c.sizes.map((size) => ({ colour, size, price: c.price, currency: 'USD', availability: c.sold.includes(size) ? 'out_of_stock' : 'in_stock', note: '', url, checkedAt }))),
-    evidence: [fact('composition', c.composition, `Composition: ${c.composition}`), ...(c.fitText ? [fact('fit', c.fitText, c.fitText)] : []), ...(c.country ? [fact('country', c.country, `Made in ${c.country}`)] : []), ...(c.stretch !== 'unknown' ? [fact('stretch', c.stretch, 'Fabric notes on the product page')] : [])],
-    importNotes: c.shop === 'prova' ? ['The size table was read from the size guide on the same page.'] : [], leftOut: key === 'heavy-jersey-tee' ? [{ what: 'Neck drop 9 cm', why: 'Forma does not use this measurement.' }] : [],
+    variants: c.colours.flatMap((colour) => c.sizes.map((size) => ({ colour, size, price: c.price, currency, availability: c.sold.includes(size) ? 'out_of_stock' : 'in_stock', note: '', url, checkedAt }))),
+    evidence: !url ? [] : [fact('composition', c.composition, `Composition: ${c.composition}`), ...(c.fitText ? [fact('fit', c.fitText, c.fitText)] : []), ...(c.country ? [fact('country', c.country, `Made in ${c.country}`)] : []), ...(c.stretch !== 'unknown' ? [fact('stretch', c.stretch, 'Fabric notes on the product page')] : [])],
+    importNotes: c.notes ?? (c.shop === 'prova' ? ['The size table was read from the size guide on the same page.'] : []), leftOut: key === 'heavy-jersey-tee' ? [{ what: 'Neck drop 9 cm', why: 'Forma does not use this measurement.' }] : [],
     chosen: key === 'pima-tee' ? { colour: 'Charcoal', size: 'M' } : null,
   };
 }

@@ -4,12 +4,18 @@ import { REGIONS, type Region, type RegionRatings } from '@/engine/types';
 
 const closed = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`);
 
-/** One sentence of advice. The API may repeat its headline inside the sentence, so it is said once. */
-export function verdictLine(headline: string, sentence: string): string {
-  const [first, rest] = [headline.trim(), sentence.trim()];
-  if (!rest) return closed(first);
-  if (!first || rest.toLowerCase().startsWith(first.replace(/\.$/, '').toLowerCase())) return rest;
-  return `${closed(first)} ${rest}`;
+/** The advice and its reason. The API may repeat its headline inside the sentence, so it is said once. */
+export function verdictParts(headline: string, sentence: string): [string, string] {
+  const [first, rest] = [headline.trim().replace(/\.$/, ''), sentence.trim()];
+  const twice = rest.toLowerCase().startsWith(first.toLowerCase());
+  return [first && closed(first), twice ? rest.slice(first.length).replace(/^[.\s]+/, '') : rest];
+}
+export const verdictLine = (headline: string, sentence: string): string => verdictParts(headline, sentence).filter(Boolean).join(' ');
+
+/** A catalog has room for one short line. The piece's own page has the rest. */
+export function catalogLine(item: { size: string; sentence: string; product: { headline: string; closestSize: string | null } }): string {
+  const { headline, closestSize } = item.product;
+  return !closestSize || closestSize === item.size ? closed(headline) : /^[^.]+(\.\d+[^.]*)*\./.exec(item.sentence)?.[0] ?? item.sentence;
 }
 
 /** Short advice is set large. Long advice steps down so it still reads as one thought. */
@@ -20,7 +26,13 @@ type Verdict = Output<'GET /products'>['items'][number]['verdict'];
 export const TONE: Record<Verdict, string> = { strong: 'works', try_first: 'care', skip: 'care', insufficient: 'soft' };
 
 const SIZES: Record<string, string> = { XXS: 'Extra extra small', XS: 'Extra small', S: 'Small', M: 'Medium', L: 'Large', XL: 'Extra large', XXL: 'Extra extra large' };
-export const sizeWord = (size: string): string => SIZES[size.toUpperCase()] ?? `Size ${size}`;
+export function sizeWord(size: string): string {
+  const [letters = '', ...cut] = size.trim().split(/\s+/);
+  const word = SIZES[letters.toUpperCase()];
+  return word ? [word, ...cut.map((c) => c.toLowerCase())].join(' ') : `Size ${size}`;
+}
+/** The same inside a sentence. Letters that are not words stay as the shop writes them. */
+export const inSentence = (size: string): string => `${sizeWord(size)[0]!.toLowerCase()}${sizeWord(size).slice(1)}`;
 
 const PART: Record<Region, string> = {
   shoulders: 'shoulder line', upperBack: 'upper back', chest: 'chest', waist: 'waist', hemWidth: 'hem', biceps: 'upper arm', opening: 'sleeve opening', sleeveLength: 'sleeve', bodyLength: 'body', collar: 'collar',

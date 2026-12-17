@@ -1,12 +1,13 @@
 // A stand-in for the Forma API, for design work and screen tests. Invented data, held in memory, one world per email address.
 // Run: node tests/e2e/stub-api.mjs   then   FORMA_API_STUB=http://127.0.0.1:4610 npx next dev -p 3210
-// Any address signs in with 123456. One that starts with "empty" gets an empty account.
+// Any address signs in with 123456. One that starts with "empty" gets an empty account, and "untidy" gets pieces as messy as real shops publish them.
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { GOOD_ANSWER } from './stub/answer.mjs';
 import { analyse, compare, fieldsOf, labelOf, VERDICT } from './stub/analysis.mjs';
+import { LONG_NOTE, UNTIDY } from './stub/untidy.mjs';
 import { CATALOG, PROVIDERS, SHOPS, STORES, SUGGESTION, ago, garmentMeasure, makeBody, makeFit, makeGarments, makePhoto, makePreferences, makeProduct, measurement, ref, row } from './stub/data.mjs';
 
 const LIVE = ['queued', 'running', 'waiting'];
@@ -23,7 +24,8 @@ const invalid = (message) => new Refusal(400, 'invalid', message);
 
 function makeWorld(email) {
   const empty = email.startsWith('empty');
-  const keys = empty ? [] : Object.keys(CATALOG).filter((k) => !['pima-tee', 'boxy-tee'].includes(k));
+  const untidy = email.startsWith('untidy');
+  const keys = empty ? [] : [...(untidy ? Object.keys(UNTIDY) : []), ...Object.keys(CATALOG).filter((k) => !['pima-tee', 'boxy-tee'].includes(k))];
   const w = {
     me: { id: randomUUID(), email, role: 'owner', empty }, preferences: makePreferences(), body: empty ? [] : makeBody(), garments: empty ? [] : makeGarments(), products: keys.map((k, i) => makeProduct(k, 3 + i * 5)),
     saved: [], outcomes: [], fit: makeFit(empty), fits: [], suggestions: empty ? [] : [SUGGESTION()], jobs: new Map(), searches: new Map(), history: [], handoffs: new Map(), answers: new Map(),
@@ -32,6 +34,14 @@ function makeWorld(email) {
     const p = w.products.find((x) => x.key === key);
     if (p) w.saved.push({ ...row(w.saved.length * 20), productId: p.id, size, colour, note });
   };
+  if (untidy) {
+    save('everything', 'M Regular', w.products[0].colours[2], LONG_NOTE);
+    save('everything', 'XXXL', w.products[0].colours[5]);
+    save('broken', '2', 'White');
+    Object.assign(w.garments[0], { name: 'Heavyweight organic cotton crew with a contrast neck tape, bought on the trip', brand: UNTIDY.broken.brand, labelSize: '4XL Big and Tall', notes: LONG_NOTE, colour: UNTIDY.everything.colours[4] });
+    w.garments[0].wears = Array.from({ length: 40 }, (_, i) => ({ ...w.garments[0].wears[0], id: randomUUID(), notes: i % 3 ? '' : LONG_NOTE }));
+    w.garments[1].photos = [];
+  }
   save('heavy-jersey-tee', 'M', 'Navy', 'For the trip in May');
   save('slub-pocket-tee', 'M', 'Ecru');
   save('stretch-jersey-tee', 'M', 'Black', 'Wait for a better price');
@@ -55,7 +65,7 @@ function makeWorld(email) {
 }
 
 // What the API shows ------------------------------------------------------------------
-const wordsFor = (p) => (p.corrected ? undefined : CATALOG[p.key]?.words);
+const wordsFor = (p) => (p.corrected ? undefined : (CATALOG[p.key] ?? UNTIDY[p.key])?.words);
 function viewProduct(w, p, tee) {
   const { key: _k, bodyRanges: _b, corrected: _c, ...shown } = p;
   return { ...shown, measurable: fieldsOf(p.category), analysis: analyse(p, w.fit.settings, w.garments, tee, wordsFor(p)) };
@@ -137,25 +147,34 @@ function planImport(w, url) {
 
 // Search ------------------------------------------------------------------------------------
 const hit = (w, key, match, notConfirmed = []) => {
-  const c = CATALOG[key];
+  const c = CATALOG[key] ?? UNTIDY[key];
   const p = w.products.find((x) => x.key === key);
   const url = `https://${SHOPS[c.shop].host}/${key}`;
   const a = p && summary(w, p);
   return {
-    productId: p?.id ?? null, url, title: c.title, brand: c.brand, store: ref(c.shop), imageUrl: `/api/v1/pictures/${c.pictures[0]}.webp`, composition: c.composition, hemType: c.hemType, condition: c.condition ?? 'new', priceFrom: c.price, currency: 'USD', colours: c.colours,
+    productId: p?.id ?? null, url, title: c.title, brand: c.brand, store: ref(c.shop), imageUrl: `/api/v1/pictures/${c.pictures[0]}.webp`, composition: c.composition, hemType: c.hemType, condition: c.condition ?? 'new', priceFrom: c.price, currency: c.currency ?? 'USD', colours: c.colours,
     sizesInStock: c.sizes.filter((s) => !c.sold.includes(s)), availability: 'in_stock', checkedAt: p?.checkedAt ?? now(), match, notConfirmed, verdict: a?.verdict ?? null, closestSize: a?.closestSize ?? null,
   };
 };
 function viewSearch(w, s, speed) {
-  const age = (Date.now() - s.job.started) * speed;
+  const age = ((Date.now() - s.job.started) * speed) / s.pace;
   const job = viewJob(w, s.job, speed);
   const nothing = /nothing/i.test(s.text);
   const wanted = s.filters.condition;
   const fits = (h) => wanted === 'any' || h.condition === wanted;
-  const live = nothing ? [] : [[900, 'pima-tee', 'confirmed'], [1700, 'slub-pocket-tee', 'confirmed'], [2300, 'garment-dyed-tee', 'possible', ['hem']], [2900, 'curved-hem-tee', 'possible', ['fabric', 'size']], [3300, 'stretch-jersey-tee', 'possible', ['fabric']]]
-    .filter(([at]) => age >= at && (!s.job.ended || s.job.ended.status !== 'cancelled' || at < s.stopped)).map(([, key, match, not]) => hit(w, key, match, not)).filter(fits);
-  const saved = nothing || w.me.empty ? [] : [hit(w, 'heavy-jersey-tee', 'confirmed')].filter(fits);
+  const tees = !/trouser|jean|sweater|polo/i.test(s.text);
+  const RANK = ['slub-pocket-tee', 'pima-tee', 'stretch-jersey-tee', 'garment-dyed-tee', 'curved-hem-tee'];
+  const live = nothing || !tees ? [] : [[900, 'pima-tee', 'confirmed'], [1700, 'slub-pocket-tee', 'confirmed'], [2300, 'garment-dyed-tee', 'possible', ['hem']], [2900, 'curved-hem-tee', 'possible', ['fabric', 'size']], [3300, 'stretch-jersey-tee', 'possible', ['fabric']]]
+    .filter(([at]) => age >= at && (!s.job.ended || s.job.ended.status !== 'cancelled' || at < s.stopped)).sort((a, b) => RANK.indexOf(a[1]) - RANK.indexOf(b[1])).map(([, key, match, not]) => hit(w, key, match, not)).filter(fits);
+  const untidy = w.me.email.startsWith('untidy') ? [hit(w, 'everything', 'confirmed'), hit(w, 'broken', 'possible', ['fabric', 'size', 'hem', 'color', 'price'])] : [];
+  const mine = tees ? 'heavy-jersey-tee' : 'pleated-trousers';
+  const saved = nothing || w.me.empty ? [] : [hit(w, mine, 'confirmed'), ...(tees ? untidy : [])].filter(fits);
   const settled = !LIVE.includes(job.status);
+  if (job.status === 'running') job.message = `Looked at ${Math.min(11, Math.floor(age / 300))} of 12 stores`;
+  if (!tees) {
+    const doors = STORES.filter((x) => x.searchUrl).slice(0, 12).map((x) => ({ store: { id: x.id, name: x.name }, url: x.searchUrl.replaceAll('{q}', encodeURIComponent(s.text)) }));
+    return { job, understood: { ...s.filters, category: 'trousers', fitWords: [] }, saved, live, unverified: [], openAtStore: doors, messages: ['Forma looks for tees by itself, and for nothing else yet. Use the links to search at the stores, then share the piece you like.'] };
+  }
   return {
     job, understood: { ...s.filters, colour: s.filters.colour || (/navy/i.test(s.text) ? 'navy' : ''), category: 'tshirt', fitWords: [] }, saved, live,
     unverified: settled && !nothing ? [{ url: 'https://officina-chiusa.example/boxy-tee', title: 'Boxy cotton tee', reason: 'Officina Chiusa only opens for real browsers.', store: ref('chiusa') }, { url: 'https://mercato-secondo.example/lot-214', title: 'Navy tee, size M', reason: 'The page did not answer in time.', store: ref('secondo') }] : [],
@@ -217,7 +236,7 @@ function handle({ w, name: call, id, body, query, speed, base, host }) {
   const fit = () => ({ current: w.fit, suggestions: w.suggestions });
   const calls = {
     'GET /me': () => w.me,
-    'GET /realtime': () => ({ url: `${base}/no-live-updates`, key: 'stub', token: 'stub', expiresAt: Math.floor(Date.now() / 1000) + 600, topic: `owner:${w.me.id}` }),
+    'GET /realtime': () => ({ url: base.replace('http:', 'https:'), key: 'stub', token: 'stub', expiresAt: Math.floor(Date.now() / 1000) + 600, topic: `owner:${w.me.id}` }),
     'GET /preferences': () => w.preferences,
     'PATCH /preferences': () => { const { version, ...change } = body; sameVersion(w.preferences, version, w.preferences); return Object.assign(w.preferences, change, { version: version + 1 }); },
 
@@ -307,8 +326,10 @@ function handle({ w, name: call, id, body, query, speed, base, host }) {
     'POST /charts/read': () => readChart(body),
 
     'POST /search': () => {
-      const j = makeJob(w, 'search', null, { ends: 3600 });
-      const s = { text: body.text, job: j, filters: { brand: '', colour: '', composition: '', hem: '', size: '', maxPrice: '', currency: 'USD', inStockOnly: false, condition: 'new', stores: [], ...body.filters } };
+      // A request with the word "slow" takes as long as a real one, about 15 seconds at normal speed.
+      const pace = /slow/i.test(body.text) ? 4 : 1;
+      const j = makeJob(w, 'search', null, { ends: 3600 * pace });
+      const s = { pace, text: body.text, job: j, filters: { brand: '', colour: '', composition: '', hem: '', size: '', maxPrice: '', currency: 'USD', inStockOnly: false, condition: 'new', stores: [], ...body.filters } };
       w.searches.set(j.id, s);
       w.history.unshift({ id: j.id, text: body.text, createdAt: now() });
       return search(s);

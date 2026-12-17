@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Problem } from '@/components/ui/State';
 import type { Product } from '@/contract/v1';
 import { day, host, LANDMARK, METHOD, RELIABILITY, spoken, STRETCH } from '@/domain/words';
@@ -7,14 +8,31 @@ import type { Stretch, Unit } from '@/engine/types';
 import { formatLength } from '@/engine/units';
 import { api } from '@/lib/data';
 import { useVersioned } from '@/lib/useVersioned';
-import { sizeWord } from '@/lib/verdict';
+import { inSentence } from '@/lib/verdict';
 
 const NAMES: Record<string, string> = { composition: 'Fabric', country: 'Made in', fit: 'Fit, in the shop’s words', stretch: 'Stretch', hemType: 'Hem' };
 const ORIGIN = { import: 'Read from the page', paste: 'From the chart you pasted', manual: 'Typed in by you', ai: 'From a chat, unverified' } as const;
 
+/** A long page can leave dozens of remarks. The first ones are enough until someone asks. */
+function Remarks({ of: all }: { of: string[] }) {
+  const [every, setEvery] = useState(false);
+  const shown = every ? all : all.slice(0, 5);
+  return (
+    <div className="part"><h3>While reading</h3>
+      <ul className="marks small">{shown.map((n, i) => <li key={`${i}${n}`}>{n}</li>)}</ul>
+      {shown.length < all.length && <p><button type="button" className="plain" onClick={() => setEvery(true)}>Show all {all.length}</button></p>}
+    </div>
+  );
+}
+
 export function Sources({ product: p, size, unit, onChange }: { product: Product; size: string; unit: Unit; onChange: (p: Product) => void }) {
   const { save, busy, problem } = useVersioned<Product>();
-  const choose = (id: string) => void save(p.version, (version) => api('PATCH /products/:id', { chooseMeasurementId: id, version }, { id: p.id }), onChange);
+  // The dot moves at once. If the answer is no, it moves back and the reason shows below.
+  const [asked, setAsked] = useState('');
+  const choose = (id: string) => {
+    setAsked(id);
+    void save(p.version, (version) => api('PATCH /products/:id', { chooseMeasurementId: id, version }, { id: p.id }), onChange);
+  };
   const rows = p.measurements.filter((m) => m.size === size);
   return (
     <>
@@ -23,9 +41,9 @@ export function Sources({ product: p, size, unit, onChange }: { product: Product
           <h3>Where two sources disagree</h3>
           {p.disagreements.map((d) => (
             <fieldset key={`${d.size}${d.field}`} disabled={busy}>
-              <legend>{d.label}, {sizeWord(d.size).toLowerCase()}. {d.settled ? 'You have settled this one.' : 'Which one should count?'}</legend>
+              <legend>{d.label}, {inSentence(d.size)}. {d.settled ? 'You have settled this one.' : 'Which one should count?'}</legend>
               {p.measurements.filter((m) => d.optionIds.includes(m.id)).map((m) => (
-                <label key={m.id} className="check"><input type="radio" name={`${d.size}${d.field}`} checked={m.inUse} onChange={() => choose(m.id)} /><span>{formatLength(m.cm, unit)}. <span className="soft">{RELIABILITY[m.reliability]}: “{m.excerpt}”</span></span></label>
+                <label key={m.id} className="check"><input type="radio" name={`${d.size}${d.field}`} checked={busy && d.optionIds.includes(asked) ? m.id === asked : m.inUse} onChange={() => choose(m.id)} /><span>{formatLength(m.cm, unit)}. <span className="soft">{RELIABILITY[m.reliability]}: “{m.excerpt}”</span></span></label>
               ))}
             </fieldset>
           ))}
@@ -48,7 +66,7 @@ export function Sources({ product: p, size, unit, onChange }: { product: Product
       </div>
       {size && (
         <div className="part">
-          <h3>Numbers for the {sizeWord(size).toLowerCase()}</h3>
+          <h3>Numbers for the {inSentence(size)}</h3>
           {rows.length ? (
             <div className="scroll" tabIndex={0} role="region" aria-label="Where the numbers came from"><table className="chart">
               <thead><tr><th scope="col">Part</th><th scope="col">Flat</th><th scope="col">Where from</th><th scope="col">How measured</th></tr></thead>
@@ -62,7 +80,7 @@ export function Sources({ product: p, size, unit, onChange }: { product: Product
           ) : <p className="soft">No measurements are known for this size.</p>}
         </div>
       )}
-      {(p.importNotes.length > 0 || p.leftOut.length > 0) && <div className="part"><h3>While reading</h3><ul className="marks small">{p.importNotes.map((n) => <li key={n}>{n}</li>)}{p.leftOut.map((l) => <li key={l.what}>{l.what} was left out. {l.why}</li>)}</ul></div>}
+      {(p.importNotes.length > 0 || p.leftOut.length > 0) && <Remarks of={[...p.importNotes, ...p.leftOut.map((l) => `${l.what} was left out. ${l.why}`)]} />}
     </>
   );
 }
