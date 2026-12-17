@@ -18,10 +18,13 @@ function labelsOf(chart: Open['chart'], category: CategoryId, letters: boolean):
   // A printed garment chart is in the maker's own sizes. A size chart for bodies often gives two systems beside each other.
   const all = chart.of === 'body' && others.length >= 3 ? others : printed;
   const one = all.some((m) => m.letter) && all.some((m) => !m.letter) ? all.filter((m) => m.letter === letters) : all;
+  // `30` and `EU 46` are two names for one waist, so a run keeps to one way of counting: inches on legs, or else the one with the most sizes.
+  const scales = [...new Set(one.map((m) => m.label.scale))].map((scale) => ({ scale, n: one.filter((m) => m.label.scale === scale).length }));
+  const main = (onLegs(category) && scales.find((s) => s.scale === 'us' && s.n >= FEWEST)) || [...scales].sort((a, b) => b.n - a.n)[0];
   const at = ({ label }: Made) => label.cm ?? ASSUMED_LETTERS[onLegs(category) ? 'waist' : 'chest'][label.letters[0]!] ?? 0;
   const seen = new Set<string>();
   return one.flatMap((m): Made[] => {
-    if (seen.has(m.label.key)) return [];
+    if (m.label.scale !== main?.scale || seen.has(m.label.key)) return [];
     seen.add(m.label.key);
     // `32x30` and `32x34` are one waist, and `15.5/34` is one collar.
     return [m.label.secondCm === null ? m : { ...m, size: /\d{2}(?:\.\d+)?/.exec(m.size)![0] }];

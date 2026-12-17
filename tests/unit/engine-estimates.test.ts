@@ -22,7 +22,7 @@ const TOPS: Record<string, [Values, Values]> = {
   tshirt: [{ shoulder: 46, chest: 54.5, waist: 52.5, hem: 53.5, frontLength: 70.5, sleeveLength: 23 }, { shoulder: 2, chest: 3, waist: 3, hem: 3, frontLength: 1.7, sleeveLength: 1 }],
   polo: [{ shoulder: 45.5, chest: 55, waist: 53, hem: 54, frontLength: 69.5, sleeveLength: 24 }, { shoulder: 2, chest: 3, waist: 3, hem: 3, frontLength: 1.7, sleeveLength: 1 }],
   shirt: [{ shoulder: 48, chest: 58, waist: 55, hem: 56, backLength: 75, sleeveLength: 64, neck: 40 }, { shoulder: 1.7, chest: 3, waist: 3, hem: 3, backLength: 1.5, sleeveLength: 1, neck: 1.5 }],
-  knitwear: [{ shoulder: 47.5, chest: 57, waist: 53, hem: 49, frontLength: 68, sleeveLength: 61 }, { shoulder: 2, chest: 3, waist: 3, hem: 3, frontLength: 1.7, sleeveLength: 1 }],
+  knitwear: [{ shoulder: 47.5, chest: 57, waist: 49.5, hem: 46, frontLength: 68, sleeveLength: 61 }, { shoulder: 2, chest: 3, waist: 3, hem: 3, frontLength: 1.7, sleeveLength: 1 }],
   jacket: [{ shoulder: 49, chest: 60, waist: 56, hem: 57.5, backLength: 69.5, sleeveLength: 64 }, { shoulder: 2, chest: 3, waist: 3, hem: 3, backLength: 1.7, sleeveLength: 1 }],
 };
 const LETTERS = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];

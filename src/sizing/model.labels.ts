@@ -42,8 +42,12 @@ export const neckOfChest = (chest: number): number => 39.5 + (chest - 100) / 3;
 const collarKey = (cm: number): string => `neck ${Math.round(cm)}`;
 const plain: Label = { scale: 'letter', key: '', letters: [], cm: null, unsure: 0, neckCm: null, secondCm: null, length: null };
 
+/** Nobody says these of a grown person's size. Beside a letter they would make it look like one: `Boys L`, `O/S`. */
+const NO_SIZE = /\b(?:boys?|girls?|kids?|child(?:ren)?|youth|junior|toddler|infant|baby|years?|yrs?|months?)\b|^\s*(?:o\s?\/\s?s|os|one[ -]?size)\b/i;
+/** Beside 38, a collar has 39 and a chest has 40. */
+const inTwos = (numbers: number[]): boolean => new Set(numbers).size >= 3 && numbers.every((n) => n % 2 === 0);
 /** How the numbers of one piece are meant. 46 alone can be an Italian or an American size, beside 52 it can only be Italian. */
-interface Meaning { scale: 'us' | 'eu' | 'neck' | 'number'; inches: boolean; unsure: number }
+interface Meaning { scale: 'us' | 'eu' | 'neck' | 'number'; inches: boolean; unsure: number; french?: true }
 function meaningOf(category: CategoryId, numbers: number[], system: string | null, american: boolean): Meaning | null {
   if (!numbers.length) return null;
   const [low, high] = [Math.min(...numbers), Math.max(...numbers)];
@@ -52,10 +56,16 @@ function meaningOf(category: CategoryId, numbers: number[], system: string | nul
   if (high <= 12) return sure('number', 6);
   if (onLegs(category)) {
     if (system === 'US' || system === 'UK') return sure('us');
+    // French trousers are the waist in inches and twelve (AMIRI, Moncler, Versace). Sandro sells such sizes from 36 to 46 and does not say so.
+    if (system === 'FR') return { ...sure('eu'), french: true };
+    if (!system && low >= 36 && low < 42 && high >= 44 && high <= 48 && inTwos(numbers)) return { ...sure('eu', 5), french: true };
     if (system) return sure('eu');
-    if (low < 42) return sure(low >= 38 && high >= 58 ? 'eu' : 'us');
+    // Runs in inches end at 54 (Carhartt), also where they begin at 36.
+    if (low < 42) return sure(low >= 36 && high >= 58 ? 'eu' : 'us');
     return high >= 46 ? sure('eu', low === high && low < 50 ? 8 : 0) : sure('us', 8);
   }
+  // No chest is as small as 41 x 2, so EU 38 on a shirt is its collar.
+  if (category === 'shirt' && system && !['US', 'UK'].includes(system) && low < 42 && high < 48) return sure('neck');
   if (category === 'shirt' && !american && !system && (low < 44 || low % 2 === 1) && low < 48 && high < 52) return low < 20 ? sure('neck', 0, true) : sure('neck');
   if (low < 30) return null;
   if (american || system === 'US' || system === 'UK') return sure('us');
@@ -81,9 +91,11 @@ export function readLabels(category: CategoryId, sizes: string[]): Map<string, L
   const numbers = parts.flatMap((p) => (p.number === null || p.read.system ? [] : [p.number]));
   const american = parts.some((p) => p.american);
   const shared = meaningOf(category, numbers, null, american);
+  const under = new Map([...new Set(parts.map((p) => p.read.system))].flatMap((s) => (s ? [[s, meaningOf(category, parts.flatMap((p) => (p.read.system === s && p.number !== null ? [p.number] : [])), s, false)] as const] : [])));
   return new Map(parts.map((p) => [p.size, one(p)] as const));
 
   function one({ read, number, collar, text }: (typeof parts)[number]): Label | null {
+    if (NO_SIZE.test(text)) return null;
     const length = read.length === 'regular' ? null : (read.length as Label['length']);
     const secondCm = read.second ? Number(read.second) * INCH : null;
     if (collar) {
@@ -92,7 +104,7 @@ export function readLabels(category: CategoryId, sizes: string[]): Map<string, L
       if (neck >= 33 && neck <= 56) return { ...plain, scale: 'neck', key: collarKey(neck), cm: chestOfNeck(neck), neckCm: neck, secondCm: b >= 30 && b <= 38 && a < 20 ? b * INCH : null, length };
     }
     if (number !== null) {
-      const m = read.system ? meaningOf(category, [number], read.system, false) : shared;
+      const m = read.system ? under.get(read.system) : shared;
       if (!m) return null;
       if (m.scale === 'number') return { ...plain, scale: 'number', key: `number ${number}`, letters: [COUNTED[Math.min(number, COUNTED.length - 1)]!], unsure: m.unsure, length };
       if (m.scale === 'neck') {
@@ -100,8 +112,8 @@ export function readLabels(category: CategoryId, sizes: string[]): Map<string, L
         // A shirt size among collars, such as 50 beside 38, is a chest.
         return neck <= 47 ? { ...plain, scale: 'neck', key: collarKey(neck), cm: chestOfNeck(neck), neckCm: neck, secondCm, length } : { ...plain, scale: 'eu', key: `eu ${number}`, cm: number * 2, unsure: 3, length };
       }
-      const cm = onLegs(category) ? (m.scale === 'us' ? number : number - 16) * INCH : m.scale === 'us' ? number * INCH : number * 2;
-      return { ...plain, scale: m.scale, key: `${m.scale} ${number}`, cm, unsure: m.unsure, secondCm: onLegs(category) ? secondCm : null, length };
+      const cm = onLegs(category) ? (m.scale === 'us' ? number : number - (m.french ? 12 : 16)) * INCH : m.scale === 'us' ? number * INCH : number * 2;
+      return { ...plain, scale: m.scale, key: `${m.french ? 'fr' : m.scale} ${number}`, cm, unsure: m.unsure, secondCm: onLegs(category) ? secondCm : null, length };
     }
     const letter = letterOf(text) ?? letterOf(read.size);
     if (letter) return { ...plain, key: letter, letters: [letter], length };

@@ -1,5 +1,6 @@
 import { basisOf, explain, hold, prepare, type Held, type Ready } from './evaluate';
 import { knownAt, partsOfPiece, type Part } from './judge';
+import { sizeName } from './say';
 import { coverageOf, orderingScore, scorable } from './score';
 import { PART_LABELS, isOnLegs } from './settings';
 import { isCutWide } from './target';
@@ -110,6 +111,7 @@ const WORTH_CHOOSING = 0.3;
 const SAME_WIDTH_CM = 0.3;
 const named = (list: string[]): string => `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
 
+const sameName = (label: string): string => sizeName(label).toUpperCase();
 /** The best size and the ones beside it that the numbers cannot tell from it. */
 function nearlyEqual(ranked: Placed[], byScore: boolean): Between | null {
   const first = ranked[0]!;
@@ -117,7 +119,12 @@ function nearlyEqual(ranked: Placed[], byScore: boolean): Between | null {
   const near = ranked.filter((r) => r.restricted === first.restricted && first.chance - r.chance <= SAME_CHANCE && (!byScore || (first.commonScore ?? 0) - (r.commonScore ?? 0) < SAME_SCORE));
   if (near.length < 2) return null;
   const { verdict } = first.c.evaluation();
-  const equal = near.filter((r) => r.c.evaluation().verdict === verdict);
+  // `Medium` and `M` are one size under two names.
+  const names = new Set<string>();
+  const equal = near.filter((r) => {
+    const name = sameName(r.c.g.label);
+    return r.c.evaluation().verdict === verdict && !names.has(name) && !!names.add(name);
+  });
   if (verdict === 'skip' || equal.length < 2) return null;
   const main = isOnLegs(first.c.g.category) ? 'trouserWaistband' : 'chest';
   const width = (r: Placed) => knownAt(r.c.g, main)?.cm ?? 0;
@@ -162,8 +169,8 @@ export function rankSizes(inputs: GarmentInput[], ctx: EngineContext, ready: Rea
   const canOrder = !!first && first.commonScore !== null && commonFields.length > 0;
   const between = canOrder ? nearlyEqual(ranked, byScore) : null;
   // What someone always takes decides where nothing else does.
-  const usual = between && ctx.usualSize?.trim().toLowerCase();
-  const closest = canOrder ? ((usual && ranked.find((r) => between.sizes.includes(r.c.g.id) && r.c.g.label.trim().toLowerCase() === usual)) || first) : null;
+  const usual = between && ctx.usualSize && sameName(ctx.usualSize);
+  const closest = canOrder ? ((usual && ranked.find((r) => between.sizes.includes(r.c.g.id) && sameName(r.c.g.label) === usual)) || first) : null;
   if (closest && closest !== first) ranked.unshift(...ranked.splice(ranked.indexOf(closest), 1));
 
   const closestByFabric: Ranking['closestByFabric'] = {};

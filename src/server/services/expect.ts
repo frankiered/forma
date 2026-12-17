@@ -14,7 +14,8 @@ export interface Looked {
 
 export function outlookFor(p: Looked): Outlook {
   const signs = fitSigns({ title: p.title, text: p.fitText, composition: p.composition, category: p.category, brand: p.brand });
-  const measured = Object.fromEntries(p.sizes.map((s) => [s, p.resolved[s]?.measurements ?? {}]));
+  // Only sizes that somebody measured. An empty one would look like a measured one to the model.
+  const measured = Object.fromEntries(p.sizes.flatMap((s) => (Object.keys(p.resolved[s]?.measurements ?? {}).length ? [[s, p.resolved[s]!.measurements]] : [])));
   return {
     signs,
     bySize: expectedFor({ brand: p.brand, store: p.retailer, category: p.category, title: p.title, text: p.fitText, sizes: p.sizes, signs, measured, bodyRanges: p.bodyRanges, ...(p.condition === 'used' ? { used: true } : {}) }),

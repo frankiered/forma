@@ -197,12 +197,14 @@ describe('what the words and the label say', () => {
     expect(readLabels('shirt', ['39/15.5xSLIM', '40/15.75xSLIM']).get('40/15.75xSLIM')!.neckCm).toBe(40);
     expect(readLabels('tshirt', ['One of a kind']).get('One of a kind')).toBeNull();
   });
-  test('something is said about any size, and never with a senseless error', () => {
+  test('something is said about any size that can be read, and never with a senseless error', () => {
     for (const category of ['tshirt', 'polo', 'shirt', 'knitwear', 'jacket', 'trousers', 'jeans', 'shorts'] as const) {
       const r = at(piece({ category, title: '', sizes: ['M', '32', 'no idea', '48'] }));
       expect(r.size).toBe(4);
       for (const e of r.values()) for (const g of Object.values(e)) { expect(g!.cm).toBeGreaterThan(0); expect(g!.sd).toBeGreaterThan(0.3); expect(g!.sd).toBeLessThan(20); }
-      expect(Object.keys(r.get('no idea')!).length).toBeGreaterThan(3);
+      expect(Object.keys(r.get('M')!).length).toBeGreaterThan(3);
+      // Nothing says how large that one is, so nothing is claimed.
+      expect(r.get('no idea')).toEqual({});
     }
   });
 });

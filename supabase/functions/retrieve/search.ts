@@ -20,7 +20,7 @@ const MOST_PAGES = 8;
 /** One small piece of work. Each gets a request of its own, because the platform gives a request 2 s of processor time and 256 MB. */
 export type Part = { list: { store: string; garment: CategoryId } } | { pages: string[] } | { words: NonNullable<SearchWork['words']> };
 /** `about` says in a few words what a store sent when nothing could be read. It is for the person who looks after Forma. */
-export type PartResult = SearchJobResult & { kept: number; about?: string; /** The store said no, so its other pages stay closed too. */ refused?: boolean };
+export type PartResult = SearchJobResult & { kept: number; about?: string; /** How the store said no. Its other pages stay closed too. */ refused?: string };
 const nothing = (): PartResult => ({ products: [], unverified: [], messages: [], kept: 0 });
 
 async function readList(store: string, garment: CategoryId, net: Net, catalog: Catalog): Promise<PartResult> {
@@ -63,11 +63,15 @@ async function readPages(urls: string[], net: Net, catalog: Catalog): Promise<Pa
   const out = nothing();
   for (const url of urls) {
     if (!storeFor(new URL(url))) continue;
+    // Written down first. If the page is too heavy and the platform stops this worker, the next round goes on to other pages.
+    await catalog.savePage(url, null);
     const r = await readPage(net, url, {});
     const product: PageResult['product'] | null = r.ok ? { ...r.result.product, evidence: [], rejected: [] } : null;
-    await catalog.savePage(url, product);
-    if (product) out.kept++;
-    if (!r.ok && NO.includes(r.code)) return { ...out, refused: true };
+    if (product) {
+      await catalog.savePage(url, product);
+      out.kept++;
+    }
+    if (!r.ok && NO.includes(r.code)) return { ...out, refused: r.code };
   }
   return out;
 }

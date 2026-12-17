@@ -3,7 +3,7 @@ import type { CategoryId } from '@/domain/categories';
 import { storesWithLists } from '@/server/search/catalog';
 import type { Catalog } from '../../../supabase/functions/retrieve/jobs';
 import { MOST_A_TURN, MOST_PAGE_TURNS, readOn, refresh, type Rounds } from '../../../supabase/functions/retrieve/run';
-import type { Part, PartResult } from '../../../supabase/functions/retrieve/search';
+import { doPart, type Part, type PartResult } from '../../../supabase/functions/retrieve/search';
 
 const good: PartResult = { products: [], unverified: [], messages: [], kept: 3 };
 /** Ten stores are due, whatever else is added to the registry. */
@@ -103,7 +103,8 @@ describe('the pages after the lists', () => {
   test('a store that says no is left alone for the rest of the round', async () => {
     const next = vi.fn(async () => undefined);
     const c = shelf([at('shopbop', 1), at('marrkt', 1)]);
-    await readOn(0, ['ssense'], c, { part: async (p) => (pagesOf(p)[0]!.includes('shopbop') ? { ...good, kept: 0, refused: true } : good), next, turnMs: 0 });
+    const said = await readOn(0, ['ssense'], c, { part: async (p) => (pagesOf(p)[0]!.includes('shopbop') ? { ...good, kept: 0, refused: 'rate_limited' } : good), next, turnMs: 0 });
+    expect(said).toContain('no from shopbop: rate_limited');
     expect(next).toHaveBeenCalledWith(1, ['ssense', 'shopbop']);
     const asked = vi.mocked(c.nextPages).mock.calls[0]![0];
     expect(asked).not.toContain('ssense');
@@ -118,6 +119,13 @@ describe('the pages after the lists', () => {
     const next = vi.fn(async () => undefined);
     await readOn(0, [], shelf([at('shopbop', 1), at('marrkt', 1)]), { part: async (p) => { if (pagesOf(p)[0]!.includes('shopbop')) throw new Error('stopped'); return good; }, next, turnMs: 0 });
     expect(next).toHaveBeenCalledWith(1, []);
+  });
+  test('a page is written down as tried before it is opened, so one that stops the worker does not come back first', async () => {
+    const steps: string[] = [];
+    const c: Catalog = { ...catalog(), savePage: async (url, product) => { steps.push(`${product ? 'kept' : 'tried'} ${url}`); return true; } };
+    const net = { get: async (url: string) => { steps.push(`opened ${url}`); throw new Error('the worker was stopped'); } };
+    await doPart({ pages: [at('marrkt', 1)] }, { net, catalog: c, providers: [], signal: AbortSignal.timeout(5000) }).catch(() => undefined);
+    expect(steps.slice(0, 2)).toEqual([`tried ${at('marrkt', 1)}`, expect.stringMatching(/^opened /)]);
   });
   test('follows the last garment of the daily round', async () => {
     const pages = vi.fn(async () => undefined);

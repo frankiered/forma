@@ -30,6 +30,10 @@ export function sleevesOf(category: CategoryId, words: string): Sleeves {
   return category === 'tshirt' || category === 'polo' ? (words.trim() ? 'short' : 'unknown') : 'long';
 }
 
+/** Which kind of jacket it is, by its name. */
+export const jacketKind = (category: string, title: string): 'blazer' | 'coat' | null => (category !== 'jacket' ? null : BLAZER.test(title) ? 'blazer' : COAT.test(title) ? 'coat' : null);
+/** A cord or elastic at the waist, by its name. */
+export const isDrawn = (category: string, title: string): boolean => onLegs(category) && ELASTIC.test(title);
 export interface Kind { factors: Factor[]; sleeves: Sleeves }
 export function kindOf(category: CategoryId, title: string, signs: FitSigns, sleeves?: Sleeves): Kind {
   const words = `${title} ${signs.heard.join(' ')}`;
@@ -40,15 +44,13 @@ export function kindOf(category: CategoryId, title: string, signs: FitSigns, sle
   if (signs.advice === 1 && !narrow) factors.push('runsSmall');
   if (signs.advice === -1 && !wide) factors.push('runsLarge');
   if (onLegs(category)) {
-    if (ELASTIC.test(title)) factors.push('elastic');
+    if (isDrawn(category, title)) factors.push('elastic');
     if (WIDE.test(words)) factors.push('wide');
     else if (TAPERED.test(words)) factors.push('tapered');
     return { factors, sleeves: 'none' };
   }
-  if (category === 'jacket') {
-    if (BLAZER.test(title)) factors.push('blazer');
-    else if (COAT.test(title)) factors.push('coat');
-  }
+  const jacket = jacketKind(category, title);
+  if (jacket) factors.push(jacket);
   if (category === 'shirt' && LAYER.test(title)) factors.push('layer');
   const worn = sleeves ?? sleevesOf(category, title);
   if (worn === 'long') factors.push('long');

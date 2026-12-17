@@ -266,6 +266,8 @@ export function makeModel(learned: Learned, charts: readonly Chart[], book = cha
     bodies.forEach((b, i) => {
       const known: Expected = {};
       out.set(b.size, known);
+      // `TIR` or `One size` says nothing about how large a piece is. Without one measurement there is nothing to go on.
+      if (!given && !b.label && !b.chart) return;
       const row = prior[i]!;
       const here = piece.measured[b.size];
       const seen: Seen[] = [];

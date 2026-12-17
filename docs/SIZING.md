@@ -52,7 +52,17 @@ Each brand was left out once and guessed from the others. 69% of the guesses wer
 
 So the label is enough to rule sizes out and to say which one to try first. It is not enough to promise a fit, and the app does not.
 
-On 2026-12-17, 20,381 of 20,394 pieces got an answer. Before, it was 14,366. The other 13 are used garments whose size nobody names.
+On 2026-12-17, 20,363 of 20,394 pieces got an answer. Before, it was 14,366. The other 31 have no size, or one that says nothing about a grown person's body, such as `TIR`, `IV`, `O/S` or `Boys L`. For those Forma claims nothing.
+
+A second comparison asks which size Forma picks and which one the brand's own size chart names for the same chest or waist. Over 5,802 pieces with such a chart and an invented person of medium build, 69% were the same size and nearly all the others the one beside it. For a small and a large build the same size came out for 65% and 63%. Being one size apart is not always a mistake: many of those pieces have a garment chart that shows them cut slim or wide. This says that the answers are consistent, not that the clothes fit.
+
+**Keep the model and the ranges together.** `room.ts` says how much room clothes should have, and the model says how large they are. Where the two disagree, every piece leans to another size, and no single answer looks wrong. `sizes-in-the-wild.test.ts` holds them against each other for eleven kinds of piece.
+
+## Kinds that are not like the others
+
+- **Coats and blazers.** A coat is long on purpose, so its length is not judged, and it goes over more layers. A blazer is cut closer than outerwear. Someone's own jackets say nothing about their coats, or the other way round.
+- **Waists with a cord or elastic** give way, so their range is wide, whether the label has letters or numbers.
+- **Numbers on the label** mean inches, European, French or Japanese sizes, or a collar. `model.labels.ts` decides from the whole run of sizes, and a run in a scale that nobody named gets a larger error.
 
 ## Known gaps
 

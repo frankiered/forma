@@ -4,7 +4,7 @@ import { guessedRisks, movementRisks } from './risks';
 import { fabricGroup, isComparable, scoreGarment } from './score';
 import { FIELD_LABELS, PART_LABELS, isOnLegs, vitalFields, weightsOf } from './settings';
 import { nominalChestDifference, shapeFlags, shapeMetrics } from './shape';
-import { partsOf } from './room';
+import { isLettered, partsOf } from './room';
 import { deviation, manyOf, named, opening, outside, source, statement, wideOnPurpose } from './say';
 import { hasDrawnWaist, isCutWide, ownRanges, targetsFor, type Targets } from './target';
 import type {
@@ -42,17 +42,17 @@ function hasOwnRanges(g: GarmentInput, { settings }: EngineContext): boolean {
 export interface Ready { ranges(g: GarmentInput, group: FabricGroup | null, own: boolean): Targets }
 export function prepare(ctx: EngineContext): Ready {
   const parts = partsOf(ctx.body, ctx.usualSize);
-  const kept: { category: string; fit: GarmentInput['fit']; cut: string; high: boolean; drawn: boolean; group: FabricGroup | null; own: boolean; id: string | null; ranges: Targets }[] = [];
+  const kept = new Map<string, Targets>();
   return {
     ranges(g, group, own) {
-      const high = g.stretch === 'high';
-      const drawn = hasDrawnWaist(g);
       // A piece is never held against itself.
       const id = ctx.references.some((r) => r.id === g.id) ? g.id : null;
-      const found = kept.find((k) => k.category === g.category && k.fit === g.fit && k.cut === g.cut && k.high === high && k.drawn === drawn && k.group === group && k.own === own && k.id === id);
-      if (found) return found.ranges;
+      // Everything about the piece that `targetsFor` looks at. Whatever is missing here would give a coat the range of the jacket before it.
+      const key = [g.category, g.kind ?? '', g.fit ?? '', g.cut, g.stretch === 'high', hasDrawnWaist(g), isLettered(g.label), group ?? '', own, id ?? ''].join('|');
+      const found = kept.get(key);
+      if (found) return found;
       const ranges = own ? { ...targetsFor(g, ctx, group, parts), ...ownRanges(ctx, group!, g.fit) } : targetsFor(g, ctx, group, parts);
-      kept.push({ category: g.category, fit: g.fit, cut: g.cut, high, drawn, group, own, id, ranges });
+      kept.set(key, ranges);
       return ranges;
     },
   };

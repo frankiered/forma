@@ -153,14 +153,18 @@ export async function readOn(turn: number, without: string[], catalog: Catalog, 
   const urls = await catalog.nextPages(PAGES_SAY_MORE.filter((s) => !without.includes(s)), PAGES_A_TURN);
   if (!urls.length) return 'no pages left';
   const refused = new Set(without);
+  const noes: string[] = [];
   let read = 0;
   await Promise.all(byStore(urls).map((pages) => o.part({ pages }).then((r) => {
     read += r.kept;
-    if (r.refused) refused.add(storeFor(new URL(pages[0]!))!.id);
+    if (!r.refused) return;
+    const { id } = storeFor(new URL(pages[0]!))!;
+    refused.add(id);
+    noes.push(`, no from ${id}: ${r.refused}`);
   }, () => undefined)));
   if (turn + 1 < MOST_PAGE_TURNS) {
     await new Promise((done) => setTimeout(done, Math.max(0, end - Date.now())));
     await o.next(turn + 1, [...refused]);
   }
-  return `${read} of ${urls.length} pages`;
+  return `${read} of ${urls.length} pages${noes.join('')}`;
 }

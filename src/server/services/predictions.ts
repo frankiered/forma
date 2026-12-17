@@ -56,7 +56,7 @@ export async function stillCurrent(db: Db, p: Prediction): Promise<boolean> {
   const product = await findProduct(db, p.productId);
   if (!product || !product.sizes.includes(p.size)) return true;
   // Only what the product itself says. What was worked out gets better by the week, and that changes nothing about the piece.
-  const facts = ({ expected: _expected, fit: _fit, likelyStretch: _likely, advice: _advice, longSleeve: _sleeve, ...g }: GarmentInput) => canonical({ ...g, stretch: product.stretch === 'unknown' ? 'unknown' : g.stretch, conflicts: [...g.conflicts].sort() });
+  const facts = ({ expected: _expected, fit: _fit, likelyStretch: _likely, advice: _advice, longSleeve: _sleeve, kind: _kind, drawn: _drawn, ...g }: GarmentInput) => canonical({ ...g, stretch: product.stretch === 'unknown' ? 'unknown' : g.stretch, conflicts: [...g.conflicts].sort() });
   return facts(sizeInput(product, p.size)) === facts(p.input.garment);
 }
 

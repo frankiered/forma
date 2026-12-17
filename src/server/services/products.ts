@@ -4,7 +4,7 @@ import { bodyRangeSchema, measurementRowsSchema, productInputSchema, type Measur
 import { isGarmentField, type Cut, type GarmentInput, type HemType, type Landmark, type Method, type Reliability, type Stretch, type Unit } from '@/engine/types';
 import { tidy, toCm } from '@/engine/units';
 import { adapterFor } from '@/retailers';
-import { sleevesOf } from '@/sizing/model.kinds';
+import { isDrawn, jacketKind, sleevesOf } from '@/sizing/model.kinds';
 import type { Db } from '../db/db';
 import { camel, change, hold, insert, lock, remove, touch } from '../db/rows';
 import type { Availability, ParsedBodyRange, ParsedProduct, Rejection } from '../import/types';
@@ -104,7 +104,8 @@ export function sizeInput(p: Wearable, size: string): GarmentInput {
   const expected = bySize.get(size);
   return {
     id: size, label: size, category: p.category, ...stretchOf(p.stretch, signs), cut: p.cut, hemType: p.hemType, composition: p.composition,
-    measurements, conflicts: (resolved?.conflicts ?? []).filter(isGarmentField), fit: signs.fit, advice: signs.advice, ...(['tshirt', 'polo'].includes(p.category) && sleevesOf(p.category, p.title) === 'long' ? { longSleeve: true } : {}), ...(expected ? { expected } : {}),
+    measurements, conflicts: (resolved?.conflicts ?? []).filter(isGarmentField), fit: signs.fit, advice: signs.advice, ...(['tshirt', 'polo'].includes(p.category) && sleevesOf(p.category, p.title) === 'long' ? { longSleeve: true } : {}),
+    ...(jacketKind(p.category, p.title) ? { kind: jacketKind(p.category, p.title) } : {}), ...(isDrawn(p.category, p.title) ? { drawn: true } : {}), ...(expected ? { expected } : {}),
   };
 }
 

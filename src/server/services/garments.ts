@@ -4,6 +4,7 @@ import { categoryField, categoryOf } from '@/domain/categories';
 import { garmentInputSchema, washSchema, wearSchema, type GarmentInputData } from '@/domain/schemas';
 import { isGarmentField, type Landmark, type Method, type ReferenceGarment, type RegionRatings, type Reliability, type Unit } from '@/engine/types';
 import { tidy, toCm } from '@/engine/units';
+import { jacketKind } from '@/sizing/model.kinds';
 import type { Db } from '../db/db';
 import { camel, change, hold, insert, remove, touch } from '../db/rows';
 import { Problem, gone } from './problem';
@@ -85,7 +86,7 @@ export function toReference(g: Garment): ReferenceGarment {
   }
   return {
     id: g.id, label: g.brand ? `${g.brand} ${g.name}` : g.name, category: g.category, stretch: g.stretch, cut: g.cut, hemType: g.hemType, composition: g.composition,
-    measurements, conflicts: [], feedback: g.currentFeedback, overall: g.overall,
+    measurements, conflicts: [], feedback: g.currentFeedback, overall: g.overall, ...(jacketKind(g.category, g.name) ? { kind: jacketKind(g.category, g.name) } : {}),
   };
 }
 

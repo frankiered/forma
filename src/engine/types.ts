@@ -39,6 +39,7 @@ export interface Measurement {
   reliability: Reliability;
 }
 
+export type JacketKind = 'coat' | 'blazer';
 export interface GarmentInput {
   id: string;
   label: string;
@@ -57,6 +58,10 @@ export interface GarmentInput {
   fit?: FitWord | null;
   /** True where the name says so. A sleeve that was measured or worked out says it as well. */
   longSleeve?: boolean;
+  /** A coat or a blazer, where the name says so. Each has its own room, and a coat is as long as it is. */
+  kind?: JacketKind | null;
+  /** Its waistband is pulled together by a cord or elastic, where the name says so. */
+  drawn?: boolean;
   /** What the store says: 1 to take a size larger, -1 a size smaller. The numbers in `expected` already count it, so here it is only said. */
   advice?: -1 | 0 | 1 | null;
   /** The stretch its fabric points to while `stretch` is unknown. It weighs the two fabrics and never makes a strong match. */

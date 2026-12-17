@@ -1,5 +1,5 @@
 import type { BodyPart, FitWord } from '@/sizing/types';
-import type { BodyReference, GarmentField } from './types';
+import type { BodyReference, GarmentField, JacketKind } from './types';
 
 /**
  * How much room clothes usually have, so that a piece can be held against a body.
@@ -62,9 +62,9 @@ export const USUAL_ROOM: Record<string, Rooms> = {
     chest: [of('chest', 0.5, [5.5, 9.5], 1.6)],
     // 48.5 over 38 brands.
     shoulder: [of('chest', 0.3, [16, 19], 1.5), of('shoulder', 1, [0, 2.5], 2)],
-    waist: [of('chest', 0.5, [3, 7], 2.2), of('waist', 0.5, [8, 13], 2.5)],
+    waist: [of('chest', 0.5, [1, 5], 2.2), of('waist', 0.5, [6, 11], 2.5)],
     // 58 over 3 brands. No more is known, so the range is wide.
-    hem: [of('chest', 0.5, [4, 8.5], 2.5), of('hip', 0.5, [2.5, 7.5], 2.5)],
+    hem: [of('chest', 0.5, [5.5, 10], 2.5), of('hip', 0.5, [4, 9], 2.5)],
     // M 74 to 76.
     backLength: [of('height', 0.42, [-2, 2], 2)],
     // M 65, and 63.5 over 51 brands. Assumed for an arm from the tape: 1 to 3 cm past the wrist, less half the shoulder.
@@ -76,11 +76,11 @@ export const USUAL_ROOM: Record<string, Rooms> = {
   knitwear: {
     // M 55, from 52 at Everlane to 57 at NN07, and 58 over 87 brands.
     chest: [of('chest', 0.5, [3.5, 8.5], 1.6)],
-    // M 46, and 49 over 54 brands, many of them with a low shoulder.
-    shoulder: [of('chest', 0.3, [15.5, 21], 1.8), of('shoulder', 1, [-1, 4.5], 2)],
-    // Few pages give these two. A ribbed hem lies narrow and gives way, so the range starts low (assumed).
-    waist: [of('chest', 0.5, [-1, 5], 2.2), of('waist', 0.5, [4, 11], 2.5)],
-    hem: [of('chest', 0.5, [-4.5, 4], 2.5), of('hip', 0.5, [-6, 3], 2.5)],
+    // M 46, and 49 over 54 brands, many of them with a low shoulder. A set-in one has 41 to 45 (Everlane, Sunspel, Massimo Dutti), so the range starts there.
+    shoulder: [of('chest', 0.3, [12, 21], 1.8), of('shoulder', 1, [-3, 4.5], 2)],
+    // Few pages give these two: 49.5 and 46 in M. A ribbed hem lies narrow and gives way, so its range is wide (assumed).
+    waist: [of('chest', 0.5, [-3.5, 2.5], 2.2), of('waist', 0.5, [1.5, 8.5], 2.5)],
+    hem: [of('chest', 0.5, [-8.5, 0], 2.5), of('hip', 0.5, [-10, -1], 2.5)],
     // M 67 to 68.5.
     frontLength: [of('height', 0.38, [-2, 2], 2)], backLength: [of('height', 0.38, [-2, 2], 2)],
     // M 60 to 62, on a shoulder that is a little wider than that of a shirt.
@@ -109,9 +109,20 @@ export const USUAL_ROOM: Record<string, Rooms> = {
  * Trousers and shorts that come in letters have a drawstring or elastic more often than not, and their waistband lies narrower than the body it is for.
  * Over 28 garment charts (`src/sizing/charts`) the middle is 2 cm flat below half the waist of the letter, half of them between 3 below and half a centimeter above.
  */
-export const DRAWN_WAISTBAND: Room = of('trouserWaist', 0.5, [-4, 1.5], 1.2);
+export const DRAWN_WAISTBAND: Room = of('trouserWaist', 0.5, [-5, 1], 1.2);
+/**
+ * The same with a waist in inches on the label. Measured trousers with a cord are a centimeter narrower than others (`src/sizing/model.generated.ts`). That the cord makes up for about one size is assumed.
+ */
+export const CORDED_WAISTBAND: Room = of('trouserWaist', 0.5, [-1.5, 2], 1);
+/** Centimeters flat that a kind of jacket has more or less than outerwear in the same size, as `src/sizing/model.generated.ts` has learned it from measured pieces. */
+export const KIND_ROOM: Record<JacketKind, Partial<Record<RoomField, number>>> = {
+  blazer: { chest: -3, shoulder: -1.5, waist: -4.5, hem: -2, backLength: 5, frontLength: 4 },
+  coat: { chest: 2.5, shoulder: 1.5, waist: 1, hem: 4 },
+};
 const LETTERED = /^\s*(?:\d{1,2}x[ -]?|x+[ -]?)?(?:s|m|l|small|medium|large)\b/i;
-export const isLettered = (label: string): boolean => LETTERED.test(label);
+/** Some designers count 1, 2, 3 instead, and cut the same soft waistband. */
+const COUNTED = /^\s*(?:JP\s*)?\d\s*$/i;
+export const isLettered = (label: string): boolean => LETTERED.test(label) || COUNTED.test(label);
 
 /**
  * Centimeters flat that a cut takes away or adds, against a regular one in the same size.

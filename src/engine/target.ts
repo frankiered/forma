@@ -1,5 +1,5 @@
 import type { FitWord } from '@/sizing/types';
-import { DRAWN_WAISTBAND, FIT_ROOM, USUAL_ROOM, isLettered, partsOf, type Parts, type Room, type RoomField } from './room';
+import { CORDED_WAISTBAND, DRAWN_WAISTBAND, FIT_ROOM, KIND_ROOM, USUAL_ROOM, isLettered, partsOf, type Parts, type Room, type RoomField } from './room';
 import { LONG_SLEEVE_CM, fabricGroup, isComparable, isLongSleeved } from './score';
 import { REGION_OF, TOLERANCE, isOnLegs } from './settings';
 import type { EngineContext, FabricGroup, GarmentField, GarmentInput, ReferenceGarment, Target } from './types';
@@ -11,7 +11,7 @@ export const roomField = (field: GarmentField, long: boolean): RoomField => (fie
 /** Cut wide on purpose. Its width is a matter of looks, as long as it is not too small. */
 export const isCutWide = (g: GarmentInput): boolean => g.fit === 'relaxed' || g.fit === 'oversized';
 /** Its waistband is pulled together or stretched to fit, so it may lie narrower than the body. */
-export const hasDrawnWaist = (g: GarmentInput): boolean => isOnLegs(g.category) && isLettered(g.label);
+export const hasDrawnWaist = (g: GarmentInput): boolean => isOnLegs(g.category) && (!!g.drawn || isLettered(g.label));
 const widened = (t: Target, by: number): Target => (by ? { ...t, max: t.max + by, sd: Math.hypot(t.sd, by / 4), forLookCm: by } : t);
 const shifted = (t: Target, by: number, sd = 0): Target => ({ ...t, min: t.min + by, max: t.max + by, sd: sd ? Math.hypot(t.sd, sd) : t.sd });
 
@@ -36,11 +36,14 @@ function around(rooms: Room[], parts: Parts): Target | undefined {
     return part ? [{ min: share * part.cm + add[0], max: share * part.cm + add[1], sd: Math.hypot(sd, share * part.sd), from: part.from }] : [];
   }));
 }
-const usualFor = (category: string, parts: Parts): Targets => {
+const usualFor = (category: string, parts: Parts, kind?: GarmentInput['kind']): Targets => {
   const out: Targets = {};
+  const more = kind && category === 'jacket' ? KIND_ROOM[kind] : {};
   for (const [field, rooms] of Object.entries(USUAL_ROOM[category] ?? {}) as [RoomField, Room[]][]) {
+    // How long a coat should be is a matter of taste, so only the coats a person owns say it.
+    if (kind === 'coat' && (field === 'backLength' || field === 'frontLength')) continue;
     const t = around(rooms, parts);
-    if (t) out[field] = t;
+    if (t) out[field] = shifted(t, more[field] ?? 0);
   }
   return out;
 };
@@ -48,10 +51,10 @@ const usualFor = (category: string, parts: Parts): Targets => {
 // The pieces they own -------------------------------------------------------------------
 const MOST_LIKED = 7;
 /** What the owned pieces of one kind say about each part. One that felt slightly loose says that a little less is wanted. */
-function fromWardrobe(category: string, ctx: EngineContext, group: FabricGroup | null, without: string | null): Targets {
+function fromWardrobe(category: string, ctx: EngineContext, group: FabricGroup | null, without: string | null, kind: GarmentInput['kind'] = null): Targets {
   const said: Partial<Record<RoomField, { want: number; sd: number; liked: number | null }[]>> = {};
   for (const r of ctx.references) {
-    if (r.category !== category || r.id === without) continue;
+    if (r.category !== category || (r.kind ?? null) !== kind || r.id === without) continue;
     const long = isLongSleeved(r);
     const other = group !== null && fabricGroup(r.stretch) !== null && fabricGroup(r.stretch) !== group ? 1 : 0;
     for (const field of Object.keys(r.measurements) as GarmentField[]) {
@@ -109,11 +112,11 @@ export function ownRanges(ctx: EngineContext, fabric: FabricGroup, fit: GarmentI
 }
 
 /** The taste in tees, carried over: as much more or less room as this garment usually has over a tee. */
-function fromTees(category: string, ctx: EngineContext, group: FabricGroup | null, parts: Parts, usual: Targets): Targets {
+function fromTees(category: string, ctx: EngineContext, group: FabricGroup | null, parts: Parts, usual: Targets, kind: GarmentInput['kind']): Targets {
   const tees = (group && ownRanges(ctx, group)) || ownRanges(ctx, 'low') || ownRanges(ctx, 'medium') || (category === 'tshirt' ? {} : fromWardrobe('tshirt', ctx, group, null));
   const out: Targets = {};
   if (!Object.keys(tees).length) return out;
-  const [here, there] = parts.chest && parts.height ? [usual, category === 'tshirt' ? usual : usualFor('tshirt', parts)] : [usualFor(category, MEDIUM), usualFor('tshirt', MEDIUM)];
+  const [here, there] = parts.chest && parts.height ? [usual, category === 'tshirt' ? usual : usualFor('tshirt', parts)] : [usualFor(category, MEDIUM, kind), usualFor('tshirt', MEDIUM)];
   const carry = (field: RoomField, tee: GarmentField) => {
     const [t, mine, theirs] = [tees[tee], here[field], there[tee as RoomField]];
     if (t && mine && theirs) out[field] = { ...shifted(t, middle(mine) - middle(theirs)), sd: Math.hypot(t.sd, 1.2), from: 'tees' };
@@ -133,10 +136,11 @@ const STRETCHY_PARTS: RoomField[] = ['chest', 'waist', 'hem', 'shoulder', 'trous
 export function targetsFor(g: GarmentInput, ctx: EngineContext, group: FabricGroup | null, parts: Parts): Targets {
   const slim: Partial<Record<RoomField, number>> = g.fit && !isCutWide(g) ? FIT_ROOM[g.fit as FitWord] : {};
   const extra = wideRoom(g.fit);
-  const usual = usualFor(g.category, parts);
-  if (hasDrawnWaist(g)) usual.trouserWaistband = around([DRAWN_WAISTBAND], parts);
-  const owned = fromWardrobe(g.category, ctx, group, g.id);
-  const tees = isOnLegs(g.category) ? {} : fromTees(g.category, ctx, group, parts, usual);
+  const kind = g.kind ?? null;
+  const usual = usualFor(g.category, parts, kind);
+  if (hasDrawnWaist(g)) usual.trouserWaistband = around([isLettered(g.label) ? DRAWN_WAISTBAND : CORDED_WAISTBAND], parts);
+  const owned = fromWardrobe(g.category, ctx, group, g.id, kind);
+  const tees = isOnLegs(g.category) ? {} : fromTees(g.category, ctx, group, parts, usual, kind);
   const out: Targets = {};
   for (const field of new Set([...Object.keys(usual), ...Object.keys(owned), ...Object.keys(tees)]) as Set<RoomField>) {
     const by = slim[field] ?? 0;
