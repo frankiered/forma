@@ -237,7 +237,7 @@ describe('hits, made where the wardrobe is', () => {
 });
 
 describe('order', () => {
-  const hit = (title: string, over: Partial<SearchHit> = {}): SearchHit => ({ productId: null, url: `https://shop.example/${title}`, title, brand: '', store: null, imageUrl: null, composition: '', hemType: 'unknown', condition: 'new', priceFrom: 50, currency: 'USD', colours: [], sizesInStock: ['M'], availability: 'in_stock', checkedAt: '2026-01-02T00:00:00.000Z', match: 'confirmed', notConfirmed: [], verdict: null, closestSize: null, ...over });
+  const hit = (title: string, over: Partial<SearchHit> = {}): SearchHit => ({ productId: null, url: `https://shop.example/${title}`, title, brand: '', store: null, imageUrl: null, composition: '', hemType: 'unknown', condition: 'new', priceFrom: 50, currency: 'USD', colours: [], sizesInStock: ['M'], availability: 'in_stock', checkedAt: '2026-01-02T00:00:00.000Z', match: 'confirmed', notConfirmed: [], verdict: null, closestSize: null, start: null, ...over });
   test('match, then fit, then liked brands', () => {
     const hits = [
       hit('liked', { brand: 'Sunspel' }), hit('possible2', { match: 'possible', notConfirmed: ['price', 'hem'], verdict: 'strong' }), hit('skip', { verdict: 'skip', brand: 'Sunspel' }), hit('strong', { verdict: 'strong' }), hit('try', { verdict: 'try_first' }),

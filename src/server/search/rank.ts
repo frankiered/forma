@@ -25,7 +25,7 @@ export function rankHits(hits: SearchHit[], { likedBrands = [], behind }: { like
 /** `The Linen Pant | Black` and `The Linen Pant | Navy` are one piece with two addresses. */
 function nameOf(h: SearchHit): string {
   const name = h.colours.reduce((t, c) => t.replace(c.toLowerCase(), ' '), h.title.toLowerCase());
-  return `${h.store?.id ?? h.url}:${name.replace(/[^\p{L}\d]+/gu, ' ').trim()}`;
+  return `${h.store?.id ?? h.url}:${h.brand.toLowerCase()}:${name.replace(/[^\p{L}\d]+/gu, ' ').trim()}`;
 }
 /** Many stores list each color by itself. The first of them stays, because the hits are in order, and it names the colors of the others. */
 export function oncePerPiece(hits: SearchHit[]): SearchHit[] {
@@ -57,7 +57,7 @@ export function hitFrom(p: ParsedProduct, match: Match): SearchHit {
     condition: conditionOf(p), priceFrom: prices.length ? Math.min(...prices) : null, currency,
     colours: [...new Set(p.variants.map((v) => v.colour).filter(Boolean))], sizesInStock: [...new Set(inStock.map((v) => [v.size, v.length].filter(Boolean).join(' ')).filter(Boolean))],
     availability: p.sold ? 'out_of_stock' : inStock.length ? 'in_stock' : p.variants.length && p.variants.every((v) => v.availability === 'out_of_stock') ? 'out_of_stock' : 'unknown',
-    checkedAt: p.fetchedAt, match: match.status === 'confirmed' ? 'confirmed' : 'possible', notConfirmed: match.unknown, verdict: null, closestSize: null,
+    checkedAt: p.fetchedAt, match: match.status === 'confirmed' ? 'confirmed' : 'possible', notConfirmed: match.unknown, verdict: null, closestSize: null, start: null,
   };
 }
 

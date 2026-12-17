@@ -149,7 +149,9 @@ test('pants are found too, with the size to start with, and nothing to wait for'
   await expect(look('Cotton drill trousers')).toContainText('Start with size 48.');
   await expect(look('Linen drawstring trousers')).toContainText('Size 50 is sold out.');
   await expect(look('Wool flannel trousers')).toContainText('Open it for its sizes and numbers.');
-  await expect(page.getByText(/^4 pieces\. Prices and stock are from (today|yesterday) at .* or later\. No piece mentions pleated/)).toBeVisible();
+  await expect(look('Corduroy trousers')).toContainText('In stock, sizes not listed.');
+  await expect(look('Pleated evening trousers')).toContainText('Sold out.');
+  await expect(page.getByText(/^6 pieces\. Prices and stock are from (today|yesterday) at .* or later\. No piece mentions pleated/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Stop searching' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Look in the stores yourself' })).toBeVisible();
 });
@@ -202,7 +204,15 @@ test('a size nobody chose is asked for, and never saved by itself', async ({ pag
   await page.goto(`/products/${sweater.id}`);
   await page.getByRole('button', { name: /^Open at/ }).click();
   await which.getByRole('button', { name: 'Choose it at the shop' }).click();
-  await expect(page.getByRole('dialog', { name: /^Open at/ }).getByText(/You order and pay there/)).toBeVisible();
+  const shop = page.getByRole('dialog', { name: /^Open at/ });
+  await expect(shop.getByText(/You order and pay there/)).toBeVisible();
+
+  // The size that was just picked is the one the shop is asked for.
+  await page.goto(`/products/${sweater.id}`);
+  await page.getByRole('button', { name: /^Open at/ }).click();
+  await which.getByRole('button', { name: 'L, Large' }).click();
+  await expect(shop.getByText(/You order and pay there/)).toBeVisible();
+  await expect(shop.getByText(/(^|, )large$/i)).toBeVisible();
 });
 
 test('with nine pictures and long names, Save stays in reach on a phone', async ({ page }) => {

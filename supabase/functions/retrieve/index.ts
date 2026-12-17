@@ -1,3 +1,4 @@
+import type { CategoryId } from '@/domain/categories';
 import { createHandler } from './handler';
 import { createQueue } from './jobs';
 import { leave, refresh, run, runPart, type PartOptions, type Running } from './run';
@@ -31,6 +32,15 @@ async function elsewhere(part: Part, signal: AbortSignal): Promise<PartResult> {
     if (last || r.status < 500) throw new Error(`A part of a search ended with ${r.status}.`);
   }
 }
+/** The next garments of the daily round. A request that gets lost would leave them unread until tomorrow. */
+async function handOn(garments: CategoryId[]): Promise<void> {
+  for (let left = 3; left; left--) {
+    const ok = await ask('retrieve', { refresh: garments }, AbortSignal.timeout(10_000)).then(async (r) => { await r.body?.cancel(); return r.ok; }, () => false);
+    if (ok) return;
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  console.error(`round could not hand on ${garments.join(', ')}`);
+}
 const running: Running = new Map();
 /** Names this worker, to see how the platform spreads the work. */
 const worker = crypto.randomUUID().slice(0, 8);
@@ -48,8 +58,8 @@ Deno.serve(createHandler({
   part: (part) => runPart(part, queue, new AbortController().signal, options),
   start: (jobId) => later(jobId.slice(0, 8), run(jobId, queue, { ...options, running, elsewhere })),
   refresh: (garments) => later('round', refresh(garments, queue, {
-    part: (part) => elsewhere(part, AbortSignal.timeout(60_000)),
-    next: async (rest) => void (await ask('retrieve', { refresh: rest }, AbortSignal.timeout(20_000))).body?.cancel(),
+    part: (part) => elsewhere(part, AbortSignal.timeout(50_000)),
+    next: handOn,
   })),
   async check() {
     const works = (p: Promise<unknown>) => p.then(() => true, () => false);

@@ -27,7 +27,8 @@ const draft = (p: Product, pick: Pick): SavedItem => {
 interface Props { product: Product; pick: Pick; saved: ShownSaved | undefined; onPick: (p: Pick) => void; onFresh: (fresh: boolean) => void; refresh: ReturnType<typeof useRefresh>; onRead: () => Promise<void> }
 
 export function Buy({ product: p, pick, saved, onPick, onFresh, refresh, onRead }: Props) {
-  const [leaving, setLeaving] = useState(false);
+  /** The choice that the shop is opened with. The address of this page follows a moment later. */
+  const [leaving, setLeaving] = useState<Pick | null>(null);
   const [asking, setAsking] = useState<'save' | 'open' | null>(null);
   const here = (size: string) => p.variants.find((v) => v.size === size && (!pick.colour || v.colour === pick.colour));
   const offer = here(pick.size);
@@ -50,7 +51,7 @@ export function Buy({ product: p, pick, saved, onPick, onFresh, refresh, onRead 
     const chosen = { ...pick, size };
     onPick(chosen);
     if (asking === 'save') save(chosen);
-    else setLeaving(true);
+    else setLeaving(chosen);
     setAsking(null);
   };
   return (
@@ -73,7 +74,7 @@ export function Buy({ product: p, pick, saved, onPick, onFresh, refresh, onRead 
       {p.colours.length > 1 && p.colours.length <= 8 && <Choice legend="Color" name="colour" value={pick.colour} onChange={(colour) => onPick({ ...pick, colour })} options={p.colours.map((c) => ({ value: c, label: c }))} />}
       <div>
         <div className="actions">
-          {p.url && <button type="button" className="button" onClick={() => (unsure ? setAsking('open') : setLeaving(true))}>Open at {p.store?.name ?? 'the shop'}</button>}
+          {p.url && <button type="button" className="button" onClick={() => (unsure ? setAsking('open') : setLeaving(pick))}>Open at {p.store?.name ?? 'the shop'}</button>}
           <button type="button" className="button quiet save" aria-pressed={!!saved} disabled={!p.sizes.length} onClick={toggle}>
             <svg viewBox="0 0 9 24" aria-hidden="true"><path d="M0 0H9V24L4.5 20L0 24Z" /></svg>{saved ? 'Saved' : 'Save'}
           </button>
@@ -82,8 +83,8 @@ export function Buy({ product: p, pick, saved, onPick, onFresh, refresh, onRead 
         {saved?.waiting && <p className="small soft picked" role="status">Saved on this device. It will be sent when you are back online.</p>}
         {saved?.refused && <Problem text={saved.refused} />}
       </div>
-      {asking && <WhichSize sizes={p.sizes.map((s) => ({ size: s, gone: gone(s) }))} onPick={answer} onClose={() => setAsking(null)} onSkip={asking === 'open' ? () => { setAsking(null); setLeaving(true); } : undefined} />}
-      {leaving && <Checkout product={p} size={pick.size} colour={pick.colour} was={price} onClose={() => setLeaving(false)} onRead={onRead} />}
+      {asking && <WhichSize sizes={p.sizes.map((s) => ({ size: s, gone: gone(s) }))} onPick={answer} onClose={() => setAsking(null)} onSkip={asking === 'open' ? () => { setAsking(null); setLeaving(pick); } : undefined} />}
+      {leaving && <Checkout product={p} size={leaving.size} colour={leaving.colour} was={here(leaving.size)?.price ?? p.priceFrom} onClose={() => setLeaving(null)} onRead={onRead} />}
     </div>
   );
 }

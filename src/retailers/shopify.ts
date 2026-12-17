@@ -67,13 +67,25 @@ const optionOf = (names: string[], v: { option1?: string | null; option2?: strin
   return i < 0 ? '' : plain([v.option1, v.option2, v.option3][i] ?? '', 80);
 };
 
+/** Undefined for a page in place of the file, such as a check for robots. */
+function productsIn(text: string): ListedProduct[] | undefined {
+  try {
+    const { products } = JSON.parse(text) as { products?: ListedProduct[] };
+    return Array.isArray(products) ? products : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Whole collections from their public product files: name, price, color, size, stock and picture, with one request for each collection. */
 function shopifyLists(o: Options, l: ShopifyLists): StoreLists {
-  function piece(p: ListedProduct, wanted: CategoryId): ListedPiece | null {
+  const everything = Object.values(l.collections).flat();
+  /** `alone`: the collection holds nothing but this garment, so a piece that does not say what it is belongs to it. */
+  function piece(p: ListedProduct, wanted: CategoryId, alone: boolean): ListedPiece | null {
     if (!p.handle || !/^[\p{L}\d_-]+$/u.test(p.handle) || o.lists?.only?.(p) === false) return null;
     const [title, type] = [plain(p.title), plain(p.product_type)];
     const kind = l.kind?.(p) ?? categoryFrom(title) ?? categoryFrom(type);
-    if (!title || (kind ? kind !== wanted : NOT_A_GARMENT.test(`${title} ${type}`))) return null;
+    if (!title || (kind ? kind !== wanted : !alone || NOT_A_GARMENT.test(`${title} ${type}`))) return null;
     const names = (p.options ?? []).map((x) => (x.name ?? '').toLowerCase());
     const description = plain(p.body_html, 4000);
     const composition = compositionFrom(description);
@@ -100,24 +112,30 @@ function shopifyLists(o: Options, l: ShopifyLists): StoreLists {
   }
   return {
     categories: Object.keys(l.collections) as CategoryId[],
-    async read(net, category) {
+    async read(net, category, missed) {
       const found = new Map<string, ListedPiece>();
       const handles = l.collections[category] ?? [];
       let problem: unknown;
       let answered = false;
       for (const handle of handles) {
+        let products: ListedProduct[] | undefined;
         try {
           const file = await net.get(`https://${l.at}/collections/${handle}/products.json?limit=${MOST_LISTED}`, { types: /json|html/i });
-          answered = true;
-          for (const p of (JSON.parse(file.text) as { products?: ListedProduct[] }).products ?? []) {
-            const x = piece(p, category);
-            if (x && !found.has(x.url)) found.set(x.url, x);
-          }
+          products = productsIn(file.text);
+          if (!products) missed?.('A part of the list could not be understood.');
         } catch (error) {
-          // A collection that was renamed, or a page in place of the file. The others still count.
+          // A collection that was renamed or is busy. The others still count.
           problem ??= error;
         }
+        if (!products) continue;
+        answered = true;
+        const alone = everything.filter((h) => h === handle).length === 1;
+        for (const p of products) {
+          const x = piece(p, category, alone);
+          if (x && !found.has(x.url)) found.set(x.url, x);
+        }
       }
+      problem ??= new FetchProblem('bad_type', 'The list could not be understood.');
       if (handles.length && !answered) throw problem;
       return [...found.values()];
     },

@@ -79,7 +79,7 @@ describe('Pini Parma', () => {
     const p = await read(productFile.replaceAll('XS / 42 (IT-EU)/ 32 (US-UK)', '46 (IT) / 40(FR) / 30(UK-US)'));
     expect(p.variants[0]).toMatchObject({ size: 'US 30', note: 'Shop size: 46 (IT) / 40(FR) / 30(UK-US)' });
   });
-  test('an unexpected page gives an empty list', async () => {
-    expect(await adapter.lists!.read(listNet('{"message":"moved"}'), 'tshirt')).toEqual([]);
+  test('an unexpected page is no list', async () => {
+    await expect(adapter.lists!.read(listNet('{"message":"moved"}'), 'tshirt')).rejects.toThrow(/could not be understood/);
   });
 });

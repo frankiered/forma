@@ -2,8 +2,11 @@ import type { CategoryId } from './categories';
 
 /** The body numbers that clothing labels are made of. Nothing here is a score. */
 export interface LabelBody { chestCm: number | null; trouserWaistCm: number | null; neckCm: number | null }
-export interface LabelAdvice { /** Best first. */ sizes: string[]; /** For a sentence: `33 or 34`, without the lengths. */ spoken: string; sentence: string }
+export interface LabelAdvice { /** Best first. More than one where only the length differs, or where two are equally near. */ sizes: string[]; /** For a sentence: `33 or 34`, without the lengths. */ spoken: string; sentence: string }
 export interface LabelledPiece { category: string; sizes: string[]; bodyRanges: { size: string; measure: string; minCm: number; maxCm: number }[] }
+
+/** The one size to open on. Null where a length or one of two sizes is still the person's to choose. */
+export const closestIn = (advice: LabelAdvice | null | undefined): string | null => (advice?.sizes.length === 1 ? advice.sizes[0]! : null);
 
 const LEGS: CategoryId[] = ['trousers', 'jeans', 'shorts'];
 const INCH = 2.54;
@@ -17,9 +20,13 @@ const numberOf = (size: string): number | null => {
   return m ? Number(m[1]) : null;
 };
 
+/** `40R`, `40 Long`: only American jackets have a letter for the length behind the chest. */
+const AMERICAN = /^\d{2}\s?(?:[rslt]|reg|regular|short|long|tall)$/i;
+
 /** How a label is read: `at` is the number this body would have on it, `near` how far off a label may be. */
 interface Scale { from: number; to: number; at: number; near: number; text: string }
-function scaleFor(category: string, lowest: number, body: LabelBody): Scale | null {
+function scaleFor(category: string, numbers: number[], american: boolean, body: LabelBody): Scale | null {
+  const [lowest, highest] = [Math.min(...numbers), Math.max(...numbers)];
   const { chestCm: chest, trouserWaistCm: waist, neckCm: neck } = body;
   if (LEGS.includes(category as CategoryId)) {
     if (waist === null) return null;
@@ -35,8 +42,9 @@ function scaleFor(category: string, lowest: number, body: LabelBody): Scale | nu
       ? { from: 13, to: 20, at: collar / INCH, near: 0.45, text: `Your neck is ${tidy(neck / INCH)} in, and the label is the collar in inches with room for a finger. It says nothing about the body.` }
       : { from: 35, to: 48, at: collar, near: 0.8, text: `Your neck is ${tidy(neck)} cm, and the label is the collar in centimeters with room for a finger. It says nothing about the body.` };
   }
-  if (chest === null || lowest < 30) return null;
-  return lowest < 44
+  // 44, 46 and 48 alone could be large American sizes or small European ones.
+  if (chest === null || lowest < 30 || (lowest >= 44 && highest <= 48 && !american)) return null;
+  return lowest < 44 || american
     ? { from: 30, to: 60, at: chest / INCH, near: 1.1, text: `Your chest is ${tidy(chest / INCH)} in, and the label is a chest in inches. It says nothing about the waist or the length.` }
     : { from: 44, to: 66, at: chest / 2, near: 1.1, text: `Your chest is ${tidy(chest)} cm, and a European label is half of that. It says nothing about the waist or the length.` };
 }
@@ -57,7 +65,7 @@ export function labelSize({ category, sizes, bodyRanges }: LabelledPiece, body: 
 
   const numbered = sizes.flatMap((size) => { const n = numberOf(size); return n === null ? [] : [{ size, n }]; });
   if (numbered.length) {
-    const scale = scaleFor(category, Math.min(...numbered.map((x) => x.n)), body);
+    const scale = scaleFor(category, numbered.map((x) => x.n), numbered.some((x) => AMERICAN.test(x.size.trim())), body);
     if (!scale) return null;
     const off = (x: { n: number }) => Math.abs(x.n - scale.at);
     const near = numbered.filter((x) => x.n >= scale.from && x.n <= scale.to && off(x) <= scale.near);

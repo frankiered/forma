@@ -13,15 +13,19 @@ const list = (words: string[]) => (words.length < 2 ? (words[0] ?? '') : `${word
 
 /** What can be said about the fit before the piece is opened. */
 function fitLine(hit: SearchHit, scored: boolean): string {
-  if (!hit.closestSize) return scored ? 'Open it to see how it would fit.' : 'Open it for its sizes and numbers.';
-  return hit.sizesInStock.length && !hit.sizesInStock.includes(hit.closestSize) ? `${sizeWord(hit.closestSize)} is sold out.` : `Start with ${inSentence(hit.closestSize)}.`;
+  if (!hit.start) return scored ? 'Open it to see how it would fit.' : 'Open it for its sizes and numbers.';
+  return hit.start.soldOut ? `${sizeWord(hit.start.size)} is sold out.` : `Start with ${inSentence(hit.start.size)}.`;
+}
+/** Some stores say what is in stock by color only. */
+function stockLine({ sizesInStock: sizes, availability }: SearchHit): string {
+  if (sizes.length) return sizes.length > 6 ? `In stock in ${sizes.length} sizes` : `In stock: ${sizes.join(', ')}`;
+  return availability === 'in_stock' ? 'In stock, sizes not listed' : availability === 'out_of_stock' ? 'Sold out' : 'Stock not confirmed';
 }
 
 export function HitLook({ hit, scored }: { hit: SearchHit; scored: boolean }) {
   const router = useRouter();
   const { run, busy, problem } = useTask();
   const read = () => void run(async () => router.push(`/reading/${(await api('POST /imports', { url: hit.url, via: 'search' }, {}, { key: crypto.randomUUID() })).id}`));
-  const stocked = hit.sizesInStock;
   const open = hit.notConfirmed.map((n) => FILTER[n] ?? n);
   return (
     <article className="look">
@@ -30,7 +34,7 @@ export function HitLook({ hit, scored }: { hit: SearchHit; scored: boolean }) {
         <h3 className="advice">{hit.productId ? <Link className="stretch" href={`/products/${hit.productId}`}>{hit.title}</Link> : <button type="button" className="stretch" disabled={busy} onClick={read}>{hit.title}</button>}</h3>
         <p className="name">{[hit.brand, hit.store && `at ${hit.store.name}`].filter(Boolean).join(' ')}. <span className="figures">{money(hit.priceFrom, hit.currency)}</span></p>
         <p className="facts cloth">{hit.composition || 'Fabric not stated'}.</p>
-        <p className="facts">{hit.condition === 'used' ? 'Used. ' : ''}{!stocked.length ? 'Stock not confirmed' : stocked.length > 6 ? `In stock in ${stocked.length} sizes` : `In stock: ${stocked.join(', ')}`}.</p>
+        <p className="facts">{hit.condition === 'used' ? 'Used. ' : ''}{stockLine(hit)}.</p>
         {open.length > 0 && <p className="facts care">Not confirmed: {list(open)}.</p>}
         <p className="facts">{hit.verdict ? <span className={TONE[hit.verdict]}>{VERDICT[hit.verdict]}{hit.closestSize ? `, ${inSentence(hit.closestSize)}` : ''}.</span> : busy ? 'Asking the shop.' : fitLine(hit, scored)}</p>
         <Problem text={problem} />

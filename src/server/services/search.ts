@@ -1,16 +1,16 @@
 import { createHash } from 'node:crypto';
 import type { z } from 'zod';
 import { searchFilters, type Job, type SearchHit, type SearchState } from '@/contract/v1';
-import { labelSize } from '@/domain/labelSize';
+import { closestIn, labelSize } from '@/domain/labelSize';
 import { list } from '@/domain/words';
 import { STORE_MANIFESTS, storeById } from '@/retailers';
 import type { StoreManifest } from '@/retailers/contract';
 import type { Db } from '../db/db';
 import { camel, insert, lock } from '../db/rows';
 import type { ParsedProduct } from '../import/types';
-import { MOST, askedWords, byWords, dueLists, fromCatalog } from '../search/catalog';
+import { MOST, askedWords, byWords, dueLists, fromCatalog, missingIn, wordsOf } from '../search/catalog';
 import { readEntry, understood } from '../search/entry';
-import { matchFilters } from '../search/filters';
+import { matchFilters, type Match } from '../search/filters';
 import { planSearch, type SearchPlan } from '../search/plan';
 import { forStores, requestMessages, withFilters, type ShoppingQuery } from '../search/query';
 import { factsOf, hitFrom, oncePerPiece, rankHits, searchHits } from '../search/rank';
@@ -65,21 +65,24 @@ const MOST_OPENED_PER_STORE = 3;
 const measured = (m: StoreManifest | undefined) => !!m && ['verified', 'partial'].includes(m.capabilities.measurements.status) && m.retrieval.includes('http');
 
 /** Everything the stores' lists hold for this request, matched, scored and in order. `toOpen` are pages that would tell how the best of them fit. */
-async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: string[], stores: string[]): Promise<{ hits: SearchHit[]; messages: string[]; toOpen: string[] }> {
-  if (!query.clear || !stores.length) return { hits: [], messages: [], toOpen: [] };
+async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: string[], stores: string[]): Promise<{ hits: SearchHit[]; messages: string[]; toOpen: string[]; behind: Map<string, number> }> {
+  if (!query.clear || !stores.length) return { hits: [], messages: [], toOpen: [], behind: new Map() };
   const looked = await fromCatalog(db, query, stores);
-  const { pieces, missing, unheard } = byWords(looked, query);
-  const fitting = pieces.flatMap((p) => {
+  const { pieces, few, heard, unheard, missing, lacks, mentions } = byWords(looked.flatMap((p) => {
     const match = matchFilters(factsOf(p.product), query);
     return match.status === 'excluded' ? [] : [{ ...p, match }];
-  });
-  const rated = fitting.map((p) => {
-    const { product, match } = p;
+  }), query);
+  const rated = pieces.map((p) => {
+    const { product } = p;
+    // What the store does not say is not confirmed. An unnamed fabric is in the list of filters already.
+    const unsaid = lacks(p).filter((w) => !query.composition.includes(w));
+    const match: Match = unsaid.length ? { ...p.match, status: 'possible', unknown: [...p.match.unknown, ...unsaid] } : p.match;
     // Most pieces have no measurements yet, so there is nothing to score.
     const advice = product.measurements.length ? null : labelSize({ ...product, sizes: [...new Set(product.variants.map(sizeName).filter(Boolean))] }, ctx.labelBody, ctx.usualSize);
-    const hit = { ...hitFrom(product, match), ...(product.measurements.length ? score(product, ctx) : { verdict: null, closestSize: advice?.sizes[0] ?? null }) };
+    const hit = { ...hitFrom(product, match), ...(product.measurements.length ? score(product, ctx) : { verdict: null, closestSize: closestIn(advice) }) };
     const yours = advice?.sizes ?? product.variants.map(sizeName).filter((s) => s.toLowerCase() === ctx.usualSize.trim().toLowerCase());
-    return { ...p, hit, gone: hit.availability === 'out_of_stock' ? 5 : hit.sizesInStock.length && yours.length && !yours.some((s) => hit.sizesInStock.includes(s)) ? 3 : 0 };
+    const soldOut = hit.sizesInStock.length > 0 && yours.length > 0 && !yours.some((s) => hit.sizesInStock.includes(s));
+    return { ...p, hit: { ...hit, start: advice && hit.availability !== 'out_of_stock' ? { size: advice.spoken, soldOut } : null }, gone: hit.availability === 'out_of_stock' ? 5 : soldOut ? 3 : 0 };
   });
   // A word that tells kinds apart counts 20, one that only describes counts 2. What nobody can buy goes behind a piece that lacks a description.
   const behind = new Map(rated.map((p) => [p.product.url, missing(p) * 2 + p.gone]));
@@ -93,11 +96,13 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
     opened.set(h.store!.id, n + 1);
     return true;
   }).slice(0, MOST_OPENED).map((h) => h.url);
+  const said = few ? hits.filter((h) => mentions(byUrl.get(h.url)!)).length : 0;
   const messages = [
     ...(unheard.length && hits.length ? [`No piece mentions ${list(unheard)}${unheard.length === askedWords(query).telling.length ? ', so these are the nearest there are' : ''}.`] : []),
+    ...(said ? [`Only ${said} ${said === 1 ? 'piece mentions' : 'pieces mention'} ${heard.join(' or ')}. The others are the nearest there are.`] : []),
     ...(hits.length > MOST_SHOWN ? [`These are the best ${MOST_SHOWN} of ${looked.length < MOST ? hits.length : 'many'}. Add a color, a price or a store to see others.`] : []),
   ];
-  return { hits: hits.slice(0, MOST_SHOWN), messages, toOpen };
+  return { hits: hits.slice(0, MOST_SHOWN), messages, toOpen, behind };
 }
 
 /** Answers from what is known. Lists that are missing or old are read again in the background, and so are pages that tell how the best pieces fit. */
@@ -160,12 +165,13 @@ async function viewOf(db: Db, job: Job, row: Row | null, partial: unknown = null
   const [ctx, products, { brands: likedBrands }] = [await scoring(db), await listProducts(db), await getPreferences(db)];
   const plan: SearchPlan = planSearch(row.query, STORE_MANIFESTS, { likedBrands });
   const web: Live = row.live ?? (partial ? await liveFrom(db, row.query, partial, ctx).catch(() => null) : null) ?? { hits: [], unverified: [], messages: [] };
-  const known = web.ownOnly ? { hits: [], messages: [] } : await shelf(db, row.query, ctx, likedBrands, plan.ask);
-  const live = web.hits.length ? rankHits([...known.hits, ...web.hits], { likedBrands }).slice(0, MOST_SHOWN) : known.hits;
+  const known = web.ownOnly ? { hits: [], messages: [], behind: new Map<string, number>() } : await shelf(db, row.query, ctx, likedBrands, plan.ask);
+  const behind = new Map([...web.hits.map((h) => [h.url, missingIn(wordsOf(h), row.query) * 2 + (h.availability === 'out_of_stock' ? 5 : 0)] as const), ...known.behind]);
+  const live = web.hits.length ? oncePerPiece(rankHits([...known.hits, ...web.hits], { likedBrands, behind })).slice(0, MOST_SHOWN) : known.hits;
   // Something found earlier may have been saved, or deleted, since then.
   const saved = new Map(products.flatMap((p) => (p.canonicalUrl ? [[p.canonicalUrl, p.id] as const] : [])));
   return {
-    job, understood: understood(row.query), saved: savedHits(products, row.query, ctx, likedBrands), live: live.map((h) => ({ ...h, store: h.store ?? storeOf('', h.url), productId: saved.get(h.url) ?? null })),
+    job, understood: understood(row.query), saved: savedHits(products, row.query, ctx, likedBrands), live: live.map((h) => ({ ...h, store: h.store ?? storeOf('', h.url), productId: saved.get(h.url) ?? null, start: h.start ?? null })),
     unverified: web.unverified.map((u) => ({ ...u, store: storeOf('', u.url) })), openAtStore: plan.openAtStore, messages: [...new Set([...requestMessages(row.query), ...plan.messages, ...known.messages, ...web.messages])],
   };
 }

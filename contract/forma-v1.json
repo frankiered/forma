@@ -12101,6 +12101,29 @@
           "string",
           "null"
          ]
+        },
+        "start": {
+         "anyOf": [
+          {
+           "type": "object",
+           "properties": {
+            "size": {
+             "type": "string"
+            },
+            "soldOut": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "size",
+            "soldOut"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "null"
+          }
+         ]
         }
        },
        "required": [
@@ -12122,7 +12145,8 @@
         "match",
         "notConfirmed",
         "verdict",
-        "closestSize"
+        "closestSize",
+        "start"
        ],
        "additionalProperties": false
       }
@@ -12271,6 +12295,29 @@
           "string",
           "null"
          ]
+        },
+        "start": {
+         "anyOf": [
+          {
+           "type": "object",
+           "properties": {
+            "size": {
+             "type": "string"
+            },
+            "soldOut": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "size",
+            "soldOut"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "null"
+          }
+         ]
         }
        },
        "required": [
@@ -12292,7 +12339,8 @@
         "match",
         "notConfirmed",
         "verdict",
-        "closestSize"
+        "closestSize",
+        "start"
        ],
        "additionalProperties": false
       }
@@ -12774,6 +12822,29 @@
           "string",
           "null"
          ]
+        },
+        "start": {
+         "anyOf": [
+          {
+           "type": "object",
+           "properties": {
+            "size": {
+             "type": "string"
+            },
+            "soldOut": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "size",
+            "soldOut"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "null"
+          }
+         ]
         }
        },
        "required": [
@@ -12795,7 +12866,8 @@
         "match",
         "notConfirmed",
         "verdict",
-        "closestSize"
+        "closestSize",
+        "start"
        ],
        "additionalProperties": false
       }
@@ -12944,6 +13016,29 @@
           "string",
           "null"
          ]
+        },
+        "start": {
+         "anyOf": [
+          {
+           "type": "object",
+           "properties": {
+            "size": {
+             "type": "string"
+            },
+            "soldOut": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "size",
+            "soldOut"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "null"
+          }
+         ]
         }
        },
        "required": [
@@ -12965,7 +13060,8 @@
         "match",
         "notConfirmed",
         "verdict",
-        "closestSize"
+        "closestSize",
+        "start"
        ],
        "additionalProperties": false
       }

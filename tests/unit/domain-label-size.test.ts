@@ -25,9 +25,14 @@ describe('pants, jeans and shorts', () => {
 
 describe('jackets, shirts and knits', () => {
   test('an American jacket is the chest in inches', () => expect(size('jacket', ['36R', '38R', '38L', '40R', '42R'])!.sizes).toEqual(['38R', '38L']));
+  test('a letter behind the number makes it American, also where only large ones are left', () => {
+    expect(size('jacket', ['44R', '46R', '48R'])).toBeNull();
+    expect(size('jacket', ['44 Regular', '46 Long'])).toBeNull();
+  });
+  test('a few numbers that could be either are no advice', () => expect(size('jacket', ['44', '46', '48'])).toBeNull());
   test('a European one is half the chest in centimeters', () => {
     expect(size('jacket', ['44', '46', '48', '50', '52'])!.sizes).toEqual(['48']);
-    expect(size('knitwear', ['46', '48', '50'])!.sizes).toEqual(['48']);
+    expect(size('knitwear', ['46', '48', '50', '52'])!.sizes).toEqual(['48']);
   });
   test('a collar needs a finger of room', () => {
     expect(size('shirt', ['14.5', '15', '15.5', '16', '16.5'])!.sizes).toEqual(['15.5']);

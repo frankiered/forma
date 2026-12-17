@@ -71,9 +71,19 @@ const KINDS: [CategoryId, RegExp][] = [
   ['knitwear', /\b(sweaters?|jumpers?|cardigans?|knits?|knitwear|hood(y|ies?)|sweatshirts?|pullovers?|turtlenecks?|roll[- ]?necks?|(quarter|half|full)[- ]zips?)\b/i],
   ['shirt', /\b(over)?shirts?\b|\bflannels?\b|\bbutton[- ]?(downs?|ups?)\b/i],
 ];
-export const categoryFrom = (title: string): CategoryId | null => KINDS.find(([, re]) => re.test(title))?.[0] ?? null;
+/** The garment somebody asks for. */
+export const garmentIn = (text: string): CategoryId | null => KINDS.find(([, re]) => re.test(text))?.[0] ?? null;
 /** Things that lie in a list of clothes and are none of the garments here. */
 export const NOT_A_GARMENT = /\b(belts?|socks?|hats?|caps?|beanies?|scar(f|ves)|gloves?|ties?|boxers?|briefs?|underwear|wallets?|bags?|totes?|shoes?|boots?|sneakers?|loafers?|sandals?|gift cards?|sunglasses|watch(es)?|candles?|robes?|pyjamas?|pajamas?|bracelets?|rings?|necklaces?|suspenders|handkerchiefs?|pocket squares?)\b/i;
+/** Words that name an accessory and here describe a garment. */
+const ONLY_SOUNDS_LIKE = /\b(tie[- ]?dyed?|boot[- ]?cut|cap[- ]sleeves?|black watch|ring[- ]?spun)\b/gi;
+const lastOf = (text: string, re: RegExp): number => Math.max(-1, ...[...text.matchAll(new RegExp(re.source, 'gi'))].map((m) => m.index));
+/** What the name of a product says it is. The last thing named counts, so a "Ribbed Knit Beanie" is a hat and a "Wool Coat with Belt" is a coat. */
+export function categoryFrom(title: string): CategoryId | null {
+  const kind = garmentIn(title);
+  const name = title.replace(ONLY_SOUNDS_LIKE, ' ').split(/\s(?:with|for|in|and)\s/i)[0]!;
+  return kind && lastOf(name, NOT_A_GARMENT) > Math.max(...KINDS.map(([, re]) => lastOf(name, re))) ? null : kind;
+}
 
 /** The country in an address such as /us/en, /en/us, /en-gb or /it_IT. "en" is a language, never a country. */
 export function countryFrom(url: string): string {

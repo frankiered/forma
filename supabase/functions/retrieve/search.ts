@@ -41,9 +41,24 @@ async function readList(store: string, garment: CategoryId, net: Net, catalog: C
   const lists = home ? adapterFor(new URL(home)).lists : undefined;
   if (!lists?.categories.includes(garment)) return out;
   let last: FetchResult | undefined;
+  let partly = '';
+  const missed = (why: string) => { partly ||= why; };
+  const watched: Net = {
+    get: async (url, options) => {
+      try {
+        return (last = await net.get(url, options));
+      } catch (error) {
+        // A collection that is gone holds nothing any more. One that did not answer may still hold all it had.
+        if (!(error instanceof FetchProblem && error.code === 'not_found')) missed(error instanceof FetchProblem ? error.message : 'A part of the list could not be read.');
+        throw error;
+      }
+    },
+  };
+  // Written down first. If the list is too heavy and the platform stops this worker, the store is left in peace for an hour like after any other failure.
+  await catalog.saveList(store, garment, null, 'Reading this list was cut off.');
   try {
-    const pieces = checked(store, garment, await lists.read({ get: async (url, options) => (last = await net.get(url, options)) }, garment));
-    out.kept = await catalog.saveList(store, garment, pieces.map(toRow));
+    const pieces = checked(store, garment, await lists.read(watched, garment, missed));
+    out.kept = await catalog.saveList(store, garment, pieces.map(toRow), partly);
     if (!pieces.length && last) out.about = describePage(last).about;
   } catch (error) {
     const reason = error instanceof FetchProblem ? error.message : 'The list could not be understood.';

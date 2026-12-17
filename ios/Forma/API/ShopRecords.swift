@@ -60,6 +60,13 @@ struct SearchHit: Codable, Hashable {
     let notConfirmed: [String]
     let verdict: Verdict?
     let closestSize: String?
+    /// The size to begin with where nothing is scored.
+    let start: SizeToStart?
+}
+
+struct SizeToStart: Codable, Hashable {
+    let size: String
+    let soldOut: Bool
 }
 
 struct UncheckedLink: Codable, Hashable {

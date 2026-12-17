@@ -35,7 +35,8 @@ export interface ListedPiece {
 /** What a store publishes as lists. One or two requests give a whole category, so a search need not open every page. */
 export interface StoreLists {
   categories: CategoryId[];
-  read(net: Net, category: CategoryId): Promise<ListedPiece[]>;
+  /** `missed` says that a part could not be read, so that nothing is taken off the shelf for it. What `net` refuses is noticed without it. */
+  read(net: Net, category: CategoryId, missed?: (why: string) => void): Promise<ListedPiece[]>;
 }
 
 /**

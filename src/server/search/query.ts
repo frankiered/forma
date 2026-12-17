@@ -1,6 +1,6 @@
 import type { CategoryId } from '@/domain/categories';
 import type { HemType } from '@/engine/types';
-import { categoryFrom } from '../import/facts';
+import { garmentIn } from '../import/facts';
 import { brandName, findNames, type StoreName } from './names';
 import { BODY_WORD, withoutPersonal } from './personal';
 import { labelPatterns } from './labels';
@@ -59,7 +59,7 @@ const BODY = new RegExp(`^(${BODY_WORD}|size|cm|mm|lb|lbs|kg|ft|feet|foot|inch|i
 
 /** True for a word that describes many pieces without being written on them. */
 export const isDescription = (w: string): boolean => KNOWN.test(w);
-const understands = (w: string): boolean => KNOWN.test(w) || KIND_OF.test(w) || !!categoryFrom(w);
+const understands = (w: string): boolean => KNOWN.test(w) || KIND_OF.test(w) || !!garmentIn(w);
 
 const USED = /\b(?:pre[- ]?(?:owned|loved|worn)|second[- ]?hand|used|thrift(?:ed)?|resale|vintage(?![- ](?:wash|washed|fit|style|inspired|look|feel)))\b/i;
 const ANY_CONDITION = /\b(?:new (?:or|and) (?:used|pre[- ]?owned|second[- ]?hand|vintage)|used or new|(?:in )?any condition)\b/i;
@@ -106,7 +106,7 @@ export function parseRequest(input: string, names: StoreName[] = []): ShoppingQu
     query.sizeSystem ??= system;
     query.length ??= length;
   };
-  for (const pattern of labelPatterns(categoryFrom(findNames(text, known).text))) {
+  for (const pattern of labelPatterns(garmentIn(findNames(text, known).text))) {
     for (let m = take(pattern); m && query.sizes.length < 6; m = take(pattern)) {
       const { size, length, second, inseam } = m.groups!;
       sized(readSize([size, length].filter(Boolean).join(' ')));
@@ -137,7 +137,7 @@ export function parseRequest(input: string, names: StoreName[] = []): ShoppingQu
   query.inStockOnly = !!take(/\b(in stock|available now)\b/i);
   const hem = take(/\b(straight|flat|curved|rounded|scoop(?:ed)?|split)[ -]hem\b/i);
   if (hem) query.hem = /straight|flat/i.test(hem[1]!) ? 'straight' : /split/i.test(hem[1]!) ? 'split' : 'curved';
-  const category = categoryFrom(text);
+  const category = garmentIn(text);
   query.category = category ?? 'tshirt';
   query.colours = COLOURS.map(([name, re]) => ({ name, at: text.search(re) })).filter((c) => c.at >= 0).sort((a, b) => a.at - b.at).map((c) => c.name);
   query.composition = FIBRES.filter((f) => new RegExp(`\\b${f}\\b`, 'i').test(text)).filter((f, _, all) => !all.some((o) => o !== f && o.includes(f)));
@@ -145,7 +145,7 @@ export function parseRequest(input: string, names: StoreName[] = []): ShoppingQu
 
   const seen = [...query.composition.flatMap((c) => c.split(' ')), ...query.fitWords];
   const left = text.split(/[^\p{L}\d'-]+/u).map((w) => w.replace(/^['-]+|['-]+$/g, '')).filter((w) => w && !FILLER.test(w) && !BODY.test(w) && !seen.includes(w.toLowerCase()) && !COLOURS.some(([, re]) => re.test(w)) && !BARE.test(w));
-  query.terms = left.filter((w) => w.length > 1 && !/\d/.test(w)).map((w) => (categoryFrom(w) ? singular(w) : w)).slice(0, 10);
+  query.terms = left.filter((w) => w.length > 1 && !/\d/.test(w)).map((w) => (garmentIn(w) ? singular(w) : w)).slice(0, 10);
   query.unclear = [...new Set(left.filter((w) => /\d/.test(w) || (w.length > 1 && !understands(w))))].slice(0, 10);
   query.clear = !!(category || any || used || query.brands.length || query.stores.length || query.sizes.length || query.length || query.hem || query.maxPrice !== null || query.colours.length || query.composition.length || query.fitWords.length || query.terms.some(understands));
   return query;

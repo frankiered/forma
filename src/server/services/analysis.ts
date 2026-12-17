@@ -1,7 +1,7 @@
 import type { z } from 'zod';
 import type { Analysis, FieldView, Product as ProductView, ProductSummary, SizeAnalysis, fieldView } from '@/contract/v1';
 import { categoryField, categoryOf, isEngineField } from '@/domain/categories';
-import { labelSize, type LabelAdvice, type LabelledPiece } from '@/domain/labelSize';
+import { closestIn, labelSize, type LabelAdvice, type LabelledPiece } from '@/domain/labelSize';
 import { VERDICT, host } from '@/domain/words';
 import { suggestAlterations } from '@/engine/alterations';
 import { bodyChartGuidance } from '@/engine/bodyChart';
@@ -37,7 +37,7 @@ export function evaluateProduct(p: Pick<Product, 'sizes' | 'resolved' | 'categor
 }
 
 /** Measured against what you own, or else read from the label. */
-export const closestOf = (e: Evaluated): string | null => e.ranking.closest ?? e.label?.sizes[0] ?? null;
+export const closestOf = (e: Evaluated): string | null => e.ranking.closest ?? closestIn(e.label);
 
 const SPOKEN: Record<string, string> = { XS: 'the extra small', S: 'the small', M: 'the medium', L: 'the large', XL: 'the extra large' };
 const spoken = (size: string): string => SPOKEN[size.toUpperCase()] ?? `size ${size}`;

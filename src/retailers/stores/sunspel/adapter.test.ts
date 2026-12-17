@@ -58,9 +58,9 @@ describe('sunspel', () => {
     const p = sunspel.parse([{ url: URL_SUNSPEL, text: dataFile.replace('"option1":"XS"', '"option1":"32/34"'), kind: 'data' }], URL_SUNSPEL, at);
     expect(p.variants[0]).toMatchObject({ size: '32', length: '34' });
   });
-  it('files a knitted polo under polos, and gives nothing for an unexpected page', async () => {
+  it('files a knitted polo under polos, and says when a page is no list', async () => {
     expect((await sunspel.lists!.read(netOf(collection), 'polo')).map((p) => p.title)).toEqual(["Men's Test Knitted Polo Shirt in Navy"]);
     expect(await sunspel.lists!.read(netOf(collection), 'knitwear')).toEqual([]);
-    expect(await sunspel.lists!.read(netOf('{"message":"moved"}'), 'tshirt')).toEqual([]);
+    await expect(sunspel.lists!.read(netOf('{"message":"moved"}'), 'tshirt')).rejects.toThrow(/could not be understood/);
   });
 });

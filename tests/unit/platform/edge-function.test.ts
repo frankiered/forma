@@ -287,6 +287,25 @@ describe('searching', () => {
     expect(await shelf()).toHaveLength(1);
     expect(await db.admin.query('select message from shops.lists')).toEqual([{ message: expect.stringContaining('does not let this tool read') }]);
   }, 15_000);
+  test('when one of a store’s collections fails, what it held before stays and the list is not called fresh', async () => {
+    sells('trousers', product('Field Pant'), product('Golf Pant'), product('Track Pant'));
+    await finish(await queue('search', null, work()));
+    sells('trousers', product('New Pant'), product('Field Pant'));
+    pages.set(`${shop}/collections/${collections.trousers[1]}/products.json?limit=150`, html('broken', 500));
+    await db.admin.query("update shops.lists set read_at = now() - interval '3 days'");
+    await finish(await queue('search', null, work()));
+    expect((await shelf()).map((p) => p.title).sort()).toEqual(['Field Pant', 'Golf Pant', 'New Pant', 'Track Pant']);
+    expect(await db.admin.query("select read_at > now() - interval '1 day' as fresh, message <> '' as told from shops.lists")).toEqual([{ fresh: false, told: true }]);
+  }, 15_000);
+  test('the try is written down before the store is asked, so that a list that is too heavy is left in peace', async () => {
+    sells('trousers', product('Field Pant'));
+    const seen: unknown[] = [];
+    const first = `${shop}/collections/${collections.trousers[0]}/products.json?limit=150`;
+    const answer = pages.get(first)!;
+    pages.set(first, async (r) => { seen.push(...(await db.admin.query("select store, tried_at > now() - interval '1 minute' as tried, read_at from shops.lists"))); answer(r); });
+    await finish(await queue('search', null, work()));
+    expect(seen).toEqual([{ store: 'jamesperse', tried: true, read_at: null }]);
+  }, 15_000);
   test('a store whose worker was stopped gets one more try, and no third', async () => {
     sells('trousers', product('Field Pant'));
     cutOff = 1;

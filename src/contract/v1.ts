@@ -125,6 +125,8 @@ export const searchHit = z.object({
   productId: id.nullable(), url: z.string(), title: z.string(), brand: z.string(), store: storeRef.nullable(), imageUrl: z.string().nullable(), composition: z.string(), hemType: hemSchema, condition: z.enum(['new', 'used', 'unknown']),
   priceFrom: z.number().nullable(), currency: z.string(), colours: z.array(z.string()), sizesInStock: z.array(z.string()), availability: availabilitySchema, checkedAt: moment.nullable(),
   match: z.enum(['confirmed', 'possible']), notConfirmed: z.array(z.string()), verdict: verdict.nullable(), closestSize: z.string().nullable(),
+  /** The size to start with where nothing is scored. It may be a waist without its length, or two sizes: `33 or 34`. */
+  start: z.object({ size: z.string(), soldOut: z.boolean() }).nullable(),
 });
 export const searchState = z.object({
   job, understood: searchFilters.extend({ category: categorySchema, fitWords: z.array(z.string()) }), saved: z.array(searchHit), live: z.array(searchHit),

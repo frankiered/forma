@@ -59,7 +59,7 @@ describe('True Classic', () => {
     expect(await one('shorts')).toEqual([['7" Tan 2-in-1 Training Shorts', 'Tan', 'M', undefined]]);
     expect(await adapter.lists!.read(listNet(collection), 'knitwear')).toEqual([]);
   });
-  test('an unexpected page gives an empty list', async () => {
-    expect(await adapter.lists!.read(listNet('{"message":"moved"}'), 'tshirt')).toEqual([]);
+  test('an unexpected page is no list', async () => {
+    await expect(adapter.lists!.read(listNet('{"message":"moved"}'), 'tshirt')).rejects.toThrow(/could not be understood/);
   });
 });

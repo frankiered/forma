@@ -60,7 +60,7 @@ describe('END. Clothing', () => {
     const p = adapter.parse([{ url, text: productJs, kind: 'data' }, { url, text: named, kind: 'page' }], url, at);
     expect(new Set(p.variants.map((v) => v.colour))).toEqual(new Set(['Aurora Ink']));
   });
-  test('a page in place of the list gives no pieces', async () => {
-    expect(await adapter.lists!.read(shop('<html>Back soon</html>'), 'tshirt')).toEqual([]);
+  test('a page in place of the list is no list', async () => {
+    await expect(adapter.lists!.read(shop('<html>Back soon</html>'), 'tshirt')).rejects.toThrow(/could not be understood/);
   });
 });

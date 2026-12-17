@@ -153,7 +153,7 @@ const hit = (w, key, match, notConfirmed = []) => {
   const a = p && summary(w, p);
   return {
     productId: p?.id ?? null, url, title: c.title, brand: c.brand, store: ref(c.shop), imageUrl: `/api/v1/pictures/${c.pictures[0]}.webp`, composition: c.composition, hemType: c.hemType, condition: c.condition ?? 'new', priceFrom: c.price, currency: c.currency ?? 'USD', colours: c.colours,
-    sizesInStock: c.sizes.filter((s) => !c.sold.includes(s)), availability: 'in_stock', checkedAt: p?.checkedAt ?? now(), match, notConfirmed, verdict: a?.verdict ?? null, closestSize: a?.closestSize ?? null,
+    sizesInStock: c.sizes.filter((s) => !c.sold.includes(s)), availability: 'in_stock', checkedAt: p?.checkedAt ?? now(), match, notConfirmed, verdict: a?.verdict ?? null, closestSize: a?.closestSize ?? null, start: null,
   };
 };
 function viewSearch(w, s, speed) {
@@ -173,8 +173,8 @@ function viewSearch(w, s, speed) {
   if (job.status === 'running') job.message = `Looked at ${Math.min(11, Math.floor(age / 300))} of 12 stores`;
   // The stores' lists of everything else are known already, so the whole answer is there at once.
   if (!tees) {
-    const pair = (title, over) => ({ ...hit(w, 'pleated-trousers', 'confirmed'), productId: null, url: `https://${SHOPS.finta.host}/${title.toLowerCase().replaceAll(' ', '-')}`, title, verdict: null, checkedAt: new Date(Date.now() - 5 * 3_600_000).toISOString(), ...over });
-    const found = nothing ? [] : [pair('Cotton drill trousers', { closestSize: '48' }), pair('Linen drawstring trousers', { closestSize: '50', sizesInStock: ['46', '48'] }), pair('Wool flannel trousers', { closestSize: null, sizesInStock: ['S', 'M', 'L'] })];
+    const pair = (title, over) => ({ ...hit(w, 'pleated-trousers', 'confirmed'), productId: null, url: `https://${SHOPS.finta.host}/${title.toLowerCase().replaceAll(' ', '-')}`, title, verdict: null, closestSize: null, checkedAt: new Date(Date.now() - 5 * 3_600_000).toISOString(), ...over });
+    const found = nothing ? [] : [pair('Cotton drill trousers', { closestSize: '48', start: { size: '48', soldOut: false } }), pair('Linen drawstring trousers', { start: { size: '50', soldOut: true }, sizesInStock: ['46', '48'] }), pair('Wool flannel trousers', { sizesInStock: ['S', 'M', 'L'] }), pair('Corduroy trousers', { sizesInStock: [], availability: 'in_stock' }), pair('Pleated evening trousers', { sizesInStock: [], availability: 'out_of_stock' })];
     const ended = { ...job, status: 'done', message: 'Search finished', code: 'ok' };
     return { job: ended, understood: { ...s.filters, category: 'trousers', fitWords: [] }, saved, live: found.filter(fits), unverified: [], openAtStore: Object.keys(SHOPS).map((k) => ({ store: ref(k), url: `https://${SHOPS[k].host}/search?q=${encodeURIComponent(s.text)}` })), messages: ['No piece mentions pleated, so these are the nearest there are.'] };
   }

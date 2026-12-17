@@ -18,7 +18,7 @@ describe('the words people use', () => {
     for (const w of words) expect([w, parseRequest(w).category, parseRequest(w).clear]).toEqual([w, kind, true]);
   });
   test('a garment is named by what it is, not by what it goes with', () => {
-    for (const [title, kind] of [['Denim Jacket', 'jacket'], ['Sweater Polo', 'polo'], ['Cotton Crew Socks', null], ['Leather Belt', null], ['Coated Jeans', 'jeans'], ['Shirt Jacket', 'jacket'], ['Boxer Briefs', null], ['Sport Coat in Wool', 'jacket'], ['Sweat Short', 'shorts'], ['T-Shirt Dress', 'tshirt'], ['Panama Hat', null]] as const) expect([title, categoryFrom(title)]).toEqual([title, kind]);
+    for (const [title, kind] of [['Denim Jacket', 'jacket'], ['Sweater Polo', 'polo'], ['Cotton Crew Socks', null], ['Leather Belt', null], ['Coated Jeans', 'jeans'], ['Shirt Jacket', 'jacket'], ['Boxer Briefs', null], ['Sport Coat in Wool', 'jacket'], ['Sweat Short', 'shorts'], ['T-Shirt Dress', 'tshirt'], ['Panama Hat', null], ['Ribbed Knit Beanie', null], ['Wool Trucker Hat', null], ['Knit Tie', null], ['Tie-Dye T-Shirt', 'tshirt'], ['Boot Cut Jeans', 'jeans'], ['The Jean, Boot Cut', 'jeans'], ['Black Watch Flannel Shirt', 'shirt'], ['Wool Coat with Belt', 'jacket'], ['Ring-Spun Tee', 'tshirt']] as const) expect([title, categoryFrom(title)]).toEqual([title, kind]);
   });
 });
 
@@ -53,7 +53,18 @@ describe('what a Shopify shop sells', () => {
   test('one collection that is gone does not lose the other, and when all fail it says so', async () => {
     expect(await shop.lists!.read(net({ 'mens-chinos': [product('a')] }), 'trousers')).toHaveLength(1);
     await expect(shop.lists!.read(net({}), 'trousers')).rejects.toMatchObject({ code: 'not_found' });
-    await expect(shop.lists!.read(net({ 'mens-pants': '<html>', 'mens-chinos': '<html>' }), 'trousers')).resolves.toEqual([]);
+    await expect(shop.lists!.read(net({ 'mens-pants': '<html>', 'mens-chinos': '<html>' }), 'trousers')).rejects.toThrow(/could not be understood/);
+  });
+  test('a collection that cannot be understood is said aloud, beside what the others gave', async () => {
+    const missed: string[] = [];
+    expect(await shop.lists!.read(net({ 'mens-pants': '<html>', 'mens-chinos': [product('a')] }), 'trousers', (why) => missed.push(why))).toHaveLength(1);
+    expect(missed).toEqual(['A part of the list could not be understood.']);
+  });
+  test('in a collection for several garments only a piece whose kind is known is taken', async () => {
+    const tops = shopifyStore({ id: 'invented', label: 'Invented', host: 'shop.example', brand: 'Invented', lists: { at: 'www.shop.example', currency: 'USD', collections: { shirt: ['tops'], jacket: ['tops', 'coats'] } } });
+    const files = net({ tops: [product('x', { title: 'The Robin', product_type: 'Tops' }), product('y', { title: 'Field Jacket', product_type: '' })], coats: [product('z', { title: 'The Wren', product_type: 'Outer' })] });
+    expect((await tops.lists!.read(files, 'shirt')).map((p) => p.title)).toEqual([]);
+    expect((await tops.lists!.read(files, 'jacket')).map((p) => p.title)).toEqual(['Field Jacket', 'The Wren']);
   });
   test('it names the garments it can list, and offers nothing for others', async () => {
     expect(shop.lists!.categories).toEqual(['trousers']);

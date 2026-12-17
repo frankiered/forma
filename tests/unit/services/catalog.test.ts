@@ -82,6 +82,20 @@ describe('a store that suddenly lists far less', () => {
   });
 });
 
+describe('a list that came only in part', () => {
+  const state = async () => (await database.admin.query<{ n: number; fresh: boolean; tried: boolean; message: string }>("select (select count(*)::int from shops.pieces) as n, coalesce(read_at > now() - interval '20 hours', false) as fresh, tried_at > now() - interval '1 minute' as tried, message from shops.lists"))[0]!;
+  test('adds what came, takes nothing away, and is read again soon', async () => {
+    await keep('clubmonaco', 'jacket', ['Blazer', 'Coat', 'Parka'].map((t) => piece(t, { category: 'jacket' })));
+    await database.admin.query("update shops.lists set read_at = now() - interval '2 days'");
+    await keep('clubmonaco', 'jacket', [piece('Coat', { category: 'jacket' }), piece('Anorak', { category: 'jacket' })], 'The shop took too long to answer.');
+    expect(await state()).toEqual({ n: 4, fresh: false, tried: true, message: 'The shop took too long to answer.' });
+  });
+  test('an empty answer is not trusted for a whole day', async () => {
+    await keep('clubmonaco', 'jacket', []);
+    expect(await state()).toMatchObject({ n: 0, fresh: false, tried: true });
+  });
+});
+
 describe('a search', () => {
   test('answers at once from what is known, with price, sizes and stock, and asks nobody', async () => {
     await keep('jamesperse', 'trousers', [piece('Navy Field Pant'), piece('Olive Field Pant', colour('Olive')), piece('Cotton Jacket', { category: 'jacket' })]);
@@ -114,14 +128,42 @@ describe('a search', () => {
     expect([after.job.status, titles(after)]).toEqual(['done', ['Suede Jacket']]);
     expect(after.messages).toContain('Sunspel could not be read.');
   });
-  test('puts the pieces that carry the words first, and leaves out those that have none of them', async () => {
+  test('puts the pieces that carry the words first, and says how few they are', async () => {
     const jacket = (title: string, text = '') => piece(title, { category: 'jacket', text });
     await keep('jamesperse', 'jacket', [jacket('Cotton Jacket'), jacket('Cafe Racer', 'Made of soft leather.'), jacket('Leather Biker Jacket'), jacket('Wool Coat')]);
     await allFresh('jacket');
-    expect(titles(await search('leather biker jacket'))).toEqual(['Leather Biker Jacket', 'Cafe Racer']);
+    const s = await search('leather biker jacket');
+    expect(titles(s)).toEqual(['Leather Biker Jacket', 'Cafe Racer', 'Cotton Jacket', 'Wool Coat']);
+    expect(s.live.map((h) => [h.match, h.notConfirmed])).toEqual([['confirmed', []], ['possible', ['biker']], ['possible', ['leather', 'biker']], ['possible', ['leather', 'biker']]]);
+    expect(s.messages).toContain('Only 2 pieces mention leather or biker. The others are the nearest there are.');
     // Nobody sells it, so the nearest there is, and the screen says what was asked.
     expect(titles(await search('velvet jacket'))).toHaveLength(4);
     expect((await search('velvet jacket')).messages.join(' ')).toContain('No piece mentions velvet');
+  });
+  test('leaves the others out when plenty carry the words', async () => {
+    await keep('jamesperse', 'jacket', [piece('Wool Coat', { category: 'jacket' }), ...Array.from({ length: 12 }, (_, i) => piece(`Leather Jacket ${i}`, { category: 'jacket' }))]);
+    await allFresh('jacket');
+    expect(titles(await search('leather jacket'))).not.toContain('Wool Coat');
+    expect((await search('leather jacket')).messages).toEqual([]);
+  });
+  test('a hyphen makes no difference', async () => {
+    const shirt = (title: string) => piece(title, { category: 'shirt' });
+    await keep('jamesperse', 'shirt', [shirt('Tucked Down Shirt'), shirt('Oxford Button-Down Shirt')]);
+    await allFresh('shirt');
+    for (const words of ['button down shirt', 'button-down shirt']) expect(titles(await search(words))[0], words).toBe('Oxford Button-Down Shirt');
+  });
+  test('a brand is found wherever it stands in a long list', async () => {
+    const many = (store: string) => Array.from({ length: 230 }, (_, i) => piece(`Pant ${i}`, { url: `https://www.${store}.com/products/${i}`, brand: 'House' }));
+    await keep('ssense', 'trousers', many('ssense'));
+    await keep('shopbop', 'trousers', [...many('shopbop'), piece('Curtis Pant', { url: 'https://www.shopbop.com/vp/1', brand: 'Theory' })]);
+    await allFresh('trousers');
+    expect(titles(await search('Theory pants'))).toEqual(['Curtis Pant']);
+  });
+  test('two designers with the same name for a piece stay two pieces', async () => {
+    const by = (brand: string, price: number) => piece('Short Sleeve Knit', { category: 'knitwear', brand, url: `https://www.shopbop.com/vp/${price}`, ...colour('Navy', price) });
+    await keep('shopbop', 'knitwear', [by('Theory', 250), by('Madewell', 60)]);
+    await allFresh('knitwear');
+    expect((await search('knitwear')).live.map((h) => h.brand).sort()).toEqual(['Madewell', 'Theory']);
   });
   test('mixes the stores, in the order each store gives', async () => {
     await keep('jamesperse', 'trousers', ['A', 'B', 'C'].map((t) => piece(`${t} Pant`)));
@@ -140,11 +182,18 @@ describe('a search', () => {
     const sizes = (stock: Record<string, 'in_stock' | 'out_of_stock'>): Partial<ListedPiece> => ({ variants: Object.entries(stock).map(([size, availability]) => ({ colour: 'Navy', size, price: 120, availability })) });
     await keep('jamesperse', 'trousers', [piece('Gone Pant', sizes({ 33: 'in_stock', 35: 'out_of_stock' })), piece('Letter Pant', sizes({ S: 'in_stock', M: 'in_stock' })), piece('Good Pant', sizes({ 33: 'in_stock', 35: 'in_stock' }))]);
     await allFresh('trousers');
-    const label = async () => (await search('pants')).live.map((h) => [h.title, h.closestSize, h.verdict]);
+    const label = async () => (await search('pants')).live.map((h) => [h.title, h.start, h.closestSize, h.verdict]);
     // Without a body record nothing is said about sizes.
-    expect(await label()).toEqual([['Gone Pant', null, null], ['Letter Pant', null, null], ['Good Pant', null, null]]);
+    expect(await label()).toEqual([['Gone Pant', null, null, null], ['Letter Pant', null, null, null], ['Good Pant', null, null, null]]);
     await me.run((db) => createBody(db, { label: 'Invented', measuredOn: '2026-01-02', notes: '', data: { context: {}, values: { trouserWaist: 88.9 }, pairs: {}, unknown: [] } }));
-    expect(await label()).toEqual([['Letter Pant', null, null], ['Good Pant', '35', null], ['Gone Pant', '35', null]]);
+    expect(await label()).toEqual([['Letter Pant', null, null, null], ['Good Pant', { size: '35', soldOut: false }, '35', null], ['Gone Pant', { size: '35', soldOut: true }, '35', null]]);
+  });
+  test('names the waist alone where the length is yours to choose', async () => {
+    const legs = (...sizes: [string, 'in_stock' | 'out_of_stock'][]): Partial<ListedPiece> => ({ variants: sizes.map(([size, availability]) => ({ colour: 'Navy', size, price: 120, availability })) });
+    await keep('jamesperse', 'jeans', [piece('Jean', { category: 'jeans', ...legs(['35 30', 'out_of_stock'], ['35 32', 'in_stock'], ['36 32', 'in_stock']) })]);
+    await allFresh('jeans');
+    await me.run((db) => createBody(db, { label: 'Invented', measuredOn: '2026-01-02', notes: '', data: { context: {}, values: { trouserWaist: 88.9 }, pairs: {}, unknown: [] } }));
+    expect((await search('jeans')).live[0]).toMatchObject({ start: { size: '35', soldOut: false }, closestSize: null });
   });
   test('shows the color that was asked for', async () => {
     const both: Partial<ListedPiece> = {
@@ -174,7 +223,7 @@ describe('a search', () => {
     const knit = (title: string, over: Partial<ListedPiece> = {}) => piece(title, { category: 'knitwear', ...over });
     await keep('jamesperse', 'knitwear', [knit('Ribbed Crew'), knit('Merino Wool Crew'), knit('Grade-A Cashmere Crew'), knit('Soft Cardigan', { composition: '100% cashmere' })]);
     await allFresh('knitwear');
-    expect(titles(await search('cashmere sweater'))).toEqual(['Soft Cardigan', 'Grade-A Cashmere Crew']);
+    expect(titles(await search('cashmere sweater'))).toEqual(['Soft Cardigan', 'Grade-A Cashmere Crew', 'Ribbed Crew', 'Merino Wool Crew']);
     // Many stores never say that a tee or a sweater is cotton, so those that do not stay in the list.
     expect(titles(await search('cotton sweater'))).toContain('Ribbed Crew');
   });
@@ -242,6 +291,35 @@ describe('the fit', () => {
     // The next day's list knows the price of that day, and the measurements stay.
     await keep('everlane', 'tshirt', [everlane('Plain Tee'), everlane('Good Tee')]);
     expect((await search('navy tee under $95')).live[0]).toMatchObject({ title: 'Good Tee', closestSize: 'M', priceFrom: 60, verdict: again.live[0]!.verdict });
+  });
+  test('where the list has no sizes, its price still counts, and stock that was seen days ago is no longer promised', async () => {
+    const bare = (price: number, availability: 'in_stock' | 'out_of_stock' | 'unknown' = 'unknown') => ({ ...everlane('Good Tee'), variants: [{ colour: 'Navy', size: '', price, availability }] });
+    await keep('everlane', 'tshirt', [bare(95)]);
+    await allFresh('tshirt');
+    const read = page({ retailer: 'everlane', url: bare(95).url, title: 'Good Tee', brand: 'Everlane', measurements: full, fetchedAt: new Date().toISOString() });
+    await reader('public.save_page($1, $2::jsonb)', [read.url, JSON.stringify({ ...read, variants: read.variants.map((v) => ({ ...v, price: 95 })) })]);
+    await keep('everlane', 'tshirt', [bare(60)]);
+    expect((await search('navy tee under $80')).live[0]).toMatchObject({ priceFrom: 60, sizesInStock: ['M'], closestSize: 'M' });
+    await database.admin.query("update shops.pieces set page_at = now() - interval '5 days'");
+    expect((await search('navy tee under $81')).live[0]).toMatchObject({ priceFrom: 60, sizesInStock: [], availability: 'unknown', closestSize: 'M' });
+    await keep('everlane', 'tshirt', [bare(60, 'out_of_stock')]);
+    expect((await search('navy tee under $82')).live[0]).toMatchObject({ availability: 'out_of_stock' });
+  });
+  test('a page that could not be read is tried again the next day, and a good one after two weeks', async () => {
+    await keep('everlane', 'tshirt', [everlane('Plain Tee')]);
+    await allFresh('tshirt');
+    const { url } = everlane('Plain Tee');
+    let words = 100;
+    const asksFor = async () => (await database.admin.query<{ p: string[] | null }>("select payload->'pages' as p from app.jobs where id = $1", [(await search(`navy tee under $${words++}`)).job.id]))[0]!.p ?? [];
+    await reader('public.save_page($1, null)', [url]);
+    expect(await asksFor()).toEqual([]);
+    await database.admin.query("update shops.pieces set page_at = now() - interval '2 days'");
+    expect(await asksFor()).toEqual([url]);
+    await reader('public.save_page($1, $2::jsonb)', [url, JSON.stringify(page({ retailer: 'everlane', url, title: 'Plain Tee' }))]);
+    await database.admin.query("update shops.pieces set page_at = now() - interval '2 days'");
+    expect(await asksFor()).toEqual([]);
+    await database.admin.query("update shops.pieces set page_at = now() - interval '15 days'");
+    expect(await asksFor()).toEqual([url]);
   });
   test('the page reader is told addresses and a garment, and no word of the request', async () => {
     const s = await search('navy tee for my 96 cm chest, size M, under $80');

@@ -53,7 +53,7 @@ describe('jamesperse', () => {
     expect(await jamesperse.lists!.read(netOf(collection), 'shirt')).toEqual([]);
     expect((await jamesperse.lists!.read(netOf(collection), 'knitwear')).map((p) => p.title)).toEqual(['Test Crew - Flannel']);
   });
-  it('gives nothing for an unexpected page', async () => {
-    expect(await jamesperse.lists!.read(netOf('{"message":"moved"}'), 'tshirt')).toEqual([]);
+  it('says when a page is no list', async () => {
+    await expect(jamesperse.lists!.read(netOf('{"message":"moved"}'), 'tshirt')).rejects.toThrow(/could not be understood/);
   });
 });

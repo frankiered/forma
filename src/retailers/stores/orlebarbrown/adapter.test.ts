@@ -46,8 +46,8 @@ describe('orlebarbrown', () => {
     expect((await orlebarbrown.lists!.read(netOf(collection), 'jacket')).map((p) => p.title)).toEqual(['Testford']);
     expect((await orlebarbrown.lists!.read(netOf(collection), 'shirt')).map((p) => p.title)).toEqual(['Testley']);
   });
-  it('gives no onesie as knitwear, and nothing for an unexpected page', async () => {
+  it('gives no onesie as knitwear, and says when a page is no list', async () => {
     expect(await orlebarbrown.lists!.read(netOf(collection), 'knitwear')).toEqual([]);
-    expect(await orlebarbrown.lists!.read(netOf('{"message":"moved"}'), 'tshirt')).toEqual([]);
+    await expect(orlebarbrown.lists!.read(netOf('{"message":"moved"}'), 'tshirt')).rejects.toThrow(/could not be understood/);
   });
 });

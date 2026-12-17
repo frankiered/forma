@@ -52,8 +52,8 @@ describe('A.P.C.', () => {
     const sweater = JSON.stringify({ ...(JSON.parse(productJs) as object), title: 'Test Trucker Sweater', type: 'Knitwear' });
     expect(adapter.parse([{ url: u, text: sweater, kind: 'data' }], u, at).category).toBe('knitwear');
   });
-  test('a page in place of the list gives no pieces', async () => {
+  test('a page in place of the list is no list', async () => {
     const shop: Net = { get: async (url) => ({ url, status: 200, contentType: 'text/html', text: '<html>Back soon</html>', bytes: new Uint8Array(), fetchedAt: at }) };
-    expect(await adapter.lists!.read(shop, 'jeans')).toEqual([]);
+    await expect(adapter.lists!.read(shop, 'jeans')).rejects.toThrow(/could not be understood/);
   });
 });

@@ -52,8 +52,8 @@ describe('Everlane', () => {
     expect((await read('shirt')).map((p) => p.title)).toEqual(['The Sample Overshirt | Olive']);
     expect(await read('jacket')).toEqual([]);
   });
-  test('a page in place of the list gives no pieces', async () => {
+  test('a page in place of the list is no list', async () => {
     const shop: Net = { get: async (url) => ({ url, status: 200, contentType: 'text/html', text: '<html>Back soon</html>', bytes: new Uint8Array(), fetchedAt: at }) };
-    expect(await adapter.lists!.read(shop, 'polo')).toEqual([]);
+    await expect(adapter.lists!.read(shop, 'polo')).rejects.toThrow(/could not be understood/);
   });
 });

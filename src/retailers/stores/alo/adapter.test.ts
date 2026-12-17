@@ -46,6 +46,6 @@ describe('alo', () => {
     ]);
     expect((await alo.lists!.read(listed(shortSleeves), 'shirt')).map((p) => p.title)).toEqual(['Sample Button Down Shirt - White']);
     expect((await alo.lists!.read(listed(shortSleeves), 'knitwear')).map((p) => p.title)).toEqual(['Sample Runner With Hood - Black']);
-    expect(await alo.lists!.read(listed('<html>Back soon</html>'), 'tshirt')).toEqual([]);
+    await expect(alo.lists!.read(listed('<html>Back soon</html>'), 'tshirt')).rejects.toThrow(/could not be understood/);
   });
 });
