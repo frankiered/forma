@@ -10,7 +10,7 @@ export class Refused extends Error {
 }
 export interface ShopWindow {
   /** Opens one section, scrolls to its end and returns what the page itself loaded. */
-  section(url: string, lists: Pick<WindowLists, 'holds'>): Promise<SectionSeen>;
+  section(url: string, lists: Pick<WindowLists, 'holds' | 'inPage'>): Promise<SectionSeen>;
   /** Opens one product and its size guide. */
   product(url: string, steps: BrowserSteps): Promise<PageSource[]>;
   close(): Promise<void>;
@@ -22,7 +22,7 @@ export interface WindowOptions {
   attended: boolean;
   say(text: string): void;
   /** For the tests, which have pages of their own. */
-  channel?: string; headless?: boolean; scrollMs?: number; settleMs?: number; mayOpen?(url: URL): boolean;
+  channel?: string; headless?: boolean; scrollMs?: number; settleMs?: number; waitMs?: number; mayOpen?(url: URL): boolean;
 }
 const ANSWER_MINUTES = 3;
 const [MOST_ANSWERS, MOST_ANSWER_CHARS, MOST_SCROLLS, MOST_SIZES] = [60, 15_000_000, 80, 14];
@@ -88,6 +88,8 @@ export async function openWindow(o: WindowOptions): Promise<ShopWindow> {
       page.on('response', listen);
       try {
         await open(url);
+        // On a slow day the list comes long after the page, and scrolling past the empty place would leave without it.
+        for (const until = Date.now() + (o.waitMs ?? 25_000); Date.now() < until && !reading.length && !lists.inPage?.(await page.content());) await page.waitForTimeout(500);
         // Scrolled like a person would, because the rest of a section loads on the way down.
         for (let i = 0, still = 0, last = -1; i < MOST_SCROLLS && still < 3; i++) {
           await page.mouse.wheel(0, 1800);

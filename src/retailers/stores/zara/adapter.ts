@@ -18,6 +18,19 @@ function pictureOf({ xmedia = [], pdpMedia }: { xmedia?: Picture[]; pdpMedia?: P
   const url = [xmedia.find((m) => m.type === 'image' && m.kind === 'plain'), pdpMedia, xmedia.find((m) => m.type === 'image')].find((m) => m?.url?.startsWith('https://static.zara.net/'))?.url;
   return url?.replace('{width}', '750') ?? '';
 }
+interface List { productGroups?: { elements?: { commercialComponents?: Tile[] }[] }[] }
+/** The state that the page starts with. Some sections have their list in it, and then never load it. */
+function written(html: string): List | null {
+  const mark = 'window.zara.viewPayload = ';
+  const from = html.indexOf(mark);
+  if (from < 0) return null;
+  try {
+    const state = JSON.parse(html.slice(from + mark.length, html.indexOf('</script>', from)).trim().replace(/;$/, '')) as List;
+    return state.productGroups?.length ? state : null;
+  } catch {
+    return null;
+  }
+}
 const page = (name: string) => `https://www.zara.com/us/en/${name}.html`;
 /** A section is a page of tiles, one for each color. Sizes are not in it. */
 const windowLists: WindowLists = {
@@ -32,9 +45,10 @@ const windowLists: WindowLists = {
     jeans: [page('man-jeans-l659'), page('man-jeans-straight-l677'), page('man-jeans-slim-l675')], shorts: [page('man-bermudas-l592')],
   },
   holds: (url) => url.hostname === 'www.zara.com' && /^\/us\/en\/category\/\d+\/products$/.test(url.pathname),
+  inPage: written,
   read(seen, category) {
     const pieces = new Map<string, ListedPiece>();
-    const tiles = answersOf<{ productGroups?: { elements?: { commercialComponents?: Tile[] }[] }[] }>(windowLists, seen).flatMap((a) => (a.productGroups ?? []).flatMap((g) => (g.elements ?? []).flatMap((e) => e.commercialComponents ?? [])));
+    const tiles = answersOf<List>(windowLists, seen).flatMap((a) => (a.productGroups ?? []).flatMap((g) => (g.elements ?? []).flatMap((e) => e.commercialComponents ?? [])));
     for (const t of tiles) {
       const title = titleCase(plain(t.name));
       const { keyword = '', seoProductId = '' } = t.seo ?? {};

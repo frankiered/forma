@@ -45,6 +45,19 @@ describe('the sections, as the window saw them', () => {
     expect(lists.holds(new URL('https://www.zara.com/us/en/category/2471837/filters?ajax=true'))).toBe(false);
     expect(lists.holds(new URL('https://www.zara.com.evil.example/us/en/category/1/products'))).toBe(false);
   });
+  test('some sections carry their list inside the page and never load it', () => {
+    const tiles = [zaraTile('REGULAR FIT SHIRT', 'White', { id: '07545200' })];
+    const list = JSON.stringify({ category: { id: 2431997 }, productGroups: [{ type: 'main', elements: [{ id: 'a', commercialComponents: tiles }] }] });
+    const url = 'https://www.zara.com/us/en/man-shirts-formal-l751.html';
+    const html = `<script>window.zara.appConfig = {"a":{}};window.zara.store = {"currencyCode":"USD"};window.zara.viewPayload = ${list};</script><p>{"productGroups":1}</p>`;
+    const lists = adapter.windowLists!;
+    expect(lists.read({ url, html, answers: [] }, 'shirt').map((p) => p.title)).toEqual(['Regular Fit Shirt']);
+    expect(lists.inPage!(html)).not.toBeNull();
+    // This one loads its list afterwards, so it is worth waiting for.
+    expect(lists.inPage!(html.replace('"productGroups":[', '"other":['))).toBeNull();
+    expect(lists.inPage!('<p>Nothing</p>')).toBeNull();
+    expect(lists.inPage!('<script>window.zara.viewPayload = {"productGroups":[;</script>')).toBeNull();
+  });
   test('give one piece with all its colors, in dollars, with the picture of each', () => {
     const [p, ...rest] = lists.read(zaraSection([zaraTile('BASIC RIBBED TEE', 'White', { others: ['Black', 'Navy'] }), zaraTile('BASIC RIBBED TEE', 'Black', { others: ['White', 'Navy'], availability: 'out_of_stock' })]), 'tshirt');
     expect(rest).toEqual([]);

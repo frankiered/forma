@@ -6,6 +6,8 @@ import { isPublicAddress } from '@/server/net/addresses';
 import { createNet, looksLikeBotCheck, type Net } from '@/server/net/net';
 import { robotsAllow } from '@/server/net/robots';
 import { BOT_CHECK, genericPage } from '../fixtures/retailers';
+/** Made beforehand: packing it takes long enough on a busy computer to use up the time limit under test. */
+const BOMB = gzipSync(Buffer.alloc(9_000_000, 'a'));
 
 let server: Server;
 let base: string;
@@ -20,7 +22,7 @@ beforeAll(async () => {
     if (url === '/robots.txt') return void res.writeHead(200, { 'content-type': 'text/plain' }).end('User-agent: *\nDisallow: /private/\nAllow: /private/ok\n');
     if (url === '/ok') return void html('<p>hello</p>');
     if (url === '/gzip') return void res.writeHead(200, { 'content-type': 'text/html', 'content-encoding': 'gzip' }).end(gzipSync('<p>zipped</p>'));
-    if (url === '/bomb') return void res.writeHead(200, { 'content-type': 'text/html', 'content-encoding': 'gzip' }).end(gzipSync(Buffer.alloc(9_000_000, 'a')));
+    if (url === '/bomb') return void res.writeHead(200, { 'content-type': 'text/html', 'content-encoding': 'gzip' }).end(BOMB);
     if (url === '/big') return void html('x'.repeat(6_000_000));
     if (url === '/slow') return;
     if (url === '/bot') return void html(BOT_CHECK);

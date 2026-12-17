@@ -54,6 +54,8 @@ export interface WindowLists {
   sections: Partial<Record<CategoryId, string[]>>;
   /** Which of the page's own answers hold its pieces. */
   holds(url: URL): boolean;
+  /** The list itself, for a store that writes some of its lists into the page. Null where the page loads it afterwards. */
+  inPage?(html: string): object | null;
   /** Throws when a section did not hold what it should. */
   read(seen: SectionSeen, category: CategoryId): ListedPiece[];
 }

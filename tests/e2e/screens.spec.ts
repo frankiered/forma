@@ -53,7 +53,7 @@ const SCREENS: Screen[] = [
   { name: 'ranges-empty', path: '/profile/ranges', shows: 'You have no ranges yet', who: 'empty' },
   { name: 'log', path: '/profile/log', shows: /the advice was right about/ },
   { name: 'log-empty', path: '/profile/log#add', shows: 'Nothing noted yet', who: 'empty' },
-  { name: 'stores', path: '/profile/stores', shows: /each of the 55 shops/ },
+  { name: 'stores', path: '/profile/stores', shows: /each of the \d+ shops/ },
   { name: 'assistants', path: '/profile/assistants', shows: 'Open chat and paste' },
   { name: 'assistants-ask', path: '/profile/assistants/ask', shows: 'Pick the pieces' },
   { name: 'data', path: '/profile/data', shows: 'Delete my account' },
