@@ -64,6 +64,15 @@ const MOST_OPENED = 12;
 const MOST_OPENED_PER_STORE = 3;
 const measured = (m: StoreManifest | undefined) => !!m && ['verified', 'partial'].includes(m.capabilities.measurements.status) && m.retrieval.includes('http');
 
+/**
+ * A price in another currency cannot be held against a limit, so it counts 5 and goes behind those that can. A pound and a euro have been worth more than
+ * 92 cents for over twenty years, so one of those with a number above a limit in dollars is taken as over it and goes last.
+ */
+function beyond(query: ShoppingQuery, hit: SearchHit): number {
+  if (query.maxPrice === null || hit.priceFrom === null || hit.currency === query.currency) return 0;
+  return query.currency === 'USD' && ['EUR', 'GBP'].includes(hit.currency) && hit.priceFrom > query.maxPrice ? 100 : 5;
+}
+
 /** Everything the stores' lists hold for this request, matched, scored and in order. `toOpen` are pages that would tell how the best of them fit. */
 async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: string[], stores: string[]): Promise<{ hits: SearchHit[]; messages: string[]; toOpen: string[]; behind: Map<string, number> }> {
   if (!query.clear || !stores.length) return { hits: [], messages: [], toOpen: [], behind: new Map() };
@@ -85,7 +94,7 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
     return { ...p, hit: { ...hit, start: advice && hit.availability !== 'out_of_stock' ? { size: advice.spoken, soldOut } : null }, gone: hit.availability === 'out_of_stock' ? 5 : soldOut ? 3 : 0 };
   });
   // A word that tells kinds apart counts 20, one that only describes counts 2. What nobody can buy goes behind a piece that lacks a description.
-  const behind = new Map(rated.map((p) => [p.product.url, missing(p) * 2 + p.gone]));
+  const behind = new Map(rated.map((p) => [p.product.url, missing(p) * 2 + p.gone + beyond(query, p.hit)]));
   const hits = oncePerPiece(rankHits(rated.map((p) => p.hit), { likedBrands, behind }));
 
   const byUrl = new Map(rated.map((p) => [p.product.url, p]));
@@ -96,7 +105,7 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
     opened.set(h.store!.id, n + 1);
     return true;
   }).slice(0, MOST_OPENED).map((h) => h.url);
-  const said = few ? hits.filter((h) => mentions(byUrl.get(h.url)!)).length : 0;
+  const said = few ? hits.slice(0, MOST_SHOWN).filter((h) => mentions(byUrl.get(h.url)!)).length : 0;
   const messages = [
     ...(unheard.length && hits.length ? [`No piece mentions ${list(unheard)}${unheard.length === askedWords(query).telling.length ? ', so these are the nearest there are' : ''}.`] : []),
     ...(said ? [`Only ${said} ${said === 1 ? 'piece mentions' : 'pieces mention'} ${heard.join(' or ')}. The others are the nearest there are.`] : []),

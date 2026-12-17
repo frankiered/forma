@@ -250,6 +250,16 @@ describe('a search', () => {
     await allFresh('trousers');
     expect(titles(await search('slim pants'))).toEqual(['Field Pant', 'Slim Pant']);
   });
+  test('puts a price in another currency behind those that are surely within the limit, and one that is surely over it last', async () => {
+    const euro = (title: string, price: number, over: Partial<ListedPiece> = {}): ListedPiece => piece(title, { currency: 'EUR', url: `https://www.piniparma.com/products/${title.toLowerCase().replace(/\W+/g, '-')}`, variants: [{ colour: 'Navy', size: '32', price, availability: 'in_stock' }], ...over });
+    await keep('piniparma', 'trousers', [euro('Slim Pant', 650), euro('Slim Cheap Pant', 100)]);
+    await keep('jamesperse', 'trousers', [piece('Slim Dollar Pant', colour('Navy', 590)), piece('Field Pant', colour('Navy', 300))]);
+    await allFresh('trousers');
+    const s = await search('slim pants under $600');
+    expect(titles(s)).toEqual(['Slim Dollar Pant', 'Field Pant', 'Slim Cheap Pant', 'Slim Pant']);
+    // Without a limit the currency changes nothing.
+    expect(titles(await search('slim pants')).at(-1)).toBe('Field Pant');
+  });
   test('does not call its own limit a count', async () => {
     const many = (from: number) => Array.from({ length: 210 }, (_, i) => piece(`Pant ${from + i}`));
     await keep('jamesperse', 'trousers', many(0));

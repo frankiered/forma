@@ -267,7 +267,7 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 - Checked 2026-12-16 by ordinary request: <https://www.endclothing.com/> gave 20 product links.
 - Checked 2026-12-16 by ordinary request: <https://www.endclothing.com/products/carhartt-wip-ss-deck-t-shirt-i037548-89xx> gave title, fabric, 6 sizes, price, stock.
 - Checked 2026-12-16 by ordinary request: <https://www.endclothing.com/products/carhartt-wip-ss-deck-t-shirt-i037548-89xx> gave title, fabric, 6 sizes, price, stock.
-- Online service, 2026-12-16: title, fabric, 6 sizes, price, stock, in 4.7 s
+- Online service, 2026-12-17: title, fabric, 6 sizes, price, stock, in 3.4 s
 
 ### Everlane
 
@@ -504,7 +504,7 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 - Checked 2026-12-16 by ordinary request: <https://www.orlebarbrown.com/products/ob-t-white-t-shirts-259516> gave title, fabric, 7 sizes, price, stock, body chart.
 - Checked 2026-12-16 by ordinary request: <https://www.orlebarbrown.com/> gave 20 product links.
 - Checked 2026-12-16 by ordinary request: <https://www.orlebarbrown.com/products/ob-t-white-t-shirts-259516> gave title, fabric, 7 sizes, price, stock, body chart.
-- Online service, 2026-12-16: title, fabric, 7 sizes, price, stock, in 3.7 s
+- Online service, 2026-12-17: title, fabric, 7 sizes, price, stock, in 3.1 s
 
 ### Pini Parma
 

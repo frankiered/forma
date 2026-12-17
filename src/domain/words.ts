@@ -39,6 +39,12 @@ const MOMENT = new Intl.DateTimeFormat('en-US', FORMAT);
 export const day = (iso: string | null | undefined): string => (!iso ? 'Undated' : iso.length === 10 ? PLAIN_DAY.format(new Date(`${iso}T00:00:00Z`)) : MOMENT.format(new Date(iso)));
 /** Today as yyyy-mm-dd on the local calendar, not in UTC. */
 export const localDay = (at = new Date(), timeZone?: string): string => new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone }).format(at);
+/** Who made it and who sells it. A shop that sells its own clothes is named once. */
+export function brandAt(brand: string, store: string | null): string {
+  if (!brand || !store) return brand || (store ? `At ${store}` : '');
+  const [b, s] = [brand.toLowerCase(), store.toLowerCase()];
+  return b === s ? store : b.startsWith(`${s} `) ? brand : `${brand} at ${store}`;
+}
 export function money(amount: number | null, currency: string): string {
   if (amount === null) return 'Price not confirmed';
   try {

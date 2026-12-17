@@ -39,7 +39,7 @@ if (stores.length) {
     const claims: Claims = { userId: id, sessionId: body.session_id, email, role: 'member', expiresAt: body.exp };
     for (const store of stores) {
       const file = `src/retailers/stores/${store}/evidence.json`;
-      const good = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { checks: { ok: boolean; url: string; discovered?: unknown }[] }).checks.find((c) => c.ok && !c.discovered) : undefined;
+      const good = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { checks: { ok: boolean; url: string; discovered?: unknown }[] }).checks.find((c) => c.ok && !c.discovered && new URL(c.url).pathname !== '/') : undefined;
       if (!good) { console.log(`${store}: no page to read`); continue; }
       const job = randomUUID();
       await withOwner(database, claims, (db) => db.query("insert into jobs (id, kind, url, store, payload) values ($1, 'import', $2, $3, $4)", [job, good.url, store, { fresh: true, light: false, sharedUrl: good.url }]));

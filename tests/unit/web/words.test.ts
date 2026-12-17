@@ -2,7 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { firstLink, safeNext } from '@/lib/links';
 import { readAt } from '@/lib/when';
 import { verdictLine, verdictSize } from '@/lib/verdict';
+import { brandAt } from '@/domain/words';
 
+describe('who made it and who sells it', () => {
+  it('names a shop that sells its own clothes once', () => {
+    expect(brandAt('Gramicci', 'END. Clothing')).toBe('Gramicci at END. Clothing');
+    expect(brandAt('Everlane', 'Everlane')).toBe('Everlane');
+    expect(brandAt('Alo Yoga', 'Alo')).toBe('Alo Yoga');
+    expect(brandAt('SUNSPEL', 'Sunspel')).toBe('Sunspel');
+    expect(brandAt('', 'Zara')).toBe('At Zara');
+    expect(brandAt('Aloe Studio', 'Alo')).toBe('Aloe Studio at Alo');
+    expect(brandAt('Theory', null)).toBe('Theory');
+    expect(brandAt('', null)).toBe('');
+  });
+});
 describe('links', () => {
   it('finds the shop link in whatever was pasted or shared', () => {
     expect(firstLink('https://shop.example/tee?color=navy')).toBe('https://shop.example/tee?color=navy');

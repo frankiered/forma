@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Picture } from '@/components/ui/Picture';
 import { Problem } from '@/components/ui/State';
 import type { SearchHit } from '@/contract/v1';
-import { FILTER, VERDICT, money } from '@/domain/words';
+import { FILTER, VERDICT, brandAt, money } from '@/domain/words';
 import { api, useTask } from '@/lib/data';
 import { inSentence, sizeWord, TONE } from '@/lib/verdict';
 
@@ -32,7 +32,7 @@ export function HitLook({ hit, scored }: { hit: SearchHit; scored: boolean }) {
       <div className="mat"><Picture src={hit.imageUrl} alt="" /></div>
       <div className="caption">
         <h3 className="advice">{hit.productId ? <Link className="stretch" href={`/products/${hit.productId}`}>{hit.title}</Link> : <button type="button" className="stretch" disabled={busy} onClick={read}>{hit.title}</button>}</h3>
-        <p className="name">{[hit.brand, hit.store && `at ${hit.store.name}`].filter(Boolean).join(' ')}. <span className="figures">{money(hit.priceFrom, hit.currency)}</span></p>
+        <p className="name">{[brandAt(hit.brand, hit.store?.name ?? null)].filter(Boolean).map((who) => `${who}. `)}<span className="figures">{money(hit.priceFrom, hit.currency)}</span></p>
         <p className="facts cloth">{hit.composition || 'Fabric not stated'}.</p>
         <p className="facts">{hit.condition === 'used' ? 'Used. ' : ''}{stockLine(hit)}.</p>
         {open.length > 0 && <p className="facts care">Not confirmed: {list(open)}.</p>}
