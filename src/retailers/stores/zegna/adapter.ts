@@ -1,12 +1,10 @@
 import * as cheerio from 'cheerio';
-import type { Candidate, StoreAdapter } from '@/retailers/contract';
+import type { StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost, rowsOf, visibleText } from '@/retailers/shared';
 import { parseChart, type ChartResult } from '@/server/import/chart';
 import { plain } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
-import { colourMatches } from '@/server/search/query';
 
-const SITEMAP = 'https://www.zegna.com/us-en.sitemap-products.xml';
 
 /** The size guide holds the same table twice, inches then centimeters. Which is which is only in the page's own toggle binding. */
 /** The page wraps the table rows in <template> tags, which the parser sets aside. Taking the tags out leaves the rows. */
@@ -40,20 +38,6 @@ const zegna: StoreAdapter = {
     return assemble({
       retailer: 'zegna', url, title, brand: linked?.brand || meta('brand') || 'Zegna', reference: meta('productCode'), composition: linked?.composition, imageUrl: linked?.image ?? null, variants, notes, fetchedAt, fitText: linked?.description ?? '',
     }, text, bodyChart(sources[0]?.text ?? ''));
-  },
-  async discover(net, query) {
-    const xml = (await net.get(SITEMAP)).text;
-    const wants = query.colours;
-    const out: Candidate[] = [];
-    for (const [, url] of xml.matchAll(/<loc>(https:\/\/www\.zegna\.com\/us-en\/[^<]*\/product\.[^<]+)<\/loc>/g)) {
-      const slug = /product\.([^/]+)\.\d+\/?$/.exec(url!)?.[1] ?? '';
-      if (query.category === 'tshirt' && !/t-shirt/.test(slug)) continue;
-      if (wants.length && !wants.some((c) => colourMatches(c, slug.replace(/-/g, ' ')))) continue;
-      if (query.terms.some((t) => !slug.includes(t.toLowerCase()))) continue;
-      out.push({ url: url!, title: slug.replace(/-/g, ' ') });
-      if (out.length >= 20) break;
-    }
-    return out;
   },
 };
 

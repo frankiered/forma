@@ -1,16 +1,17 @@
+import { CATEGORIES, type CategoryId } from '@/domain/categories';
 import { CAPABILITIES, type Capability, type CapabilityStatus, type StoreManifest } from './contract';
 
 /** One live check, as `npm run check:store` saved it. */
 export interface EvidenceCheck {
   url: string; at: string; method: string; ok: boolean; code?: string; message?: string; title?: string; composition?: string; sizes?: string[]; prices?: (number | null)[]; stockKnown?: boolean;
-  measurements?: string[]; bodyChartSizes?: string[]; notes?: string[]; discovered?: string[];
+  measurements?: string[]; bodyChartSizes?: string[]; notes?: string[]; discovered?: string[]; listed?: Record<string, number>;
 }
 /** One page that the deployed service read by itself, as `scripts/check-live-retrieve.mts` saved it. A shop may answer a data center differently. */
 export interface CloudRead { store: string; url: string; at: string; status?: string; code?: string; seconds: number; title?: string; composition?: string; sizes?: number; priced?: boolean; stock?: boolean; measurements?: number }
 export interface StoreEvidence { manifest: StoreManifest; checks: EvidenceCheck[] }
 
 const SHOWN: Record<Capability, (c: EvidenceCheck) => boolean> = {
-  discovery: (c) => !!c.discovered?.length,
+  discovery: (c) => !!c.discovered?.length || Object.values(c.listed ?? {}).some((n) => n > 0),
   import: (c) => !!c.title,
   sizes: (c) => !!c.sizes?.length,
   availability: (c) => c.stockKnown === true,
@@ -26,6 +27,7 @@ export const disputes = (manifest: StoreManifest, checks: EvidenceCheck[]): stri
 const cell = (text: string) => text.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim();
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 function recovered(c: EvidenceCheck): string {
+  if (c.listed && c.ok) return `lists with ${Object.entries(c.listed).map(([garment, n]) => `${n} ${CATEGORIES[garment as CategoryId]?.label.toLowerCase() ?? garment}`).join(', ')}`;
   if (c.discovered) return c.ok ? `${count(c.discovered.length, 'product link')}` : `refused (${c.code ?? 'failed'})`;
   if (!c.ok) return `refused (${c.code ?? 'failed'})`;
   const parts = [c.title && 'title', c.composition && 'fabric', c.sizes?.length && count(c.sizes.length, 'size'), c.prices?.some((p) => p !== null) && 'price', c.stockKnown && 'stock', c.measurements?.length && count(c.measurements.length, 'measurement'), c.bodyChartSizes?.length && 'body chart'];

@@ -17,7 +17,7 @@ export function adapterFor(url: URL): StoreAdapter {
   const store = storeFor(url);
   if (!store) return generic;
   const adapter = readerOf(store);
-  return store.retrieval.includes('http') ? adapter : { ...adapter, read: undefined, discover: undefined };
+  return store.retrieval.includes('http') ? adapter : { ...adapter, read: undefined, lists: undefined, discover: undefined };
 }
 /** The reader without that check. Only for the live checker, which is how a new store earns its record. */
 export const readerOf = (store: StoreManifest): StoreAdapter => STORE_ADAPTERS.find((a) => a.id === store.id) ?? standard(store);

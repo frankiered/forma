@@ -1,10 +1,11 @@
 import * as cheerio from 'cheerio';
-import { categoryFrom, gtinFrom, plain, titleCase } from '@/server/import/facts';
+import type { CategoryId } from '@/domain/categories';
+import { NOT_A_GARMENT, categoryFrom, compositionFrom, gtinFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
 import type { ParsedVariant } from '@/server/import/types';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import type { ShoppingQuery } from '@/server/search/query';
-import type { Candidate, PageSource, StoreAdapter } from './contract';
+import type { Candidate, ListedPiece, PageSource, StoreAdapter, StoreLists } from './contract';
 import { assemble, onHost, sizesOf, tableCharts } from './shared';
 
 interface ShopifyVariant { id?: number; option1?: string | null; option2?: string | null; option3?: string | null; price?: number; available?: boolean; barcode?: string | null }
@@ -20,6 +21,25 @@ interface Options {
   colourFrom?: (product: ShopifyProduct) => string;
   /** For size guides that are not ordinary tables. */
   charts?: (page: cheerio.CheerioAPI, sizes: string[], product: ShopifyProduct) => ReturnType<typeof tableCharts>;
+  lists?: ShopifyLists;
+}
+export interface ShopifyLists {
+  /** Host that answers with the list. Product addresses start with it too, so it has to be the one that `canonical` keeps. */
+  at: string;
+  /** The lists give prices without a currency. Set this only after comparing a price with the product's own page. */
+  currency: string;
+  /** Handles of the men's collections for each garment. */
+  collections: Partial<Record<CategoryId, string[]>>;
+  /** The shop's own size names in ordinary ones, such as 2 for M. */
+  sizes?: Record<string, string>;
+  /** Leaves out what does not belong, such as clothes for women in a mixed collection. */
+  only?: (product: ListedProduct) => boolean;
+}
+/** A product in a collection's public file. It differs from the file of a single product: prices are text, and pictures are objects. */
+export interface ListedProduct {
+  title?: string; handle?: string; vendor?: string; product_type?: string; tags?: string[] | string; body_html?: string;
+  images?: { src?: string }[]; options?: { name?: string }[];
+  variants?: { option1?: string | null; option2?: string | null; option3?: string | null; price?: string; available?: boolean }[];
 }
 
 /** The product file gives prices without a currency. Only the page says which market the shop is showing this visitor. */
@@ -30,10 +50,69 @@ function market(html: string, $: cheerio.CheerioAPI, url: string): { currency: s
 
 const handleOf = (url: URL) => /\/products\/([^/?#]+)/.exec(url.pathname)?.[1]?.replace(/\.(js|json)$/, '');
 
+const MOST_LISTED = 150;
+const MOST_VARIANTS = 60;
+const optionOf = (names: string[], v: { option1?: string | null; option2?: string | null; option3?: string | null }, name: RegExp): string => {
+  const i = names.findIndex((n) => name.test(n));
+  return i < 0 ? '' : plain([v.option1, v.option2, v.option3][i] ?? '', 80);
+};
+
+/** Whole collections from their public product files: name, price, color, size, stock and picture, with one request for each collection. */
+function shopifyLists(o: Options, l: ShopifyLists): StoreLists {
+  function piece(p: ListedProduct, wanted: CategoryId): ListedPiece | null {
+    if (!p.handle || !/^[\p{L}\d_-]+$/u.test(p.handle) || o.lists?.only?.(p) === false) return null;
+    const [title, type] = [plain(p.title), plain(p.product_type)];
+    const kind = categoryFrom(title) ?? categoryFrom(type);
+    if (!title || (kind ? kind !== wanted : NOT_A_GARMENT.test(`${title} ${type}`))) return null;
+    const names = (p.options ?? []).map((x) => (x.name ?? '').toLowerCase());
+    const description = plain(p.body_html, 4000);
+    const composition = compositionFrom(description);
+    const named = o.colourFrom ? plain(o.colourFrom({ title: p.title, vendor: p.vendor, type: p.product_type }), 80) : '';
+    const src = p.images?.[0]?.src ?? '';
+    const imageUrl = src.startsWith('//') ? `https:${src}` : src.startsWith('https://') ? src : null;
+    return {
+      url: `https://${l.at}/products/${p.handle}`, title, brand: o.brand ?? plain(p.vendor, 80), category: wanted, imageUrl, currency: l.currency, ...(composition ? { composition } : {}), text: description.slice(0, 500),
+      variants: (p.variants ?? []).slice(0, MOST_VARIANTS).map((v) => {
+        const length = optionOf(names, v, /length|inseam|fit/).slice(0, 20);
+        const size = optionOf(names, v, /size|waist/).slice(0, 20);
+        return {
+          colour: titleCase(optionOf(names, v, /colou?r|shade/) || named), size: l.sizes?.[size] ?? size, ...(length ? { length } : {}),
+          price: Number.isFinite(Number(v.price)) && Number(v.price) > 0 ? Number(v.price) : null, availability: v.available === true ? 'in_stock' as const : v.available === false ? 'out_of_stock' as const : 'unknown' as const,
+        };
+      }),
+    };
+  }
+  return {
+    categories: Object.keys(l.collections) as CategoryId[],
+    async read(net, category) {
+      const found = new Map<string, ListedPiece>();
+      const handles = l.collections[category] ?? [];
+      let problem: unknown;
+      let answered = false;
+      for (const handle of handles) {
+        try {
+          const file = await net.get(`https://${l.at}/collections/${handle}/products.json?limit=${MOST_LISTED}`, { types: /json|html/i });
+          answered = true;
+          for (const p of (JSON.parse(file.text) as { products?: ListedProduct[] }).products ?? []) {
+            const x = piece(p, category);
+            if (x && !found.has(x.url)) found.set(x.url, x);
+          }
+        } catch (error) {
+          // A collection that was renamed, or a page in place of the file. The others still count.
+          problem ??= error;
+        }
+      }
+      if (handles.length && !answered) throw problem;
+      return [...found.values()];
+    },
+  };
+}
+
 /** Most independent shops run on Shopify, which publishes a small public file for each product beside its page. */
 export function shopifyStore(o: Options): StoreAdapter {
   return {
     id: o.id, label: o.label, matches: onHost(o.host),
+    ...(o.lists ? { lists: shopifyLists(o, o.lists) } : {}),
     canonical(url) {
       const handle = handleOf(url);
       return handle ? `https://${url.host}/products/${handle}` : `https://${url.host}${url.pathname}`;

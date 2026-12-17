@@ -1,20 +1,21 @@
 // Live check of one product page, through the shared worker queue and nothing else.
 // npm run check:store -- <store id> <product url> [--browser] [--fresh] [--save]
 // npm run check:store -- <store id> "linen t-shirt" --discover [--save]
+// npm run check:store -- <store id> <garment, or all> --lists [--save]        garments: tshirt polo shirt knitwear jacket trousers jeans shorts
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { readerOf, storeById, storeFor } from '@/retailers';
-import type { PageSource } from '@/retailers/contract';
+import type { ListedPiece, PageSource } from '@/retailers/contract';
 import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net, type ProblemCode } from '@/server/net/problem';
 
 const [id, raw, ...flags] = process.argv.slice(2);
 const store = storeById(id ?? '');
 if (!store || !raw) throw new Error('Use: npm run check:store -- <store id> <product url> [--browser] [--fresh] [--save]');
-const discover = flags.includes('--discover');
-const url = new URL(discover ? store.home : raw);
+const [discover, lists] = [flags.includes('--discover'), flags.includes('--lists')];
+const url = new URL(discover || lists ? store.home : raw);
 if (storeFor(url)?.id !== store.id) throw new Error(`That address does not belong to ${store.id}. Run npm run registry if its hosts are new.`);
 const adapter = readerOf(store);
 
@@ -33,6 +34,7 @@ const net: Net = {
 
 async function main() {
   if (discover) return save(await find(raw!));
+  if (lists) return save(await list(raw!));
   const address = adapter.canonical(url);
   const method = flags.includes('--browser') ? 'browser' : 'http';
   const at = new Date().toISOString();
@@ -69,6 +71,33 @@ async function find(words: string): Promise<Record<string, unknown>> {
     if (!(error instanceof FetchProblem)) throw error;
     return { ...seen, ok: false, code: error.code, message: error.message, discovered: [] };
   }
+}
+
+/** Reads the store's own lists and says what is in them. An address that the store's reader would write differently is a mistake. */
+async function list(wanted: string): Promise<Record<string, unknown>> {
+  if (!adapter.lists) throw new Error('This adapter has no lists.');
+  const seen = { url: url.href, at: new Date().toISOString(), method: 'http' };
+  const [listed, problems]: [Record<string, number>, string[]] = [{}, []];
+  let code: string | undefined;
+  for (const garment of adapter.lists.categories.filter((c) => wanted === 'all' || c === wanted)) {
+    try {
+      const pieces = await adapter.lists.read(net, garment);
+      listed[garment] = pieces.length;
+      const share = (f: (p: ListedPiece) => boolean) => `${pieces.filter(f).length}`;
+      console.log(`${garment}: ${pieces.length} pieces, ${share((p) => p.variants.some((v) => v.price !== null))} with a price, ${share((p) => p.variants.some((v) => v.size))} with sizes, ${share((p) => p.variants.some((v) => v.availability !== 'unknown'))} with stock, ${share((p) => p.variants.some((v) => v.colour))} with a color, ${share((p) => !!p.imageUrl)} with a picture, ${share((p) => !!p.composition)} with the fabric, ${Math.round(JSON.stringify(pieces).length / 1024)} KB`);
+      for (const p of pieces.slice(0, 6)) console.log(`   ${p.title} | ${p.brand} | ${[...new Set(p.variants.map((v) => v.colour))].slice(0, 4).join(', ')} | ${p.currency} ${p.variants.find((v) => v.price !== null)?.price ?? 'no price'} | ${[...new Set(p.variants.map((v) => v.size))].slice(0, 8).join(' ')} | ${p.url}`);
+      for (const p of pieces) {
+        if (storeFor(new URL(p.url))?.id !== store!.id || adapter.canonical(new URL(p.url)) !== p.url) problems.push(`${garment}: ${p.url} is not the address that canonical gives`);
+        if (p.category !== garment) problems.push(`${garment}: ${p.title} is filed as ${p.category}`);
+      }
+      if (new Set(pieces.map((p) => p.url)).size < pieces.length) problems.push(`${garment}: the same address twice`);
+    } catch (error) {
+      if (!(error instanceof FetchProblem)) throw error;
+      code = error.code;
+      problems.push(`${garment}: ${error.code} ${error.message}`);
+    }
+  }
+  return { ...seen, ok: Object.values(listed).some((n) => n > 0), listed, ...(code ? { code } : {}), ...(problems.length ? { problems: problems.slice(0, 8) } : {}) };
 }
 
 function save(record: Record<string, unknown>) {

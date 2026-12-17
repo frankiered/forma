@@ -160,7 +160,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     },
     "notes": [
       "One address per style; colours are read from the one page.",
-      "An ordinary request from a home connection was answered on 2026-12-16, and one from the online service was not. Forma does not try to look like something else."
+      "An ordinary request from a home connection was answered on 2026-12-16, and one from the cloud was not. Forma does not try to look like something else."
     ]
   },
   {

@@ -1,6 +1,4 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
-import type { Net } from '@/server/net/problem';
 import adapter from './adapter';
 import { page, sitemap } from './fixture';
 
@@ -36,12 +34,5 @@ describe('Zegna', () => {
   test('no price means no price, not zero', () => {
     const p = parse(page(null));
     expect(p.variants.every((v) => v.price === null)).toBe(true);
-  });
-  test('discover lists product links from the one public listing for the US store', async () => {
-    const calls: string[] = [];
-    const net: Net = { get: async (url) => { calls.push(url); return { url, status: 200, contentType: 'text/xml', text: sitemap, bytes: new Uint8Array(), fetchedAt: at }; } };
-    const found = await adapter.discover!(net, parseRequest('navy t-shirt'));
-    expect(calls).toEqual(['https://www.zegna.com/us-en.sitemap-products.xml']);
-    expect(found.map((c) => c.url)).toEqual(['https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.navy-test-cotton-t-shirt.11112223/']);
   });
 });

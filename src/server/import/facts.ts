@@ -3,12 +3,15 @@ import type { CategoryId } from '@/domain/categories';
 import type { Cut, HemType } from '@/engine/types';
 
 /** Plain text from anything a page supplied. Markup and control characters are dropped. */
+const tidy = (text: string) => text.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g, ' ').replace(/\s+/g, ' ').trim();
 export function plain(value: unknown, max = 200): string {
   if (typeof value !== 'string' && typeof value !== 'number') return '';
   // A line break or a new list item separates words, which the text of the markup alone would join.
+  // Most values are plain words already, and a list holds thousands of them.
+  if (!/[<&]/.test(String(value))) return tidy(String(value)).slice(0, max);
   const spaced = String(value).replace(/<\/?(?:br|p|li|ul|ol|div|tr|td|th|dt|dd|h[1-6]|section)\b/gi, ' $&');
   const text = cheerio.load(`<main>${spaced}</main>`)('main').first().text();
-  return text.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+  return tidy(text).slice(0, max);
 }
 
 export const titleCase = (s: string): string => s.toLowerCase().replace(/(^|[\s/-])\p{L}/gu, (c) => c.toUpperCase());
@@ -60,11 +63,17 @@ export function gtinFrom(value: unknown): string | undefined {
   return (10 - (sum % 10)) % 10 === Number(code.at(-1)) ? code : undefined;
 }
 
+// In order, because names overlap: a "shirt jacket" is a jacket, a "knit polo" is a polo, a "denim jacket" is not a pair of jeans.
 const KINDS: [CategoryId, RegExp][] = [
-  ['polo', /\bpolos?\b/i], ['jeans', /\bjeans?\b|\bdenim pant/i], ['shorts', /\bshorts\b|\bshort\b(?![ -]sleeve)/i], ['trousers', /\b(trousers?|pants?|chinos?)\b/i],
-  ['tshirt', /\bt[- ]?shirts?\b|\btees?\b/i], ['jacket', /\b(jacket|blazer|coat|bomber)\b/i], ['knitwear', /\b(sweater|jumper|cardigan|knit)\b/i], ['shirt', /\bshirts?\b/i],
+  ['jacket', /\b(jackets?|blazers?|(over|pea|top|rain|trench|car|sport|great)?coats?|bombers?|parkas?|puffers?|anoraks?|windbreakers?|gilets?|truckers?|shackets?)\b/i],
+  ['polo', /\bpolos?\b/i], ['jeans', /\bjeans?\b|\bdenim (pants?|trousers?)\b/i], ['shorts', /\b(shorts|trunks)\b|\bshort\b(?![ -]sleeve)/i],
+  ['trousers', /\b(trousers?|pants?|chinos?|slacks|(sweat|track)pants?|joggers?|khakis|cargos|corduroys)\b/i], ['tshirt', /\bt[- ]?shirts?\b|\btees?\b/i],
+  ['knitwear', /\b(sweaters?|jumpers?|cardigans?|knits?|knitwear|hood(y|ies?)|sweatshirts?|pullovers?|turtlenecks?|roll[- ]?necks?|(quarter|half|full)[- ]zips?)\b/i],
+  ['shirt', /\b(over)?shirts?\b|\bflannels?\b|\bbutton[- ]?(downs?|ups?)\b/i],
 ];
 export const categoryFrom = (title: string): CategoryId | null => KINDS.find(([, re]) => re.test(title))?.[0] ?? null;
+/** Things that lie in a list of clothes and are none of the garments here. */
+export const NOT_A_GARMENT = /\b(belts?|socks?|hats?|caps?|beanies?|scar(f|ves)|gloves?|ties?|boxers?|briefs?|underwear|wallets?|bags?|totes?|shoes?|boots?|sneakers?|loafers?|sandals?|gift cards?|sunglasses|watch(es)?|candles?|robes?|pyjamas?|pajamas?|bracelets?|rings?|necklaces?|suspenders|handkerchiefs?|pocket squares?)\b/i;
 
 /** The country in an address such as /us/en, /en/us, /en-gb or /it_IT. "en" is a language, never a country. */
 export function countryFrom(url: string): string {

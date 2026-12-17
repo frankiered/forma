@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { StoreAdapter } from '@/retailers/contract';
-import { collectionLinks, shopifyStore, type ShopifyProduct } from '@/retailers/shopify';
+import { shopifyStore, type ShopifyProduct } from '@/retailers/shopify';
 import { parseChart } from '@/server/import/chart';
 import { plain } from '@/server/import/facts';
 
@@ -24,6 +24,13 @@ function guideOf($: cheerio.CheerioAPI, vendor: string): Guide | null {
 
 const base = shopifyStore({
   id: 'jamesperse', label: 'James Perse', host: 'jamesperse.com', brand: 'James Perse',
+  lists: {
+    at: 'www.jamesperse.com', currency: 'USD', sizes: { '00': 'XXS', 0: 'XS', 1: 'S', 2: 'M', 3: 'L', 4: 'XL', 5: 'XXL' },
+    collections: {
+      tshirt: ['mens-short-sleeve-crew-neck-tee', 'mens-t-shirts'], polo: ['mens-polos'], shirt: ['mens-shirting'], knitwear: ['mens-sweaters-cashmere', 'mens-sweat-tops-sweat-bottoms'],
+      jacket: ['mens-jackets-outerwear'], trousers: ['mens-pants-denim', 'mens-pants-track-pants-joggers'], jeans: ['mens-the-denim-collection', 'mens-denim-pants'], shorts: ['mens-shorts'],
+    },
+  },
   charts: ($, sizes, product: ShopifyProduct) => {
     const guide = guideOf($, plain(product.vendor));
     return guide ? [parseChart(guide.rows, { unit: 'cm', kind: 'body', knownSizes: sizes, context: 'General body measurements', reliability: 'retailer_generic' })] : [];
@@ -32,7 +39,6 @@ const base = shopifyStore({
 
 const jamesperse: StoreAdapter = {
   ...base,
-  discover: (net, query) => collectionLinks(net, 'www.jamesperse.com', 'mens-t-shirts', query),
   parse(sources, url, fetchedAt) {
     const parsed = base.parse(sources, url, fetchedAt);
     const page = sources.find((s) => s.kind === 'page')?.text;

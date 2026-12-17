@@ -1,4 +1,5 @@
-import type { ParsedProduct } from '@/server/import/types';
+import type { CategoryId } from '@/domain/categories';
+import type { Availability, ParsedProduct } from '@/server/import/types';
 import type { Net } from '@/server/net/problem';
 import type { ShoppingQuery } from '@/server/search/query';
 
@@ -18,8 +19,28 @@ export interface BrowserSteps {
 
 export interface Candidate { url: string; title: string }
 
+/** One piece as a store's own list shows it. What the list does not say is left out, and never guessed. */
+export interface ListedPiece {
+  /** The same address that `canonical` gives. */
+  url: string;
+  title: string; brand: string;
+  category: CategoryId;
+  imageUrl: string | null;
+  currency: string;
+  composition?: string;
+  /** Words about the piece, for searching and for the cut and the hem. */
+  text?: string;
+  /** Without sizes in the list: one entry for each color, or a single one, with an empty size. */
+  variants: { colour: string; size: string; length?: string; price: number | null; availability: Availability }[];
+}
+/** What a store publishes as lists. One or two requests give a whole category, so a search need not open every page. */
+export interface StoreLists {
+  categories: CategoryId[];
+  read(net: Net, category: CategoryId): Promise<ListedPiece[]>;
+}
+
 /**
- * One store. Adapters are pure apart from `read` and `discover`, which may only use the `net` they are given.
+ * One store. Adapters are pure apart from `read`, `lists` and `discover`, which may only use the `net` they are given.
  * They also run on Deno, so no `node:` imports and no DOM.
  */
 export interface StoreAdapter {
@@ -34,6 +55,8 @@ export interface StoreAdapter {
   parse(sources: PageSource[], url: string, fetchedAt: string): ParsedProduct;
   /** The color and size a shared link points at, when the link says so. */
   chosen?(url: URL, product: ParsedProduct): { colour: string; size: string } | null;
+  /** The store's own lists of men's clothes, by garment. */
+  lists?: StoreLists;
   /** Product links for a request. Links only: each page is read and checked before it counts as a result. */
   discover?(net: Net, query: ShoppingQuery): Promise<Candidate[]>;
   /** Address that opens this exact color and size at the shop, only when that was seen to work. */

@@ -1,0 +1,65 @@
+import { describe, expect, test } from 'vitest';
+import type { CategoryId } from '@/domain/categories';
+import { shopifyStore } from '@/retailers/shopify';
+import { categoryFrom } from '@/server/import/facts';
+import { FetchProblem, type Net } from '@/server/net/problem';
+import { parseRequest } from '@/server/search/query';
+
+describe('the words people use', () => {
+  const kinds: [CategoryId, string[]][] = [
+    ['trousers', ['pants', 'black pants', 'navy trousers', 'chinos', 'cargo pants', 'joggers', 'sweatpants', 'linen slacks', 'pleated trouser']],
+    ['jacket', ['jacket', 'jackets', 'leather jackets', 'coats', 'wool overcoat', 'blazers', 'navy blazer', 'parka', 'puffer', 'bombers', 'field jacket', 'peacoat', 'trench coat', 'sport coat', 'gilet', 'black suede jacket']],
+    ['knitwear', ['sweaters', 'cardigans', 'jumpers', 'hoodies', 'grey hoodie', 'sweatshirt', 'cashmere pullover', 'knitwear', 'turtleneck sweater', 'crewneck sweatshirt']],
+    ['jeans', ['jeans', 'black denim jeans', 'slim jeans']], ['shorts', ['shorts', 'swim shorts', 'linen short']],
+    ['polo', ['polos', 'knit polo', 'polo shirt']], ['shirt', ['linen shirt', 'oxford shirts', 'button down shirt', 'flannel', 'overshirt', 'denim shirt']],
+    ['tshirt', ['tee', 't shirts', 'tees', 'short sleeve t-shirt', 'knit t-shirt', 'pocket tee']],
+  ];
+  test.each(kinds)('%s', (kind, words) => {
+    for (const w of words) expect([w, parseRequest(w).category, parseRequest(w).clear]).toEqual([w, kind, true]);
+  });
+  test('a garment is named by what it is, not by what it goes with', () => {
+    for (const [title, kind] of [['Denim Jacket', 'jacket'], ['Sweater Polo', 'polo'], ['Cotton Crew Socks', null], ['Leather Belt', null], ['Coated Jeans', 'jeans'], ['Shirt Jacket', 'jacket'], ['Boxer Briefs', null], ['Sport Coat in Wool', 'jacket'], ['Sweat Short', 'shorts'], ['T-Shirt Dress', 'tshirt'], ['Panama Hat', null]] as const) expect([title, categoryFrom(title)]).toEqual([title, kind]);
+  });
+});
+
+describe('what a Shopify shop sells', () => {
+  const shop = shopifyStore({ id: 'invented', label: 'Invented', host: 'shop.example', brand: 'Invented', lists: { at: 'www.shop.example', currency: 'USD', collections: { trousers: ['mens-pants', 'mens-chinos'] } } });
+  const variant = (id: number, colour: string, size: string, over = {}) => ({ id, option1: colour, option2: size, price: '98.00', available: true, ...over });
+  const product = (handle: string, over = {}) => ({ title: 'Field Pant', handle, vendor: 'x', product_type: 'Pants', body_html: '<p>98% cotton, 2% elastane. Slim fit.</p>', images: [{ src: '//cdn.shop.example/a.jpg' }], options: [{ name: 'Color' }, { name: 'Size' }], variants: [variant(1, 'NAVY', '32'), variant(2, 'NAVY', '34', { available: false }), variant(3, 'Olive', '32', { price: '78.50' })], ...over });
+  const asked: string[] = [];
+  const net = (files: Record<string, unknown>): Net => ({
+    get: async (url) => {
+      asked.push(url);
+      const key = Object.keys(files).find((k) => url.includes(`/collections/${k}/`));
+      if (!key) throw new FetchProblem('not_found', 'none');
+      const text = typeof files[key] === 'string' ? files[key] : JSON.stringify({ products: files[key] });
+      return { url, status: 200, contentType: 'application/json', text, bytes: new TextEncoder().encode(text), fetchedAt: '2026-12-16T00:00:00.000Z' };
+    },
+  });
+
+  test('comes with price, color, sizes and stock from one request for each collection', async () => {
+    const pieces = await shop.lists!.read(net({ 'mens-pants': [product('field-pant')], 'mens-chinos': [product('chino')] }), 'trousers');
+    expect(asked).toEqual(['https://www.shop.example/collections/mens-pants/products.json?limit=150', 'https://www.shop.example/collections/mens-chinos/products.json?limit=150']);
+    expect(pieces.map((p) => p.url)).toEqual(['https://www.shop.example/products/field-pant', 'https://www.shop.example/products/chino']);
+    expect(pieces[0]).toEqual({
+      url: 'https://www.shop.example/products/field-pant', title: 'Field Pant', brand: 'Invented', category: 'trousers', imageUrl: 'https://cdn.shop.example/a.jpg', currency: 'USD', composition: '98% cotton, 2% elastane', text: '98% cotton, 2% elastane. Slim fit.',
+      variants: [{ colour: 'Navy', size: '32', price: 98, availability: 'in_stock' }, { colour: 'Navy', size: '34', price: 98, availability: 'out_of_stock' }, { colour: 'Olive', size: '32', price: 78.5, availability: 'in_stock' }],
+    });
+  });
+  test('the same product in two collections is one piece, and another garment is left out', async () => {
+    const pieces = await shop.lists!.read(net({ 'mens-pants': [product('a'), product('belt', { title: 'Leather Belt', product_type: 'Accessories' }), product('jacket', { title: 'Field Jacket', product_type: 'Outerwear' })], 'mens-chinos': [product('a')] }), 'trousers');
+    expect(pieces.map((p) => p.url.split('/').at(-1))).toEqual(['a']);
+  });
+  test('one collection that is gone does not lose the other, and when all fail it says so', async () => {
+    expect(await shop.lists!.read(net({ 'mens-chinos': [product('a')] }), 'trousers')).toHaveLength(1);
+    await expect(shop.lists!.read(net({}), 'trousers')).rejects.toMatchObject({ code: 'not_found' });
+    await expect(shop.lists!.read(net({ 'mens-pants': '<html>', 'mens-chinos': '<html>' }), 'trousers')).resolves.toEqual([]);
+  });
+  test('it names the garments it can list, and offers nothing for others', async () => {
+    expect(shop.lists!.categories).toEqual(['trousers']);
+    expect(await shop.lists!.read(net({}), 'jacket')).toEqual([]);
+  });
+  test('a strange handle never becomes an address', async () => {
+    expect(await shop.lists!.read(net({ 'mens-pants': [product('../../cart'), product('a?b')], 'mens-chinos': [] }), 'trousers')).toEqual([]);
+  });
+});

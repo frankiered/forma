@@ -44,7 +44,15 @@ const FITS = ['fitted', 'slim', 'athletic', 'tailored', 'muscle', 'regular', 'cl
 const BRANDS = ['Buck Mason', 'Massimo Dutti', 'Zara', 'Uniqlo', 'COS', 'Reiss', 'Suitsupply', 'Everlane', 'J.Crew', 'Banana Republic', 'Theory', 'Todd Snyder', 'Sunspel', 'Asket', 'Mango', 'Arket', 'Club Monaco', 'Bonobos', 'Vince', 'James Perse', 'Velva Sheen', 'Abercrombie', 'True Classic', 'Ralph Lauren', 'Lululemon'].map(brandName);
 const FILLER = /^(a|an|and|any|at|brand|by|can|condition|for|from|get|i|in|is|it|like|looking|me|men|mens|men's|my|need|new|no|of|on|one|or|other|please|preferred|shirt|shirts|shop|shops|show|size|sizes|some|stock|store|stores|t|t-shirt|t-shirts|tags|tee|tees|that|the|to|tshirt|tshirts|under|via|want|with|dark|light|hem|available|usd|eur|gbp|dollars|euros?|below|less|than|max|up|you|fit|fits|fitting|cut)$/i;
 const KNOWN = /^(basic|boxy|button|chest|collar|crew|crewneck|cropped|double|embroidered|essential|everyday|garment-dyed|garment|dyed|graphic|heavy|heavyweight|henley|interlock|jacquard|jersey|knit|knitted|layering|lightweight|linen-blend|blend|logo|long|long-sleeve|mercerized|mercerised|midweight|mock|neck|no-logo|oversized|piqu[eé]|plain|pocket|premium|raglan|rib|ribbed|ringer|round|seamless|short|short-sleeve|simple|sleeve|sleeved|sleeveless|slub|smooth|soft|solid|stretch|striped|stripes?|summer|terry|textured|thick|thin|turtleneck|undershirt|unbranded|v-neck|vintage|waffle|wash|washed|weight|winter)$/i;
+/** Words that say how a garment is made or worn. They put the right pieces first, and never take one away. */
+const KIND_OF = /^(leather|suede|shearling|denim|selvedge|selvage|corduroy|cord|flannel|fleece|down|quilted|padded|twill|canvas|tweed|herringbone|houndstooth|nylon|ripstop|waxed|alpaca|mohair|seersucker|chambray|oxford|poplin|gabardine|ponte|velvet|moleskin|pleated|pleats|wide|wide-leg|straight-leg|straight|tapered|skinny|bootcut|baggy|loose|drawstring|elastic|cuffed|field|chore|varsity|biker|moto|harrington|safari|utility|work|hooded|zip|zipped|zip-up|button-down|button-up|double-breasted|single-breasted|unstructured|unlined|lined|dress|formal|casual|smart|travel|tech|performance|running|training|golf|swim|rain|waterproof|insulated|cable|cable-knit|fisherman|chunky|fine|check|checked|checks|plaid|gingham|camp|cuban|band|grandad|spread|western|distressed|ripped|raw|light-wash|dark-wash|mid-rise|high-rise|low-rise|cropped|ankle|lightweight|heavyweight)$/i;
+/** The bare names of the garments. Anything narrower, such as "chino" or "parka", also says which ones to show first. */
+const BARE = /^(t-?shirts?|tees?|shirts?|polos?|knitwear|knits?|sweaters?|jackets?|coats?|pants?|trousers?|jeans?|shorts?)$/i;
+/** "Blazers" finds a "blazer", and "hoodies" a "hoodie". */
+const singular = (w: string): string => (/[^s]s$/i.test(w) && w.length > 4 && !/^(slacks|khakis)$/i.test(w) ? w.slice(0, -1) : w);
 const BODY = new RegExp(`^(${BODY_WORD}|size|cm|mm|lb|lbs|kg|ft|feet|foot|inch|inches|pounds?|years?|old)$`, 'i');
+
+const understands = (w: string): boolean => KNOWN.test(w) || KIND_OF.test(w) || !!categoryFrom(w);
 
 const USED = /\b(?:pre[- ]?(?:owned|loved|worn)|second[- ]?hand|used|thrift(?:ed)?|resale|vintage(?![- ](?:wash|washed|fit|style|inspired|look|feel)))\b/i;
 const ANY_CONDITION = /\b(?:new (?:or|and) (?:used|pre[- ]?owned|second[- ]?hand|vintage)|used or new|(?:in )?any condition)\b/i;
@@ -118,10 +126,10 @@ export function parseRequest(input: string, names: StoreName[] = []): ShoppingQu
   query.fitWords = FITS.filter((f) => new RegExp(`\\b${f}\\b`, 'i').test(text));
 
   const seen = [...query.composition.flatMap((c) => c.split(' ')), ...query.fitWords];
-  const left = text.split(/[^\p{L}\d'-]+/u).map((w) => w.replace(/^['-]+|['-]+$/g, '')).filter((w) => w && !FILLER.test(w) && !BODY.test(w) && !seen.includes(w.toLowerCase()) && !COLOURS.some(([, re]) => re.test(w)) && !categoryFrom(w));
-  query.terms = left.filter((w) => w.length > 1 && !/\d/.test(w)).slice(0, 10);
-  query.unclear = [...new Set(left.filter((w) => /\d/.test(w) || (w.length > 1 && !KNOWN.test(w))))].slice(0, 10);
-  query.clear = !!(category || any || used || query.brands.length || query.stores.length || query.sizes.length || query.length || query.hem || query.maxPrice !== null || query.colours.length || query.composition.length || query.fitWords.length || query.terms.some((t) => KNOWN.test(t)));
+  const left = text.split(/[^\p{L}\d'-]+/u).map((w) => w.replace(/^['-]+|['-]+$/g, '')).filter((w) => w && !FILLER.test(w) && !BODY.test(w) && !seen.includes(w.toLowerCase()) && !COLOURS.some(([, re]) => re.test(w)) && !BARE.test(w));
+  query.terms = left.filter((w) => w.length > 1 && !/\d/.test(w)).map((w) => (categoryFrom(w) ? singular(w) : w)).slice(0, 10);
+  query.unclear = [...new Set(left.filter((w) => /\d/.test(w) || (w.length > 1 && !understands(w))))].slice(0, 10);
+  query.clear = !!(category || any || used || query.brands.length || query.stores.length || query.sizes.length || query.length || query.hem || query.maxPrice !== null || query.colours.length || query.composition.length || query.fitWords.length || query.terms.some(understands));
   return query;
 }
 
