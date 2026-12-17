@@ -3,6 +3,7 @@ import type { CategoryId } from '@/domain/categories';
 import type { ListedPiece } from '@/retailers/contract';
 import type { Db } from '@/server/db/db';
 import { toRow } from '@/server/search/catalog';
+import { createBody } from '@/server/services/body';
 import { finishJobs, jobsToAsk } from '@/server/services/jobs';
 import { getSearch, startSearch } from '@/server/services/search';
 import { importSeed } from '@/server/services/seed';
@@ -117,6 +118,16 @@ describe('a search', () => {
     await allFresh('trousers');
     expect(titles(await search('cream pants')).sort()).toEqual(['Ecru Pant', 'Ivory Pant']);
     expect(titles(await search('cream pants from Buck Mason'))).toEqual(['Ivory Pant']);
+  });
+  test('names the size to start with, and puts what is sold out in that size last', async () => {
+    const sizes = (stock: Record<string, 'in_stock' | 'out_of_stock'>): Partial<ListedPiece> => ({ variants: Object.entries(stock).map(([size, availability]) => ({ colour: 'Navy', size, price: 120, availability })) });
+    await keep('jamesperse', 'trousers', [piece('Gone Pant', sizes({ 33: 'in_stock', 35: 'out_of_stock' })), piece('Letter Pant', sizes({ S: 'in_stock', M: 'in_stock' })), piece('Good Pant', sizes({ 33: 'in_stock', 35: 'in_stock' }))]);
+    await allFresh('trousers');
+    const label = async () => (await search('pants')).live.map((h) => [h.title, h.closestSize, h.verdict]);
+    // Without a body record nothing is said about sizes.
+    expect(await label()).toEqual([['Gone Pant', null, null], ['Letter Pant', null, null], ['Good Pant', null, null]]);
+    await me.run((db) => createBody(db, { label: 'Invented', measuredOn: '2026-01-02', notes: '', data: { context: {}, values: { trouserWaist: 88.9 }, pairs: {}, unknown: [] } }));
+    expect(await label()).toEqual([['Letter Pant', null, null], ['Good Pant', '35', null], ['Gone Pant', '35', null]]);
   });
   test('offline mode asks nobody and shows only your own', async () => {
     await keep('jamesperse', 'trousers', [piece('Navy Pant')]);

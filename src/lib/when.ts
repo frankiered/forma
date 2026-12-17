@@ -18,4 +18,11 @@ function moment(iso: string, now: Date): string {
 
 /** When a price or page was read, in words that make its age plain. */
 export const readAt = (iso: string | null, now = new Date()): string => (iso ? `Read ${moment(iso, now)}` : 'Never read');
+/** How fresh the prices on a whole page are, told by the oldest of them. */
+export function checkedSince(times: (string | null)[], now = new Date()): string {
+  const oldest = times.flatMap((t) => (t ? [Date.parse(t)] : [])).sort((a, b) => a - b)[0];
+  if (oldest === undefined) return '';
+  const said = moment(new Date(oldest).toISOString(), now);
+  return `Prices and stock were checked ${said === 'just now' ? said : `since ${said}`}.`;
+}
 export const updatedAt = (at: number, now = new Date()): string => `Last updated ${moment(new Date(at).toISOString(), now)}`;

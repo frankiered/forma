@@ -171,9 +171,12 @@ function viewSearch(w, s, speed) {
   const saved = nothing || w.me.empty ? [] : [hit(w, mine, 'confirmed'), ...(tees ? untidy : [])].filter(fits);
   const settled = !LIVE.includes(job.status);
   if (job.status === 'running') job.message = `Looked at ${Math.min(11, Math.floor(age / 300))} of 12 stores`;
+  // The stores' lists of everything else are known already, so the whole answer is there at once.
   if (!tees) {
-    const doors = STORES.filter((x) => x.searchUrl).slice(0, 12).map((x) => ({ store: { id: x.id, name: x.name }, url: x.searchUrl.replaceAll('{q}', encodeURIComponent(s.text)) }));
-    return { job, understood: { ...s.filters, category: 'trousers', fitWords: [] }, saved, live, unverified: [], openAtStore: doors, messages: ['Forma looks for tees by itself, and for nothing else yet. Use the links to search at the stores, then share the piece you like.'] };
+    const pair = (title, over) => ({ ...hit(w, 'pleated-trousers', 'confirmed'), productId: null, url: `https://${SHOPS.finta.host}/${title.toLowerCase().replaceAll(' ', '-')}`, title, verdict: null, checkedAt: new Date(Date.now() - 5 * 3_600_000).toISOString(), ...over });
+    const found = nothing ? [] : [pair('Cotton drill trousers', { closestSize: '48' }), pair('Linen drawstring trousers', { closestSize: '50', sizesInStock: ['46', '48'] }), pair('Wool flannel trousers', { closestSize: null, sizesInStock: ['S', 'M', 'L'] })];
+    const ended = { ...job, status: 'done', message: 'Search finished', code: 'ok' };
+    return { job: ended, understood: { ...s.filters, category: 'trousers', fitWords: [] }, saved, live: found.filter(fits), unverified: [], openAtStore: Object.keys(SHOPS).map((k) => ({ store: ref(k), url: `https://${SHOPS[k].host}/search?q=${encodeURIComponent(s.text)}` })), messages: ['No piece mentions pleated, so these are the nearest there are.'] };
   }
   return {
     job, understood: { ...s.filters, colour: s.filters.colour || (/navy/i.test(s.text) ? 'navy' : ''), category: 'tshirt', fitWords: [] }, saved, live,

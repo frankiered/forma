@@ -24,7 +24,7 @@ supabase functions deploy retrieve read-part --remote=<ref> --use-api --no-verif
 ```
 
 - The build puts all store readers into one file of about 1 MB, so Docker is not needed.
-- Both are the same code. `retrieve` takes jobs from the queue. `read-part` reads one store of a search, so that heavy pages can never stop the search itself. Deploy them together.
+- Both are the same code. `retrieve` takes jobs from the queue and runs the daily round. `read-part` reads one store's list, or a few pages, so that heavy answers can never stop the search itself. Deploy them together, and the website right after when a search changed.
 - `--no-verify-jwt` is right: the function checks `x-forma-secret` itself.
 - Its secrets are set once, from a file with only these lines: `FORMA_RETRIEVE_SECRET` (the same value as on Vercel) and, for web search, `TAVILY_API_KEY`. Every line of that file is given to the function, so never use the full secrets file.
   `supabase secrets set --remote=<ref> --env-file <file>`
@@ -37,11 +37,24 @@ Back: check out the earlier commit in a second folder (`git worktree add ../form
 ```
 vercel link --project forma
 npx tsx scripts/set-site-settings.mts <settings file> <path to the Vercel program>
-vercel deploy --prod
+vercel deploy --prod --env FORMA_VERSION=$(git rev-parse --short HEAD)
 npx tsx scripts/check-live-api.mts <secrets file> https://<site>
 npx tsx scripts/check-live-site.mts <secrets file> https://<site> phone
 ```
 
 A push to GitHub does not deploy: the project is not connected to the repository. `.vercelignore` names the few folders that are uploaded. Settings are listed in `.env.example`, and a changed one only counts after the next deployment. Delete the `.env.local` file that `vercel link` leaves behind.
+
+## The daily round
+
+Searches are answered from a shared list of what the stores sell, so that nobody waits for the stores. `vercel.json` has Vercel call `/api/cron/lists` once a day, at some time between 8 and 9 in the morning UTC. It sends `CRON_SECRET` by itself. The page reader then reads every list that is older than 20 hours, one garment after the other, in a few minutes. This also keeps the free database project awake.
+
+A search still works without it: it shows what is known and has lists older than 30 hours read again while the person looks at the results.
+
+```
+npx tsx scripts/check-live-lists.mts <secrets file> all
+npx tsx scripts/check-live-search.mts <secrets file> https://<site> "black pants" "leather jacket"
+```
+
+The first one reads all lists now, for example after a store's reader changed, and shows what each store gave. The second one searches as an invented account and measures how long it takes.
 
 Back: in Vercel, Deployments, choose the one before, Instant Rollback. The Hobby plan goes back one production deployment. After a rollback, new pushes do not go live until you promote one.

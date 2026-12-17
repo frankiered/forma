@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import adapter from './adapter';
-import { page, sitemap } from './fixture';
+import { page } from './fixture';
 
 const z = 'https://www.zegna.com/us-en/ready-to-wear/t-shirts/product.sand-test-cotton-t-shirt.11112222/';
 const at = '2026-01-02T00:00:00.000Z';

@@ -97,7 +97,7 @@ export function analyse(product, settings, garments, teeId, words) {
   const fresh = product.category === 'tshirt' && !calibrated;
   const verdict = best?.verdict ?? 'insufficient';
   const named = best && (SIZE_WORD[best.size] ?? best.size);
-  const headline = fresh ? 'Set your trial ranges first.' : words?.headline ?? { strong: `Take the ${named}`, try_first: `Try the ${named} first`, skip: 'Leave it', insufficient: calibrated ? 'Not enough is published' : 'Kept for reference' }[verdict];
+  const headline = fresh ? 'Set your trial ranges first.' : words?.headline ?? { strong: `Take the ${named}`, try_first: `Try the ${named} first`, skip: 'Leave it', insufficient: calibrated ? 'Not enough is published' : 'No size advice for this one' }[verdict];
   const sentence = fresh ? NO_RANGES : words?.sentence ?? (verdict === 'insufficient' ? `${headline}. ${calibrated ? 'Ask the shop for flat widths, or paste a size chart.' : 'Only tees are scored so far.'}` : `${headline}. ${best.compromise}`);
   const missing = best?.missing ?? [];
   return {

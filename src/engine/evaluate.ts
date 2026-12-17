@@ -21,7 +21,7 @@ const named = (fields: readonly (typeof SCORED_FIELDS)[number][]) => list(fields
 export const NO_RANGES = 'Forma has no widths and lengths to hold this against yet. Add them under Profile, Trial ranges.';
 function uncalibratedReason(g: GarmentInput, ctx: EngineContext): string | null {
   const { settings } = ctx;
-  if (!settings.calibratedCategories.includes(g.category)) return 'This category is stored for reference. The scoring has only been set up for tees.';
+  if (!settings.calibratedCategories.includes(g.category)) return 'The fit is only worked out for tees. Compare its numbers with one you own.';
   if (g.cut === 'unusual') return 'This cut, such as raglan, drop shoulder or oversized, needs its own calibration.';
   if (g.stretch === 'high') return 'High stretch fabric needs its own calibration.';
   if (!settings.bands.low && !settings.bands.medium) return NO_RANGES;

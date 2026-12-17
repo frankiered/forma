@@ -20,6 +20,7 @@
 | `curl -X POST https://<ref>.supabase.co/functions/v1/retrieve -H "x-forma-secret: $FORMA_RETRIEVE_SECRET" -d '{"check":true}'` | `{"ok":true,"names":true,"database":true}`. It reads no store |
 | The same without the header | 401 |
 | `npx tsx scripts/check-live-retrieve.mts <secrets file> <store id>` | Reads one real store page in the cloud, for an invented account that it removes. Node 22 or newer |
+| `npx tsx scripts/check-live-search.mts <secrets file> https://<site> "black pants"` | A page of pieces from several stores within three seconds, for an invented account that it removes |
 | `npx tsx scripts/check-live-isolation.mts <secrets file>` | Two invented accounts cannot reach each other's data. Run it after every change to the database. Node 22 or newer |
 | `python -m forma_worker healthy`, in `worker` | Ends with 0 while `serve` runs. Only for the optional worker |
 

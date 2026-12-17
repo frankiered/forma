@@ -1,9 +1,10 @@
 import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
-/** Screen tests against the stand-in API. They use their own ports, and Chrome as it is installed on this computer. */
-export const WEB = 'http://localhost:3211';
-export const STAND_IN = 'http://127.0.0.1:4611';
+/** Screen tests against the stand-in API. They use their own ports, and Chrome as it is installed on this computer. `E2E_PORT` moves both, when another run is going on. */
+const PORT = Number(process.env.E2E_PORT) || 3211;
+export const WEB = `http://localhost:${PORT}`;
+export const STAND_IN = `http://127.0.0.1:${PORT + 1400}`;
 /** `BUILT=1` tests a real build in its own folder, where the content policy is as strict as on the deployment. */
 export const BUILT = !!process.env.BUILT;
 /** Where the pictures of every screen go, for someone to look at. */
@@ -24,9 +25,9 @@ export default defineConfig({
     { name: 'phone', use: { viewport: { width: 390, height: 844 }, hasTouch: true, userAgent: devices['iPhone 14'].userAgent } },
   ],
   webServer: [
-    { command: 'node tests/e2e/stub-api.mjs', url: `${STAND_IN}/api/v1/health`, env: { STUB_PORT: '4611', STUB_SPEED: '2' } },
+    { command: 'node tests/e2e/stub-api.mjs', url: `${STAND_IN}/api/v1/health`, env: { STUB_PORT: String(PORT + 1400), STUB_SPEED: '2' } },
     {
-      command: BUILT ? 'npx next build && npx next start -p 3211' : 'npx next dev -p 3211', url: `${WEB}/offline`, timeout: BUILT ? 600_000 : 180_000,
+      command: BUILT ? `npx next build && npx next start -p ${PORT}` : `npx next dev -p ${PORT}`, url: `${WEB}/offline`, timeout: BUILT ? 600_000 : 180_000,
       // The content policy lets pages talk to this host only. Nothing answers there, so live updates fail and the pages must manage without.
       env: { FORMA_API_STUB: STAND_IN, SUPABASE_URL: STAND_IN.replace('http:', 'https:'), NEXT_TELEMETRY_DISABLED: '1', ...(BUILT ? { FORMA_DIST: '.next-e2e' } : {}) },
     },

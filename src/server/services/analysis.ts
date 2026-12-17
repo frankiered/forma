@@ -1,6 +1,7 @@
 import type { z } from 'zod';
 import type { Analysis, FieldView, Product as ProductView, ProductSummary, SizeAnalysis, fieldView } from '@/contract/v1';
 import { categoryField, categoryOf, isEngineField } from '@/domain/categories';
+import { labelSize, type LabelAdvice, type LabelledPiece } from '@/domain/labelSize';
 import { VERDICT, host } from '@/domain/words';
 import { suggestAlterations } from '@/engine/alterations';
 import { bodyChartGuidance } from '@/engine/bodyChart';
@@ -26,19 +27,23 @@ export const storeOf = (retailer: string, url: string | null): { id: string; nam
 };
 
 // One product -----------------------------------------------------------------------
-export interface Evaluated { ranking: Ranking; bySize: Map<string, SizeEvaluation>; focus: string | undefined }
+export interface Evaluated { ranking: Ranking; bySize: Map<string, SizeEvaluation>; focus: string | undefined; /** The size to start with, where nothing is scored. */ label: LabelAdvice | null }
 /** Every size, scored. `focus` is the size to talk about: the closest one, or your usual one when nothing can be ranked. */
-export function evaluateProduct(p: Pick<Product, 'sizes' | 'resolved' | 'category' | 'stretch' | 'cut' | 'hemType' | 'composition'>, ctx: Scoring): Evaluated {
+export function evaluateProduct(p: Pick<Product, 'sizes' | 'resolved' | 'category' | 'stretch' | 'cut' | 'hemType' | 'composition'> & LabelledPiece, ctx: Scoring): Evaluated {
   const ranking = rankSizes(p.sizes.map((s) => sizeInput(p, s)), ctx);
   const ranked = new Map(ranking.sizes.map((s) => [s.id, s.evaluation]));
-  return { ranking, bySize: new Map(p.sizes.map((s) => [s, ranked.get(s) ?? evaluateSize(sizeInput(p, s), ctx)])), focus: ranking.closest ?? startingSize(p.sizes, ctx.usualSize) };
+  const label = ctx.settings.calibratedCategories.includes(p.category) ? null : labelSize(p, ctx.labelBody, ctx.usualSize);
+  return { ranking, label, bySize: new Map(p.sizes.map((s) => [s, ranked.get(s) ?? evaluateSize(sizeInput(p, s), ctx)])), focus: ranking.closest ?? label?.sizes[0] ?? startingSize(p.sizes, ctx.usualSize) };
 }
+
+/** Measured against what you own, or else read from the label. */
+export const closestOf = (e: Evaluated): string | null => e.ranking.closest ?? e.label?.sizes[0] ?? null;
 
 const SPOKEN: Record<string, string> = { XS: 'the extra small', S: 'the small', M: 'the medium', L: 'the large', XL: 'the extra large' };
 const spoken = (size: string): string => SPOKEN[size.toUpperCase()] ?? `size ${size}`;
 
 const unscored = (p: Pick<Product, 'category' | 'cut' | 'stretch'>, reason: string): string => {
-  if (p.category !== 'tshirt') return 'Kept for reference.';
+  if (p.category !== 'tshirt') return 'No size advice for this one.';
   if (p.cut === 'unusual') return 'This cut is not scored.';
   return reason === NO_RANGES ? 'Set your trial ranges first.' : 'This fabric is not scored.';
 };
@@ -50,6 +55,7 @@ export function advice(p: Pick<Product, 'category' | 'cut' | 'stretch'>, e: Eval
   if (!evaluation) return { headline: 'No sizes are listed yet.', sentence: 'Add a size and its measurements, or read the page again.', verdict: 'insufficient' };
   const { verdict } = evaluation;
   const reason = evaluation.verdictReasons[0] ?? evaluation.summary;
+  if (e.label) return { headline: `Start with ${e.label.spoken}.`, sentence: e.label.sentence, verdict };
   if (!evaluation.calibrated) return { headline: unscored(p, reason), sentence: reason, verdict };
   if (!closest) return { headline: 'Not enough is published to call it.', sentence: guidance ?? reason, verdict };
   return {
@@ -77,7 +83,7 @@ const base = (p: Product) => ({
 });
 export function summaryView(p: Product, ctx: Scoring, e = evaluateProduct(p, ctx)): ProductSummary {
   const { headline, verdict } = advice(p, e, guidanceFor(p, ctx));
-  return { ...base(p), verdict, closestSize: e.ranking.closest, headline };
+  return { ...base(p), verdict, closestSize: closestOf(e), headline };
 }
 
 // One size ----------------------------------------------------------------------------
@@ -147,7 +153,7 @@ export function analysisView(p: Product, ctx: Scoring, tee?: string): Analysis {
   const owned = ownedFor(ctx, focus, tee);
   const open = e.focus ? (p.resolved[e.focus]?.disagreements ?? []).filter((d) => !d.settled).map((d) => `${categoryField(p.category, d.field)?.label ?? d.field}: two numbers disagree. Choose the one to believe.`) : [];
   return {
-    calibrated: [...e.bySize.values()].some((x) => x.calibrated), engineVersion: ENGINE_VERSION, closestSize: e.ranking.closest, provisional: e.ranking.provisional, goodBuy: e.ranking.goodBuy,
+    calibrated: [...e.bySize.values()].some((x) => x.calibrated), engineVersion: ENGINE_VERSION, closestSize: closestOf(e), provisional: e.ranking.provisional, goodBuy: e.ranking.goodBuy,
     ...advice(p, e, bodyGuidance), sizes: [...e.bySize].map(([size, x]) => sizeView(p, size, x, ctx, owned?.garment ?? null)), notes: e.ranking.notes, unranked: e.ranking.unranked,
     bodyGuidance, settle: [...open, ...(focus?.calibrated ? focus.missingEvidence : [])], questionForShop: questionFor(p, e.focus, focus), owned: owned && { garmentId: owned.garment.id, label: owned.reference.label },
   };

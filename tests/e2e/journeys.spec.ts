@@ -126,7 +126,7 @@ test('pieces found store by store never move what is already on the page', async
   const seen: string[][] = [];
   await expect(async () => {
     seen.push(await titles());
-    expect(await page.getByText(/each read at the shop before it was shown/).count()).toBe(1);
+    expect(await page.getByText(/Prices and stock were checked/).count()).toBe(1);
   }).toPass({ intervals: [150] });
   const sections = page.locator('section', { has: page.locator('article.look') });
   expect(await sections.count()).toBe(2);
@@ -140,19 +140,19 @@ test('pieces found store by store never move what is already on the page', async
   await expect(page.getByRole('button', { name: 'Put the best matches first' })).toHaveCount(0);
 });
 
-test('for anything but tees, the stores themselves come first', async ({ page }) => {
+test('pants are found too, with the size to start with, and nothing to wait for', async ({ page }) => {
   await signIn(page);
   await page.goto('/');
   await page.getByLabel('Paste a link, or say what you want').fill('pleated trousers in stone');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
-  await expect(page.getByText(/^Forma looks for tees by itself/)).toHaveCount(1);
-  const doors = page.getByRole('region', { name: 'Search at the stores' }).getByRole('listitem').getByRole('link');
-  const { openAtStore } = await ask(page, 'GET /search/:id', new URL(page.url()).pathname);
-  expect(openAtStore.length).toBeGreaterThan(3);
-  await expect(doors).toHaveText(openAtStore.map((s) => s.store.name));
-  await expect(doors.first()).toBeInViewport();
-  await expect(doors.first()).toHaveAttribute('rel', 'noopener noreferrer');
-  await expect(page.getByText('Nothing matched')).toHaveCount(0);
+  const look = (title: string) => page.locator('article.look', { has: page.getByRole('heading', { name: title }) });
+  await expect(look('Cotton drill trousers')).toContainText('Start with size 48.');
+  await expect(look('Linen drawstring trousers')).toContainText('Size 50 is sold out.');
+  await expect(look('Wool flannel trousers')).toContainText('Open it for its sizes and numbers.');
+  await expect(page.getByText(/^4 pieces\. Prices and stock were checked since (today|yesterday) at /)).toBeVisible();
+  await expect(page.getByText('No piece mentions pleated, so these are the nearest there are.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Stop searching' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Look in the stores yourself' })).toBeVisible();
 });
 
 test('two saved pieces side by side, the differences first', async ({ page }) => {

@@ -11647,7 +11647,7 @@
   },
   {
    "name": "POST /search",
-   "about": "Answers at once with saved matches. Live results arrive on GET /search/:id.",
+   "about": "Answers at once with what is known: saved pieces and the stores’ lists. While the job runs, GET /search/:id may have more.",
    "public": false,
    "input": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",

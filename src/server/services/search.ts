@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { z } from 'zod';
 import { searchFilters, type Job, type SearchHit, type SearchState } from '@/contract/v1';
+import { labelSize } from '@/domain/labelSize';
 import { list } from '@/domain/words';
 import { STORE_MANIFESTS, storeById } from '@/retailers';
 import type { StoreManifest } from '@/retailers/contract';
@@ -13,7 +14,7 @@ import { matchFilters } from '../search/filters';
 import { planSearch, type SearchPlan } from '../search/plan';
 import { forStores, requestMessages, withFilters, type ShoppingQuery } from '../search/query';
 import { factsOf, hitFrom, rankHits, searchHits } from '../search/rank';
-import { evaluateProduct, storeOf } from './analysis';
+import { closestOf, evaluateProduct, storeOf, type Evaluated } from './analysis';
 import { checkLimits, getJob, jobView, queueImport, untaken, type JobRow } from './jobs';
 import { scoring, type Scoring } from './predictions';
 import type { SearchWork } from './ports';
@@ -37,8 +38,13 @@ export const asParsed = (p: Product): ParsedProduct => ({
 function score(p: ParsedProduct, ctx: Scoring): { verdict: SearchHit['verdict']; closestSize: string | null } {
   const measurements = p.measurements.map((m, i) => ({ ...m, id: String(i), origin: 'import' as const, chosen: false, sourceUrl: p.url, country: p.country, fetchedAt: p.fetchedAt }));
   const e = evaluateProduct({ ...p, stretch: 'unknown', ...resolveSizes({ ...p, measurements }) }, ctx);
-  return { verdict: e.bySize.get(e.focus ?? '')?.verdict ?? 'insufficient', closestSize: e.ranking.closest };
+  return verdictOf(e);
 }
+/** A garment that is never scored, or whose numbers nobody has read yet, has no verdict at all. That is not the same as too few numbers. */
+const verdictOf = (e: Evaluated): { verdict: SearchHit['verdict']; closestSize: string | null } => {
+  const about = e.bySize.get(e.focus ?? '');
+  return { verdict: about?.calibrated ? about.verdict : null, closestSize: closestOf(e) };
+};
 
 function savedHits(products: Product[], query: ShoppingQuery, ctx: Scoring, likedBrands: string[]): SearchHit[] {
   return rankHits(products.flatMap((p) => {
@@ -48,7 +54,7 @@ function savedHits(products: Product[], query: ShoppingQuery, ctx: Scoring, like
     const e = evaluateProduct(p, ctx);
     return [{
       ...hitFrom(parsed, match), url: p.canonicalUrl ?? '', store: storeOf(p.retailer, p.canonicalUrl), checkedAt: p.fetchedAt, productId: p.id,
-      sizesInStock: [...new Set(p.variants.filter((v) => v.availability === 'in_stock').map(sizeName).filter(Boolean))], verdict: e.bySize.get(e.focus ?? '')?.verdict ?? 'insufficient', closestSize: e.ranking.closest,
+      sizesInStock: [...new Set(p.variants.filter((v) => v.availability === 'in_stock').map(sizeName).filter(Boolean))], ...verdictOf(e),
     }];
   }), { likedBrands });
 }
@@ -66,9 +72,16 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
     const match = matchFilters(factsOf(p.product), query);
     return match.status === 'excluded' ? [] : [{ ...p, match }];
   });
-  // Without measurements there is nothing to work out, and most pieces have none yet.
-  const rated = fitting.map((p) => ({ ...p, hit: { ...hitFrom(p.product, p.match), ...(p.product.measurements.length || p.product.bodyRanges.length ? score(p.product, ctx) : { verdict: 'insufficient' as const, closestSize: null }) } }));
-  const behind = new Map(rated.map((p) => [p.product.url, missing(p)]));
+  const rated = fitting.map((p) => {
+    const { product, match } = p;
+    // Most pieces have no measurements yet, so there is nothing to score.
+    const advice = product.measurements.length ? null : labelSize({ ...product, sizes: [...new Set(product.variants.map(sizeName).filter(Boolean))] }, ctx.labelBody, ctx.usualSize);
+    const hit = { ...hitFrom(product, match), ...(product.measurements.length ? score(product, ctx) : { verdict: null, closestSize: advice?.sizes[0] ?? null }) };
+    const yours = advice?.sizes ?? product.variants.map(sizeName).filter((s) => s.toLowerCase() === ctx.usualSize.trim().toLowerCase());
+    return { ...p, hit, gone: hit.availability === 'out_of_stock' || (hit.sizesInStock.length > 0 && yours.length > 0 && !yours.some((s) => hit.sizesInStock.includes(s))) };
+  });
+  // The words count first. Then a piece that is sold out in your size goes behind the others.
+  const behind = new Map(rated.map((p) => [p.product.url, missing(p) * 2 + (p.gone ? 1 : 0)]));
   const hits = rankHits(rated.map((p) => p.hit), { likedBrands, behind });
 
   const byUrl = new Map(rated.map((p) => [p.product.url, p]));

@@ -1,3 +1,4 @@
+import type { LabelBody } from '@/domain/labelSize';
 import { evaluateSize } from '@/engine/evaluate';
 import { ENGINE_VERSION } from '@/engine/settings';
 import type { EngineContext, GarmentInput, SizeEvaluation } from '@/engine/types';
@@ -17,13 +18,14 @@ export interface Prediction {
 }
 
 /** What the engine knows about the owner, read once for a whole list. */
-export interface Scoring extends EngineContext { garments: Garment[]; usualSize: string }
+export interface Scoring extends EngineContext { garments: Garment[]; usualSize: string; /** For the labels of garments that are not scored. The engine never sees it. */ labelBody: LabelBody }
 export async function scoring(db: Db): Promise<Scoring> {
   const preferences = await getPreferences(db);
   const garments = await listGarments(db);
+  const { fullChest = null, trouserWaist = null, neck = null } = (await listBodies(db))[0]?.data.values ?? {};
   return {
     references: garments.filter((g) => g.isReference).map(toReference),
-    body: { fullChestCm: (await listBodies(db))[0]?.data.values.fullChest ?? null },
+    body: { fullChestCm: fullChest }, labelBody: { chestCm: fullChest, trouserWaistCm: trouserWaist, neckCm: neck },
     settings: (await currentSettings(db)).settings, unit: preferences.unit, preferredHem: preferences.hem, garments, usualSize: preferences.usualSize,
   };
 }
@@ -56,7 +58,7 @@ export const titleOf = (p: { brand: string; title: string }): string => (p.brand
 export async function predict(db: Db, productId: string, size: string, colour = ''): Promise<Prediction> {
   const product = await getProduct(db, productId);
   if (!product.sizes.includes(size)) throw new Problem('invalid', `Size ${size} is not listed for this product.`);
-  const { garments: _garments, usualSize: _usual, ...context } = await scoring(db);
+  const { garments: _garments, usualSize: _usual, labelBody: _label, ...context } = await scoring(db);
   const garment = sizeInput(product, size);
   const [row] = await insert<Prediction>(db, 'predictions', [{
     productId, productTitle: titleOf(product), size, colour, engineVersion: ENGINE_VERSION, settingsVersion: (await currentSettings(db)).number, input: { garment, context }, result: evaluateSize(garment, context),

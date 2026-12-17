@@ -10,14 +10,14 @@ import { assemble, onHost, sizesOf, tableCharts } from './shared';
 
 interface ShopifyVariant { id?: number; option1?: string | null; option2?: string | null; option3?: string | null; price?: number; available?: boolean; barcode?: string | null }
 export interface ShopifyProduct {
-  title?: string; vendor?: string; type?: string; description?: string; images?: string[];
+  title?: string; vendor?: string; type?: string; description?: string; images?: string[]; tags?: string[] | string;
   options?: ({ name?: string } | string)[]; variants?: ShopifyVariant[];
 }
 interface Options {
   id: string; label: string; host: string;
   /** When the shop sells only its own brand. Otherwise the vendor on the product is used. */
   brand?: string;
-  /** For shops that keep color in the title, such as "Crew Tee - Navy". */
+  /** For shops that keep color in the title, such as "Crew Tee - Navy", or in their tags. */
   colourFrom?: (product: ShopifyProduct) => string;
   /** For size guides that are not ordinary tables. */
   charts?: (page: cheerio.CheerioAPI, sizes: string[], product: ShopifyProduct) => ReturnType<typeof tableCharts>;
@@ -69,7 +69,7 @@ function shopifyLists(o: Options, l: ShopifyLists): StoreLists {
     const names = (p.options ?? []).map((x) => (x.name ?? '').toLowerCase());
     const description = plain(p.body_html, 4000);
     const composition = compositionFrom(description);
-    const named = o.colourFrom ? plain(o.colourFrom({ title: p.title, vendor: p.vendor, type: p.product_type }), 80) : '';
+    const named = o.colourFrom ? plain(o.colourFrom({ title: p.title, vendor: p.vendor, type: p.product_type, tags: p.tags }), 80) : '';
     const src = p.images?.[0]?.src ?? '';
     const imageUrl = src.startsWith('//') ? `https:${src}` : src.startsWith('https://') ? src : null;
     return {

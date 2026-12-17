@@ -5,6 +5,7 @@ Change one when it may have been seen, or when someone with access leaves. Value
 | Secret | Where it is used | How to change it |
 |---|---|---|
 | `FORMA_RETRIEVE_SECRET` | Vercel and the edge function | Make one with `openssl rand -hex 32`. Set it in Supabase (`supabase secrets set`, see [deploy.md](deploy.md)) and then on Vercel, and deploy. In between, imports wait or fail. Try those again |
+| `CRON_SECRET` | Vercel only | Make one with `openssl rand -hex 32`, put it in the settings file, send it to Vercel, deploy. Vercel sends it along with the daily call by itself |
 | `DATABASE_URL` | Vercel | `npx tsx scripts/set-database-login.mts <secrets file>` gives the role `api_login` a new random password and writes the new address into the file. Postgres only receives the scrambled form, because such statements end up in its logs. Copy the address to Vercel at once and deploy: until then the website cannot reach its data |
 | Database password of `postgres` | The secrets file, for migrations and backups | Supabase dashboard, Database, Settings. The website does not use it |
 | `SUPABASE_SECRET_KEY` | Vercel, only to delete accounts and photos | Make a second secret key in the dashboard, put it on Vercel, deploy, try it, then delete the old one |

@@ -242,7 +242,7 @@ export const ENDPOINTS = {
   'POST /products/:id/checkout': e(z.object({ colour: text(80).default(''), size: text(20).default('') }), checkout, 'The checked shop address to open in the system browser. Forma never orders.'),
   'POST /charts/read': e(chartInput, chartResult, 'Reads a pasted size chart. Saves nothing.'),
 
-  'POST /search': e(searchInput, searchState, 'Answers at once with saved matches. Live results arrive on GET /search/:id.'),
+  'POST /search': e(searchInput, searchState, 'Answers at once with what is known: saved pieces and the stores’ lists. While the job runs, GET /search/:id may have more.'),
   'GET /search/:id': e(none, searchState),
   'GET /searches': e(none, list(z.object({ id, text: z.string(), createdAt: moment }))),
   'DELETE /searches': e(none, ok, 'Forgets the search history'),

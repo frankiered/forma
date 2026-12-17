@@ -64,6 +64,11 @@ describe('what a Shopify shop sells', () => {
     const pieces = await typed.lists!.read(net({ 'mens-pants': [product('chino', { title: 'The Chino - Trench Coat Khaki', product_type: 'Bottoms' }), product('coat', { title: 'Trench Coat', product_type: 'Outerwear' })] }), 'trousers');
     expect(pieces.map((p) => p.title)).toEqual(['The Chino - Trench Coat Khaki']);
   });
+  test('a color that stands only in the tags is found', async () => {
+    const tagged = shopifyStore({ id: 'invented', label: 'Invented', host: 'shop.example', colourFrom: (p) => (Array.isArray(p.tags) ? p.tags : []).find((t) => t === 'Navy') ?? '', lists: { at: 'www.shop.example', currency: 'USD', collections: { trousers: ['mens-pants'] } } });
+    const [found] = await tagged.lists!.read(net({ 'mens-pants': [product('chino', { title: 'The Chino', product_type: 'Pants', options: [{ name: 'Size' }], variants: [{ option1: '32', price: '98.00', available: true }], tags: ['New', 'Navy'] })] }), 'trousers');
+    expect(found!.variants).toMatchObject([{ colour: 'Navy', size: '32', price: 98 }]);
+  });
   test('a strange handle never becomes an address', async () => {
     expect(await shop.lists!.read(net({ 'mens-pants': [product('../../cart'), product('a?b')], 'mens-chinos': [] }), 'trousers')).toEqual([]);
   });

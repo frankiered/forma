@@ -47,7 +47,7 @@ Generated from `src/contract/v1.ts` by `npm run contract`. Base path `/api/v1`.
 | `POST /products/:id/refresh` | Yes | Reads the page again for price and stock |
 | `POST /products/:id/checkout` | Yes | The checked shop address to open in the system browser. Forma never orders. |
 | `POST /charts/read` | Yes | Reads a pasted size chart. Saves nothing. |
-| `POST /search` | Yes | Answers at once with saved matches. Live results arrive on GET /search/:id. |
+| `POST /search` | Yes | Answers at once with what is known: saved pieces and the stores’ lists. While the job runs, GET /search/:id may have more. |
 | `GET /search/:id` | Yes |   |
 | `GET /searches` | Yes |   |
 | `DELETE /searches` | Yes | Forgets the search history |
