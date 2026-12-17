@@ -1,6 +1,57 @@
 {
  "checks": [
   {
+   "url": "https://www.endclothing.com/en-us/products/carhartt-wip-ss-deck-t-shirt-i037548-89xx",
+   "at": "2026-12-17T02:34:06.029Z",
+   "method": "http",
+   "ok": true,
+   "title": "Carhartt WIP Deck T-Shirt",
+   "brand": "Carhartt WIP",
+   "category": "tshirt",
+   "composition": "100% Cotton",
+   "hemType": "unknown",
+   "styleCode": "I037548-89XX",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "X-Small",
+    "Small",
+    "Medium",
+    "Large",
+    "X-Large",
+    "XX-Large"
+   ],
+   "prices": [
+    28
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 5,
+   "notes": [
+    "The size table converts size labels between countries. It has no garment measurements."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://www.endclothing.com/",
+   "at": "2026-12-17T02:32:32.365Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 160,
+    "polo": 22,
+    "shirt": 155,
+    "knitwear": 290,
+    "jacket": 294,
+    "trousers": 150,
+    "jeans": 150,
+    "shorts": 150
+   }
+  },
+  {
    "url": "https://www.endclothing.com/",
    "at": "2026-12-16T20:38:45.864Z",
    "method": "http",

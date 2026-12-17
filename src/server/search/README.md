@@ -1,72 +1,33 @@
 # Search
 
-Pure functions with injected network. No `node:` imports, so discovery can run in the edge function.
+How a search works from start to end is in `docs/ARCHITECTURE.md`. This is the map of the folder. Only `catalog.ts` touches a database, and only through the connection it is given. Nothing here imports `node:`, so the edge function can use all of it.
 
-```ts
-// entry.ts
-readEntry(text: string, stores?): { kind: 'url', url: string } | { kind: 'request', query: ShoppingQuery }
-understood(query): searchFilters & { category, fitWords }     // `understood` in the contract
+| File | What it does |
+|---|---|
+| `entry.ts` | Tells a link from a request, and gives back what was understood |
+| `personal.ts` | Takes body data, email addresses and phone numbers out of the words before anything else reads them |
+| `query.ts`, `names.ts`, `size.ts` | Words to a `ShoppingQuery`: garment, color, fabric, cut, hem, size, price, store, brand. `forStores` takes the size out, `providerText` is all that a search service ever gets |
+| `filters.ts` | Compares one piece with the request. "Wrong" and "not stated" are two answers |
+| `plan.ts` | Which stores have lists for the garment, and which ones the person has to open |
+| `catalog.ts` | The shared shelf `shops.pieces`: what to write, what to read, which lists are old, and which words of the request say something about a piece |
+| `promising.ts` | Which pieces are worth opening for their measurements |
+| `rank.ts` | One card for each piece, in order |
+| `discover.ts`, `providers.ts` | Web search services, and reading the pages they name |
 
-// query.ts
-parseRequest(text, names?): ShoppingQuery
-withFilters(query, filters, saved?): ShoppingQuery
-providerText(query): string                                    // the only words a search service gets
-forStores(query): ShoppingQuery                                // what a store adapter gets
-requestMessages(query): string[]                               // what was left out or not understood
-
-// filters.ts
-matchFilters(product: ProductFacts, query): { status, unknown, failed }
-
-// plan.ts
-planSearch(query, stores, { adapterOf?, likedBrands? }?): { ask: string[], openAtStore: { store, url }[], domains: string[], messages: string[] }
-
-// discover.ts
-discover(query, plan, { net, adapterOf?, providers?, signal? }): Promise<{ candidates, messages, partial, cancelled }>
-readCandidates(query, candidates, { net, signal?, limit? }): Promise<{ products: ParsedProduct[], unverified: { url, title, reason }[], messages: string[] }>
-
-// rank.ts, in the API only
-searchHits(scored: { product, verdict, closestSize, productId? }[], query, { likedBrands? }?): { hits: SearchHit[], messages: string[] }
-rankHits(hits, { likedBrands? }?): SearchHit[]
-hitFrom(product: ParsedProduct, match): SearchHit
-
-// providers.ts
-webSearch({ tavilyKey? }, request: fetch): Promise<{ providers: SearchProvider[], message: string | null }>
-```
-
-## Wiring `POST /search`
-
-The edge function finds and reads pages. It never learns anything about the wardrobe. The API scores the pages and puts them in order.
-
-In the API:
-
-1. `readEntry(text)`. A `url` goes to the import path, with `via: 'search'`.
-2. `const query = withFilters(entry.query, filters, savedCap)`. Keep the full query with the search.
-3. Saved products: keep those where `matchFilters` is not `excluded`. Pass `category` in the facts, and another kind of garment is excluded too.
-4. `const plan = planSearch(query, STORE_MANIFESTS, { likedBrands })`. Return `openAtStore`, and `requestMessages(query)` with `plan.messages`, at once.
-5. Queue a job with `{ query: forStores(query), plan }`. `forStores` takes the size out, because the job does not need it.
-
-In the edge function, for that job:
-
-6. `const found = await discover(query, plan, { net, providers, signal })`.
-7. `const read = await readCandidates(query, found.candidates, { net, signal })`.
-8. Finish the job with `{ ...read, messages: [...found.messages, ...read.messages] }`. This is `SearchJobResult` in `services/ports.ts`. Both functions return what they have when the signal fires, and never throw for a store that fails.
-
-Back in the API:
-
-9. Score each product against the owner's garments, then `searchHits(scored, query, { likedBrands })` with the full query from step 2. It checks the size, makes the hits and orders them. Use `hitFrom` and `rankHits` yourself if saved products and new pages are ranked together.
+`src/server/services/search.ts` puts these together for `POST /search`. `supabase/functions/retrieve/search.ts` reads lists and pages.
 
 ## Rules the code keeps
 
-- A request has no place for body data. Numbers with units, body words with numbers, email addresses and phone numbers are taken out before anything else is read, and reported. Sizes are used for local filtering only and are not sent.
-- Liked brands only change the order of `plan.ask` and `plan.openAtStore`. They are never in a request.
-- At most 4 stores are asked and 8 linked for one request. A store is asked only when its discovery status is `verified` or `partial` and `adapterFor(home)` has `discover`, which it lacks when the manifest does not list `http`.
-- A link found by a search is a candidate. Price and stock words are removed from its title. It becomes a hit only after its own page was read.
-- Order: confirmed matches, then fewer unconfirmed filters, then the local fit verdict, then liked brands.
+- A store is asked for a whole garment. It never learns the words, the size, the price or who is looking.
+- Sizes are used here only. Liked brands change the order and are never in a request.
+- A link found by a search service is a candidate. Price and stock words are taken out of its title, and it becomes a result only after its own page was read.
+- Order: every filter confirmed, then fewer words missing from the piece, then the fit verdict, then in stock, then liked brands.
+- A word that no piece has is said aloud. It does not empty the page.
 - `M Short` does not match a request for `M`.
 
 ## Search services
 
 | Service | State |
 |---|---|
-| Tavily | Off without `tavilyKey`. 1,000 free credits a month, no card, one credit for each basic search. `webSearch` reads the account's usage first and stays off when no included credits are left, so pay-as-you-go is never reached. The usage call allows 10 requests in 10 minutes: cache the result of `webSearch` for a few minutes. |
+| Tavily | Off without `tavilyKey`. 1,000 free credits a month, no card, one credit for each basic search. `webSearch` reads the account's usage first and stays off when no included credits are left, so pay-as-you-go is never reached. The usage call allows 10 requests in 10 minutes, so cache the result for a few minutes. |
 | Brave | The adapter is kept, but Brave requires a credit card, so `webSearch` never returns it. |

@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One search for a heavy cotton tee returned six product links, 2026-12-16.",
+      "note": "Men's collections by garment from the public page data, 1 to 4 requests each: 94 tees, 8 polos, 46 shirts, 58 knitwear, 58 jackets, 37 trousers, 21 jeans, 12 shorts on 2026-12-16. Price in USD, color, size, stock and picture on every piece. The fabric is named without percentages. Each color is a piece of its own. Tank tops and ties are left out. collections.json was not read: robots.txt does not allow addresses with a query.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -43,6 +43,7 @@
   },
   "notes": [
     "Shop publishes Markdown copies (.md) and Gatsby page-data for tools. robots.txt disallows only cart, account and query strings; no search address known.",
-    "Evidence: black-field-spec-90s-boxy-heavy-tee (colour page) and field-spec-90s-boxy-heavy-tee (line page)."
+    "Evidence: black-field-spec-90s-boxy-heavy-tee (colour page) and field-spec-90s-boxy-heavy-tee (line page).",
+    "Denim washes are called by a code such as D035; the shop's own color group is put in front (\"Blue (D035)\"). Suit sizes such as 40R are kept as size and length."
   ]
 }

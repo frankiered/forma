@@ -1,6 +1,21 @@
 {
  "checks": [
   {
+   "url": "https://www.aloyoga.com/",
+   "at": "2026-12-17T02:26:55.315Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 78,
+    "polo": 11,
+    "shirt": 15,
+    "knitwear": 194,
+    "jacket": 92,
+    "trousers": 202,
+    "shorts": 122
+   }
+  },
+  {
    "url": "https://www.aloyoga.com/products/m1205r-conquer-reform-crewneck-short-sleeve-black",
    "at": "2026-12-16T20:24:37.986Z",
    "method": "http",

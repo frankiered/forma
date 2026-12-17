@@ -23,4 +23,3 @@ const state = {
 };
 export const page = `<html><head><title>Sample</title></head><body><script>window["APOLLO_STATE__product-mfe-web-service-ProductPageFrontend-config"] = ${JSON.stringify(state)};</script></body></html>`;
 export const empty = '<html><body>Access denied</body></html>';
-export const listing = `<html><body><a href="/shop/us/p/sample-heavy-tee-1001?seq=02&amp;faceout=model">a</a><a href="/shop/us/p/sample-heavy-tee-1001?seq=03">b</a><a href="/shop/us/p/sample-pocket-tee-2002">c</a><a href="/shop/us/mens-tops--1">d</a><a href="/shop/uk/p/sample-uk-tee-3003">e</a></body></html>`;

@@ -13,12 +13,17 @@ export const page = `<html><head><script>Shopify.currency = {"active":"USD","rat
 <script type="application/ld+json">{"@context":"http://schema.org/","@type":"ProductGroup","name":"Sample Short-Sleeve T-Shirt","color":"Grey","url":"https://www.clubmonaco.com/products/sample-short-sleeve-t-shirt-123456789-110","brand":{"@type":"Brand","name":"CLUB MONACO"},"variesBy":["Size"],"hasVariant":[{"@type":"Product","size":"S","name":"Sample - S"}]}</script>
 </head><body><h1>Sample Short-Sleeve T-Shirt</h1></body></html>`;
 
-const item = (handle: string, title: string, type: string) => ({ handle, title, product_type: type, variants: [{ available: true }] });
-export const collectionFile = JSON.stringify({
-  products: [
-    item('sample-short-sleeve-t-shirt-123456789-110', 'Sample Short-Sleeve T-Shirt', 'Men-Tees & Tanks'),
-    item('sample-crew-sweater-555-100', 'Sample Crew', 'Men-Sweaters'),
-    item('sample-pocket-tee-222-410', 'Sample Pocket Tee', 'Men-Tees & Tanks'),
-    item('sample-polo-333-410', 'Sample Polo Shirt', 'Men-Shirts & Tops'),
-  ],
+const item = (handle: string, title: string, type: string, tags: string[], sizes: [string, boolean][]) => ({
+  handle, title, product_type: type, vendor: 'CLUB MONACO', tags, body_html: '<p>100% cotton.</p>', images: [{ src: `https://cdn.shopify.com/s/files/${handle}.jpg` }],
+  options: [{ name: 'Size' }], variants: sizes.map(([option1, available]) => ({ option1, option2: null, option3: null, price: '98.00', available })),
 });
+/** Every collection answers with the same invented pieces. The coat has a women's style number, and the linen piece says nowhere what it is. */
+export const collectionFile = JSON.stringify({ products: [
+  item('sample-tee-795000001-410', 'Sample Tee', 'Men-Tees & Tanks', ['Blue', 'Dark Navy', 'New'], [['S', true], ['M', false]]),
+  item('merino-crew-795000002-100', 'Merino Crew', '', ['Black'], [['M', true]]),
+  item('sample-pant-795000003-300', 'Sample Pant', 'Men-Pants', ['New'], [['32/30', true]]),
+  item('sample-blazer-795000004-001', 'Sample Blazer', 'Men-Blazers & Suiting', ['Grey', 'Charcoal'], [['40R', true]]),
+  item('sample-wrap-coat-295000005-100', 'Sample Wrap Coat', 'Men-Outerwear', ['Black'], [['M', true]]),
+  item('ribbed-tank-795000006-100', 'Ribbed Tank', 'Men-Shirts & Tops', ['White'], [['M', true]]),
+  item('sample-linen-795000007-100', 'Sample Linen', '', ['White'], [['32', true]]),
+] });

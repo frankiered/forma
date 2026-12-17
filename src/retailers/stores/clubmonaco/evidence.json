@@ -2,6 +2,22 @@
  "checks": [
   {
    "url": "https://www.clubmonaco.com/",
+   "at": "2026-12-17T02:27:02.849Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 24,
+    "polo": 12,
+    "shirt": 25,
+    "knitwear": 24,
+    "jacket": 12,
+    "trousers": 32,
+    "jeans": 3,
+    "shorts": 17
+   }
+  },
+  {
+   "url": "https://www.clubmonaco.com/",
    "at": "2026-12-16T20:32:40.109Z",
    "method": "http",
    "query": "grey tee",

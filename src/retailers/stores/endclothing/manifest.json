@@ -17,12 +17,12 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the public men's T-shirts collection file, tees only. Gave 20 links on 2026-12-16.",
+      "note": "Men's collections by garment from the public collection files of the US storefront, 1 to 4 requests each: 160 tees, 22 polos, 155 shirts, 290 knitwear, 294 jackets, 150 trousers, 150 jeans, 150 shorts on 2026-12-16. Price in USD, size, stock and picture on every piece, and the fabric on most. These are the first 150 of each collection; the shop has many more. The color is read from the end of the stock number and is missing on 140 of 1,371, where the short spelling does not settle it.",
       "checkedAt": "2026-12-16"
     },
     "import": {
       "status": "verified",
-      "note": "Carhartt WIP Deck T-Shirt: title, vendor as brand, price, composition, images and style code read.",
+      "note": "Carhartt WIP Deck T-Shirt: title, vendor as brand, price (USD 28), color, composition, images and style code read from the US storefront.",
       "checkedAt": "2026-12-16"
     },
     "sizes": {
@@ -45,6 +45,8 @@
     "Shopify storefront; robots.txt allows product and collection pages. Uses the product .js file and the page.",
     "Vendor is the brand. The maker style code is read only from a \"Style Code:\" line on the page.",
     "The page's size table converts UK/US, EU and JP size labels. It is not a measurement table and is not used.",
-    "Search address left empty: not confirmed from the site's own search form."
+    "Search address left empty: not confirmed from the site's own search form.",
+    "The plain address answers price files and lists in pounds while its page shows dollars. Until 2026-12-16 this reader joined the two and called 20 pounds 20 dollars, as the two oldest checks in evidence.json still show. Every address now goes to www.endclothing.com/en-us, where list, file and page agree.",
+    "The garment comes from the shop's own group tag, because makers such as Polo Ralph Lauren or Nudie Jeans carry a garment in their name. Sizes such as \"28 inch Waist x 32 inch Leg\" are kept as size and length."
   ]
 }

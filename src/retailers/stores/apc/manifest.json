@@ -17,9 +17,9 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "Shopify collection .json came back empty and /collections/men is not found; the sitemap lists every product but not by category, so no men's T-shirt listing was found.",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Men's collections by garment from the public collection files, 2 to 3 requests each, with the surplus collections: 109 tees, 47 polos, 92 shirts, 116 knitwear, 104 jackets, 49 trousers, 64 jeans, 13 shorts on 2026-12-16. Price in USD, color, size, stock and picture on every piece; the fabric is named on about a third. The suits collection was empty. Only products tagged as men's count; some of them are sold to women as well.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
       "status": "verified",
@@ -45,6 +45,7 @@
   "notes": [
     "Shopify store. robots.txt allows products and the .js file.",
     "Color option reads like JAA - Khaki green: the code is stored as colourCode, the name as colour.",
-    "Evidence: kyle-t-shirt-coeio-h26929_jaa."
+    "Evidence: kyle-t-shirt-coeio-h26929_jaa.",
+    "The garment comes from the shop's own type, because titles such as \"Trucker Sweater\" mislead. Overshirts count as shirts."
   ]
 }

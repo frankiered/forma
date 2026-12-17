@@ -16,3 +16,18 @@ export const page = `<html><head><script>Shopify.currency = {"active":"USD","rat
   attribs: {"fabrication":"Soft invented jersey\\n90% Polyester, 10% Elastane\\nMachine wash cold.","fit":"True to size, relaxed fit"},
 };</script>
 <script type="application/ld+json">{"@type":"Product","review":[{"reviewBody":"Mine is 100% cotton feeling"}]}</script></body></html>`;
+
+const piece = (handle: string, title: string, type: string, colour: string, sizes: [string, boolean][], price = '78.00') => ({
+  handle, title, product_type: type, vendor: 'Alo Yoga', body_html: '<p>An invented piece.</p>', images: [{ src: `https://cdn.shopify.com/s/files/${handle}.jpg` }],
+  options: [{ name: 'Color' }, { name: 'Size' }], variants: sizes.map(([option2, available]) => ({ option1: colour, option2, option3: null, price, available })),
+});
+/** One list with a tee that is not called one, a shirt, a tank, a hooded top and two pieces for women. */
+export const shortSleeves = JSON.stringify({ products: [
+  piece('m1-sample-crewneck-black', 'Sample Crewneck - Black', 'Men:Tops:Short Sleeves', 'Black', [['S', true], ['M', false]]),
+  piece('m2-sample-crewneck-navy', 'Sample Crewneck Short Sleeve - Navy', 'Men:Tops:Short Sleeves', 'Navy', [['M MEN/L WOMEN', true]], '68.00'),
+  piece('m3-sample-button-down-white', 'Sample Button Down Shirt - White', 'Men:Tops:Short Sleeves', 'White', [['M', true]]),
+  piece('m4-sample-tank-black', 'Sample Muscle Tank - Black', 'Men:Tops:Tanks', 'Black', [['M', true]]),
+  piece('m5-sample-hood-black', 'Sample Runner With Hood - Black', 'Men:Tops:Long Sleeves', 'Black', [['M', true]]),
+  piece('w1-sample-tee-black', 'Sample Tee - Black', 'Women:Tops:Short Sleeves', 'Black', [['M', true]]),
+  piece('w2-sample-baby-tee', 'Sample Baby Tee - Ivory', 'Tops', 'Ivory', [['M', true]]),
+] });

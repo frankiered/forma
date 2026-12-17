@@ -16,9 +16,9 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "Collection pages are drawn by script and listed almost no products in the page. No search address was confirmed, so discovery is not implemented.",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Men's collections by garment from the public collection files, 1 to 4 requests each: 201 tees, 113 polos, 157 shirts, 231 knitwear, 100 jackets, 150 trousers, 102 jeans, 111 shorts on 2026-12-16. Price in USD, color, size, stock and picture on every piece; the fabric on few. The shop keeps older colors in its lists, so about half the pieces were sold out. Each color is a piece of its own. Tank tops are left out. Only products with the shop's own tag for men count.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
       "status": "verified",
@@ -43,6 +43,7 @@
   },
   "notes": [
     "Composition is read from the description when it is a plain percentage list.",
-    "Category comes from the shop's own \"tees and tanks\" tag, since its type is \"Knit Tops\"."
+    "The garment comes from the shop's own subcategory tag, since a type such as \"Knit Tops\" holds tees, polos and hoodies and a color can be called \"Trench Coat Khaki\".",
+    "Titles carry the color among a line, a fit and a leg length (\"Uniform | Deep Navy | Slim\"); only the color is kept as color."
   ]
 }

@@ -3,9 +3,8 @@ import type { CategoryId } from '@/domain/categories';
 import { NOT_A_GARMENT, categoryFrom, compositionFrom, gtinFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
 import type { ParsedVariant } from '@/server/import/types';
-import { FetchProblem, type Net } from '@/server/net/problem';
-import type { ShoppingQuery } from '@/server/search/query';
-import type { Candidate, ListedPiece, PageSource, StoreAdapter, StoreLists } from './contract';
+import { FetchProblem } from '@/server/net/problem';
+import type { ListedPiece, PageSource, StoreAdapter, StoreLists } from './contract';
 import { assemble, onHost, sizesOf, tableCharts } from './shared';
 
 interface ShopifyVariant { id?: number; option1?: string | null; option2?: string | null; option3?: string | null; price?: number; available?: boolean; barcode?: string | null; sku?: string | null }
@@ -183,15 +182,4 @@ export function shopifyStore(o: Options): StoreAdapter {
       }, text, (o.charts ?? tableCharts)($, sizes, data));
     },
   };
-}
-
-/** Product links from a collection's public product file. One request, links only. */
-export async function collectionLinks(net: Net, host: string, collection: string, query: ShoppingQuery): Promise<Candidate[]> {
-  if (query.category !== 'tshirt') return [];
-  const file = await net.get(`https://${host}/collections/${collection}/products.json?limit=30`, { types: /json/i });
-  let products: { handle?: string; title?: string }[] = [];
-  try {
-    products = (JSON.parse(file.text) as { products?: typeof products }).products ?? [];
-  } catch { /* not a product list, so nothing is offered */ }
-  return products.flatMap((p) => (p.handle && /^[\w-]+$/.test(p.handle) ? [{ url: `https://${host}/products/${p.handle}`, title: plain(p.title, 120) }] : []));
 }

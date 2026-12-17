@@ -1,13 +1,11 @@
 import * as cheerio from 'cheerio';
-import type { Candidate, StoreAdapter } from '@/retailers/contract';
+import type { StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost } from '@/retailers/shared';
 import { parseChart } from '@/server/import/chart';
 import { categoryFrom, plain, titleCase } from '@/server/import/facts';
 import type { ParsedVariant } from '@/server/import/types';
 
-const home = 'https://www.abercrombie.com';
 const MARKER = 'window["APOLLO_STATE__product-mfe-web-service-ProductPageFrontend-config"]';
-const PRODUCT = /\/shop\/us\/p\/[a-z0-9-]+-\d+/g;
 
 interface Prices { list?: { offerPriceUSD?: number } }
 interface Sku { productId?: string; sizePrimary?: string; sizeSecondary?: string | null; inventoryStatus?: string; prices?: Prices }
@@ -62,16 +60,6 @@ const abercrombie: StoreAdapter = {
       retailer: 'abercrombie', url, title, brand: 'Abercrombie & Fitch', country: 'US', currency: 'USD', variants, fetchedAt, notes, images, imageUrl: images[0] ?? null,
       category: categoryFrom(title) ?? undefined,
     }, text, charts);
-  },
-  /** One listing request. Product links only. */
-  async discover(net) {
-    const page = await net.get(`${home}/shop/us/mens-t-shirts-tops`);
-    const found = new Map<string, Candidate>();
-    for (const path of page.text.match(PRODUCT) ?? []) {
-      const url = `${home}${path}`;
-      if (!found.has(url)) found.set(url, { url, title: titleCase(path.split('/').at(-1)!.replace(/-\d+$/, '').replace(/-/g, ' ')) });
-    }
-    return [...found.values()].slice(0, 24);
   },
 };
 export default abercrombie;

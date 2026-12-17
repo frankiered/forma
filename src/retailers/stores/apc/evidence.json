@@ -1,6 +1,22 @@
 {
  "checks": [
   {
+   "url": "https://www.apc-us.com/",
+   "at": "2026-12-17T02:26:59.091Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 109,
+    "polo": 47,
+    "shirt": 92,
+    "knitwear": 116,
+    "jacket": 104,
+    "trousers": 49,
+    "jeans": 64,
+    "shorts": 13
+   }
+  },
+  {
    "url": "https://www.apc-us.com/products/kyle-t-shirt-coeio-h26929_jaa",
    "at": "2026-12-16T20:22:30.536Z",
    "method": "http",

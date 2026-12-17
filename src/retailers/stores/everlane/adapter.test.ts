@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest';
+import type { CategoryId } from '@/domain/categories';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { file, page } from './fixture';
+import { collection, file, page } from './fixture';
 
 const at = '2026-01-02T00:00:00.000Z';
 const address = 'https://www.everlane.com/products/sample-organic-crew-chalk';
@@ -32,5 +33,27 @@ describe('Everlane', () => {
     expect(chest).toMatchObject({ originalValue: 41, originalUnit: 'in', cm: 52.07 });
     expect(p.measurements.some((m) => m.size === 'M' && (m.originalValue === 38 || m.originalValue === 40))).toBe(false);
     expect(p.category).toBe('tshirt');
+  });
+  test('names the color and the garment when the title carries a fit and a color called after a coat', () => {
+    const chino = JSON.stringify({ ...(JSON.parse(file) as object), title: 'The Sample Chino | Trench Coat Khaki | Slim', type: 'Bottoms', tags: ['male', 'subcategory: pants'] });
+    const p = adapter.parse([{ url: address, text: chino, kind: 'data' }], address, at);
+    expect([p.category, p.variants[0]!.colour]).toEqual(['trousers', 'Trench Coat Khaki']);
+  });
+  test('lists men\'s pieces by the shop\'s own groups', async () => {
+    const shop: Net = { get: async (url) => ({ url, status: 200, contentType: 'application/json', text: collection, bytes: new Uint8Array(), fetchedAt: at }) };
+    const read = (garment: CategoryId) => adapter.lists!.read(shop, garment);
+    const tees = await read('tshirt');
+    expect(tees.map((p) => p.url)).toEqual(['sample-crew-navy', 'archive-crew-white'].map((h) => `https://www.everlane.com/products/${h}`));
+    expect(tees[0]).toMatchObject({ brand: 'Everlane', currency: 'USD', composition: '100% cotton' });
+    expect(tees[0]!.variants).toEqual([{ colour: 'Deep Navy', size: 'S', price: 40, availability: 'in_stock' }, { colour: 'Deep Navy', size: 'M', price: 40, availability: 'out_of_stock' }]);
+    expect((await read('trousers')).map((p) => p.variants)).toEqual([[{ colour: 'Trench Coat Khaki', size: '32', length: '30', price: 40, availability: 'in_stock' }]]);
+    expect((await read('jeans')).map((p) => p.variants[0]!.colour)).toEqual(['Indigo Rinse']);
+    expect((await read('knitwear')).map((p) => p.title)).toEqual(['The Sample Terry | Black']);
+    expect((await read('shirt')).map((p) => p.title)).toEqual(['The Sample Overshirt | Olive']);
+    expect(await read('jacket')).toEqual([]);
+  });
+  test('a page in place of the list gives no pieces', async () => {
+    const shop: Net = { get: async (url) => ({ url, status: 200, contentType: 'text/html', text: '<html>Back soon</html>', bytes: new Uint8Array(), fetchedAt: at }) };
+    expect(await adapter.lists!.read(shop, 'polo')).toEqual([]);
   });
 });

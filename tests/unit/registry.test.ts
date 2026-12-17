@@ -33,10 +33,10 @@ describe('the 55 stores', () => {
   });
   test.each(STORE_MANIFESTS.map((m) => [m.id, m] as const))('%s is fetched only if its record allows it', (id, m) => {
     const adapter = adapterFor(new URL(m.home));
-    if (!m.retrieval.includes('http')) expect([adapter.read, adapter.discover], id).toEqual([undefined, undefined]);
+    if (!m.retrieval.includes('http')) expect([adapter.read, adapter.lists], id).toEqual([undefined, undefined]);
     // A store that refuses us is never asked again by the app.
     if (m.capabilities.import.status === 'blocked') expect(m.retrieval, id).toEqual(['page']);
-    if (m.capabilities.discovery.status === 'blocked' || m.capabilities.discovery.status === 'unavailable') expect(adapter.discover, id).toBeUndefined();
+    if (m.capabilities.discovery.status === 'blocked' || m.capabilities.discovery.status === 'unavailable') expect(adapter.lists, id).toBeUndefined();
     if (['verified', 'partial'].includes(m.capabilities.import.status) && m.retrieval.includes('http')) expect(adapter.read, id).toBeTypeOf('function');
   });
   test.each(STORE_ADAPTERS.map((a) => [a.id, a] as const))('%s has an adapter with a fixture and a test', (id, a) => {

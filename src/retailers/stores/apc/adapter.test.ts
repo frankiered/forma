@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { pageHtml, productJs } from './fixture';
+import { collection, pageHtml, productJs } from './fixture';
 
 const u = 'https://www.apc-us.com/products/test-t-shirt-cotst-h99999_zza';
 const at = '2026-01-02T00:00:00.000Z';
@@ -38,5 +38,22 @@ describe('A.P.C.', () => {
     const net = fakeNet({});
     await expect(adapter.read!(net, 'https://www.apc-us.com/collections/men', {})).rejects.toThrow();
     expect(net.calls).toEqual([]);
+  });
+  test('lists men\'s pieces by the shop\'s own types, with the color without its code', async () => {
+    const shop: Net = { get: async (url) => ({ url, status: 200, contentType: 'application/json', text: collection, bytes: new Uint8Array(), fetchedAt: at }) };
+    const titles = async (garment: 'polo' | 'shirt' | 'knitwear' | 'jacket') => (await adapter.lists!.read(shop, garment)).map((p) => p.title);
+    const [tee, ...others] = await adapter.lists!.read(shop, 'tshirt');
+    expect(others).toEqual([]);
+    expect(tee).toMatchObject({ url: 'https://www.apc-us.com/products/test-tee-h1_zza', brand: 'A.P.C.', currency: 'USD', composition: '100% cotton', imageUrl: 'https://cdn.shopify.com/s/files/test-tee-h1_zza.jpg' });
+    expect(tee!.variants).toEqual([{ colour: 'Dark Navy', size: 'S', price: 95, availability: 'in_stock' }, { colour: 'Dark Navy', size: 'M', price: 95, availability: 'out_of_stock' }]);
+    expect([await titles('polo'), await titles('shirt'), await titles('knitwear'), await titles('jacket')]).toEqual([['Test polo shirt'], ['Test Overshirt'], ['Test Trucker Sweater'], []]);
+  });
+  test('a product page gives the same garment as the list, whatever its title says', () => {
+    const sweater = JSON.stringify({ ...(JSON.parse(productJs) as object), title: 'Test Trucker Sweater', type: 'Knitwear' });
+    expect(adapter.parse([{ url: u, text: sweater, kind: 'data' }], u, at).category).toBe('knitwear');
+  });
+  test('a page in place of the list gives no pieces', async () => {
+    const shop: Net = { get: async (url) => ({ url, status: 200, contentType: 'text/html', text: '<html>Back soon</html>', bytes: new Uint8Array(), fetchedAt: at }) };
+    expect(await adapter.lists!.read(shop, 'jeans')).toEqual([]);
   });
 });

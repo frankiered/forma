@@ -1,7 +1,6 @@
 import type { CategoryId } from '@/domain/categories';
 import type { Availability, ParsedProduct } from '@/server/import/types';
 import type { Net } from '@/server/net/problem';
-import type { ShoppingQuery } from '@/server/search/query';
 
 /** Raw material for a parser. `page` is the product page, `data` is a public data file, `panel` is one opened size guide. */
 export interface PageSource { url: string; text: string; kind: 'page' | 'data' | 'panel' }
@@ -16,8 +15,6 @@ export interface BrowserSteps {
   /** One button per size, when the panel shows a single size at a time. */
   sizeButtons?: string;
 }
-
-export interface Candidate { url: string; title: string }
 
 /** One piece as a store's own list shows it. What the list does not say is left out, and never guessed. */
 export interface ListedPiece {
@@ -42,7 +39,7 @@ export interface StoreLists {
 }
 
 /**
- * One store. Adapters are pure apart from `read`, `lists` and `discover`, which may only use the `net` they are given.
+ * One store. Adapters are pure apart from `read` and `lists`, which may only use the `net` they are given.
  * They also run on Deno, so no `node:` imports and no DOM.
  */
 export interface StoreAdapter {
@@ -59,8 +56,6 @@ export interface StoreAdapter {
   chosen?(url: URL, product: ParsedProduct): { colour: string; size: string } | null;
   /** The store's own lists of men's clothes, by garment. */
   lists?: StoreLists;
-  /** Product links for a request. Links only: each page is read and checked before it counts as a result. */
-  discover?(net: Net, query: ShoppingQuery): Promise<Candidate[]>;
   /** Address that opens this exact color and size at the shop, only when that was seen to work. */
   selectUrl?(url: string, choice: { colour: string; size: string }): string | null;
 }

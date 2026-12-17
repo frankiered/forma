@@ -16,3 +16,19 @@ export const page = `<html><head><script>Shopify.currency = {"active":"USD","rat
 ${table('size-guide', ['US Alpha Size', 'Chest', 'Neck'], [['S', ' 35 - 37"', ' 14.5"'], ['M', ' 38 - 40"', ' 15"'], ['L', ' 41 - 43"', ' 15.5"']], [['S', '88.9 - 94.0', '36.8'], ['M', '96.5 - 101.6', '38.1'], ['L', '104.1 - 109.2', '39.4']])}
 ${table('garment', ['POINT OF MEASURE', 'Garment: Length', 'Garment: Chest'], [['S', ' 27 3/4"', ' 38"'], ['M', ' 28 1/2"', ' 41"'], ['L', ' 29 1/4"', ' 44"']], [['S', '70.5', '96.5'], ['M', '72.4', '104.1'], ['L', '74.3', '111.8']])}
 </body></html>`;
+
+const piece = (handle: string, title: string, type: string, tags: string[], options: string[], variants: [string, string | null, boolean][]) => ({
+  handle, title, product_type: type, vendor: 'Everlane', tags, body_html: '<p>Invented. 100% cotton.</p>', images: [{ src: `https://cdn.shopify.com/s/files/${handle}.jpg` }],
+  options: options.map((name) => ({ name })), variants: variants.map(([option1, option2, available]) => ({ option1, option2, option3: null, price: '40.00', available })),
+});
+/** Every collection answers with the same invented pieces. Titles carry the color among a line and a fit, and one color is named after a coat. */
+export const collection = JSON.stringify({ products: [
+  piece('sample-crew-navy', 'The Sample Crew | Uniform | Deep Navy | Slim', 'Knit Tops', ['male', 'subcategory: tees and tanks'], ['Size'], [['S', null, true], ['M', null, false]]),
+  piece('archive-crew-white', 'Archive Sample Crew | White', 'Knit Tops', ['male', 'Style SKU: M-T-0001'], ['Size'], [['M', null, true]]),
+  piece('sample-tank-white', 'The Sample Tank | White', 'Knit Tops', ['male', 'subcategory: tees and tanks'], ['Size'], [['M', null, true]]),
+  piece('sample-terry-black', 'The Sample Terry | Black', 'Knit Tops', ['male', 'subcategory: sweatshirts'], ['Size'], [['M', null, true]]),
+  piece('sample-chino-khaki', 'The Sample Chino | Trench Coat Khaki | 30"', 'Bottoms', ['male', 'subcategory: pants'], ['Waist', 'Length'], [['32', '30', true]]),
+  piece('sample-jean-rinse', 'The Sample Fit | Indigo Rinse', 'Denim', ['male', 'subcategory: pants'], ['Waist', 'Length'], [['32', '32', true]]),
+  piece('sample-overshirt-olive', 'The Sample Overshirt | Olive', 'Outerwear', ['male', 'subcategory: casual ow'], ['Size'], [['M', null, true]]),
+  piece('womens-tee-white', 'The Sample Box-Cut Tee | White', 'Knit Tops', ['female', 'subcategory: tees and tanks'], ['Size'], [['M', null, true]]),
+] });

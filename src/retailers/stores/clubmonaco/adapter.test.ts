@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
+import type { CategoryId } from '@/domain/categories';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
 import { collectionFile, page, productFile } from './fixture';
@@ -43,10 +43,24 @@ describe('Club Monaco', () => {
     const p = adapter.parse([{ url: `${b}/products/${handle}`, text: productFile, kind: 'data' }], `${b}/products/${handle}`, at);
     expect(p.variants.every((v) => v.colour === '')).toBe(true);
   });
-  test('discover reads one collection file and returns only men\'s tees as links', async () => {
-    const net = fakeNet({ [`${b}/collections/mens-tees-shirts-sweaters/products.json?limit=40`]: collectionFile });
-    const found = await adapter.discover!(net, parseRequest('grey tee'));
-    expect(found.map((c) => c.url)).toEqual([`${b}/products/${handle}`, `${b}/products/sample-pocket-tee-222-410`]);
-    expect(net.calls).toHaveLength(1);
+  test('lists men\'s pieces, with the closest color name among the tags, and waist and length apart', async () => {
+    const shop: Net = { get: async (url) => ({ url, status: 200, contentType: 'application/json', text: collectionFile, bytes: new Uint8Array(), fetchedAt: at }) };
+    const read = (garment: CategoryId) => adapter.lists!.read(shop, garment);
+    const tees = await read('tshirt');
+    expect(tees).toHaveLength(1);
+    expect(tees[0]).toMatchObject({ url: `${b}/products/sample-tee-795000001-410`, title: 'Sample Tee', brand: 'Club Monaco', currency: 'USD', composition: '100% cotton' });
+    expect(tees[0]!.variants).toEqual([{ colour: 'Dark Navy', size: 'S', price: 98, availability: 'in_stock' }, { colour: 'Dark Navy', size: 'M', price: 98, availability: 'out_of_stock' }]);
+    expect((await read('trousers')).map((p) => p.variants)).toEqual([[{ colour: '', size: '32', length: '30', price: 98, availability: 'in_stock' }]]);
+    expect((await read('jacket')).map((p) => [p.title, p.variants[0]!.colour, p.variants[0]!.size, p.variants[0]!.length])).toEqual([['Sample Blazer', 'Charcoal', '40', 'Regular']]);
+    expect((await read('knitwear')).map((p) => p.title)).toEqual(['Merino Crew']);
+    expect([...(await read('shirt')), ...(await read('shorts'))]).toEqual([]);
+  });
+  test('a product page gives the same garment as the list', () => {
+    const crew = JSON.stringify({ ...(JSON.parse(productFile) as object), title: 'Merino Crew', type: 'Men-Sweaters' });
+    expect(adapter.parse([{ url: `${b}/products/${handle}`, text: crew, kind: 'data' }], `${b}/products/${handle}`, at).category).toBe('knitwear');
+  });
+  test('a page in place of the list gives no pieces', async () => {
+    const shop: Net = { get: async (url) => ({ url, status: 200, contentType: 'text/html', text: '<html>Back soon</html>', bytes: new Uint8Array(), fetchedAt: at }) };
+    expect(await adapter.lists!.read(shop, 'shirt')).toEqual([]);
   });
 });

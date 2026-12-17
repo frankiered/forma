@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { empty, listing, page } from './fixture';
+import { empty, page } from './fixture';
 
 const b = 'https://www.abercrombie.com';
 const at = '2026-01-02T00:00:00.000Z';
@@ -45,11 +44,5 @@ describe('Abercrombie & Fitch', () => {
     const p = adapter.parse([{ url: address, text: empty, kind: 'page' }], address, at);
     expect(p.title).toBe('');
     expect(p.variants).toEqual([]);
-  });
-  test('discover reads one listing and returns each product once, on the US shop only', async () => {
-    const net = fakeNet({ [`${b}/shop/us/mens-t-shirts-tops`]: listing });
-    const found = await adapter.discover!(net, parseRequest('tee'));
-    expect(found.map((c) => c.url)).toEqual([address, `${b}/shop/us/p/sample-pocket-tee-2002`]);
-    expect(net.calls).toHaveLength(1);
   });
 });

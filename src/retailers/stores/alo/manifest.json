@@ -17,8 +17,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "Shopify shop. Three guessed men's collection handles returned empty product lists, and no real men's T-shirt listing address was found, so discover is not implemented.",
+      "status": "verified",
+      "note": "Men's collections by garment from the public collection files, 2 to 3 requests each: 78 tees, 11 polos, 15 shirts, 194 knitwear, 92 jackets, 202 trousers, 122 shorts on 2026-12-16. Price in USD, color, size, stock and picture on every piece. The fabric is only on the product's own page. Each color is a piece of its own. Tank tops are left out, and there is no men's jeans collection. Only products of a type that starts with \"Men:\" count, so nothing for women gets in.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -45,6 +45,7 @@
   "notes": [
     "Shopify. Each colour has its own page and handle.",
     "Composition is read from the page's fabrication field, not from reviews.",
-    "Prices can differ by colour (sale colours)."
+    "Prices can differ by colour (sale colours).",
+    "Pieces for everyone carry both sizes (\"M MEN/L WOMEN\"); the men's size is kept."
   ]
 }

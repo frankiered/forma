@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import type { Net } from '@/server/net/problem';
 import alo from './adapter';
-import { URL_ALO, dataFile, page } from './fixture';
+import { URL_ALO, dataFile, page, shortSleeves } from './fixture';
 
 const at = '2026-12-16T00:00:00Z';
 const parse = (withPage = true) => alo.parse([{ url: URL_ALO, text: dataFile, kind: 'data' }, ...(withPage ? [{ url: URL_ALO, text: page, kind: 'page' as const }] : [])], URL_ALO, at);
@@ -21,6 +22,10 @@ describe('alo', () => {
     expect(p.variants[0]!.gtin).toBe('000000000017');
     expect(p.variants[2]!.gtin).toBeUndefined();
   });
+  it('takes a crewneck of the type for tops as a tee, as the list does', () => {
+    const crew = JSON.stringify({ ...(JSON.parse(dataFile) as object), title: 'Sample Runner With Hood - Black' });
+    expect([parse().category, alo.parse([{ url: URL_ALO, text: crew, kind: 'data' }], URL_ALO, at).category]).toEqual(['tshirt', 'knitwear']);
+  });
   it('takes composition from the fabric field of the page, not from review text', () => {
     const p = parse();
     expect(p.composition).toBe('90% Polyester, 10% Elastane');
@@ -31,5 +36,16 @@ describe('alo', () => {
     const p = parse();
     expect(p.measurements).toEqual([]);
     expect(p.bodyRanges).toEqual([]);
+  });
+  it('lists men\'s pieces by garment, with the men\'s size of pieces for everyone, and nothing for women', async () => {
+    const listed = (text: string): Net => ({ get: async (url) => ({ url, status: 200, contentType: 'application/json', text, bytes: new Uint8Array(), fetchedAt: at }) });
+    const tees = await alo.lists!.read(listed(shortSleeves), 'tshirt');
+    expect(tees.map((p) => [p.url, p.brand, p.currency, p.variants.map((v) => [v.colour, v.size, v.price, v.availability])])).toEqual([
+      ['https://www.aloyoga.com/products/m1-sample-crewneck-black', 'Alo Yoga', 'USD', [['Black', 'S', 78, 'in_stock'], ['Black', 'M', 78, 'out_of_stock']]],
+      ['https://www.aloyoga.com/products/m2-sample-crewneck-navy', 'Alo Yoga', 'USD', [['Navy', 'M', 68, 'in_stock']]],
+    ]);
+    expect((await alo.lists!.read(listed(shortSleeves), 'shirt')).map((p) => p.title)).toEqual(['Sample Button Down Shirt - White']);
+    expect((await alo.lists!.read(listed(shortSleeves), 'knitwear')).map((p) => p.title)).toEqual(['Sample Runner With Hood - Black']);
+    expect(await alo.lists!.read(listed('<html>Back soon</html>'), 'tshirt')).toEqual([]);
   });
 });

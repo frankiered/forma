@@ -4,7 +4,7 @@ import { adapterFor } from '@/retailers';
 const url = 'https://shop.mango.com/us/en/p/men/t-shirts/invented-tee_00000000';
 const adapter = adapterFor(new URL(url));
 test('Mango is never asked for a page, and the open page is read under its own label', () => {
-  expect([adapter.id, adapter.read, adapter.discover]).toEqual(['mango', undefined, undefined]);
+  expect([adapter.id, adapter.read, adapter.lists]).toEqual(['mango', undefined, undefined]);
   // Invented product data in the public schema.org format. No real Mango page has been seen.
   const p = adapter.parse([{ url, kind: 'page', text: `<script type="application/ld+json">{"@type":"Product","name":"Invented crew tee","color":"navy","size":"M","material":"100% cotton","offers":{"@type":"Offer","price":"58.00","priceCurrency":"USD","availability":"https://schema.org/InStock"}}</script>` }], url, '2026-12-16T12:00:00.000Z');
   expect(p).toMatchObject({ retailer: 'mango', brand: 'Mango', title: 'Invented crew tee', composition: '100% cotton', measurements: [] });

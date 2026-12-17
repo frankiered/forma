@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
+import type { CategoryId } from '@/domain/categories';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter, { colourways } from './adapter';
-import { hub, listing, pageData, product } from './fixture';
+import { collection, hub, pageData, product } from './fixture';
 
 const b = 'https://www.buckmason.com';
 const fakeNet = (pages: Record<string, string>): Net & { calls: string[] } => {
@@ -50,12 +50,33 @@ describe('Buck Mason', () => {
     expect(p.variants.find((v) => v.colour === 'Navy' && v.size === 'M')!.availability).toBe('unknown');
     expect(p.variants.find((v) => v.colour === 'White')!.availability).toBe('out_of_stock');
   });
-  test('discover reads the tee listing and only available colours of our own links', async () => {
-    const net = fakeNet({ [`${b}/mens/tops/tees.md`]: listing, [`${b}/products/test-tee.md`]: hub, [`${b}/products/boxy-heavy-tee.md`]: hub });
-    const found = await adapter.discover!(net, parseRequest('curved hem tee'));
-    expect(found.every((c) => c.url.startsWith(`${b}/products/`))).toBe(true);
-    expect(found[0]).toMatchObject({ url: `${b}/products/navy-test-tee` });
-    expect(found.some((c) => /white/i.test(c.title))).toBe(false);
-    expect(net.calls.every((u) => u.startsWith(b))).toBe(true);
+  test('a wash called by a code gets the shop\'s color group, and a suit size is read as size and length', () => {
+    const url = `${b}/products/d035-test-jean`;
+    const md = product.replace('title: "Navy Test Curved Hem Tee"', 'title: "D035 Test Jean"').replace('color: "navy"', 'color: "d035"\ncategory: "Jeans"').replace('- M: in stock', '- 40R: in stock');
+    const sheet = { handle: 'd035-test-jean', sizing: { sizing_table_garment: '<table><tr><th>Size</th><th>Chest</th></tr><tr><th>40R</th><td>21</td></tr></table>', measurement_copy_garment: 'Garment dimensions in inches.' },
+      product_line: { name: 'Test Jean', colors: { standard: [{ name: 'd035', handle: 'd035-test-jean', group: 'Blues' }] } } };
+    const p = adapter.parse([{ url, text: md, kind: 'page' }, { url, text: JSON.stringify({ result: { data: { product: sheet } } }), kind: 'data' }], url, at);
+    expect(p).toMatchObject({ title: 'Test Jean', category: 'jeans' });
+    expect(p.variants).toContainEqual(expect.objectContaining({ colour: 'Blue (D035)', size: '40', length: 'Regular', availability: 'in_stock' }));
+    expect(p.measurements.map((m) => m.size)).toEqual(['40 Regular']);
+  });
+  test('lists men\'s pieces from the page data of the collections', async () => {
+    const net: Net = { get: async (url) => ({ url, status: 200, contentType: 'application/json', text: collection, bytes: new Uint8Array(), fetchedAt: at }) };
+    const read = (garment: CategoryId) => adapter.lists!.read(net, garment);
+    expect(await read('tshirt')).toEqual([{
+      url: `${b}/products/navy-test-tee`, title: 'Navy Test Curved Hem Tee', brand: 'Buck Mason', category: 'tshirt', currency: 'USD', text: 'standard fit. Cotton. curved hem',
+      imageUrl: 'https://cdn.shopify.com/s/files/1/0123/5065/2473/files/navy-test-tee.jpg?v=1',
+      variants: [{ colour: 'Navy', size: 'M', price: 48, availability: 'in_stock' }, { colour: 'Navy', size: 'L', price: 48, availability: 'out_of_stock' }],
+    }]);
+    expect((await read('jeans')).map((p) => [p.title, p.variants[0]!.colour, p.variants[0]!.price])).toEqual([['Test Jean', 'Blue (D035)', 228]]);
+    expect((await read('jacket')).map((p) => [p.title, p.variants[0]!.size, p.variants[0]!.length])).toEqual([['Grey Test Jacket', '40', 'Regular']]);
+    expect((await read('trousers')).map((p) => p.title)).toEqual(['Black Test Sweatpant']);
+    expect((await read('shirt')).map((p) => p.title)).toEqual(['Oat Felted Field Shirt']);
+    expect(await read('knitwear')).toEqual([]);
+  });
+  test('an unexpected page gives no pieces, and a shop that answers nothing is an error', async () => {
+    const odd = (text: string): Net => ({ get: async (url) => ({ url, status: 200, contentType: 'text/html', text, bytes: new Uint8Array(), fetchedAt: at }) });
+    for (const text of ['<html>Back soon</html>', 'null', '{"result":{"data":{"collection":null}}}']) expect(await adapter.lists!.read(odd(text), 'tshirt')).toEqual([]);
+    await expect(adapter.lists!.read(fakeNet({}), 'tshirt')).rejects.toThrow('No page');
   });
 });

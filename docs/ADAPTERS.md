@@ -12,11 +12,21 @@ One folder per store: `src/retailers/stores/<id>/`. The types are in `src/retail
 
 ## Order of work
 1. Find out what the store runs on. `cd worker && python -m forma_worker get https://<host>/robots.txt` first, then one product page. The saved JSON path is printed; read the page from there.
-2. Reuse before writing. `shopifyStore({ id, label, host, brand })` from `src/retailers/shopify.ts` covers Shopify shops. `linkedProduct` reads schema.org data. `assemble`, `tableCharts`, `sizesOf` and `visibleText` are in `src/retailers/shared.ts`. `openPageStore` from `src/retailers/open-page.ts` is for a store that refuses tools: it only reads the page a person has open. `resaleStore` and `sellerMeasurements` in `src/retailers/resale.ts` are for one-off used items. `collectionLinks` in `shopify.ts` lists a Shopify collection. Fabric, barcode and country come from `compositionFrom`, `gtinFrom` and `countryFrom` in `src/server/import/facts.ts`; do not write your own. `stores/buckmason`, `stores/zara` and `stores/massimodutti` are worked examples.
+2. Reuse before writing. `shopifyStore({ id, label, host, brand })` from `src/retailers/shopify.ts` covers Shopify shops. `linkedProduct` reads schema.org data. `assemble`, `tableCharts`, `sizesOf` and `visibleText` are in `src/retailers/shared.ts`. `openPageStore` from `src/retailers/open-page.ts` is for a store that refuses tools: it only reads the page a person has open. `resaleStore` and `sellerMeasurements` in `src/retailers/resale.ts` are for one-off used items. Fabric, barcode and country come from `compositionFrom`, `gtinFrom` and `countryFrom` in `src/server/import/facts.ts`; do not write your own. `stores/buckmason`, `stores/zara` and `stores/massimodutti` are worked examples.
 3. Write the failing test, then the adapter. Run `npx vitest run src/retailers/stores/<id>`.
 4. `npm run registry`, then check one or two real men's T-shirt pages with `npm run check:store -- <id> <url> --save`.
-5. If you wrote `discover`, prove it with `npm run check:store -- <id> "cotton t-shirt" --discover --save`.
+5. Write `lists` (below) and prove them with `npm run check:store -- <id> all --lists --save`.
 6. Fill in the manifest from what you saw. `npm run coverage -- --check` names every `verified` that no saved check supports.
+
+## Lists: what the store sells, by garment
+Searches are answered from lists, so a store without `lists` is found only by its links. A list gives a whole garment in one to three requests, with name, price, currency, colors, sizes, stock and a picture. The types are `StoreLists` and `ListedPiece` in `contract.ts`.
+
+- Garments: `tshirt polo shirt knitwear jacket trousers jeans shorts`. Hoodies, sweatshirts and sweaters are `knitwear`. Coats and blazers are `jacket`. Chinos and joggers are `trousers`. Overshirts are `shirt` unless the name says jacket. Men's and unisex pieces only.
+- **Shopify shops:** the `lists` option of `shopifyStore`. `https://<host>/collections.json?limit=250` names the collections. `stores/jamesperse` is the worked example. `only` leaves out women's clothes, `sizes` translates size names, `colourFrom` finds a color that is only in the name or the tags.
+- **Other shops:** read the data inside the public listing page (embedded state, schema.org) before its markup. `stores/boggi` is the worked example.
+- **Prices:** compare one listed price with the product's own page before you set the currency. Two stores answered their plain address with British prices, and both looked fine. `npx tsx scripts/check-live-prices.mts <secrets file> 2 <id>` does this for what is online.
+- Without sizes in the list: one variant for each color, with size `''` and stock `unknown`. A color that has its own picture goes in `pictures`.
+- Limits: 2 seconds of processor time, 256 MB and 4 MB for an answer. At most 300 pieces for a garment. Patterns on the raw text are safer than loading several MB into cheerio.
 
 ## Rules
 - **Network:** only through `python -m forma_worker` or `npm run check:store`. They share one queue with every other agent. Never use curl, WebFetch, or your own script on a store. At most about six requests per store.

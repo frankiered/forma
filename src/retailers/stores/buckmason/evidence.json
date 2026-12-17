@@ -2,6 +2,22 @@
  "checks": [
   {
    "url": "https://www.buckmason.com/",
+   "at": "2026-12-17T02:27:14.011Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 94,
+    "polo": 8,
+    "shirt": 46,
+    "knitwear": 58,
+    "jacket": 58,
+    "trousers": 37,
+    "jeans": 21,
+    "shorts": 12
+   }
+  },
+  {
+   "url": "https://www.buckmason.com/",
    "at": "2026-12-16T20:29:39.650Z",
    "method": "http",
    "query": "heavy cotton tee",

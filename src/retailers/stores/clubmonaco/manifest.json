@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the men's tees collection file (collections/mens-tees-shirts-sweaters/products.json?limit=40) gave 12 tees of 40 products on 2026-12-16. Links only. The tee list is filtered by product type and title.",
+      "note": "Men's collections by garment from the public collection files, 2 to 3 requests each: 24 tees, 12 polos, 25 shirts, 24 knitwear, 12 jackets, 32 trousers, 3 jeans, 17 shorts on 2026-12-16. Price in USD, size and stock on every piece, the color on all but two and a picture on all but one. Most pieces were sold out: 25 of 149 had a size in stock. Tank tops, ties and a few pieces that say nowhere what they are stay out. Men's clothes are told by their style number (795...), because a women's coat lay in the men's list.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -42,8 +42,9 @@
     }
   },
   "notes": [
-    "Color comes from the page's schema.org ProductGroup, not the product file.",
-    "robots.txt disallows */search for crawlers, so the search address is a link for the person only; discovery uses the collection file instead.",
-    "Read from the US storefront (Shopify.country US, USD) on 2026-12-16."
+    "On a product page the color comes from the page's schema.org ProductGroup. In the lists it comes from the product's tags, where the closest name wins (\"Navy\" over \"Blue\").",
+    "robots.txt disallows */search for crawlers, so the search address is a link for the person only; the collection files are used instead.",
+    "Read from the US storefront (Shopify.country US, USD) on 2026-12-16.",
+    "Sizes such as \"32/30\" and \"40R\" are kept as size and length."
   ]
 }

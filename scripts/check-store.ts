@@ -1,6 +1,5 @@
 // Live check of one product page, through the shared worker queue and nothing else.
 // npm run check:store -- <store id> <product url> [--browser] [--fresh] [--save]
-// npm run check:store -- <store id> "linen t-shirt" --discover [--save]
 // npm run check:store -- <store id> <garment, or all> --lists [--save]        garments: tshirt polo shirt knitwear jacket trousers jeans shorts
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -8,14 +7,13 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { readerOf, storeById, storeFor } from '@/retailers';
 import type { ListedPiece, PageSource } from '@/retailers/contract';
-import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net, type ProblemCode } from '@/server/net/problem';
 
 const [id, raw, ...flags] = process.argv.slice(2);
 const store = storeById(id ?? '');
 if (!store || !raw) throw new Error('Use: npm run check:store -- <store id> <product url> [--browser] [--fresh] [--save]');
-const [discover, lists] = [flags.includes('--discover'), flags.includes('--lists')];
-const url = new URL(discover || lists ? store.home : raw);
+const lists = flags.includes('--lists');
+const url = new URL(lists ? store.home : raw);
 if (storeFor(url)?.id !== store.id) throw new Error(`That address does not belong to ${store.id}. Run npm run registry if its hosts are new.`);
 const adapter = readerOf(store);
 
@@ -33,7 +31,6 @@ const net: Net = {
 };
 
 async function main() {
-  if (discover) return save(await find(raw!));
   if (lists) return save(await list(raw!));
   const address = adapter.canonical(url);
   const method = flags.includes('--browser') ? 'browser' : 'http';
@@ -59,18 +56,6 @@ async function main() {
     record = { url: address, at, method, ok: false, code: error.code, message: error.message };
   }
   save(record);
-}
-
-async function find(words: string): Promise<Record<string, unknown>> {
-  if (!adapter.discover) throw new Error('This adapter has no discover.');
-  const seen = { url: url.href, at: new Date().toISOString(), method: 'http', query: words };
-  try {
-    const links = (await adapter.discover(net, parseRequest(words))).map((c) => c.url).slice(0, 20);
-    return { ...seen, ok: links.length > 0, discovered: links };
-  } catch (error) {
-    if (!(error instanceof FetchProblem)) throw error;
-    return { ...seen, ok: false, code: error.code, message: error.message, discovered: [] };
-  }
 }
 
 /** Reads the store's own lists and says what is in them. An address that the store's reader would write differently is a mistake. */

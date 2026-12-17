@@ -13,7 +13,7 @@ describe('ralphlauren', () => {
   });
   it('has no request path of its own, because the shop refuses automated reading', () => {
     expect(ralphlauren.read).toBeUndefined();
-    expect(ralphlauren.discover).toBeUndefined();
+    expect(ralphlauren.lists).toBeUndefined();
   });
   it('reads identity, variants and stock from the standard product data of the open page', () => {
     const p = parse();
