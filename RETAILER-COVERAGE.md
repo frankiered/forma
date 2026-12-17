@@ -1,6 +1,6 @@
 # Store coverage
 
-Generated on 2026-12-17 by `npm run coverage` from each store's record and saved live checks. Counts are out of 55.
+Generated on 2026-12-17 by `npm run coverage` from each store's record and saved live checks. Counts are out of 62.
 
 - **Verified:** a real page gave the right answer on the date shown.
 - **Partial:** works with the gap that is named.
@@ -10,11 +10,11 @@ Generated on 2026-12-17 by `npm run coverage` from each store's record and saved
 
 | | Verified | Partial | Blocked | Unavailable | Untested |
 |---|---|---|---|---|---|
-| Find products | 24 | 0 | 29 | 2 | 0 |
-| Read a product | 26 | 4 | 25 | 0 | 0 |
-| Sizes and colors | 25 | 5 | 8 | 1 | 16 |
-| Stock | 20 | 10 | 8 | 0 | 17 |
-| Garment measurements | 5 | 11 | 10 | 9 | 20 |
+| Find products | 29 | 5 | 26 | 2 | 0 |
+| Read a product | 33 | 4 | 25 | 0 | 0 |
+| Sizes and colors | 32 | 5 | 8 | 1 | 16 |
+| Stock | 27 | 10 | 8 | 0 | 17 |
+| Garment measurements | 5 | 12 | 10 | 9 | 26 |
 
 The online service itself read a product page at 27 of the 28 stores where it was tried. The other checks were made from a computer at home.
 
@@ -25,11 +25,13 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 | A.P.C. | verified | verified | verified | verified | unavailable |
 | Abercrombie & Fitch | blocked | partial | partial | partial | partial |
 | Alo | verified | verified | verified | verified | unavailable |
+| Arc'teryx ReGEAR | partial | verified | verified | verified | untested |
 | Banana Republic | verified | verified | verified | verified | untested |
 | Bloomingdale’s | blocked | blocked | untested | untested | untested |
 | Boggi Milano | verified | verified | verified | partial | partial |
 | Brunello Cucinelli | blocked | blocked | untested | untested | untested |
 | Buck Mason | verified | verified | verified | partial | verified |
+| Carhartt Reworked | verified | verified | verified | verified | untested |
 | Club Monaco | verified | verified | verified | verified | unavailable |
 | COS | blocked | blocked | blocked | blocked | blocked |
 | Cuts | verified | verified | partial | verified | untested |
@@ -38,15 +40,20 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 | Everlane | verified | verified | verified | verified | verified |
 | Farfetch | blocked | blocked | untested | untested | untested |
 | FWRD | blocked | blocked | untested | untested | untested |
+| Geartrade | verified | verified | verified | verified | untested |
 | Grailed | blocked | blocked | untested | untested | untested |
+| INA NYC | partial | verified | verified | verified | untested |
 | J.Crew | verified | verified | verified | verified | blocked |
 | James Perse | verified | verified | verified | verified | unavailable |
 | John Smedley | blocked | blocked | blocked | blocked | blocked |
+| Justin Reed | verified | verified | verified | verified | partial |
+| Levi's SecondHand | verified | verified | verified | verified | untested |
 | Loro Piana | blocked | blocked | untested | untested | untested |
 | Luca Faloni | verified | verified | verified | partial | verified |
 | lululemon | blocked | blocked | untested | untested | untested |
 | Mango Man | blocked | blocked | blocked | blocked | blocked |
-| Massimo Dutti | blocked | partial | partial | partial | partial |
+| Marrkt | verified | verified | verified | verified | untested |
+| Massimo Dutti | partial | partial | partial | partial | partial |
 | MR PORTER | blocked | blocked | untested | untested | untested |
 | Mytheresa | blocked | blocked | untested | untested | untested |
 | Neiman Marcus | blocked | blocked | untested | untested | untested |
@@ -54,7 +61,7 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 | Nordstrom | blocked | blocked | untested | untested | untested |
 | Orlebar Brown | verified | verified | verified | verified | unavailable |
 | Pini Parma | verified | verified | verified | verified | untested |
-| Poshmark | blocked | verified | verified | partial | partial |
+| Poshmark | partial | verified | verified | partial | partial |
 | Proper Cloth | unavailable | blocked | unavailable | untested | untested |
 | rag & bone | verified | verified | verified | verified | partial |
 | Ralph Lauren | blocked | blocked | blocked | blocked | blocked |
@@ -75,7 +82,7 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 | Vince | verified | verified | verified | partial | partial |
 | Vuori | unavailable | verified | verified | verified | partial |
 | YOOX | blocked | blocked | untested | untested | untested |
-| Zara | blocked | partial | partial | partial | partial |
+| Zara | partial | partial | partial | partial | partial |
 | Zegna | verified | partial | partial | partial | partial |
 
 ## Gaps and evidence
@@ -122,6 +129,18 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 - Checked 2026-12-17 by ordinary request: <https://www.aloyoga.com/> gave lists with 78 t-shirt, 11 polo, 15 shirt, 194 knitwear, 92 jacket, 202 trousers, 122 shorts.
 - Checked 2026-12-16 by ordinary request: <https://www.aloyoga.com/products/m1205r-conquer-reform-crewneck-short-sleeve-black> gave title, fabric, 5 sizes, price, stock.
 - Online service, 2026-12-16: title, fabric, 5 sizes, price, stock, in 3.1 s
+
+### Arc'teryx ReGEAR
+
+- Find products, partial 2026-12-16: Public collection files, 1 to 2 requests for each garment: 43 tees, 8 polos, 9 shirts, 29 knitwear, 95 jackets, 75 trousers, 47 shorts on 2026-12-16. Size, color and stock on every piece. The currency is taken to be USD and was not seen on any page of the shop. Insulated jackets have a collection that was not read.
+- Read a product, verified 2026-12-17: One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.
+- Sizes and colors, verified 2026-12-17: On that page each size has its own price and stock. The lists have sizes too.
+- Stock, verified 2026-12-17: In stock and sold out were both read on that page.
+- Garment measurements, untested: No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.
+- Arc'teryx's own second-hand shop. The same size in two states is shown once, at its lower price.
+- The brand calls tees shirts. Tee or shirt is decided from the name and the description, and what neither settles is left out, as are tanks and bibs.
+- Checked 2026-12-17 by cloud: <https://www.resale.arcteryx.com/products/diode-mx-pant-mens_x000009124_gnosis> gave title, 3 sizes, price, stock.
+- Checked 2026-12-17 by ordinary request: <https://www.resale.arcteryx.com/> gave lists with 43 t-shirt, 8 polo, 9 shirt, 29 knitwear, 95 jacket, 75 trousers, 47 shorts.
 
 ### Banana Republic
 
@@ -193,6 +212,19 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 - Checked 2026-12-16 by ordinary request: <https://www.buckmason.com/products/black-field-spec-90s-boxy-heavy-tee> gave title, fabric, 6 sizes, price, stock, 18 measurements.
 - Checked 2026-12-16 by ordinary request: <https://www.buckmason.com/products/field-spec-90s-boxy-heavy-tee> gave title, fabric, 6 sizes, price, stock.
 - Online service, 2026-12-16: title, fabric, 6 sizes, price, stock, 18 measurements, in 1.6 s
+
+### Carhartt Reworked
+
+- Find products, verified 2026-12-16: Public collection files, 1 to 3 requests for each garment: 160 shirts, 140 knitwear, 196 jackets, 89 trousers, 37 jeans, 24 shorts on 2026-12-16. No tees or polos: no collection for them was read. Price in USD, size, stock and picture on every piece; 28 have no color. 2 styles were compared with the shop's home page and their prices agree.
+- Read a product, verified 2026-12-17: One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.
+- Sizes and colors, verified 2026-12-17: On that page each size has its own price and stock. The lists have sizes too.
+- Stock, verified 2026-12-17: In stock and sold out were both read on that page.
+- Garment measurements, untested: No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.
+- Carhartt's own second-hand shop. The same size in two states is shown once, at its lower price.
+- Factory Seconds are new pieces with a flaw, so no condition is given for them.
+- A dungaree is filed under trousers, and under jeans when it is made of denim. Bibs and coveralls are left out.
+- Checked 2026-12-17 by cloud: <https://reworked.carhartt.com/products/monterey-jacket_105751_b47> gave title, 7 sizes, price, stock.
+- Checked 2026-12-17 by ordinary request: <https://reworked.carhartt.com/> gave lists with 160 shirt, 140 knitwear, 196 jacket, 89 trousers, 37 jeans, 24 shorts.
 
 ### Club Monaco
 
@@ -308,6 +340,19 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 - Checked 2026-12-16 by ordinary request: <https://www.fwrd.com/product-amiri-staggered-logo-tee-in-black/AMIF-MS422/> gave refused (blocked).
 - Checked 2026-12-16 by ordinary request: <https://www.fwrd.com/category-mens-tees-tanks/> gave refused (not_found).
 
+### Geartrade
+
+- Find products, verified 2026-12-16: Public collection files, 1 to 2 requests for each garment: 148 tees, 148 polos, 147 shirts, 174 knitwear, 126 jackets, 114 trousers, 115 jeans, 145 shorts on 2026-12-16. Price in USD, color, stock and picture on every piece, and a size on all but 12. 3 prices were compared with the shop's home page and all agree. Each collection is read to its first 150 pieces.
+- Read a product, verified 2026-12-17: One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.
+- Sizes and colors, verified 2026-12-17: On that page each size has its own price. The lists have sizes too.
+- Stock, verified 2026-12-17: In stock was read on that page. No sold piece was opened.
+- Garment measurements, untested: No product page of this shop was opened, so this is proven with invented pages only. Numbers in the text are read only when the seller names the measurement and writes the unit.
+- Used outdoor clothes. The vendor in the files is the shop, so the maker comes from its tag "Brand:" in the spelling of the title. A few of those tags are wrong at the shop itself.
+- The condition is read from the sentence "is in Good condition". New and New With Tags count as new. A sales sample is neither, so nothing is said about it.
+- Women's and boys' pieces that lie in the men's collections are left out.
+- Checked 2026-12-17 by cloud: <https://www.geartrade.com/products/lacoste-classic-fit-original-l1212-polo-mens-1723328> gave title, fabric, 1 size, price, stock.
+- Checked 2026-12-17 by ordinary request: <https://www.geartrade.com/> gave lists with 148 t-shirt, 148 polo, 147 shirt, 174 knitwear, 126 jacket, 114 trousers, 115 jeans, 145 shorts.
+
 ### Grailed
 
 - Find products, blocked 2026-12-16: robots.txt returned 403 through the worker.
@@ -318,6 +363,19 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 - Blocked on 2026-12-16; no other client was tried.
 - Condition, seller and sold come from schema.org when the page carries them. Real page structure unknown.
 - Checked 2026-12-16 by ordinary request: <https://www.grailed.com/robots.txt> gave refused (blocked).
+
+### INA NYC
+
+- Find products, partial 2026-12-16: One collection holds everything for men, 1 request for each garment: 26 jackets, 12 knitwear, 3 shirts, 3 trousers, 1 tee, 1 polo, and no jeans or shorts on 2026-12-16. A small shop. One price, size and currency was compared with its own page and agrees.
+- Read a product, verified 2026-12-16: Product file and page read once: title, maker, price in USD, size, color, condition, two pictures. Checked on a leather jacket.
+- Sizes and colors, verified 2026-12-16: One size for each piece, from the option or from the text.
+- Stock, verified 2026-12-16: In stock was read from the product file. No sold piece was opened.
+- Garment measurements, untested: The one page that was opened gives no measurements.
+- The condition is the shop's own rating from 1 to 5, written in words. Its 1 means new or like new, so even that counts as used.
+- The garment comes from the title, because one tag covers shirts and sweaters. Suits are left out.
+- Where the text names no color, the plain color from the tags is taken.
+- Checked 2026-12-17 by ordinary request: <https://inanyc.com/products/1022-617> gave title, 1 size, price, stock.
+- Checked 2026-12-17 by ordinary request: <https://inanyc.com/> gave lists with 1 t-shirt, 1 polo, 3 shirt, 12 knitwear, 26 jacket, 3 trousers, 0 jeans, 0 shorts.
 
 ### J.Crew
 
@@ -366,6 +424,30 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 - Checked 2026-12-16 by ordinary request: <https://www.johnsmedley.com/robots.txt> gave refused (rate_limited).
 - Checked 2026-12-16 by ordinary request: <https://www.johnsmedley.com/robots.txt> gave refused (rate_limited).
 - Checked 2026-12-16 by ordinary request: <https://www.johnsmedley.com/robots.txt> gave refused (rate_limited).
+
+### Justin Reed
+
+- Find products, verified 2026-12-16: Public collection files, 1 to 2 requests for each garment: 140 tees, 4 polos, 81 shirts, 223 knitwear, 152 jackets, 119 trousers, 104 jeans, 77 shorts on 2026-12-16. Price in USD, size, stock and picture on every piece. 3 prices were compared with the shop's home page and all agree. The condition is never stated.
+- Read a product, verified 2026-12-17: One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.
+- Sizes and colors, verified 2026-12-17: On that page each size has its own price. The lists have sizes too.
+- Stock, verified 2026-12-17: In stock was read on that page. No sold piece was opened.
+- Garment measurements, partial 2026-12-17: The waist of one piece was read from the shop's words. Rise, inseam and leg opening are not read.
+- Consigned and archive designer clothes at high prices. The shop never says whether a piece was worn, so no condition is given.
+- Only pieces tagged for men and not also for women are listed. Children's sizes, overalls and leggings are left out.
+- Checked 2026-12-17 by cloud: <https://justinreed.com/products/chrome-hearts-nylon-leather-double-knee-carpenter-shorts-14> gave title, fabric, 1 size, price, stock, 1 measurement.
+- Checked 2026-12-17 by ordinary request: <https://justinreed.com/> gave lists with 140 t-shirt, 4 polo, 81 shirt, 223 knitwear, 152 jacket, 119 trousers, 104 jeans, 77 shorts.
+
+### Levi's SecondHand
+
+- Find products, verified 2026-12-16: Public collection files, 2 to 3 requests for each garment: 72 jeans, 22 jackets, 36 shorts on 2026-12-16. It sells no other garment of the eight that was found. The jeans are read to their first 300 products, and most of those are for women. Price in USD, size, stock and picture on every piece. 20 prices were compared with the shop's home page and all agree.
+- Read a product, verified 2026-12-17: One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.
+- Sizes and colors, verified 2026-12-17: On that page each size has its own price and stock. The lists have sizes too.
+- Stock, verified 2026-12-17: In stock and sold out were both read on that page.
+- Garment measurements, untested: No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.
+- Levi's own second-hand shop. One product is a style in one color, with a size and a state for each piece that came back. The same size in two states is shown once, at its lower price.
+- Older pieces are tagged for men and women both. They are left out unless the title says men.
+- Checked 2026-12-17 by cloud: <https://secondhand.levi.com/products/trucker-jacket_723340130_medium-stonewash> gave title, 4 sizes, price, stock.
+- Checked 2026-12-17 by ordinary request: <https://secondhand.levi.com/> gave lists with 72 jeans, 22 jacket, 36 shorts.
 
 ### Loro Piana
 
@@ -417,14 +499,29 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 - Checked 2026-12-16 by ordinary request: <https://shop.mango.com/sitemap.xml> gave refused (rate_limited).
 - Checked 2026-12-16 by ordinary request: <https://shop.mango.com/robots.txt> gave refused (rate_limited).
 
+### Marrkt
+
+- Find products, verified 2026-12-16: Public collection files, 2 to 3 requests for each garment: 147 tees, 147 polos, 139 shirts, 295 knitwear, 249 jackets (101 name leather), 145 trousers, 147 jeans, 148 shorts on 2026-12-16. Price, size, color, stock and picture on every piece. 10 prices were compared with the shop's home page and all agree. Each collection is read to its first 150 pieces.
+- Read a product, verified 2026-12-17: One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.
+- Sizes and colors, verified 2026-12-17: On that page each size has its own price. The lists have sizes too.
+- Stock, verified 2026-12-17: In stock was read on that page. No sold piece was opened.
+- Garment measurements, untested: No product page of this shop was opened, so this is proven with invented pages only. Numbers in the text are read only when the seller names the measurement and writes the unit.
+- Pre-owned menswear from a shop in Britain. It shows each visitor their own money, and the lists do not say which, so the currency is read from its home page in the same run. It was USD here; another server may see another one.
+- The shop's tags hold the names of its sellers. Only the garment, the condition and the mark for women are read from the tags.
+- New With Tags counts as new, every other stated condition as used. A piece without one says nothing.
+- Waist and inseam come from the title, where the shop writes what it measured. The size on the label stands in the text.
+- Checked 2026-12-17 by cloud: <https://www.marrkt.com/products/mhl-loopback-track-top> gave title, fabric, 1 size, price, stock.
+- Checked 2026-12-17 by ordinary request: <https://www.marrkt.com/> gave lists with 147 t-shirt, 147 polo, 139 shirt, 295 knitwear, 249 jacket, 145 trousers, 147 jeans, 148 shorts.
+
 ### Massimo Dutti
 
-- Find products, blocked 2026-12-16: The shop refuses ordinary requests, so no search or listing is read.
+- Find products, partial 2026-12-16: The shop refuses ordinary requests. Its sections for men are read once a day in an ordinary Chrome window on the owner’s computer, from what the pages themselves load: colors, sizes, prices, stock and most garment measurements.
 - Read a product, partial 2026-12-16: read from a page opened in a real browser; ordinary requests are refused. Title, reference and image come from the page schema.org data.
 - Sizes and colors, partial 2026-12-16: read from a page opened in a real browser; ordinary requests are refused.
 - Stock, partial 2026-12-16: read from a page opened in a real browser; ordinary requests are refused. The page data lists stock by color, not by size, so size stock stays unknown; a sold-out banner that disagrees with the data is reported as a conflict.
 - Garment measurements, partial 2026-12-16: read from a page opened in a real browser; ordinary requests are refused. One size at a time: read after the person opens the size guide and picks a size; the doubled chest is halved once. Without the open guide the result says so.
-- Retrieval is the open page only. Do not contact the shop again from the server.
+- The owner asked for this shop to be read in a real browser. A window that anyone can see opens the pages a person would, slowly. If the shop asks whether a person is there, the reading stops until the owner answers.
+- The server never contacts the shop.
 - No live check is saved.
 
 ### MR PORTER
@@ -525,7 +622,7 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 
 ### Poshmark
 
-- Find products, blocked 2026-12-16: robots.txt disallows /search, so search pages are not read. Brand pages (for example /brand/Todd_Snyder) are allowed and list listing links, but no discover function was written or tested.
+- Find products, partial 2026-12-16: Men's category pages, which robots.txt allows (search is closed): 14 tees, 4 polos, 17 shirts, 52 knitwear, 42 jackets, 45 trousers, 46 jeans, 45 shorts on 2026-12-16 from one page each, two for knitwear. When a page holds few of a garment a second one is asked for; that was tested with invented pages only.
 - Read a product, verified 2026-12-16: Two real men's listings read over http through the worker (a polo and a pocket tee): title, brand, price, color, condition, seller shop name. Schema.org data plus the page's embedded state.
 - Sizes and colors, verified 2026-12-16: One variant with the listing's size (XL on both checked listings), read from the embedded size list. Multi-size listings show the first size only, with a note.
 - Stock, partial 2026-12-16: In-stock read from schema.org and the inventory block on two live listings. The sold state is handled from inventory status or zero quantity and from OutOfStock, but no sold listing was seen live, so the exact sold wording is unconfirmed.
@@ -533,6 +630,10 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 - Listings are one item each, though a seller may list several of one size; the page says so in a note.
 - Seller is the public closet name only.
 - /listing/ pages are allowed by robots.txt; /search, /api and /listings are not.
+- The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut.
+- Lists come from the data inside the category pages. The seller's own choice of subcategory decides the garment, and a title that clearly names another one leaves the piece out.
+- The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut.
+- Checked 2026-12-17 by ordinary request: <https://www.poshmark.com/> gave lists with 14 t-shirt, 4 polo, 17 shirt, 52 knitwear, 42 jacket, 45 trousers, 46 jeans, 45 shorts.
 - Checked 2026-12-16 by ordinary request: <https://poshmark.com/listing/TODD-SNYDER-Pocket-Tee-XL-6b1c9f2b8925d3077896206a> gave title, 1 size, price, stock.
 - Checked 2026-12-16 by ordinary request: <https://poshmark.com/listing/TODD-SNYDER-Pocket-Tee-XL-6b1c9f2b8925d3077896206a> gave title, price, stock.
 - Checked 2026-12-16 by ordinary request: <https://poshmark.com/listing/Todd-Snyder-Mens-Polo-Shirt-6b170db530724ab69f7db8a7> gave title, fabric, 1 size, price, stock.
@@ -806,12 +907,13 @@ The online service itself read a product page at 27 of the 28 stores where it wa
 
 ### Zara
 
-- Find products, blocked 2026-12-16: The shop refuses ordinary requests, so no search or listing is read.
+- Find products, partial 2026-12-16: The shop refuses ordinary requests. Its sections for men are read once a day in an ordinary Chrome window on the owner’s computer, from what the pages themselves load: name, colors, price and stock by color. Sizes are not in them.
 - Read a product, partial 2026-12-16: read from a page opened in a real browser; ordinary requests are refused. Title, brand, composition and image come from the page schema.org data.
 - Sizes and colors, partial 2026-12-16: read from a page opened in a real browser; ordinary requests are refused.
 - Stock, partial 2026-12-16: read from a page opened in a real browser; ordinary requests are refused. Stock is per size and color from the page data.
 - Garment measurements, partial 2026-12-16: read from a page opened in a real browser; ordinary requests are refused. The garment table is read only when the person has opened the size guide on that page; otherwise the result says so.
-- Retrieval is the open page only. Do not contact the shop again from the server.
+- The owner asked for this shop to be read in a real browser. A window that anyone can see opens the pages a person would, slowly. If the shop asks whether a person is there, the reading stops until the owner answers.
+- The server never contacts the shop.
 - No live check is saved.
 
 ### Zegna

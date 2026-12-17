@@ -302,19 +302,19 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.",
+        "checkedAt": "2026-12-17"
       },
       "sizes": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "On that page each size has its own price and stock. The lists have sizes too.",
+        "checkedAt": "2026-12-17"
       },
       "availability": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "In stock and sold out were both read on that page.",
+        "checkedAt": "2026-12-17"
       },
       "measurements": {
         "status": "untested",
@@ -594,19 +594,19 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.",
+        "checkedAt": "2026-12-17"
       },
       "sizes": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "On that page each size has its own price and stock. The lists have sizes too.",
+        "checkedAt": "2026-12-17"
       },
       "availability": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "In stock and sold out were both read on that page.",
+        "checkedAt": "2026-12-17"
       },
       "measurements": {
         "status": "untested",
@@ -1037,19 +1037,19 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.",
+        "checkedAt": "2026-12-17"
       },
       "sizes": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "On that page each size has its own price. The lists have sizes too.",
+        "checkedAt": "2026-12-17"
       },
       "availability": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "In stock was read on that page. No sold piece was opened.",
+        "checkedAt": "2026-12-17"
       },
       "measurements": {
         "status": "untested",
@@ -1331,24 +1331,24 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.",
+        "checkedAt": "2026-12-17"
       },
       "sizes": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "On that page each size has its own price. The lists have sizes too.",
+        "checkedAt": "2026-12-17"
       },
       "availability": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "In stock was read on that page. No sold piece was opened.",
+        "checkedAt": "2026-12-17"
       },
       "measurements": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. The shop writes pit to pit, shoulder and waist. Rise, inseam and leg opening are not read.",
-        "checkedAt": null
+        "status": "partial",
+        "note": "The waist of one piece was read from the shop's words. Rise, inseam and leg opening are not read.",
+        "checkedAt": "2026-12-17"
       }
     },
     "notes": [
@@ -1379,19 +1379,19 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.",
+        "checkedAt": "2026-12-17"
       },
       "sizes": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "On that page each size has its own price and stock. The lists have sizes too.",
+        "checkedAt": "2026-12-17"
       },
       "availability": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "In stock and sold out were both read on that page.",
+        "checkedAt": "2026-12-17"
       },
       "measurements": {
         "status": "untested",
@@ -1621,19 +1621,19 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "import": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "One piece was read by the online service on 2026-12-17. Its name, maker, price, size and stock agree with the list.",
+        "checkedAt": "2026-12-17"
       },
       "sizes": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "On that page each size has its own price. The lists have sizes too.",
+        "checkedAt": "2026-12-17"
       },
       "availability": {
-        "status": "untested",
-        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
-        "checkedAt": null
+        "status": "verified",
+        "note": "In stock was read on that page. No sold piece was opened.",
+        "checkedAt": "2026-12-17"
       },
       "measurements": {
         "status": "untested",

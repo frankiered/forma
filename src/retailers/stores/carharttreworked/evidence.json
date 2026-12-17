@@ -1,6 +1,44 @@
 {
  "checks": [
   {
+   "url": "https://reworked.carhartt.com/products/monterey-jacket_105751_b47",
+   "at": "2026-12-17T04:26:52.318Z",
+   "method": "cloud",
+   "ok": true,
+   "title": "Monterey Jacket",
+   "brand": "Carhartt",
+   "category": "jacket",
+   "composition": "",
+   "hemType": "unknown",
+   "condition": "used",
+   "colours": [
+    "Brown"
+   ],
+   "sizes": [
+    "2XL",
+    "L",
+    "S",
+    "M",
+    "3XL",
+    "XL",
+    "4XL"
+   ],
+   "prices": [
+    65,
+    77,
+    72
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "The shop gives the condition as Like New."
+   ],
+   "rejected": []
+  },
+  {
    "url": "https://reworked.carhartt.com/",
    "at": "2026-12-17T04:17:26.117Z",
    "method": "http",

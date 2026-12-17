@@ -1,6 +1,37 @@
 {
  "checks": [
   {
+   "url": "https://www.geartrade.com/products/lacoste-classic-fit-original-l1212-polo-mens-1723328",
+   "at": "2026-12-17T04:26:52.601Z",
+   "method": "cloud",
+   "ok": true,
+   "title": "Lacoste Classic Fit Original L.12.12 Polo - Men's",
+   "brand": "Lacoste",
+   "category": "polo",
+   "composition": "100% cotton",
+   "hemType": "split",
+   "condition": "new",
+   "colours": [
+    "Blue"
+   ],
+   "sizes": [
+    "L"
+   ],
+   "prices": [
+    37.37
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 2,
+   "notes": [
+    "The shop gives the condition as New with tags.",
+    "Geartrade sells single used items. The measurements below, if any, are the shop's own words for this item."
+   ],
+   "rejected": []
+  },
+  {
    "url": "https://www.geartrade.com/",
    "at": "2026-12-17T04:17:14.807Z",
    "method": "http",

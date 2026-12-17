@@ -1,6 +1,38 @@
 {
  "checks": [
   {
+   "url": "https://justinreed.com/products/chrome-hearts-nylon-leather-double-knee-carpenter-shorts-14",
+   "at": "2026-12-17T04:26:52.151Z",
+   "method": "cloud",
+   "ok": true,
+   "title": "Nylon Leather Double Knee Carpenter Shorts",
+   "brand": "Chrome Hearts",
+   "category": "shorts",
+   "composition": "100% Polyamide",
+   "hemType": "unknown",
+   "condition": "unknown",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "30"
+   ],
+   "prices": [
+    3750
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [
+    "30 trouserWaistband 41.91"
+   ],
+   "bodyChartSizes": [],
+   "images": 5,
+   "notes": [
+    "Justin Reed sells single used items. The measurements below, if any, are the shop's own words for this item."
+   ],
+   "rejected": []
+  },
+  {
    "url": "https://justinreed.com/",
    "at": "2026-12-17T04:17:18.314Z",
    "method": "http",

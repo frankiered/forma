@@ -1,6 +1,39 @@
 {
  "checks": [
   {
+   "url": "https://secondhand.levi.com/products/trucker-jacket_723340130_medium-stonewash",
+   "at": "2026-12-17T04:26:52.064Z",
+   "method": "cloud",
+   "ok": true,
+   "title": "Trucker Jacket",
+   "brand": "Levi's",
+   "category": "jacket",
+   "composition": "",
+   "hemType": "unknown",
+   "condition": "used",
+   "colours": [
+    "Medium Stonewash (Medium Wash)"
+   ],
+   "sizes": [
+    "M",
+    "XL",
+    "L",
+    "S"
+   ],
+   "prices": [
+    54
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 2,
+   "notes": [
+    "The shop gives the condition as Lightly Worn."
+   ],
+   "rejected": []
+  },
+  {
    "url": "https://secondhand.levi.com/",
    "at": "2026-12-17T04:17:23.847Z",
    "method": "http",

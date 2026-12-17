@@ -1,6 +1,37 @@
 {
  "checks": [
   {
+   "url": "https://www.marrkt.com/products/mhl-loopback-track-top",
+   "at": "2026-12-17T04:26:53.839Z",
+   "method": "cloud",
+   "ok": true,
+   "title": "MHL Loopback Track Top",
+   "brand": "Margaret Howell",
+   "category": "knitwear",
+   "composition": "100% Cotton",
+   "hemType": "unknown",
+   "condition": "used",
+   "colours": [
+    "Khaki"
+   ],
+   "sizes": [
+    "S"
+   ],
+   "prices": [
+    96
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 4,
+   "notes": [
+    "The shop gives the condition as Good.",
+    "Marrkt sells single used items. The measurements below, if any, are the shop's own words for this item."
+   ],
+   "rejected": []
+  },
+  {
    "url": "https://www.marrkt.com/",
    "at": "2026-12-17T04:17:11.250Z",
    "method": "http",
