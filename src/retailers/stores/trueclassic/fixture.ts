@@ -15,4 +15,13 @@ export const pack = JSON.stringify({
 });
 /** The size tiles recommend a size from body weight and height. There is no chest or garment number. */
 export const page = `<html><head><script>Shopify.currency = {"active":"USD","rate":"1.0"}; Shopify.country = "US";</script></head><body><size-chart-modal-tiles><div data-unit-system="lb"><div class="size-chart-modal-tiles__card"><div class="size-chart-modal-tiles__card-size">M</div><div class="size-chart-modal-tiles__card-label">Weight</div><div class="size-chart-modal-tiles__card-value">151–185<span>lbs</span></div></div><div class="size-chart-modal-tiles__height-value">Fits up to 6'3".</div></div></size-chart-modal-tiles></body></html>`;
-export const search = `<html><body><a href="/products/white-crew-neck-tee">a</a><a href="/products/white-crew-neck-tee?variant=1">a</a><a href="/products/gift-card">g</a><a href="/products/navy-tall-tee">b</a><a href="https://evil.example/products/x">c</a></body></html>`;
+const listed = (handle: string, title: string, type: string, names: string[], rows: string[][]) => ({
+  handle, title, vendor: 'True Classic', product_type: type, body_html: '<p>60% cotton, 40% polyester</p>', images: [{ src: 'https://cdn.shopify.com/s/files/l.jpg' }], options: names.map((name) => ({ name })),
+  variants: rows.map(([option1, option2], i) => ({ option1, option2, price: '29.99', available: i === 0 })),
+});
+/** Invented products in the shape of the shop's collection file. The first one is there twice, as in the real one's overlapping collections. */
+export const collection = JSON.stringify({ products: [
+  listed('navy-sample-crew', 'Heather Navy Classic Crew Neck', 'Short Sleeve Crew', ['Size'], [['M'], ['2XL']]), listed('navy-sample-crew', 'Heather Navy Classic Crew Neck', 'Short Sleeve Crew', ['Size'], [['M'], ['2XL']]),
+  listed('sample-3-pack', 'Classic Crew Neck 3-Pack', 'Short Sleeve Crew', ['Size'], [['M']]), listed('sample-knit-shirt', 'Black Short Sleeve Comfort Knit Shirt', 'Short Sleeve Shirts', ['Size'], [['M']]),
+  listed('sample-chino', 'Khaki Slim Chino Pants 2.0', 'Chino Pants', ['Waist', 'Length'], [['32', '30L'], ['32', '32L']]), listed('sample-shorts', '7" Tan 2-in-1 Training Shorts', 'Active Shorts', ['Size'], [['M']]),
+] });

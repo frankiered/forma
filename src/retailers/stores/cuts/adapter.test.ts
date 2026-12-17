@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { pack, product, search } from './fixture';
+import { hat, knitButtonUp, listing, pack, product, tee, trouser, vest, zip } from './fixture';
 
 const b = 'https://www.cutsclothing.com';
 const at = '2026-01-02T00:00:00.000Z';
@@ -40,10 +39,25 @@ describe('Cuts', () => {
     expect(p.notes.some((n) => /pack/i.test(n) && /not a single/i.test(n))).toBe(true);
     expect(p.variants[0]!.price).toBe(38);
   });
-  test('discover uses one search request and returns only product links on its own host', async () => {
-    const net = fakeNet({ [`${b}/search?q=chalk%20tee`]: search });
-    const found = await adapter.discover!(net, parseRequest('chalk tee'));
-    expect(found.map((c) => c.url)).toEqual([`${b}/products/sample-tee-chalk`, `${b}/products/black-crew-curve-hem`]);
-    expect(net.calls).toHaveLength(1);
+  test('lists pieces with price, currency, color, size and stock, following the link to the next page', async () => {
+    const net = fakeNet({ [`${b}/collections/all-shirts`]: listing([tee, trouser, hat], 'abc=='), [`${b}/collections/all-shirts?direction=next&cursor=abc%3D%3D`]: listing([tee, { ...tee, handle: 'sample-tee-clay' }]) });
+    const pieces = await adapter.lists!.read(net, 'tshirt');
+    expect(pieces.map((p) => p.url)).toEqual([address, `${b}/products/sample-tee-clay`]);
+    expect(pieces[0]).toMatchObject({ title: 'Sample Curve-Hem Tee | Chalk Signature-fit', brand: 'Cuts', category: 'tshirt', currency: 'USD', composition: '62% polyester, 33% cotton, 5% spandex', imageUrl: 'https://cdn.shopify.com/s/files/sample.jpg' });
+    expect(pieces[0]!.variants).toEqual([{ colour: 'Chalk', size: 'S', price: 38, availability: 'in_stock' }, { colour: 'Chalk', size: 'XXL', price: 38, availability: 'out_of_stock' }]);
+    expect(net.calls).toHaveLength(2);
+  });
+  test('puts knitted button-ups with shirts, zip necks with knitwear and vests with jackets', async () => {
+    const mixed = listing([knitButtonUp, zip, vest, trouser]);
+    const net = fakeNet(Object.fromEntries(['mens-button-ups', 'all-outerwear', 'sweatshirts-and-layers', 'mens-sweaters', 'pants-joggers', 'sweatpants'].map((c) => [`${b}/collections/${c}`, mixed])));
+    const handles = async (garment: 'shirt' | 'knitwear' | 'jacket') => (await adapter.lists!.read(net, garment)).map((p) => p.url.split('/').pop());
+    expect(await handles('shirt')).toEqual(['sample-knit-button-up']);
+    expect(await handles('knitwear')).toEqual(['sample-q-zip']);
+    expect(await handles('jacket')).toEqual(['sample-vest']);
+    expect((await adapter.lists!.read(net, 'trousers'))[0]!.variants[0]).toMatchObject({ size: '32', length: '30' });
+  });
+  test('an unexpected page gives an empty list', async () => {
+    expect(await adapter.lists!.read(fakeNet({ [`${b}/collections/all-shorts`]: '<html><body>Hello</body></html>' }), 'shorts')).toEqual([]);
+    expect(await adapter.lists!.read(fakeNet({ [`${b}/collections/all-shorts`]: '<script>x.streamController.enqueue("[1,2");</script>' }), 'shorts')).toEqual([]);
   });
 });

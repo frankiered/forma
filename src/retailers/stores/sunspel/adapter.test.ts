@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import type { Net } from '@/server/net/problem';
-import { parseRequest } from '@/server/search/query';
 import sunspel from './adapter';
 import { URL_SUNSPEL, collection, dataFile, page } from './fixture';
 
@@ -44,12 +43,24 @@ describe('sunspel', () => {
   it('refuses the garment chart when the page does not say which unit it uses', () => {
     expect(parse(page('USD', '')).measurements).toEqual([]);
   });
-  it('lists men\'s T-shirt links from the collection file and nothing for other garments', async () => {
+  const netOf = (text: string, urls: string[] = []): Net => ({ get: async (url) => { urls.push(url); return { url, status: 200, contentType: 'application/json', text, bytes: new Uint8Array(), fetchedAt: at }; } });
+  it('lists tees from the US storefront with color, size and stock, also when the title has a special hyphen', async () => {
     const urls: string[] = [];
-    const net: Net = { get: async (url) => { urls.push(url); return { url, status: 200, contentType: 'application/json', text: collection, bytes: new Uint8Array(), fetchedAt: at }; } };
-    expect(await sunspel.discover!(net, parseRequest('sunspel tee'))).toEqual([{ url: 'https://us.sunspel.com/products/test-tee-white', title: "Men's Test Tee in White" }]);
+    const pieces = await sunspel.lists!.read(netOf(collection, urls), 'tshirt');
+    expect(pieces.map((p) => p.url)).toEqual([URL_SUNSPEL, 'https://us.sunspel.com/products/mens-test-v-neck-black']);
+    expect(pieces[0]).toMatchObject({ brand: 'Sunspel', category: 'tshirt', currency: 'USD', imageUrl: 'https://cdn.example/s.jpg' });
+    expect(pieces[0]!.variants).toEqual([{ colour: 'White', size: 'S', price: 98, availability: 'in_stock' }, { colour: 'White', size: 'M', price: 98, availability: 'out_of_stock' }]);
     expect(urls).toHaveLength(1);
-    expect(await sunspel.discover!(net, { ...parseRequest('sunspel jacket'), category: 'jacket' as never })).toEqual([]);
-    expect(urls).toHaveLength(1);
+  });
+  it('reads a chino size as the waist and the inside leg, in the list and on the page', async () => {
+    const [chino] = await sunspel.lists!.read(netOf(collection), 'trousers');
+    expect(chino!.variants.map((v) => [v.size, v.length])).toEqual([['32', '34'], ['32', '32']]);
+    const p = sunspel.parse([{ url: URL_SUNSPEL, text: dataFile.replace('"option1":"XS"', '"option1":"32/34"'), kind: 'data' }], URL_SUNSPEL, at);
+    expect(p.variants[0]).toMatchObject({ size: '32', length: '34' });
+  });
+  it('files a knitted polo under polos, and gives nothing for an unexpected page', async () => {
+    expect((await sunspel.lists!.read(netOf(collection), 'polo')).map((p) => p.title)).toEqual(["Men's Test Knitted Polo Shirt in Navy"]);
+    expect(await sunspel.lists!.read(netOf(collection), 'knitwear')).toEqual([]);
+    expect(await sunspel.lists!.read(netOf('{"message":"moved"}'), 'tshirt')).toEqual([]);
   });
 });

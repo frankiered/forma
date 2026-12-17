@@ -22,6 +22,22 @@ export function rankHits(hits: SearchHit[], { likedBrands = [], behind }: { like
   return sorted.filter((h) => !seen.has(h.url) && seen.add(h.url));
 }
 
+/** `The Linen Pant | Black` and `The Linen Pant | Navy` are one piece with two addresses. */
+function nameOf(h: SearchHit): string {
+  const name = h.colours.reduce((t, c) => t.replace(c.toLowerCase(), ' '), h.title.toLowerCase());
+  return `${h.store?.id ?? h.url}:${name.replace(/[^\p{L}\d]+/gu, ' ').trim()}`;
+}
+/** Many stores list each color by itself. The first of them stays, because the hits are in order, and it names the colors of the others. */
+export function oncePerPiece(hits: SearchHit[]): SearchHit[] {
+  const kept = new Map<string, SearchHit>();
+  for (const h of hits) {
+    const same = kept.get(nameOf(h));
+    if (same) same.colours = [...new Set([...same.colours, ...h.colours])].slice(0, 30);
+    else kept.set(nameOf(h), { ...h });
+  }
+  return [...kept.values()];
+}
+
 /** What the page says, or else what the store sells. A store that sells both leaves it unknown. */
 const conditionOf = (p: ParsedProduct): 'new' | 'used' | 'unknown' => {
   const store = storeById(p.retailer);

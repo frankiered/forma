@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import type { Net } from '@/server/net/problem';
-import { parseRequest } from '@/server/search/query';
 import orlebarbrown from './adapter';
 import { URL_OB, collection, dataFile, page } from './fixture';
 
@@ -12,6 +11,9 @@ describe('orlebarbrown', () => {
     expect(orlebarbrown.matches(new URL(URL_OB))).toBe(true);
     expect(orlebarbrown.matches(new URL('https://orlebarbrown.com.evil.example/products/x'))).toBe(false);
     expect(orlebarbrown.canonical(new URL(`${URL_OB}?variant=21&utm_source=x`))).toBe(URL_OB);
+  });
+  it('sends every storefront to the US one, because the plain address answers in pounds', () => {
+    for (const host of ['www.orlebarbrown.com', 'orlebarbrown.com', 'orlebarbrown.com/en-eu']) expect(orlebarbrown.canonical(new URL(`https://${host}/products/ob-test-white-t-shirts-000001`))).toBe(URL_OB);
   });
   it('reads variants, stock and a color named in the product file', () => {
     const p = parse();
@@ -33,10 +35,19 @@ describe('orlebarbrown', () => {
     expect(chest).toMatchObject({ minCm: 99, maxCm: 104 });
     expect(p.bodyRanges.some((b) => b.minCm === 39)).toBe(false);
   });
-  it('lists T-shirt links from the collection file, one request', async () => {
+  const netOf = (text: string, urls: string[] = []): Net => ({ get: async (url) => { urls.push(url); return { url, status: 200, contentType: 'application/json', text, bytes: new Uint8Array(), fetchedAt: at }; } });
+  it('lists tees from the US storefront, and knows the garment by the type rather than the model name', async () => {
     const urls: string[] = [];
-    const net: Net = { get: async (url) => { urls.push(url); return { url, status: 200, contentType: 'application/json', text: collection, bytes: new Uint8Array(), fetchedAt: at }; } };
-    expect(await orlebarbrown.discover!(net, parseRequest('orlebar brown tee'))).toEqual([{ url: 'https://www.orlebarbrown.com/products/ob-test-white-t-shirts-000001', title: 'Ob-Test' }]);
-    expect(urls).toHaveLength(1);
+    const pieces = await orlebarbrown.lists!.read(netOf(collection, urls), 'tshirt');
+    expect(pieces).toHaveLength(1);
+    expect(pieces[0]).toMatchObject({ url: URL_OB, title: 'Ob-Test', brand: 'Orlebar Brown', category: 'tshirt', currency: 'USD', composition: '100% cotton', imageUrl: 'https://cdn.example/ob.jpg' });
+    expect(pieces[0]!.variants).toEqual([{ colour: 'Mid Grey', size: 'S', price: 145, availability: 'in_stock' }, { colour: 'Mid Grey', size: 'M', price: 145, availability: 'out_of_stock' }]);
+    expect(urls).toEqual(['https://orlebarbrown.com/en-us/collections/t-shirts/products.json?limit=150']);
+    expect((await orlebarbrown.lists!.read(netOf(collection), 'jacket')).map((p) => p.title)).toEqual(['Testford']);
+    expect((await orlebarbrown.lists!.read(netOf(collection), 'shirt')).map((p) => p.title)).toEqual(['Testley']);
+  });
+  it('gives no onesie as knitwear, and nothing for an unexpected page', async () => {
+    expect(await orlebarbrown.lists!.read(netOf(collection), 'knitwear')).toEqual([]);
+    expect(await orlebarbrown.lists!.read(netOf('{"message":"moved"}'), 'tshirt')).toEqual([]);
   });
 });

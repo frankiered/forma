@@ -24,7 +24,7 @@ await withCleanUp(async () => {
     const stores = new Map<string, number>();
     for (const h of found.live) stores.set(h.store?.name ?? '?', (stores.get(h.store?.name ?? '?') ?? 0) + 1);
     console.log(`      ${seconds()} s, ${found.job.status}: ${[...stores].map(([name, n]) => `${name} ${n}`).join(', ') || 'nothing'}`);
-    for (const h of found.live.slice(0, 12)) console.log(`        ${h.store?.name}: ${h.title}, ${h.currency} ${h.priceFrom}, ${h.match}, ${h.sizesInStock.length} sizes in stock, picture ${h.imageUrl ? 'yes' : 'no'}${h.verdict ? `, ${h.verdict}` : ''}`);
+    for (const h of found.live.slice(0, 12)) console.log(`        ${h.store?.name}: ${h.title}, ${h.currency} ${h.priceFrom}, ${h.match}, ${h.availability === 'in_stock' ? `${h.sizesInStock.length} sizes in stock` : h.availability === 'out_of_stock' ? 'SOLD OUT' : 'stock unknown'}, ${h.colours.slice(0, 3).join('/') || 'no color'}, picture ${h.imageUrl ? 'yes' : 'no'}${h.verdict ? `, ${h.verdict}` : ''}`);
     if (found.live.length > 12) console.log(`        and ${found.live.length - 12} more`);
     for (const u of found.unverified) console.log(`        not shown: ${u.store?.name ?? new URL(u.url).hostname}: ${u.reason}`);
     for (const m of found.messages) console.log(`        "${m}"`);

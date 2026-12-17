@@ -17,12 +17,12 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "T-shirts collection file (t-shirts/products.json), one request, links only. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
+      "note": "Collections by garment from the public collection files of the US storefront, 1 to 3 requests each: 75 tees, 150 polos, 150 shirts, 37 knitwear, 27 jackets, 73 trousers, 150 shorts on 2026-12-16. Price in USD, color, size and stock on every piece. Polos and shirts stop at the first 150 (the shop counts 196 and 236). Shorts hold the day shorts, drawstring swim shorts and sweat shorts; the other swim shorts are left out. No jeans collection.",
       "checkedAt": "2026-12-16"
     },
     "import": {
       "status": "verified",
-      "note": "Product file plus page: title, color, price in USD, 100% cotton, curved hem, images. Checked on OB-T White.",
+      "note": "Product file plus page, both from the US storefront (orlebarbrown.com/en-us): title, color, price in USD, 100% cotton, curved hem, images. Checked on OB-T White (USD 145) and the Wallace jacket (USD 895).",
       "checkedAt": "2026-12-16"
     },
     "sizes": {
@@ -42,8 +42,9 @@
     }
   },
   "notes": [
-    "Shopify shop. The product file has no currency, so it is read from the page (og:price:currency); the request got USD on 2026-12-16 but the shop can quote GBP to other regions and the adapter then reports GBP.",
     "searchUrl is null: no search address was checked.",
-    "Fit comes from description words (Tailored fit). The size guide is a body chart (chest, neck, sleeve to wrist), kept as generic body ranges."
+    "Fit comes from description words (Tailored fit). The size guide is a body chart (chest, neck, sleeve to wrist), kept as generic body ranges.",
+    "The plain address (www.orlebarbrown.com) answers with the British storefront's product file while its page shows dollars. Until 2026-12-16 this reader joined the two and called 95 pounds 95 dollars, as the older checks in evidence.json still show. Every address is now rewritten to orlebarbrown.com/en-us, where list, file and page agree.",
+    "Titles are model names, so the garment comes from the shop's product type."
   ]
 }

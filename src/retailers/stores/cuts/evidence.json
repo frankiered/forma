@@ -1,6 +1,54 @@
 {
  "checks": [
   {
+   "url": "https://www.cutsclothing.com/products/riviera-knit-button-up-black",
+   "at": "2026-12-17T02:23:11.296Z",
+   "method": "http",
+   "ok": true,
+   "title": "Riviera Knit Button Up | Black Signature-Fit",
+   "brand": "Cuts",
+   "category": "shirt",
+   "composition": "52% cotton, 48% polyester",
+   "hemType": "straight",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    48
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 1,
+   "notes": [
+    "No size chart was read for this product. Paste one here to use it."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://www.cutsclothing.com/",
+   "at": "2026-12-17T02:21:01.421Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 62,
+    "polo": 44,
+    "shirt": 43,
+    "knitwear": 28,
+    "jacket": 11,
+    "trousers": 53,
+    "shorts": 20
+   }
+  },
+  {
    "url": "https://www.cutsclothing.com/",
    "at": "2026-12-16T20:39:43.591Z",
    "method": "http",

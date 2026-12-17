@@ -1,6 +1,102 @@
 {
  "checks": [
   {
+   "url": "https://www.jamesperse.com/products/sueded-jersey-polo-deep",
+   "at": "2026-12-17T02:23:09.186Z",
+   "method": "http",
+   "ok": true,
+   "title": "Sueded Jersey Polo - Deep",
+   "brand": "James Perse",
+   "category": "polo",
+   "composition": "100% cotton",
+   "hemType": "split",
+   "colours": [
+    "Deep"
+   ],
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    135
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "images": 8,
+   "notes": [],
+   "rejected": []
+  },
+  {
+   "url": "https://www.jamesperse.com/",
+   "at": "2026-12-17T02:20:42.999Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 129,
+    "polo": 34,
+    "shirt": 27,
+    "knitwear": 70,
+    "jacket": 41,
+    "trousers": 126,
+    "jeans": 12,
+    "shorts": 77
+   }
+  },
+  {
+   "url": "https://www.jamesperse.com/products/sueded-jersey-polo-deep",
+   "at": "2026-12-17T02:20:37.500Z",
+   "method": "http",
+   "ok": true,
+   "title": "Sueded Jersey Polo - Deep",
+   "brand": "James Perse",
+   "category": "polo",
+   "composition": "100% cotton",
+   "hemType": "split",
+   "colours": [
+    "Deep"
+   ],
+   "sizes": [
+    "00",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "prices": [
+    135
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "images": 8,
+   "notes": [],
+   "rejected": []
+  },
+  {
    "url": "https://www.jamesperse.com/products/luxe-lotus-jersey-tee-white",
    "at": "2026-12-16T20:41:23.845Z",
    "method": "http",

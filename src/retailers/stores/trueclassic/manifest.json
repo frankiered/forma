@@ -17,17 +17,17 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the shop's own search, product links only. Gave 12 links on 2026-12-16.",
+      "note": "Collections by garment from the public collection files, 1 to 3 requests each: 84 tees, 33 polos, 23 shirts, 34 knitwear, 10 jackets, 54 trousers, 22 jeans, 27 shorts on 2026-12-16. Price in USD, size, stock, fabric and picture on every piece. Mostly the shop's single pieces, one for each address; of its many packs only the few in these collections. Packs have no color.",
       "checkedAt": "2026-12-16"
     },
     "import": {
       "status": "verified",
-      "note": "The shop runs on Shopify. Title, price, fabric and images read from the public product file on a real tee and on a 6-pack. Colour is not an option on single-colour pages, so it is left blank.",
+      "note": "The shop runs on Shopify. Title, price, fabric and images read from the public product file. The color is read from the start of the title (\"Heather Navy Classic Polo\") when a known style name follows; packs have none.",
       "checkedAt": "2026-12-16"
     },
     "sizes": {
       "status": "verified",
-      "note": "S to 4XL read. Tall and Short lengths are separate products on this shop, so no length option appeared on the pages checked; a Length option would go in the length field.",
+      "note": "S to 4XL read. Trousers and jeans have waist and length (30L, 32L) as separate options. Tall and Short tees are separate products.",
       "checkedAt": "2026-12-16"
     },
     "availability": {
@@ -43,6 +43,7 @@
   },
   "notes": [
     "Multi-packs are flagged as not a single tee; the price stays as listed.",
-    "The generic fabric reader keeps only the last fibre of \"60% combed ringspun cotton/40% polyester\"; this adapter reads the full list."
+    "The generic fabric reader keeps only the last fibre of \"60% combed ringspun cotton/40% polyester\"; this adapter reads the full list.",
+    "List prices in USD match the product page (Indigo Wash Straight Comfort Stretch Jeans, 74.99)."
   ]
 }

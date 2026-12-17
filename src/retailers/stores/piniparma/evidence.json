@@ -2,6 +2,57 @@
  "checks": [
   {
    "url": "https://www.piniparma.com/",
+   "at": "2026-12-17T02:20:49.059Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 14,
+    "polo": 31,
+    "shirt": 102,
+    "knitwear": 85,
+    "jacket": 150,
+    "trousers": 80,
+    "jeans": 12,
+    "shorts": 9
+   }
+  },
+  {
+   "url": "https://www.piniparma.com/products/navy-blue-flannel-soragna-trousers-made-in-italy",
+   "at": "2026-12-17T02:20:26.513Z",
+   "method": "http",
+   "ok": true,
+   "title": "Navy blue flannel Soragna trousers - Made in Italy",
+   "brand": "Pini Parma",
+   "category": "trousers",
+   "composition": "",
+   "hemType": "unknown",
+   "colours": [
+    "Navy Blue"
+   ],
+   "sizes": [
+    "US 26",
+    "US 28",
+    "US 30",
+    "US 32",
+    "US 34",
+    "US 36",
+    "US 38",
+    "US 40",
+    "US 42"
+   ],
+   "prices": [
+    199
+   ],
+   "currency": "EUR",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 3,
+   "notes": [],
+   "rejected": []
+  },
+  {
+   "url": "https://www.piniparma.com/",
    "at": "2026-12-16T20:32:41.862Z",
    "method": "http",
    "query": "black tee",

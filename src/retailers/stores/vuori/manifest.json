@@ -17,8 +17,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "The shop's /search is disallowed in robots.txt, and no men's T-shirt listing or search file was confirmed. discover is not implemented.",
+      "status": "unavailable",
+      "note": "No list can be read. The collection pages (mens-outerwear and short-sleeve-tees checked) hold no products or prices: a script loads them afterwards. The sitemap has addresses only, the image sitemap is over 4 MB and has no names, /search is disallowed in robots.txt, and there are no public collection files. Single product pages still work.",
       "checkedAt": "2026-12-16"
     },
     "import": {

@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "Men's T-shirts collection file (mens-tshirts/products.json), one request, links only. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
+      "note": "Men's collections by garment from the public collection files of the US storefront, 1 or 2 requests each: 150 tees, 150 polos, 77 shirts, 122 knitwear, 63 jackets, 47 trousers, 26 shorts with swim shorts on 2026-12-16. Price in USD, color, size, stock and picture on every piece; the fabric is hardly ever named. Tees and polos stop at 150. No jeans collection.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -27,7 +27,7 @@
     },
     "sizes": {
       "status": "verified",
-      "note": "XXS to XXXL from the product file.",
+      "note": "XXS to XXXL from the product file. Chinos are sold as \"32/34\", which is read as waist 32 and inside leg 34.",
       "checkedAt": "2026-12-16"
     },
     "availability": {
@@ -44,6 +44,8 @@
   "notes": [
     "Reads the US storefront (us.sunspel.com, USD). www.sunspel.com quotes GBP from the same product file, so every address is rewritten to the US host and the currency is read from the page meta tag, never assumed.",
     "The shop disallows /search in robots.txt, so searchUrl is null.",
-    "Fit is a word in the page (slim, regular); garment sizes are flat half-chest numbers in centimeters."
+    "Fit is a word in the page (slim, regular); garment sizes are flat half-chest numbers in centimeters.",
+    "List prices in USD match the product page (Wool Twill Trouser in Navy, 365).",
+    "Some titles have a special hyphen in \"T‑shirt\", so the garment comes from the shop's product type first."
   ]
 }

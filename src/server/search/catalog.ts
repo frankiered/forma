@@ -5,7 +5,7 @@ import { assemble } from '@/retailers/shared';
 import type { Db } from '../db/db';
 import type { ParsedProduct } from '../import/types';
 import { categoryFrom } from '../import/facts';
-import { isDescription, patternOf, type ShoppingQuery } from './query';
+import { colourMatches, isDescription, patternOf, type ShoppingQuery } from './query';
 
 /** The shelf that everyone shares: what the stores' own lists said, and when. Written by the page reader through `save_list` and `save_page`. */
 export interface CatalogRow { url: string; place: number; words: string; colours: string; price: number | null; currency: string; piece: ListedPiece }
@@ -28,7 +28,8 @@ function known({ url, store, words, piece: p, seen_at, page, page_at }: Stored):
   return { product, words, opened: !!page_at };
 }
 
-const MOST = 400;
+/** So many rows are looked at for one search. */
+export const MOST = 400;
 /** Everything on the shelf that may fit. Loose on purpose: the exact check follows where unknown and wrong are told apart. */
 export async function fromCatalog(db: Db, q: ShoppingQuery, stores: string[]): Promise<Known[]> {
   const rows = await db.query<Stored>(
@@ -54,21 +55,24 @@ export async function dueLists(db: Db, garment: CategoryId, stores: string[]): P
 export const listsGarment = (m: StoreManifest, garment: CategoryId): boolean => !!adapterFor(new URL(m.home)).lists?.categories.includes(garment);
 export const storesWithLists = (garment: CategoryId): string[] => STORE_MANIFESTS.filter((m) => listsGarment(m, garment)).map((m) => m.id);
 
+/** Fabrics that many stores do not bother to name. */
+const COMMON = ['cotton', 'polyester', 'elastane', 'viscose'];
 /**
  * The words that set pieces apart. "Leather" or "chino" tells one kind from another, so a piece without it is not what was asked for.
- * "Heavyweight" or "slim" is often true without being said, so it only moves a piece up.
+ * "Heavyweight" or "slim" is often true without being said, so it only moves a piece up. A rare fabric such as cashmere is told, a common one such as cotton often is not.
  */
 export function askedWords(q: ShoppingQuery): { telling: string[]; nice: string[] } {
   const words = q.terms.map((t) => letters(t)).filter(Boolean);
-  const telling = words.filter((w) => !isDescription(w) || !!categoryFrom(w));
+  const telling = [...words.filter((w) => !isDescription(w) || !!categoryFrom(w)), ...q.composition.filter((c) => !COMMON.includes(c)).map(letters)];
   return { telling, nice: [...words.filter((w) => !telling.includes(w)), ...q.fitWords].map((w) => (w === 'heavyweight' ? 'heavy' : w)) };
 }
 const has = (words: string, w: string) => ` ${words}`.includes(` ${w}`);
 
 /** Puts pieces with more of the words first and leaves out those with none of the telling ones, unless no piece has any. */
-export function byWords<T extends { words: string }>(pieces: T[], q: ShoppingQuery): { pieces: T[]; missing(p: T): number; unheard: string[] } {
+export function byWords<T extends { words: string; product: ParsedProduct }>(pieces: T[], q: ShoppingQuery): { pieces: T[]; missing(p: T): number; unheard: string[] } {
   const { telling, nice } = askedWords(q);
-  const missing = (p: T) => telling.filter((w) => !has(p.words, w)).length * 10 + nice.filter((w) => !has(p.words, w)).length;
+  const unnamed = (p: T) => q.colours.length > 0 && !p.product.variants.some((v) => v.colour) && !q.colours.some((c) => colourMatches(c, p.words));
+  const missing = (p: T) => (unnamed(p) ? 2 : 0) + telling.filter((w) => !has(p.words, w)).length * 10 + nice.filter((w) => !has(p.words, w)).length;
   const unheard = telling.filter((w) => !pieces.some((p) => has(p.words, w)));
   const useful = telling.length > unheard.length ? pieces.filter((p) => telling.some((w) => has(p.words, w))) : pieces;
   return { pieces: useful, missing, unheard };

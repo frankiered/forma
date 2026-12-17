@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to collections/t-shirts/products.json?limit=30 returned 14 men's t-shirts on 2026-12-16. Links only.",
+      "note": "Collections by garment from the public collection files, 1 or 2 requests each: 14 tees, 31 polos, 102 shirts, 85 knitwear, 150 jackets and coats, 80 trousers, 12 jeans, 9 shorts on 2026-12-16. Price in EUR, size, stock and picture on every piece. The color is there only when the title starts with it (about 4 of 5 pieces). Jackets and coats stop at 150.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -27,7 +27,7 @@
     },
     "sizes": {
       "status": "verified",
-      "note": "XS to 3XL read from the product file. The shop writes sizes as 'XS / 42 (IT-EU)/ 32 (US-UK)'; the letter is the size and the numbers are kept in the variant note.",
+      "note": "XS to 3XL for knitwear, where the letter is the size. Jackets and trousers have numbers only, and the US number that the shop gives is used (US 40 for \"50 (IT-EU) / 40 (US-UK)\"). Shirts keep the collar size, such as 39. The shop's full size name stays in the variant note.",
       "checkedAt": "2026-12-16"
     },
     "availability": {
@@ -44,6 +44,7 @@
   "notes": [
     "The worker was served the European market (Shopify.country FR, prices in EUR), not the US storefront; the adapter reads the currency from the page and claims no price when the page is missing.",
     "The shop's barcode field holds the tail of the variant number, so no GTIN is taken from it.",
-    "Color comes from a leading color word in the title only."
+    "Color comes from a leading color word in the title only.",
+    "List prices in EUR match the product page (navy blue flannel Soragna trousers, 199)."
   ]
 }

@@ -25,4 +25,12 @@ ${chart("Men's Body Measurements")}
 </modal-dialog></body></html>`;
 
 export const womensPage = page.replace("Men's Body Measurements", "Women's Body Measurements");
-export const collection = JSON.stringify({ products: [{ handle: 'test-jersey-tee-white', title: 'Test Jersey Tee - White' }] });
+const listed = (handle: string, title: string, type: string, vendor = "Men's", sizes = ['00', '1']) => ({
+  handle, title, vendor, product_type: type, body_html: '<p>A lightweight 100% cotton piece.</p>', images: [{ src: 'https://cdn.example/jp.jpg' }], options: [{ name: 'Size' }, { name: 'Color' }, { name: 'Warehouse' }],
+  variants: sizes.map((size, i) => ({ option1: size, option2: title.split(' - ')[1] ?? '', option3: 'JP', price: '165.00', available: i === 0 })),
+});
+/** Invented products in the shape of the shop's collection file. */
+export const collection = JSON.stringify({ products: [
+  listed('test-jersey-tee-white', 'Test Jersey Tee - White', 'Short Sleeve T'), listed('test-crew-flannel', 'Test Jersey Crew - Flannel', 'Short Sleeve T'), listed('test-polo-black', 'Test Polo - Black', 'Polo Shirts'),
+  listed('test-womens-tee', 'Test Slim Tee - White', 'Short Sleeve T', "Women's"), listed('test-suit', "Men's Track Suit Gift Set - Black", 'Sweat Tops'), listed('test-hoodie', 'Test Crew - Flannel', 'Sweat Tops'),
+] });

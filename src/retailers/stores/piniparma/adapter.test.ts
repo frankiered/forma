@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { parseRequest } from '@/server/search/query';
 import { collectionFile, page, productFile, untitledColour, withEan } from './fixture';
 
 const b = 'https://www.piniparma.com';
@@ -63,10 +62,24 @@ describe('Pini Parma', () => {
     const p = adapter.parse([{ url, text: untitledColour.replace('Jersey t-shirt', 'Dusty blue t-shirt'), kind: 'data' }], url, at);
     expect(p.variants[0]!.colour).toBe('Dusty Blue');
   });
-  test('discover reads one collection file and offers only tee links', async () => {
-    const net = fakeNet({ [`${b}/collections/t-shirts/products.json?limit=30`]: collectionFile });
-    const found = await adapter.discover!(net, parseRequest('navy t-shirt'));
-    expect(found.map((c) => c.url)).toEqual([`${b}/products/sample-jersey-t-shirt-made-in-italy`, `${b}/products/sample-knit-tee-made-in-italy`]);
-    expect(net.calls).toHaveLength(1);
+  const listNet = (text: string, calls: string[] = []): Net => ({ get: async (address) => { calls.push(address); return { url: address, status: 200, contentType: 'application/json', text, bytes: new Uint8Array(), fetchedAt: at }; } });
+  test('lists tees in euros with the letter size, stock and the color from the title', async () => {
+    const calls: string[] = [];
+    const pieces = await adapter.lists!.read(listNet(collectionFile, calls), 'tshirt');
+    expect(pieces).toHaveLength(1);
+    expect(pieces[0]).toMatchObject({ url, brand: 'Pini Parma', category: 'tshirt', currency: 'EUR', composition: '50% cotton, 50% modal', imageUrl: 'https://cdn.example/pp.jpg' });
+    expect(pieces[0]!.variants).toEqual([{ colour: 'Navy', size: 'XS', price: 69, availability: 'in_stock' }, { colour: 'Navy', size: 'S', price: 69, availability: 'out_of_stock' }]);
+    expect(calls).toEqual([`${b}/collections/t-shirts/products.json?limit=150`]);
+  });
+  test('numbered sizes are the US ones that the shop gives, and a shirt keeps its collar size', async () => {
+    const sizesOf = async (garment: 'trousers' | 'jacket' | 'shirt') => (await adapter.lists!.read(listNet(collectionFile), garment)).flatMap((p) => p.variants.map((v) => v.size));
+    expect(await sizesOf('trousers')).toEqual(['US 30', 'US 32']);
+    expect(await sizesOf('jacket')).toEqual(['US 40']);
+    expect(await sizesOf('shirt')).toEqual(['39']);
+    const p = await read(productFile.replaceAll('XS / 42 (IT-EU)/ 32 (US-UK)', '46 (IT) / 40(FR) / 30(UK-US)'));
+    expect(p.variants[0]).toMatchObject({ size: 'US 30', note: 'Shop size: 46 (IT) / 40(FR) / 30(UK-US)' });
+  });
+  test('an unexpected page gives an empty list', async () => {
+    expect(await adapter.lists!.read(listNet('{"message":"moved"}'), 'tshirt')).toEqual([]);
   });
 });

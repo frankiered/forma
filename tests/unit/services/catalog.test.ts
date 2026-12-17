@@ -129,6 +129,46 @@ describe('a search', () => {
     await me.run((db) => createBody(db, { label: 'Invented', measuredOn: '2026-01-02', notes: '', data: { context: {}, values: { trouserWaist: 88.9 }, pairs: {}, unknown: [] } }));
     expect(await label()).toEqual([['Letter Pant', null, null], ['Good Pant', '35', null], ['Gone Pant', '35', null]]);
   });
+  test('a rare fabric counts as much as a kind of garment, and a common one does not', async () => {
+    const knit = (title: string, over: Partial<ListedPiece> = {}) => piece(title, { category: 'knitwear', ...over });
+    await keep('jamesperse', 'knitwear', [knit('Ribbed Crew'), knit('Merino Wool Crew'), knit('Grade-A Cashmere Crew'), knit('Soft Cardigan', { composition: '100% cashmere' })]);
+    await allFresh('knitwear');
+    expect(titles(await search('cashmere sweater'))).toEqual(['Soft Cardigan', 'Grade-A Cashmere Crew']);
+    // Many stores never say that a tee or a sweater is cotton, so those that do not stay in the list.
+    expect(titles(await search('cotton sweater'))).toContain('Ribbed Crew');
+  });
+  test('where a store lists no color, its description decides who comes first', async () => {
+    const plain = (title: string, text: string) => piece(title, { text, variants: [{ colour: '', size: '32', price: 120, availability: 'in_stock' }] });
+    await keep('jamesperse', 'trousers', [plain('First Pant', 'A straight leg.'), plain('Second Pant', 'Straight leg in deep navy.'), piece('Third Pant')]);
+    await allFresh('trousers');
+    const s = await search('navy pants');
+    expect(titles(s)).toEqual(['Third Pant', 'Second Pant', 'First Pant']);
+    expect(s.live.map((h) => h.match)).toEqual(['confirmed', 'possible', 'possible']);
+  });
+  test('shows a piece once when the store lists each of its colors, and says which colors there are', async () => {
+    const jacket = (name: string, slug: string, stock: 'in_stock' | 'out_of_stock' = 'in_stock') => piece('Suede Bomber Jacket', { category: 'jacket', url: `https://www.jamesperse.com/products/${slug}`, variants: [{ colour: name, size: 'M', price: 900, availability: stock }] });
+    await keep('jamesperse', 'jacket', [jacket('Sand', 'bomber-sand', 'out_of_stock'), jacket('Navy', 'bomber-navy'), jacket('Black', 'bomber-black'), piece('Field Jacket', { category: 'jacket' })]);
+    await allFresh('jacket');
+    const s = await search('jacket');
+    expect(titles(s)).toEqual(['Suede Bomber Jacket', 'Field Jacket']);
+    // The one that can be bought stands for the others.
+    expect(s.live[0]).toMatchObject({ url: 'https://www.jamesperse.com/products/bomber-navy', colours: ['Navy', 'Black', 'Sand'] });
+  });
+  test('puts what is sold out behind what only lacks a word of description', async () => {
+    const sold: Partial<ListedPiece> = { variants: [{ colour: 'Navy', size: '32', price: 120, availability: 'out_of_stock' }] };
+    await keep('jamesperse', 'trousers', [piece('Slim Pant', sold), piece('Field Pant')]);
+    await allFresh('trousers');
+    expect(titles(await search('slim pants'))).toEqual(['Field Pant', 'Slim Pant']);
+  });
+  test('does not call its own limit a count', async () => {
+    const many = (from: number) => Array.from({ length: 210 }, (_, i) => piece(`Pant ${from + i}`));
+    await keep('jamesperse', 'trousers', many(0));
+    await keep('sunspel', 'trousers', many(1000).map((p) => ({ ...p, url: p.url.replace('jamesperse', 'sunspel') })));
+    await allFresh('trousers');
+    const s = await search('pants');
+    expect(s.live).toHaveLength(60);
+    expect(s.messages).toContain('More pieces fit than can be shown. These are the 60 that fit best, so add a color, a price or a store to see others.');
+  });
   test('offline mode asks nobody and shows only your own', async () => {
     await keep('jamesperse', 'trousers', [piece('Navy Pant')]);
     await me.run(async (db) => updatePreferences(db, { version: (await getPreferences(db)).version, offline: true }));
@@ -155,8 +195,12 @@ describe('the fit', () => {
     await reader('public.save_page($1, null)', [everlane('Plain Tee').url]);
     const again = await search('navy tee under $90');
     expect(again.job.status).toBe('done');
-    expect(again.live[0]).toMatchObject({ title: 'Good Tee', closestSize: 'M', priceFrom: 60 });
-    expect(again.live[0]!.verdict).not.toBe('insufficient');
+    // The page was read after the list, so its price counts.
+    expect(again.live[0]).toMatchObject({ title: 'Good Tee', closestSize: 'M', priceFrom: 40 });
+    expect(['strong', 'try_first']).toContain(again.live[0]!.verdict);
+    // The next day's list knows the price of that day, and the measurements stay.
+    await keep('everlane', 'tshirt', [everlane('Plain Tee'), everlane('Good Tee')]);
+    expect((await search('navy tee under $95')).live[0]).toMatchObject({ title: 'Good Tee', closestSize: 'M', priceFrom: 60, verdict: again.live[0]!.verdict });
   });
   test('the page reader is told addresses and a garment, and no word of the request', async () => {
     const s = await search('navy tee for my 96 cm chest, size M, under $80');

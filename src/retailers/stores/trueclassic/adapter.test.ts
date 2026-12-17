@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { page, pack, search, single } from './fixture';
+import { collection, page, pack, single } from './fixture';
 
 const b = 'https://www.trueclassictees.com';
 const at = '2026-01-02T00:00:00.000Z';
@@ -45,10 +44,22 @@ describe('True Classic', () => {
     expect(p.bodyRanges).toEqual([]);
     expect(p.notes.some((n) => /weight/i.test(n))).toBe(true);
   });
-  test('discover makes one search request and keeps product links on its own host', async () => {
-    const net = fakeNet({ [`${b}/search?q=white%20tee`]: search });
-    const found = await adapter.discover!(net, parseRequest('white tee'));
-    expect(found.map((c) => c.url)).toEqual([`${b}/products/white-crew-neck-tee`, `${b}/products/navy-tall-tee`]);
-    expect(net.calls).toHaveLength(1);
+  const listNet = (text: string): Net => ({ get: async (url) => ({ url, status: 200, contentType: 'application/json', text, bytes: new Uint8Array(), fetchedAt: at }) });
+  test('lists tees once for each address, with the color that the title starts with', async () => {
+    const pieces = await adapter.lists!.read(listNet(collection), 'tshirt');
+    expect(pieces.map((p) => p.url)).toEqual([`${b}/products/navy-sample-crew`, `${b}/products/sample-3-pack`]);
+    expect(pieces[0]).toMatchObject({ brand: 'True Classic', category: 'tshirt', currency: 'USD', composition: '60% cotton, 40% polyester', imageUrl: 'https://cdn.shopify.com/s/files/l.jpg' });
+    expect(pieces[0]!.variants).toEqual([{ colour: 'Heather Navy', size: 'M', price: 29.99, availability: 'in_stock' }, { colour: 'Heather Navy', size: '2XL', price: 29.99, availability: 'out_of_stock' }]);
+    expect(pieces[1]!.variants[0]!.colour).toBe('');
+  });
+  test('a comfort knit shirt is a shirt, and trousers keep waist and length apart', async () => {
+    const one = async (garment: 'shirt' | 'trousers' | 'shorts') => (await adapter.lists!.read(listNet(collection), garment)).map((p) => [p.title, p.variants[0]!.colour, p.variants[0]!.size, p.variants[0]!.length]);
+    expect(await one('shirt')).toEqual([['Black Short Sleeve Comfort Knit Shirt', 'Black', 'M', undefined]]);
+    expect(await one('trousers')).toEqual([['Khaki Slim Chino Pants 2.0', 'Khaki', '32', '30L']]);
+    expect(await one('shorts')).toEqual([['7" Tan 2-in-1 Training Shorts', 'Tan', 'M', undefined]]);
+    expect(await adapter.lists!.read(listNet(collection), 'knitwear')).toEqual([]);
+  });
+  test('an unexpected page gives an empty list', async () => {
+    expect(await adapter.lists!.read(listNet('{"message":"moved"}'), 'tshirt')).toEqual([]);
   });
 });

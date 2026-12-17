@@ -50,6 +50,15 @@ function market(html: string, $: cheerio.CheerioAPI, url: string): { currency: s
   return { currency, country: /Shopify\.country\s*=\s*"([A-Z]{2})"/.exec(html)?.[1] ?? (currency === 'USD' ? 'US' : '') };
 }
 
+/**
+ * A shop with several countries may show a visitor the page of one and answer the plain address of the price file with another's. The amounts are then in
+ * other money than the page says. The page names the folder it belongs to, and the price file has to come from the same one.
+ */
+function otherCountry(html: string, url: string): boolean {
+  const root = /Shopify\.routes\.root\s*=\s*"([^"]{1,40})"/.exec(html)?.[1]?.replace(/\\/g, '');
+  return !!root && root.replace(/\/?$/, '/') !== `${new URL(url).pathname.split('/products/')[0]}/`;
+}
+
 const handleOf = (url: URL) => /\/products\/([^/?#]+)/.exec(url.pathname)?.[1]?.replace(/\.(js|json)$/, '');
 
 const MOST_LISTED = 150;
@@ -73,7 +82,7 @@ function shopifyLists(o: Options, l: ShopifyLists): StoreLists {
     const src = p.images?.[0]?.src ?? '';
     const imageUrl = src.startsWith('//') ? `https:${src}` : src.startsWith('https://') ? src : null;
     return {
-      url: `https://${l.at}/products/${p.handle}`, title, brand: o.brand ?? plain(p.vendor, 80), category: wanted, imageUrl, currency: l.currency, ...(composition ? { composition } : {}), text: description.slice(0, 500),
+      url: `https://${l.at}/products/${p.handle}`, title, brand: o.brand ?? plain(p.vendor, 80), category: wanted, imageUrl, currency: l.currency, ...(composition ? { composition } : {}), text: [type, description].filter(Boolean).join('. ').slice(0, 500),
       variants: (p.variants ?? []).slice(0, MOST_VARIANTS).map((v) => {
         const length = optionOf(names, v, /length|inseam|fit/).slice(0, 20);
         const size = optionOf(names, v, /size|waist/).slice(0, 20);
@@ -142,6 +151,7 @@ export function shopifyStore(o: Options): StoreAdapter {
       const html = sources.find((s) => s.kind !== 'data')?.text ?? '';
       const $ = cheerio.load(html);
       const { currency, country } = market(html, $, url);
+      const foreign = otherCountry(html, url);
       let data: ShopifyProduct = {};
       try {
         data = JSON.parse(sources.find((s) => s.kind === 'data')?.text ?? '{}') as ShopifyProduct;
@@ -153,7 +163,7 @@ export function shopifyStore(o: Options): StoreAdapter {
       };
       const variants: ParsedVariant[] = (data.variants ?? []).slice(0, 400).map((v) => ({
         colour: titleCase(pick(v, /colou?r|shade/) || (o.colourFrom ? plain(o.colourFrom(data), 80) : '')), size: pick(v, /size|waist/).slice(0, 20),
-        price: currency && typeof v.price === 'number' ? v.price / 100 : null, currency, availability: v.available === true ? 'in_stock' : v.available === false ? 'out_of_stock' : 'unknown',
+        price: currency && !foreign && typeof v.price === 'number' ? v.price / 100 : null, currency, availability: v.available === true ? 'in_stock' : v.available === false ? 'out_of_stock' : 'unknown',
         note: '', url: v.id ? `${url}?variant=${v.id}` : url,
         ...(gtinFrom(v.barcode) ? { gtin: gtinFrom(v.barcode) } : {}), ...(pick(v, /length|inseam|fit/) ? { length: pick(v, /length|inseam|fit/) } : {}),
       }));
@@ -162,7 +172,7 @@ export function shopifyStore(o: Options): StoreAdapter {
       const images = (data.images ?? []).map((i) => (i.startsWith('//') ? `https:${i}` : i)).filter((i) => i.startsWith('https://')).slice(0, 12);
       const sizes = sizesOf(variants);
       return assemble({
-        retailer: o.id, url, title, brand: o.brand ?? plain(data.vendor, 80), country, currency, variants, notes: currency || !variants.length ? [] : ['The shop did not say which currency its price is in, so the price was left out.'], fetchedAt, images, imageUrl: images[0] ?? null,
+        retailer: o.id, url, title, brand: o.brand ?? plain(data.vendor, 80), country, currency, variants, notes: !variants.length ? [] : foreign ? ['The shop showed the page of another country than its price file, so the price was left out.'] : currency ? [] : ['The shop did not say which currency its price is in, so the price was left out.'], fetchedAt, images, imageUrl: images[0] ?? null,
         category: categoryFrom(title) ?? categoryFrom(plain(data.type)) ?? undefined, fitText: text.slice(0, 400),
       }, text, (o.charts ?? tableCharts)($, sizes, data));
     },

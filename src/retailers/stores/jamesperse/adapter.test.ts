@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import type { Net } from '@/server/net/problem';
-import { parseRequest } from '@/server/search/query';
 import jamesperse from './adapter';
 import { URL_JP, collection, dataFile, page, womensPage } from './fixture';
 
@@ -23,6 +22,10 @@ describe('jamesperse', () => {
     expect(p.variants[0]!.gtin).toBe('190000000015');
     expect(p.composition).toBe('100% cotton');
   });
+  it('reads 00, which the chart leaves out, as XXS', () => {
+    const p = jamesperse.parse([{ url: URL_JP, text: dataFile.replace('"option1":"0"', '"option1":"00"'), kind: 'data' }, { url: URL_JP, text: page, kind: 'page' }], URL_JP, at);
+    expect(p.variants[0]).toMatchObject({ size: 'XXS', note: 'Shop size 00' });
+  });
   it('takes the currency from the page', () => {
     expect(parse(page.replaceAll('"USD"', '"CAD"')).variants[0]!.currency).toBe('CAD');
     expect(parse(null).variants[0]!.currency).toBe('');
@@ -37,10 +40,20 @@ describe('jamesperse', () => {
   it('does not use a women\'s chart for a men\'s product', () => {
     expect(parse(womensPage).bodyRanges).toEqual([]);
   });
-  it('lists men\'s T-shirt links from the collection file, one request', async () => {
+  const netOf = (text: string, urls: string[] = []): Net => ({ get: async (url) => { urls.push(url); return { url, status: 200, contentType: 'application/json', text, bytes: new Uint8Array(), fetchedAt: at }; } });
+  it('lists men\'s tees with price, color, letter size and stock, and leaves out polos and women\'s clothes', async () => {
     const urls: string[] = [];
-    const net: Net = { get: async (url) => { urls.push(url); return { url, status: 200, contentType: 'application/json', text: collection, bytes: new Uint8Array(), fetchedAt: at }; } };
-    expect(await jamesperse.discover!(net, parseRequest('james perse tee'))).toEqual([{ url: URL_JP, title: 'Test Jersey Tee - White' }]);
-    expect(urls).toHaveLength(1);
+    const pieces = await jamesperse.lists!.read(netOf(collection, urls), 'tshirt');
+    expect(pieces.map((p) => p.title)).toEqual(['Test Jersey Tee - White', 'Test Jersey Crew - Flannel']);
+    expect(pieces[0]).toMatchObject({ url: URL_JP, brand: 'James Perse', category: 'tshirt', currency: 'USD', composition: '100% cotton', imageUrl: 'https://cdn.example/jp.jpg' });
+    expect(pieces[0]!.variants).toEqual([{ colour: 'White', size: 'XXS', price: 165, availability: 'in_stock' }, { colour: 'White', size: 'S', price: 165, availability: 'out_of_stock' }]);
+    expect(urls).toHaveLength(2);
+  });
+  it('does not take a color called Flannel for a shirt, nor a set of two garments for one', async () => {
+    expect(await jamesperse.lists!.read(netOf(collection), 'shirt')).toEqual([]);
+    expect((await jamesperse.lists!.read(netOf(collection), 'knitwear')).map((p) => p.title)).toEqual(['Test Crew - Flannel']);
+  });
+  it('gives nothing for an unexpected page', async () => {
+    expect(await jamesperse.lists!.read(netOf('{"message":"moved"}'), 'tshirt')).toEqual([]);
   });
 });

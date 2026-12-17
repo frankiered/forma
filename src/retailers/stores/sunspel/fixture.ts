@@ -23,4 +23,12 @@ export const page = (currency = 'USD', conversion = 'centimetres') => `<html><he
 <div data-tab="garment"><animate-table data-size-guide-el="garment"><table>${sizes}${row('1/2 Chest', ['42', '45', '48'])}${row('Sleeve Length', ['21', '21.5', '22'])}${row('Back Length', ['66.5', '68.5', '70.5'])}</table></animate-table></div>
 </size-guide></body></html>`;
 
-export const collection = JSON.stringify({ products: [{ handle: 'test-tee-white', title: "Men's Test Tee in White" }, { handle: 'bad handle/..', title: 'x' }] });
+const listed = (handle: string, title: string, type: string, sizes: string[]) => ({
+  handle, title, vendor: 'Sunspel', product_type: type, body_html: '<p>A test piece.</p>', images: [{ src: 'https://cdn.example/s.jpg' }], options: [{ name: 'Size' }],
+  variants: sizes.map((size, i) => ({ option1: size, price: '98.00', available: i === 0 })),
+});
+/** Invented products in the shape of the shop's collection file. The second title has the special hyphen that the shop uses now and then. */
+export const collection = JSON.stringify({ products: [
+  listed('mens-test-crew-tee-white', "Men's Test Crew T-shirt in White", 'Mens T-Shirt', ['S', 'M']), listed('mens-test-v-neck-black', "Men's Test V\u2011neck T\u2011shirt in Black", 'Mens T-Shirt', ['S']),
+  listed('mens-test-chino-navy', "Men's Test Chino in Navy", 'Mens Trousers', ['32/34', '32/32']), listed('mens-test-knit-polo', "Men's Test Knitted Polo Shirt in Navy", 'Mens Knitwear', ['S']), listed('bad handle/..', 'x', 'Mens T-Shirt', ['S']),
+] });

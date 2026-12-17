@@ -1,6 +1,98 @@
 {
  "checks": [
   {
+   "url": "https://www.sunspel.com/",
+   "at": "2026-12-17T02:20:52.184Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 150,
+    "polo": 150,
+    "shirt": 77,
+    "knitwear": 122,
+    "jacket": 63,
+    "trousers": 47,
+    "shorts": 26
+   }
+  },
+  {
+   "url": "https://us.sunspel.com/products/mens-regular-fit-chino-in-navy-mtrs3113-buaa",
+   "at": "2026-12-17T02:20:21.102Z",
+   "method": "http",
+   "ok": true,
+   "title": "Men's Regular Fit Chino in Navy",
+   "brand": "Sunspel",
+   "category": "trousers",
+   "composition": "",
+   "hemType": "unknown",
+   "colours": [
+    "Navy"
+   ],
+   "sizes": [
+    "28",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "38",
+    "40"
+   ],
+   "prices": [
+    195
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 6,
+   "notes": [],
+   "rejected": [
+    {
+     "what": "XXS, Waist: 71.1",
+     "why": "Size XXS is not sold for this product."
+    },
+    {
+     "what": "XS, Waist: 76.2",
+     "why": "Size XS is not sold for this product."
+    },
+    {
+     "what": "S, Waist: 81.3",
+     "why": "Size S is not sold for this product."
+    },
+    {
+     "what": "M, Waist: 86.4",
+     "why": "Size M is not sold for this product."
+    },
+    {
+     "what": "L, Waist: 91.4",
+     "why": "Size L is not sold for this product."
+    },
+    {
+     "what": "XL, Waist: 96.5",
+     "why": "Size XL is not sold for this product."
+    },
+    {
+     "what": "XXL, Waist: 101.6",
+     "why": "Size XXL is not sold for this product."
+    },
+    {
+     "what": "XXXL, Waist: 106.7",
+     "why": "Size XXXL is not sold for this product."
+    },
+    {
+     "what": "XXS, Hip: 88.9",
+     "why": "Size XXS is not sold for this product."
+    },
+    {
+     "what": "XS, Hip: 94",
+     "why": "Size XS is not sold for this product."
+    }
+   ]
+  },
+  {
    "url": "https://us.sunspel.com/products/mens-short-sleeve-crew-neck-t-shirt-white",
    "at": "2026-12-16T20:41:19.741Z",
    "method": "http",

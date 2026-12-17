@@ -52,6 +52,19 @@ describe('Shopify stores', () => {
     expect(silent.notes.join(' ')).toContain('currency');
     expect(silent.evidence.some((e) => e.field === 'price')).toBe(false);
   });
+  test('a page from another country’s shop gives no price, because the price file is in other money', async () => {
+    const shown = (root: string, url = address) => `<html><head><script>Shopify.currency = {"active":"USD","rate":"1.0"};\nShopify.country = "US";\nShopify.routes = Shopify.routes || {};\nwindow.Shopify.routes.root = "${root}";</script></head><body><h1>${url}</h1></body></html>`;
+    const abroad = await read({ [`${address}.js`]: JSON.stringify(data), [address]: shown('/en-us/') });
+    expect(abroad.variants.map((v) => v.price)).toEqual([null, null, null]);
+    expect(abroad.variants[0]).toMatchObject({ size: 'S', availability: 'in_stock' });
+    expect(abroad.notes.join(' ')).toContain('another country');
+    expect((await read({ [`${address}.js`]: JSON.stringify(data), [address]: shown('/') })).variants[0]!.price).toBe(48);
+    expect((await read({ [`${address}.js`]: JSON.stringify(data), [address]: shown('\\/') })).variants[0]!.price).toBe(48);
+    // A shop whose address names the country answers with that country's file.
+    const us = 'https://nowhere.example/en-us/products/crew-tee';
+    const local = store.parse([{ url: us, kind: 'data', text: JSON.stringify(data) }, { url: us, kind: 'page', text: shown('/en-us/') }], us, at);
+    expect(local.variants[0]).toMatchObject({ price: 48, currency: 'USD' });
+  });
   test('a number that is not a barcode is not one', async () => {
     const odd = { ...data, variants: [{ ...data.variants[0], barcode: '000000000001' }] };
     expect((await read({ [`${address}.js`]: JSON.stringify(odd), [address]: html })).variants[0]!.gtin).toBeUndefined();

@@ -42,7 +42,7 @@ describe('what a Shopify shop sells', () => {
     expect(asked).toEqual(['https://www.shop.example/collections/mens-pants/products.json?limit=150', 'https://www.shop.example/collections/mens-chinos/products.json?limit=150']);
     expect(pieces.map((p) => p.url)).toEqual(['https://www.shop.example/products/field-pant', 'https://www.shop.example/products/chino']);
     expect(pieces[0]).toEqual({
-      url: 'https://www.shop.example/products/field-pant', title: 'Field Pant', brand: 'Invented', category: 'trousers', imageUrl: 'https://cdn.shop.example/a.jpg', currency: 'USD', composition: '98% cotton, 2% elastane', text: '98% cotton, 2% elastane. Slim fit.',
+      url: 'https://www.shop.example/products/field-pant', title: 'Field Pant', brand: 'Invented', category: 'trousers', imageUrl: 'https://cdn.shop.example/a.jpg', currency: 'USD', composition: '98% cotton, 2% elastane', text: 'Pants. 98% cotton, 2% elastane. Slim fit.',
       variants: [{ colour: 'Navy', size: '32', price: 98, availability: 'in_stock' }, { colour: 'Navy', size: '34', price: 98, availability: 'out_of_stock' }, { colour: 'Olive', size: '32', price: 78.5, availability: 'in_stock' }],
     });
   });

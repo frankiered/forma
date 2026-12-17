@@ -15,10 +15,15 @@ export const untitledColour = file('Jersey t-shirt - Made in Italy', (id) => Str
 
 export const page = '<html><head><script>Shopify.country = "FR"; Shopify.currency = {"active":"EUR","rate":"1.0"};</script></head><body><h1>Sample</h1><div id="mm_product_slide_panel_size"><div class="mm-slide-panel-size-content"> </div></div></body></html>';
 
+const listed = (handle: string, title: string, type: string, names: string[]) => ({
+  handle, title, vendor: 'Pini Parma', product_type: type, body_html: '<p>50% cotton, 50% modal</p>', images: [{ src: 'https://cdn.example/pp.jpg' }], options: [{ name: 'Size' }],
+  variants: names.map((name, i) => ({ option1: name, option2: null, option3: null, price: '69.00', available: i === 0 })),
+});
 export const collectionFile = JSON.stringify({
   products: [
-    { handle: 'sample-jersey-t-shirt-made-in-italy', title: 'Navy jersey t-shirt - Made in Italy' },
-    { handle: 'sample-linen-trousers-made-in-italy', title: 'Sand linen trousers - Made in Italy' },
-    { handle: 'sample-knit-tee-made-in-italy', title: 'Dusty blue knitted tee' },
+    listed('sample-jersey-t-shirt-made-in-italy', 'Navy jersey t-shirt - Made in Italy', 'Knitwear', sizes.slice(0, 2)),
+    listed('sample-linen-trousers-made-in-italy', 'Sand linen trousers - Made in Italy', 'Trousers', ['46 (IT) / 40(FR) / 30(UK-US)', '48 (IT) / 42(FR) / 32(UK-US)']),
+    listed('sample-linen-jacket-made-in-italy', 'Nuvola jacket - Made in Italy', 'Jackets', ['50 (IT-EU) / 40 (US-UK)']),
+    listed('sample-shirt-made-in-italy', 'White shirt - Made in Italy', 'Shirts', ['39 / 15 \u00bd']),
   ],
 });

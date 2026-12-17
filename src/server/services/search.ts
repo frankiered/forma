@@ -8,12 +8,12 @@ import type { StoreManifest } from '@/retailers/contract';
 import type { Db } from '../db/db';
 import { camel, insert, lock } from '../db/rows';
 import type { ParsedProduct } from '../import/types';
-import { askedWords, byWords, dueLists, fromCatalog } from '../search/catalog';
+import { MOST, askedWords, byWords, dueLists, fromCatalog } from '../search/catalog';
 import { readEntry, understood } from '../search/entry';
 import { matchFilters } from '../search/filters';
 import { planSearch, type SearchPlan } from '../search/plan';
 import { forStores, requestMessages, withFilters, type ShoppingQuery } from '../search/query';
-import { factsOf, hitFrom, rankHits, searchHits } from '../search/rank';
+import { factsOf, hitFrom, oncePerPiece, rankHits, searchHits } from '../search/rank';
 import { closestOf, evaluateProduct, storeOf, type Evaluated } from './analysis';
 import { checkLimits, getJob, jobView, queueImport, untaken, type JobRow } from './jobs';
 import { scoring, type Scoring } from './predictions';
@@ -67,7 +67,8 @@ const measured = (m: StoreManifest | undefined) => !!m && ['verified', 'partial'
 /** Everything the stores' lists hold for this request, matched, scored and in order. `toOpen` are pages that would tell how the best of them fit. */
 async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: string[], stores: string[]): Promise<{ hits: SearchHit[]; messages: string[]; toOpen: string[] }> {
   if (!query.clear || !stores.length) return { hits: [], messages: [], toOpen: [] };
-  const { pieces, missing, unheard } = byWords(await fromCatalog(db, query, stores), query);
+  const looked = await fromCatalog(db, query, stores);
+  const { pieces, missing, unheard } = byWords(looked, query);
   const fitting = pieces.flatMap((p) => {
     const match = matchFilters(factsOf(p.product), query);
     return match.status === 'excluded' ? [] : [{ ...p, match }];
@@ -78,11 +79,11 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
     const advice = product.measurements.length ? null : labelSize({ ...product, sizes: [...new Set(product.variants.map(sizeName).filter(Boolean))] }, ctx.labelBody, ctx.usualSize);
     const hit = { ...hitFrom(product, match), ...(product.measurements.length ? score(product, ctx) : { verdict: null, closestSize: advice?.sizes[0] ?? null }) };
     const yours = advice?.sizes ?? product.variants.map(sizeName).filter((s) => s.toLowerCase() === ctx.usualSize.trim().toLowerCase());
-    return { ...p, hit, gone: hit.availability === 'out_of_stock' || (hit.sizesInStock.length > 0 && yours.length > 0 && !yours.some((s) => hit.sizesInStock.includes(s))) };
+    return { ...p, hit, gone: hit.availability === 'out_of_stock' ? 5 : hit.sizesInStock.length && yours.length && !yours.some((s) => hit.sizesInStock.includes(s)) ? 3 : 0 };
   });
-  // The words count first. Then a piece that is sold out in your size goes behind the others.
-  const behind = new Map(rated.map((p) => [p.product.url, missing(p) * 2 + (p.gone ? 1 : 0)]));
-  const hits = rankHits(rated.map((p) => p.hit), { likedBrands, behind });
+  // A word that tells kinds apart counts 20, one that only describes counts 2. What nobody can buy goes behind a piece that lacks a description.
+  const behind = new Map(rated.map((p) => [p.product.url, missing(p) * 2 + p.gone]));
+  const hits = oncePerPiece(rankHits(rated.map((p) => p.hit), { likedBrands, behind }));
 
   const byUrl = new Map(rated.map((p) => [p.product.url, p]));
   const opened = new Map<string, number>();
@@ -94,7 +95,7 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
   }).slice(0, MOST_OPENED).map((h) => h.url);
   const messages = [
     ...(unheard.length && hits.length ? [`No piece mentions ${list(unheard)}${unheard.length === askedWords(query).telling.length ? ', so these are the nearest there are' : ''}.`] : []),
-    ...(hits.length > MOST_SHOWN ? [`${hits.length} pieces fit. These are the ${MOST_SHOWN} that fit best, so add a color, a price or a store to see others.`] : []),
+    ...(hits.length > MOST_SHOWN ? [`${looked.length < MOST ? `${hits.length} pieces fit.` : 'More pieces fit than can be shown.'} These are the ${MOST_SHOWN} that fit best, so add a color, a price or a store to see others.`] : []),
   ];
   return { hits: hits.slice(0, MOST_SHOWN), messages, toOpen };
 }

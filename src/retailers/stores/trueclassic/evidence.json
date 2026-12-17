@@ -2,6 +2,59 @@
  "checks": [
   {
    "url": "https://www.trueclassictees.com/",
+   "at": "2026-12-17T02:20:54.946Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 84,
+    "polo": 33,
+    "shirt": 23,
+    "knitwear": 34,
+    "jacket": 10,
+    "trousers": 54,
+    "jeans": 22,
+    "shorts": 27
+   }
+  },
+  {
+   "url": "https://www.trueclassictees.com/products/indigo-wash-straight-jeans",
+   "at": "2026-12-17T02:20:31.932Z",
+   "method": "http",
+   "ok": true,
+   "title": "Indigo Wash Straight Comfort Stretch Jeans",
+   "brand": "True Classic",
+   "category": "jeans",
+   "composition": "54% Rayon/24% Cotton/20% Polyester/2% Spandex",
+   "hemType": "unknown",
+   "colours": [
+    "Indigo Wash"
+   ],
+   "sizes": [
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "36",
+    "38",
+    "40",
+    "42"
+   ],
+   "prices": [
+    74.99
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 7,
+   "notes": [
+    "The shop's size guide recommends a size from body weight and height, with no chest or garment measurements, so no chart was used."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://www.trueclassictees.com/",
    "at": "2026-12-16T20:38:59.111Z",
    "method": "http",
    "query": "cotton t-shirt",

@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "Men's T-shirts collection file (mens-t-shirts/products.json), one request, links only. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
+      "note": "Men's collections by garment from the public collection files, 1 to 3 requests each: 129 tees, 34 polos, 27 shirts, 70 knitwear, 41 jackets, 126 trousers, 12 jeans, 77 shorts on 2026-12-16. Price in USD, color, size, stock and picture on every piece; the fabric is named on some only. Sets of two garments and the few women's pieces in these collections are left out.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -44,6 +44,8 @@
   "notes": [
     "Shopify shop on the US storefront; USD confirmed from the page product data (priceCurrency).",
     "The shop sizes tees 0 to 5 and its body chart header says 0 = XS and so on; variants are shown with the letter size and the note keeps the shop number.",
-    "The size chart is a general body chart (retailer_generic), not garment measurements. searchUrl is null: no search address was checked."
+    "The size chart is a general body chart (retailer_generic), not garment measurements. searchUrl is null: no search address was checked.",
+    "Size names confirmed on product pages: the chart gives 0 XS to 5 XXL, and the size buttons say \"00 / XXS\" for the size that the chart leaves out.",
+    "List prices in USD match the product page (Sueded Jersey Polo, 135)."
   ]
 }

@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the shop's own search. The links come from the schema.org list in the page, because a script draws the results. Gave 10 links on 2026-12-16.",
+      "note": "Men's listing pages by garment, 1 to 3 requests each, 24 pieces on a page: 62 tees and henleys, 44 polos, 43 shirts and overshirts, 28 knitwear, 11 jackets, 53 trousers, 20 shorts on 2026-12-16. Name, price with currency, color, size and stock come from the data in the page. Only the first two or three pages of the long lists are read. The fabric is hardly ever named. No jeans.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -43,6 +43,8 @@
   },
   "notes": [
     "Multi-packs are flagged as not a single tee; the price stays as listed.",
-    "Fabric lists written with \"&\" are read in full by this adapter."
+    "Fabric lists written with \"&\" are read in full by this adapter.",
+    "The shop is a Shopify storefront of its own making (Hydrogen). The public collection files are not there, but each listing page carries the same facts in its framework data.",
+    "Trousers have their length as a separate option in the lists. The product page reader takes sizes from stock codes."
   ]
 }
