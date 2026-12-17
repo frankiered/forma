@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { chartPage, listing, product } from './fixture';
+import { chartPage, product, shirts } from './fixture';
 
 const b = 'https://www.boggi.com';
 const url = `${b}/en_US/sample-jersey-t-shirt-TST24C000101.html`;
@@ -77,12 +76,23 @@ describe('Boggi Milano', () => {
   test('a long-sleeved title is an unusual cut', async () => {
     expect((await read(product({ title: 'Long-sleeved Sample T-shirt' }))).cut).toBe('unusual');
   });
-  test('discover reads one listing page and offers links to colours that are tees, short sleeves first', async () => {
-    const net = fakeNet({ [`${b}/en_US/clothing/t-shirts/`]: listing });
-    const found = await adapter.discover!(net, parseRequest('white tee'));
-    expect(found.map((c) => c.url)).toEqual([`${b}/en_US/sample-jersey-t-shirt-TST24C000102.html`]);
-    expect(net.calls).toHaveLength(1);
-    const all = await adapter.discover!(fakeNet({ [`${b}/en_US/clothing/t-shirts/`]: listing }), parseRequest('tee'));
-    expect(all.map((c) => c.url)).toEqual([`${b}/en_US/sample-jersey-t-shirt-TST24C000101.html`, `${b}/en_US/sample-jersey-t-shirt-TST24C000102.html`]);
+  const section = (name: string, start = 0) => `${b}/en_US/clothing/${name}/?start=${start}&sz=12&format=page-element`;
+  test('the shirt list gives each color as a piece of its own, and leaves a polo out', async () => {
+    const net = fakeNet({ [section('casual-shirts')]: shirts });
+    const found = await adapter.lists!.read(net, 'shirt');
+    expect(found.map((p) => [p.url, p.title, p.variants])).toEqual([
+      [`${b}/en_US/sample-oxford-shirt-TST24C000101.html`, 'Sample Oxford Shirt', [{ colour: 'Navy Blue', size: '', price: 88, availability: 'unknown' }]],
+      // Another tile puts a name to this color code. Nothing names the third, so it stays empty.
+      [`${b}/en_US/sample-oxford-shirt-TST24C000102.html`, 'Sample Oxford Shirt', [{ colour: 'White', size: '', price: 88, availability: 'unknown' }]],
+      [`${b}/en_US/sample-oxford-shirt-TST24C000103.html`, 'Sample Oxford Shirt', [{ colour: '', size: '', price: 88, availability: 'unknown' }]],
+      [`${b}/en_US/sample-overshirt-TST24C000201.html`, 'Sample Overshirt', [{ colour: 'White', size: '', price: 1188, availability: 'unknown' }]],
+    ]);
+    expect(found[1]).toMatchObject({ brand: 'Boggi Milano', category: 'shirt', currency: 'USD', imageUrl: 'https://img.example.net/TST24C000102.jpeg' });
+    // Two sections are gone, and the third still counts.
+    expect(net.calls).toEqual([section('casual-shirts'), section('dress-shirts'), section('overshirts')]);
+  });
+  test('an unexpected page lists nothing, and a shop without any section says so', async () => {
+    expect(await adapter.lists!.read(fakeNet({ [section('bermuda')]: '<html><body><div class="product-tile" data-analytics="{oops"></div></body></html>' }), 'shorts')).toEqual([]);
+    await expect(adapter.lists!.read(fakeNet({}), 'shorts')).rejects.toThrow(FetchProblem);
   });
 });

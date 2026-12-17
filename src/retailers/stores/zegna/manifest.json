@@ -16,8 +16,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "unavailable",
-      "note": "The shop's public product list can be read, but at 6 MB it is larger than the 4 MB that Forma's online reader may take in for one store, so a search does not use it. A pasted link works.",
+      "status": "verified",
+      "note": "Lists of seven garments from the public data that the US category pages read: tshirt 23, polo 41, shirt 60, knitwear 73, jacket 104, trousers 71, jeans 24. No shorts: the shop had no such section on the day. Price, picture, every size with its online stock, and the color that the name begins with, which some jackets and shirts do not have. The sections that are read were complete on the day. Chore jackets that stand only among the overshirts, and the few joggers, are missing, because three requests are made for each garment. The 6 MB product sitemap is not used. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -26,14 +26,14 @@
       "checkedAt": "2026-12-16"
     },
     "sizes": {
-      "status": "untested",
-      "note": "The page draws its size list with a script after it loads, so an ordinary request does not contain it. The page the person has open may show it, which nobody has checked.",
-      "checkedAt": null
+      "status": "partial",
+      "note": "The lists give every size of a piece. The product page draws its size list with a script after it loads, so a pasted link shows none.",
+      "checkedAt": "2026-12-16"
     },
     "availability": {
-      "status": "untested",
-      "note": "The page draws its size list with a script after it loads, so an ordinary request does not contain it. The page the person has open may show it, which nobody has checked.",
-      "checkedAt": null
+      "status": "partial",
+      "note": "The lists give the online stock of each size. The product page draws it with a script after it loads, so a pasted link shows none.",
+      "checkedAt": "2026-12-16"
     },
     "measurements": {
       "status": "partial",
@@ -44,6 +44,7 @@
   "notes": [
     "Sizes are Italian (44, 46, 50 ...) and are kept as the shop writes them. The page lists INT, US and UK equivalents but they are not used to rename sizes.",
     "Table rows sit inside template tags; the adapter removes the tags before reading them.",
-    "Evidence: one US T-shirt page checked 2026-12-16."
+    "Evidence: one US T-shirt page checked 2026-12-16.",
+    "The category pages are empty as fetched. Their own script asks listing-grid.elementList.json for the products, and robots.txt allows that address."
   ]
 }

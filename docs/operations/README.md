@@ -21,6 +21,9 @@
 | The same without the header | 401 |
 | `npx tsx scripts/check-live-retrieve.mts <secrets file> <store id>` | Reads one real store page in the cloud, for an invented account that it removes. Node 22 or newer |
 | `npx tsx scripts/check-live-search.mts <secrets file> https://<site> "black pants"` | A page of pieces from several stores within three seconds, for an invented account that it removes |
+| `npx tsx scripts/check-live-lists.mts <secrets file> all` | Has the stores' lists read again and says how many pieces each one gave. Add a garment or store ids to read fewer |
+| `npx tsx scripts/check-live-prices.mts <secrets file> 2 <store id>` | `No price differs`. Compares listed prices with the product pages. Run it after a store's reader changed |
+| `npx tsx scripts/check-live-site.mts <secrets file> https://<site>` | Signs an invented person in with a phone-sized browser, imports a link, saves it and searches. Pictures go to `test-results/live` |
 | `npx tsx scripts/check-live-isolation.mts <secrets file>` | Two invented accounts cannot reach each other's data. Run it after every change to the database. Node 22 or newer |
 | `python -m forma_worker healthy`, in `worker` | Ends with 0 while `serve` runs. Only for the optional worker |
 

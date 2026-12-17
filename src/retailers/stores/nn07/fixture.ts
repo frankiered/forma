@@ -32,4 +32,10 @@ export const page = (other = false) => {
 <body><script>window.__INITIAL_STATE__=${state};</script></body></html>`;
 };
 
-export const sitemap = '<urlset><url><loc>https://www.nn07.com/en/us/test-tee-9999-black</loc></url></urlset>';
+
+const card = (slug: string, name: string, what: string, about: string, price: string, colour = '', badge = '') => `<article class="s-1"><a aria-label="Go to ${name} product page" href="/en/us/${slug}"><svg><path d="M0 0"></path></svg>
+<img alt="Product image 1 for ${name}" src="https://images.example.net/${slug}.jpg?w=400"></a>${badge ? `<p class="b">${badge}</p>` : ''}<p class="n">${name}</p><p class="w">${what}</p><div>${price}</div>
+<div><p class="d">${about}</p>${colour ? `<img alt="Color: ${colour} #999" src="https://images.example.net/swatch.jpg">` : ''}<p>+<!-- -->3</p></div></article>`;
+const usd = (n: string) => `<span class="p">${n}&nbsp;USD</span>`;
+/** The overshirt section, which holds blazers too. */
+export const overshirts = `<html><body>${card('test-overshirt-1-dark-army', 'Test', 'Boxy wool overshirt', 'Overshirt in 100% wool.', usd('350'), 'Dark army')}${card('sample-2-black', 'Sample', 'Goat suede overshirt', 'Heavy suede.', usd('1&nbsp;090') + usd('1&nbsp;450'), '', 'Soon Back In Stock')}${card('blaze-3-navy', 'Blaze', 'Double breasted wool blazer', 'A blazer.', usd('785'), 'Navy')}</body></html>`;

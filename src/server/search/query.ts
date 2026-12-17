@@ -3,7 +3,8 @@ import type { HemType } from '@/engine/types';
 import { categoryFrom } from '../import/facts';
 import { brandName, findNames, type StoreName } from './names';
 import { BODY_WORD, withoutPersonal } from './personal';
-import { SIZE_SYSTEM, readSize } from './size';
+import { labelPatterns } from './labels';
+import { SIZE_SYSTEM, readSize, type SizeName } from './size';
 
 /** A shopping request. It has no place for body data, so none can be passed on by accident. */
 export interface ShoppingQuery {
@@ -11,6 +12,8 @@ export interface ShoppingQuery {
   brands: string[]; colours: string[]; composition: string[]; fitWords: string[]; sizes: string[];
   /** Length option that goes with the size, such as short. "M Short" and "M" are different sizes. */
   length: string | null;
+  /** The inseam of 32x30, or the sleeve of 15.5/34. */
+  second?: string | null;
   /** The system a size was given in, such as IT. */
   sizeSystem: string | null;
   /** Asked for "100%" of the fabric, so a blend does not count. */
@@ -69,6 +72,8 @@ const SIZES = [
   /\bin\s+(x-?small|small|medium|x-?large|large)\b/i,
   /(?<![\w'’&.-])(x{1,4}[sl]|[2-5]xl)(?![\w'’&.-])/i,
   /(?<=\s)([SML])(?=\s|$)/,
+  /(?<=\S\s+)(x{0,2}-?small|medium|x{0,2}-?large)\s*$/i,
+  /^\s*(x{0,2}-?small|medium|x{0,2}-?large)(?=\s+(?!logo|print|check|plaid|pocket|graphic|strip|collar|wash|weight|heather|blue|gr[ae]y|brown|indigo|green|red|pink)\S)/i,
 ];
 const ONLY_LENGTH = /\b(short|tall|long)[\s-](?:lengths?|sizes?|inseam)\b|\b(tall)(?=\s+(?:t-?shirts?|tees?|polos?|shirts?|sweaters?|knits?|trousers|pants|jeans|chinos)\b)/i;
 
@@ -95,12 +100,26 @@ export function parseRequest(input: string, names: StoreName[] = []): ShoppingQu
   }
   if (take(/\b100\s?%\s*/)) query.pure = true;
 
+  const known = [...names, ...BRANDS.filter((b) => !names.some((n) => n.brand === b.brand))];
+  const sized = ({ system, size, length }: SizeName) => {
+    if (!query.sizes.includes(size)) query.sizes.push(size);
+    query.sizeSystem ??= system;
+    query.length ??= length;
+  };
+  for (const pattern of labelPatterns(categoryFrom(findNames(text, known).text))) {
+    for (let m = take(pattern); m && query.sizes.length < 6; m = take(pattern)) {
+      const { size, length, second, inseam } = m.groups!;
+      sized(readSize([size, length].filter(Boolean).join(' ')));
+      query.second ??= second ?? inseam ?? null;
+    }
+  }
+
   // Measurements of a person have no place in a web search. They are taken out and reported.
   const cleaned = withoutPersonal(text);
   text = cleaned.text;
   query.removed = cleaned.removed.slice(0, 20);
 
-  const named = findNames(text, [...names, ...BRANDS.filter((b) => !names.some((n) => n.brand === b.brand))]);
+  const named = findNames(text, known);
   text = named.text;
   query.brands = named.brands;
   query.stores = named.stores.map((s) => s.id!);
@@ -111,12 +130,7 @@ export function parseRequest(input: string, names: StoreName[] = []): ShoppingQu
   query.condition = any ? 'any' : used ? 'used' : kinds.size === 1 && kinds.has('used') ? 'used' : kinds.has('mixed') || kinds.has('used') ? 'any' : 'new';
 
   for (const pattern of SIZES) {
-    for (let m = take(pattern); m && query.sizes.length < 6; m = take(pattern)) {
-      const { system, size, length } = readSize(m[1]!);
-      if (!query.sizes.includes(size)) query.sizes.push(size);
-      query.sizeSystem ??= system;
-      query.length ??= length;
-    }
+    for (let m = take(pattern); m && query.sizes.length < 6; m = take(pattern)) sized(readSize(m[1]!));
   }
   const onlyLength = take(ONLY_LENGTH);
   query.length ??= (onlyLength?.[1] ?? onlyLength?.[2])?.toLowerCase() ?? null;
@@ -175,14 +189,14 @@ export function withFilters(q: ShoppingQuery, f: FilterInput, saved?: { maxPrice
   const price = Number(f.maxPrice.replace(',', '.'));
   const hem = (['straight', 'curved', 'split'] as const).find((h) => h === f.hem);
   const size = readSize(f.size);
-  const sized = /^(?:M|X?[SL]|[2-5]X[SL]|\d{2})$/.test(size.size);
+  const sized = /^(?:M|X?[SL]|[2-5]X[SL]|\d{2}(?:\.5)?)$/.test(size.size);
   const [brands, colours, composition] = [words(f.brand), words(f.colour), words(f.composition)];
   const capped = f.maxPrice.trim() !== '' && price > 0;
   const filled = !!(brands.length || colours.length || composition.length || hem || sized || capped || f.stores?.length);
   return {
     ...q, clear: q.clear || filled,
     brands: brands.length ? brands : q.brands, colours: colours.length ? colours.map((c) => c.toLowerCase()) : q.colours, composition: composition.length ? composition.map((c) => c.toLowerCase()) : q.composition,
-    hem: hem ?? q.hem, ...(sized ? { sizes: [size.size], length: size.length, sizeSystem: size.system } : {}),
+    hem: hem ?? q.hem, ...(sized ? { sizes: [size.size], length: size.length, second: size.second, sizeSystem: size.system } : {}),
     ...(composition.length ? { pure: false } : {}),
     ...(capped ? { maxPrice: price, currency: /^[A-Z]{3}$/.test(f.currency) ? f.currency : q.currency } : q.maxPrice === null && saved?.maxPrice ? { maxPrice: saved.maxPrice, currency: saved.currency } : {}),
     inStockOnly: f.inStockOnly || q.inStockOnly, condition: f.condition && f.condition !== 'new' ? f.condition : q.condition, stores: f.stores?.length ? f.stores : q.stores,

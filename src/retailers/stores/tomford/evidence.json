@@ -2,6 +2,22 @@
  "checks": [
   {
    "url": "https://www.tomfordfashion.com/",
+   "at": "2026-12-17T02:36:00.638Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 23,
+    "polo": 59,
+    "shirt": 123,
+    "knitwear": 84,
+    "jacket": 120,
+    "trousers": 84,
+    "jeans": 21,
+    "shorts": 31
+   }
+  },
+  {
+   "url": "https://www.tomfordfashion.com/",
    "at": "2026-12-16T20:38:55.064Z",
    "method": "http",
    "query": "cotton t-shirt",

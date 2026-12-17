@@ -1,9 +1,11 @@
 import * as cheerio from 'cheerio';
-import type { StoreAdapter } from '@/retailers/contract';
+import type { CategoryId } from '@/domain/categories';
+import type { ListedPiece, StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost, withoutQuery } from '@/retailers/shared';
 import { parseChart } from '@/server/import/chart';
-import { categoryFrom, plain, titleCase } from '@/server/import/facts';
+import { NOT_A_GARMENT, categoryFrom, compositionFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
+import { FetchProblem } from '@/server/net/problem';
 
 type Node = Record<string, unknown>;
 const isNode = (v: unknown): v is Node => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -23,6 +25,38 @@ function pageProduct($: cheerio.CheerioAPI): Node | null {
   return null;
 }
 
+/** The shop's own sections, with the second page where there is one. Shorts have no section while they are out of season. */
+const SECTIONS: Partial<Record<CategoryId, string[]>> = {
+  tshirt: ['t-shirts'], polo: ['t-shirts/polos', 'knitwear/polos'], shirt: ['shirts', 'overshirts'], knitwear: ['knitwear', 'knitwear?page=2', 'sweatshirts'],
+  jacket: ['jackets', 'overshirts'], trousers: ['pants', 'pants?page=2'], jeans: ['pants/jeans'],
+};
+const words = (html: string, tag: string) => [...html.matchAll(new RegExp(`<${tag}(?: [^>]*)?>([^<]*)</${tag}>`, 'g'))].map((m) => plain(m[1], 600));
+
+/** The cards of a section. The page's own data leaves the products out, so they are read from the markup: name, what it is, a description, price and color. */
+function listed(html: string, wanted: CategoryId): ListedPiece[] {
+  return html.split('<article').slice(1).flatMap((part): ListedPiece[] => {
+    const card = part.split('</article>')[0]!;
+    const href = /href="(\/en\/us\/[\w-]+)"/.exec(card)?.[1];
+    const name = plain(/aria-label="Go to ([^"]+) product page"/.exec(card)?.[1], 80);
+    // A card may start with a badge such as "Coming soon", so the name is found first and the rest follows it.
+    const lines = words(card, 'p');
+    const at = lines.indexOf(name);
+    if (!href || !name || at < 0) return [];
+    const [what = '', about = ''] = lines.slice(at + 1);
+    const title = `${name} ${what}`.trim();
+    const kind = categoryFrom(what);
+    if (kind ? kind !== wanted : NOT_A_GARMENT.test(title)) return [];
+    // A reduced piece shows the old price too, which is always the higher one.
+    const prices = words(card, 'span').flatMap((s) => { const m = /^(\d{1,3}(?:[ ,]?\d{3})*(?:\.\d{2})?) ?USD$/.exec(s); return m ? [Number(m[1]!.replace(/[ ,]/g, ''))] : []; });
+    const composition = compositionFrom(about);
+    return [{
+      url: nn07.canonical(new URL(href, 'https://www.nn07.com')), title, brand: 'NN.07', category: wanted, currency: 'USD', imageUrl: /<img[^>]* src="(https:\/\/[^"?]+)/.exec(card)?.[1] ?? null,
+      ...(composition ? { composition } : {}), text: about.slice(0, 500),
+      variants: [{ colour: titleCase(plain(/alt="Color: ([^"#]+)/.exec(card)?.[1], 80)), size: '', price: prices.length ? Math.min(...prices) : null, availability: 'unknown' }],
+    }];
+  });
+}
+
 const nn07: StoreAdapter = {
   id: 'nn07', label: 'NN.07', matches: onHost('nn07.com'),
   // The shop has one storefront per region. The US one quotes dollars.
@@ -30,12 +64,26 @@ const nn07: StoreAdapter = {
   async read(net, url, { fresh }) {
     return [{ url, text: (await net.get(url, { fresh })).text, kind: 'page' }];
   },
-  /** The shop's own sitemap lists every product address. Tees are the ones whose address says so. */
-  async discover(net, query) {
-    if (query.category !== 'tshirt') return [];
-    const map = await net.get('https://www.nn07.com/en/us/sitemap.xml', { types: /xml/i });
-    return [...map.text.matchAll(/<loc>(https:\/\/www\.nn07\.com\/en\/us\/([\w-]+))<\/loc>/g)]
-      .filter((m) => /(^|-)(tee|t-shirt)(-|$)/.test(m[2]!)).slice(0, 30).map((m) => ({ url: m[1]!, title: titleCase(m[2]!.replace(/-/g, ' ')) }));
+  lists: {
+    categories: Object.keys(SECTIONS) as CategoryId[],
+    async read(net, category) {
+      const found = new Map<string, ListedPiece>();
+      let problem: unknown;
+      let answered = false;
+      for (const section of SECTIONS[category] ?? []) {
+        try {
+          const { text } = await net.get(`https://www.nn07.com/en/us/${section}`);
+          answered = true;
+          for (const p of listed(text, category)) if (!found.has(p.url)) found.set(p.url, p);
+        } catch (error) {
+          problem ??= error;
+          // A section that is gone for the season does not cost the others. After any other answer the shop is asked nothing more.
+          if (!(error instanceof FetchProblem) || error.code !== 'not_found') break;
+        }
+      }
+      if (problem && !answered) throw problem;
+      return [...found.values()].slice(0, 150);
+    },
   },
   parse(sources, url, fetchedAt) {
     const $ = cheerio.load(sources[0]?.text ?? '');

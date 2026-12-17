@@ -1,12 +1,12 @@
 import * as cheerio from 'cheerio';
 import type { CheerioAPI } from 'cheerio';
-import type { Candidate, PageSource, StoreAdapter } from '@/retailers/contract';
+import type { CategoryId } from '@/domain/categories';
+import type { ListedPiece, PageSource, StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost, withoutQuery } from '@/retailers/shared';
 import { parseChart, type ChartResult } from '@/server/import/chart';
-import { plain, titleCase } from '@/server/import/facts';
+import { NOT_A_GARMENT, categoryFrom, plain, titleCase } from '@/server/import/facts';
 import type { Availability, ParsedVariant } from '@/server/import/types';
 import { FetchProblem } from '@/server/net/problem';
-import { colourMatches } from '@/server/search/query';
 
 const host = onHost('boggi.com');
 const stock = (v: string | undefined): Availability => (/InStock/i.test(v ?? '') ? 'in_stock' : /OutOfStock|SoldOut/i.test(v ?? '') ? 'out_of_stock' : 'unknown');
@@ -30,6 +30,73 @@ function chartRows($: CheerioAPI, sleeve: string): { rows: string[][]; unit: boo
     return { rows, unit: /unit\.?\s*cm/i.test($(table).text()) };
   }
   return null;
+}
+
+const SHOP = 'https://www.boggi.com/en_US';
+/** Listing pages of each garment and the tile to start from. The shop hands out twelve tiles at a time, whatever number is asked for. */
+const SECTIONS: Partial<Record<CategoryId, [section: string, start: number][]>> = {
+  tshirt: [['t-shirts', 0], ['t-shirts', 12], ['t-shirts', 24]],
+  polo: [['polo-shirts', 0], ['polo-shirts', 12], ['polo-shirts', 24]],
+  shirt: [['casual-shirts', 0], ['dress-shirts', 0], ['overshirts', 0]],
+  knitwear: [['knitwear', 0], ['knitwear', 12], ['sweatshirts-and-joggers', 0]],
+  jacket: [['outerwear', 0], ['blazers', 0], ['coats', 0]],
+  trousers: [['trousers', 0], ['trousers', 12], ['sweatshirts-and-joggers', 0]],
+  jeans: [['jeans', 0], ['jeans', 12]],
+  shorts: [['bermuda', 0], ['swim-shorts', 0]],
+};
+
+/** One color on a tile: the piece itself and, through its swatches, its other colors. Each has its own page. */
+interface Swatch { id: string; code: string; image: string; price: number | null }
+interface Tile { id: string; name: string; sort: string; colour: string; slug: string; swatches: Swatch[] }
+
+function tilesOf(html: string): Tile[] {
+  const $ = cheerio.load(html);
+  return $('.product-tile').toArray().flatMap((el): Tile[] => {
+    let info: Record<string, unknown> = {};
+    try {
+      info = JSON.parse($(el).attr('data-analytics') ?? '{}') as typeof info;
+    } catch { return []; }
+    const image = $(el).find('a.product-image-render');
+    const slug = /\/en_US\/([^/?#]+)-[A-Z]{2}\w{6,}\.html/.exec(image.attr('href') ?? '')?.[1];
+    const [id, name] = [plain(info.item_id, 40), plain(info.item_name)];
+    if (!slug || !name || !/^\w+$/.test(id)) return [];
+    // Prices stand beside the tile for each color, in the currency of the storefront. Only dollars are taken.
+    const prices = new Map($(el).find('.js-variation-pricing').toArray().map((p) => [$(p).attr('data-pid'), Number(/^\$\s?([\d,]+(?:\.\d{1,2})?)$/.exec(plain($(p).find('.product-sales-price').first().text(), 30))?.[1]?.replace(/,/g, ''))]));
+    const priceOf = (pid: string) => { const n = prices.get(pid); return n && Number.isFinite(n) ? n : null; };
+    const swatches = $(el).find('a.swatch[data-pid]').toArray().flatMap((a): Swatch[] => {
+      const pid = $(a).attr('data-pid') ?? '';
+      let src = '';
+      try {
+        src = (JSON.parse($(a).find('img').attr('data-thumb') ?? '{}') as { src?: string }).src ?? '';
+      } catch { /* no picture */ }
+      return /^\w+$/.test(pid) && pid !== id ? [{ id: pid, code: codeIn($(a).attr('href')), image: src, price: priceOf(pid) }] : [];
+    });
+    return [{
+      id, name, slug, colour: plain(info.item_color, 80), sort: `${plain(info.item_category2, 60)} ${plain(info.item_category3, 60)}`.trim(),
+      swatches: [{ id, code: codeIn(image.attr('href')), image: image.find('img').first().attr('src') ?? '', price: priceOf(id) }, ...swatches],
+    }];
+  });
+}
+const codeIn = (href = '') => /[?&]dwvar_\w+_color=([\w-]+)/.exec(href)?.[1] ?? '';
+
+function piecesOf(tiles: Tile[], wanted: CategoryId): ListedPiece[] {
+  // A tile names its own color. Swatches only carry the shop's color code, which other tiles of the same lists put a name to.
+  const named = new Map(tiles.flatMap((t) => (t.swatches[0]!.code && t.colour ? [[t.swatches[0]!.code, t.colour] as const] : [])));
+  const own = new Map(tiles.map((t) => [t.id, t.colour]));
+  const found = new Map<string, ListedPiece>();
+  for (const t of tiles) {
+    const kind = categoryFrom(t.name) ?? categoryFrom(t.sort);
+    if (kind ? kind !== wanted : NOT_A_GARMENT.test(`${t.name} ${t.sort}`)) continue;
+    for (const s of t.swatches) {
+      const url = boggi.canonical(new URL(`${SHOP}/${t.slug}-${s.id}.html`));
+      if (found.has(url)) continue;
+      found.set(url, {
+        url, title: t.name, brand: 'Boggi Milano', category: wanted, imageUrl: /^https:\/\//.test(s.image) ? s.image : null, currency: 'USD', text: t.sort,
+        variants: [{ colour: titleCase(own.get(s.id) || named.get(s.code) || ''), size: '', price: s.price, availability: 'unknown' }],
+      });
+    }
+  }
+  return [...found.values()].slice(0, 150);
 }
 
 const boggi: StoreAdapter = {
@@ -83,25 +150,26 @@ const boggi: StoreAdapter = {
       fitText: [description, fit].filter(Boolean).join(' ').slice(0, 400), images: /^https:\/\//.test(image) ? [image] : [], imageUrl: /^https:\/\//.test(image) ? image : null,
     }, `${description}. ${composition}. ${sleeve ? `${sleeve} sleeve.` : ''}`, charts);
   },
-  /** One request: the tee listing. Links to colour pages, short sleeves unless long sleeves were asked for. */
-  async discover(net, q) {
-    const page = await net.get('https://www.boggi.com/en_US/clothing/t-shirts/');
-    const $ = cheerio.load(page.text);
-    const wantsLong = q.terms.some((t) => /long/i.test(t));
-    const out: Candidate[] = [];
-    for (const tile of $('.product-tile').toArray()) {
-      let info: { item_id?: string; item_name?: string; item_category3?: string; item_color?: string } = {};
-      try {
-        info = JSON.parse($(tile).attr('data-analytics') ?? '{}') as typeof info;
-      } catch { continue; }
-      const slug = /\/en_US\/([\w%-]+)-[A-Z]{2}\w{6,}\.html/.exec($(tile).find('a.product-image-render').attr('href') ?? '')?.[1];
-      if (!slug || !info.item_id || !/^[\w]+$/.test(info.item_id) || !/t-?shirt/i.test(info.item_category3 ?? info.item_name ?? '')) continue;
-      if (!wantsLong && /long/i.test(info.item_category3 ?? '')) continue;
-      if (q.colours.length && !q.colours.some((c) => colourMatches(c, info.item_color ?? ''))) continue;
-      const link = `https://www.boggi.com/en_US/${slug}-${info.item_id}.html`;
-      if (!out.some((c) => c.url === link)) out.push({ url: link, title: plain(`${info.item_name} - ${info.item_color}`, 120) });
-    }
-    return out.slice(0, 12);
+  lists: {
+    categories: Object.keys(SECTIONS) as CategoryId[],
+    async read(net, category) {
+      const tiles: Tile[] = [];
+      let problem: unknown;
+      let answered = false;
+      for (const [section, start] of SECTIONS[category] ?? []) {
+        try {
+          const { text } = await net.get(`${SHOP}/clothing/${section}/?start=${start}&sz=12&format=page-element`);
+          answered = true;
+          tiles.push(...tilesOf(text));
+        } catch (error) {
+          problem ??= error;
+          // A section that is gone for the season does not cost the others. After any other answer the shop is asked nothing more.
+          if (!(error instanceof FetchProblem) || error.code !== 'not_found') break;
+        }
+      }
+      if (problem && !answered) throw problem;
+      return piecesOf(tiles, category);
+    },
   },
 };
 

@@ -17,8 +17,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "partial",
-      "note": "One request to the men's tops collection page; T-shirt links are read from the data inside it. Only the first page of the list, and it gave a single T-shirt on the day. The site's own SearchAction address is malformed, so searchUrl is null.",
+      "status": "verified",
+      "note": "Lists of all eight garments from the men's sections, with the maker on each piece: tshirt 36, polo 36, shirt 24, knitwear 35, jacket 23, trousers 36, jeans 36, shorts 36. Three requests of twelve pieces, with the shop's own in-stock filter, so this is the first part of a much larger range (about 1,560 tops). Price, color, sizes, stock and, where a piece has several colors, a picture for each. The shop names every size of one color only; for the other colors a size that is not named is unknown. Shirts have no section, so they are picked out of the tops. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -45,6 +45,7 @@
   "notes": [
     "Sells menswear as well as womenswear: men's collections (clothing, tops, polo shirts, designers) exist as of 2026-12-16.",
     "Designer goods and past seasons at reduced prices. They are new, not used. Current price only; no compare-at price is read.",
-    "Brand is the designer, kept apart from the store. The sku is not a named style code, so styleCode is not set."
+    "Brand is the designer, kept apart from the store. The sku is not a named style code, so styleCode is not set.",
+    "The sections answer at theoutnet.com without www. Product addresses are kept with www, so one product has one address. robots.txt allows one filter in an address and closes two."
   ]
 }

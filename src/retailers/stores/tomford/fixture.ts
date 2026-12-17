@@ -1,5 +1,5 @@
 // Invented products. The structure copies the shop's product page: a WebPage block whose mainEntity is the Product,
-// a size list with one entry per size, and a listing page of product links.
+// a size list with one entry per size, and two sections of the shop.
 const size = (n: string, out = false) => `<li class="size-attr-item c-product-detail__attr-btn js-attr-selector${out ? ' disabled' : ''}" ${out ? 'disabled' : ''}>
 <span data-attr-value="${n}" class="size-value swatch-value js-attr-value ${out ? '' : 'selectable'}"> ${n} <span class="size-notavailable"> ${out ? 'Out of Stock' : ''} </span></span></li>`;
 
@@ -14,10 +14,13 @@ export const page = (offer = '"price":"310.00","availability":"http://schema.org
 <a href="/on/demandware.store/Sites-tomford-Site/en_US/Product-SizeChart?cid=x">Size Chart</a>
 </body></html>`;
 
-export const listing = `<html><body>
-<a href="/en-us/test-cotton-crew-neck/TTT001-AAA002-WAB.html">One</a>
-<a href="/en-us/test-cotton-crew-neck/TTT001-AAA002-WAB.html?dwvar_TTT001-AAA002-WAB_color=NAA">One dup</a>
-<a href="/en-us/test-silk-polo/TTT003-AAA004-NAA.html">Two</a>
-<a href="https://www.tomfordfashion.ca/en-ca/homepage.html">Home</a>
-<a href="/en-us/men/ready-to-wear/knitwear/">Knit</a>
-</body></html>`;
+const tile = (id: string, name: string, word: string, price: string) => {
+  const address = `/en-us/${name.toLowerCase().replaceAll(' ', '-')}/${id}.html`;
+  const picture = `https://cdn.media.amplience.net/i/tom_ford/${id}_APPENDGRID`;
+  return `<div class="product" data-pid="${id}"><div class="product-tile"><a class="tile-image-container" href="${address}"><img srcset="${picture}?w=385 385w" src="${picture}"></a>
+<div class="pdp-link"><a class="link" href="${address}">${name}</a></div><div class="price">${price}</div></div>
+<script>window._gdl.push({"e":"impressions","funnelItem":{"item_id":"${id}","item_name":"${name}","item_category2":"","item_category3":"${word}"}});</script></div>`;
+};
+const value = (n: string) => `<span class="value" content="${n}"> $${n} </span>`;
+export const polosAndTees = `<html><body>${tile('TTT001-AAA002-WAB', 'TEST COTTON CREW NECK', 'SHORT SLEEVE T-SHIRT', value('310.00'))}${tile('TTT003-AAA004-NAA', 'TEST SILK POLO', 'KNITWEAR POLO', value('1990.00'))}</body></html>`;
+export const denim = `<html><body>${tile('TTD001-AAA001-NAB', 'WASHED BLACK SLIM FIT DENIM', 'PANTS 5 POCKETS', `${value('600.00')}<del>${value('1000.00')}</del>`)}${tile('TTD002-AAA001-UBO', 'TEST ICON DENIM JACKET', 'DENIM JACKET', value('2000.00'))}</body></html>`;

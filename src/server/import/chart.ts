@@ -54,6 +54,16 @@ const PLAUSIBLE: Partial<Record<Field, [number, number]>> = {
 /** Above this a width can only be a full circumference. */
 const FLAT_MAX: Partial<Record<Field, number>> = { chest: 75, waist: 75, hem: 75, sleeveOpening: 28, upperSleeve: 28 };
 
+/**
+ * A row is read one way for all its sizes. Its largest number shows that it goes around, unless half of its smallest would be too small for
+ * anybody: then it is a flat row with one very large size.
+ */
+function goesAround(field: Field, row: number[]): boolean {
+  const [low, high] = PLAUSIBLE[field] ?? [0, Infinity];
+  const largest = Math.max(...row);
+  return largest > (FLAT_MAX[field] ?? Infinity) && (largest > high || Math.min(...row) / 2 >= low);
+}
+
 const SIZE = /^(x{0,4}s|m|x{0,4}l|[2-5]xl|[2-5]xs|small|medium|large|one size|os)(\s*[(/-].*|\s+(short|tall|regular|long|slim))?$/i;
 const EMPTY = /^[\s\-–—/.]*$|^n\/?a$/i;
 const CM = /\bcms?\b|centimet/i;
@@ -197,6 +207,11 @@ export function parseChart(input: string | string[][], options: ChartOptions = {
   const best = new Map<string, number>();
   const trust: Landmark[] = ['same', 'similar', 'unknown', 'different'];
   for (const { label, cells: values } of grid.rows) {
+    const around = readLabel(label);
+    const loop = around && isLoopField(around.field) && kind !== 'garment_flat' && (kind === 'garment_loop' || goesAround(around.field, values.flatMap((raw) => {
+      const v = parseLength(raw);
+      return v ? [toCm(v.value, unitOf(label, v.unit)!)] : [];
+    })));
     values.forEach((raw, i) => {
       const size = (grid.sizes[i] ?? '').trim().replace(/^(x*s|m|x*l|\dx[sl])$/i, (s) => s.toUpperCase());
       if (!size || EMPTY.test(raw)) return;
@@ -214,12 +229,10 @@ export function parseChart(input: string | string[][], options: ChartOptions = {
         return;
       }
       if (!single) return void out.rejected.push({ what, why: 'A range cannot be a garment measurement.' });
-      const target = readLabel(label);
-      if (!target) return void out.rejected.push({ what, why: 'This row is not a tee measurement.' });
-      const { field, landmark } = target;
+      if (!around) return void out.rejected.push({ what, why: 'This row is not a tee measurement.' });
+      const { field, landmark } = around;
       const full = toCm(single.value, unit);
-      const halve = isLoopField(field) && kind !== 'garment_flat' && (kind === 'garment_loop' || full > (FLAT_MAX[field] ?? Infinity));
-      const cm = tidy(halve ? full / 2 : full);
+      const cm = tidy(loop ? full / 2 : full);
       const [low, high] = PLAUSIBLE[field] ?? [0.1, 200];
       if (cm < low || cm > high) return void out.rejected.push({ what, why: 'Not a plausible value for a tee.' });
 
@@ -232,7 +245,7 @@ export function parseChart(input: string | string[][], options: ChartOptions = {
       best.set(key, rank);
       out.measurements.push({
         size, field, cm, originalValue: single.value, originalUnit: unit, landmark, reliability: options.reliability ?? 'manual',
-        method: halve ? 'circumference_halved' : deduced ? 'unstated' : 'flat_retailer', excerpt: `${label.trim()}: ${raw.trim()}${single.unit ? '' : ` ${unit}`}`,
+        method: loop ? 'circumference_halved' : deduced ? 'unstated' : 'flat_retailer', excerpt: `${label.trim()}: ${raw.trim()}${single.unit ? '' : ` ${unit}`}`,
       });
     });
   }

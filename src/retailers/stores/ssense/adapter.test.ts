@@ -1,12 +1,24 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
-import type { Net } from '@/server/net/problem';
+import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { listing, product, withoutPayload } from './fixture';
+import { product, section, withoutPayload } from './fixture';
 
 const url = 'https://www.ssense.com/en-us/men/product/testmaker/navy-crewneck-t-shirt/100200300';
 const at = '2026-01-02T00:00:00.000Z';
 const read = (text: string) => adapter.parse([{ url, text, kind: 'page' }], url, at);
+
+const listNet = (pages: Record<string, string | FetchProblem>): Net & { calls: string[] } => {
+  const calls: string[] = [];
+  return {
+    calls,
+    get: async (address) => {
+      calls.push(address);
+      const answer = pages[address] ?? new FetchProblem('not_found', 'No page');
+      if (answer instanceof FetchProblem) throw answer;
+      return { url: address, status: 200, contentType: 'text/html', text: answer, bytes: new Uint8Array(), fetchedAt: at };
+    },
+  };
+};
 
 describe('SSENSE', () => {
   test('matches its own hosts and keeps the product path only', () => {
@@ -41,12 +53,31 @@ describe('SSENSE', () => {
     expect(p.measurements).toEqual([]);
     expect(p.variants.every((v) => v.size === '')).toBe(true);
   });
-  test('discover lists product links from the men\'s tee page, once each, from one request', async () => {
-    const calls: string[] = [];
-    const net: Net = { get: async (u) => { calls.push(u); return { url: u, status: 200, contentType: 'text/html', text: listing, bytes: new Uint8Array(), fetchedAt: at }; } };
-    const found = await adapter.discover!(net, parseRequest('navy tee'));
-    expect(calls).toHaveLength(1);
-    expect(found.map((c) => c.url)).toEqual(['https://www.ssense.com/en-us/men/product/testmaker/navy-crewneck-t-shirt/100200300', 'https://www.ssense.com/en-us/men/product/othermaker/white-tee/100200301']);
-    expect(found[0]!.title).toBe('testmaker navy crewneck t shirt');
+  const shop = 'https://www.ssense.com/en-us/men';
+  test('the jacket list joins two sections, with the maker on each piece, and leaves suits and jeans out', async () => {
+    const net = listNet({
+      [`${shop}/jackets-coats`]: section([1, 'Testmaker', 'Black & Off-White Padded Coat', 900], [2, 'Testmaker', 'Blue Straight Jeans', 300], [3, 'Othermaker', 'Stone Work Jacket', 450, 'OutOfStock']),
+      [`${shop}/suits-blazers`]: section([1, 'Testmaker', 'Black & Off-White Padded Coat', 900], [4, 'Othermaker', 'Navy Wool Suit', 1500], [5, 'Othermaker', 'SSENSE Exclusive Navy Wool Blazer', 700]),
+    });
+    const found = await adapter.lists!.read(net, 'jacket');
+    expect(found.map((p) => [p.url, p.brand, p.title, p.variants])).toEqual([
+      [`${shop}/product/testmaker/piece/1`, 'Testmaker', 'Black & Off-White Padded Coat', [{ colour: 'Black & Off-White', size: '', price: 900, availability: 'unknown' }]],
+      [`${shop}/product/othermaker/piece/3`, 'Othermaker', 'Stone Work Jacket', [{ colour: '', size: '', price: 450, availability: 'out_of_stock' }]],
+      [`${shop}/product/othermaker/piece/5`, 'Othermaker', 'SSENSE Exclusive Navy Wool Blazer', [{ colour: 'Navy', size: '', price: 700, availability: 'unknown' }]],
+    ]);
+    expect(found[0]).toMatchObject({ category: 'jacket', currency: 'USD', imageUrl: 'https://img.example.net/1.jpg' });
+    expect(net.calls).toHaveLength(2);
+  });
+  test('the second section keeps its room when the first is full', async () => {
+    const many = (from: number, name: string) => section(...Array.from({ length: 120 }, (_, i): [number, string, string, number] => [from + i, 'Testmaker', name, 100]));
+    const found = await adapter.lists!.read(listNet({ [`${shop}/jackets-coats`]: many(1000, 'Black Coat'), [`${shop}/suits-blazers`]: many(2000, 'Navy Blazer') }), 'jacket');
+    expect(found).toHaveLength(150);
+    expect(found.filter((p) => p.title === 'Navy Blazer')).toHaveLength(75);
+  });
+  test('an unexpected page lists nothing, and after a refusal nothing more is asked', async () => {
+    expect(await adapter.lists!.read(listNet({ [`${shop}/jeans`]: '<html><script type="application/ld+json">{"@type":"Product", oops}</script></html>' }), 'jeans')).toEqual([]);
+    const refused = listNet({ [`${shop}/jackets-coats`]: new FetchProblem('rate_limited', 'Too many') });
+    await expect(adapter.lists!.read(refused, 'jacket')).rejects.toThrow('Too many');
+    expect(refused.calls).toHaveLength(1);
   });
 });

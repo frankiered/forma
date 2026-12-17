@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the men's T-shirts listing, filtered by maker. It is a listing, not a search for the words. Gave 20 links on 2026-12-16.",
+      "note": "Lists of all eight garments from the men's sections, with the maker on each piece: tshirt 119, polo 118, shirt 120, knitwear 111, jacket 150, trousers 115, jeans 115, shorts 114. Only the first 120 pieces of a section, because robots.txt closes the pages after it. Jackets take 75 each from coats and from blazers; suits, skirts and the like are left out. Price, picture, and the color that the name begins with. No sizes, and stock is stated for the piece only, so it stays unknown unless the piece is sold out. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

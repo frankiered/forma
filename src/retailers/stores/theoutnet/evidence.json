@@ -2,6 +2,22 @@
  "checks": [
   {
    "url": "https://www.theoutnet.com/",
+   "at": "2026-12-17T02:35:56.366Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 36,
+    "polo": 36,
+    "shirt": 24,
+    "knitwear": 35,
+    "jacket": 23,
+    "trousers": 36,
+    "jeans": 36,
+    "shorts": 36
+   }
+  },
+  {
+   "url": "https://www.theoutnet.com/",
    "at": "2026-12-16T20:26:46.581Z",
    "method": "http",
    "query": "t-shirt",

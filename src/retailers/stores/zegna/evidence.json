@@ -2,6 +2,36 @@
  "checks": [
   {
    "url": "https://www.zegna.com/",
+   "at": "2026-12-17T02:36:52.434Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 23,
+    "polo": 41,
+    "shirt": 60,
+    "knitwear": 73,
+    "jacket": 104,
+    "trousers": 71,
+    "jeans": 24
+   }
+  },
+  {
+   "url": "https://www.zegna.com/",
+   "at": "2026-12-17T02:36:03.760Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 23,
+    "polo": 41,
+    "shirt": 60,
+    "knitwear": 73,
+    "jacket": 104,
+    "trousers": 55,
+    "jeans": 24
+   }
+  },
+  {
+   "url": "https://www.zegna.com/",
    "at": "2026-12-16T20:38:53.184Z",
    "method": "http",
    "query": "cotton t-shirt",

@@ -1,8 +1,10 @@
 import * as cheerio from 'cheerio';
-import type { Candidate, StoreAdapter } from '@/retailers/contract';
+import type { CategoryId } from '@/domain/categories';
+import type { ListedPiece, StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost, withoutQuery } from '@/retailers/shared';
-import { categoryFrom, plain, titleCase } from '@/server/import/facts';
+import { NOT_A_GARMENT, categoryFrom, plain, titleCase } from '@/server/import/facts';
 import type { ParsedVariant } from '@/server/import/types';
+import { FetchProblem } from '@/server/net/problem';
 
 type Node = Record<string, unknown>;
 const isNode = (v: unknown): v is Node => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -21,7 +23,35 @@ function productNode($: cheerio.CheerioAPI): Node | null {
   return null;
 }
 
-const LISTING = 'https://www.tomfordfashion.com/en-us/men/ready-to-wear/polos-t-shirts/';
+const HOME = 'https://www.tomfordfashion.com';
+/** The shop's own sections. Each answers with all its pieces at once. */
+const SECTIONS: Partial<Record<CategoryId, string[]>> = {
+  tshirt: ['polos-t-shirts'], polo: ['polos-t-shirts', 'knitwear'], shirt: ['shirts'], knitwear: ['knitwear'], jacket: ['outerwear', 'jackets'], trousers: ['pants-shorts'], jeans: ['denim'], shorts: ['pants-shorts'],
+};
+/** What the shop itself calls a piece, where the words are its own. The name goes first: many say only "Cashmere Crew Neck". */
+const SHOP_WORDS: [RegExp, CategoryId][] = [[/^PANTS 5 POCKETS$/, 'jeans'], [/HYBRID|ZIP|HOOD|CREWNECK|V NECK|KNITWEAR/, 'knitwear'], [/TRENCH|COAT|OUTERWEAR|JKT|BLOUSON|SLEEVE UNITS/, 'jacket']];
+
+/** The list gives color only as a code, such as NAA. A few names begin with the color itself: "Washed Black Straight Fit Denim". */
+const LEADING = /^(?:washed )?((?:pale )?(?:black|white|grey|navy|blue|indigo|brown|beige|green|red|pink|sand)) /i;
+
+/** The tiles of a section: name, address, price, picture, and the shop's own word for the garment. */
+function listed(html: string, wanted: CategoryId): ListedPiece[] {
+  return html.split('<div class="product" data-pid="').slice(1).flatMap((tile): ListedPiece[] => {
+    const link = /<a class="link" href="(\/en-us\/[^"?]+\/[\w-]+\.html)[^"]*">([^<]+)</.exec(tile);
+    if (!link) return [];
+    const name = plain(link[2]);
+    const word = plain(/"item_category3":"([^"]{0,60})"/.exec(tile)?.[1], 60).toUpperCase();
+    const kind = categoryFrom(name) ?? SHOP_WORDS.find(([words]) => words.test(word))?.[1] ?? categoryFrom(word);
+    if (!name || (kind ? kind !== wanted : NOT_A_GARMENT.test(name))) return [];
+    // The first price is the one to pay. A reduced piece names its old price after it.
+    const price = /<span class="value" content="(\d+(?:\.\d{1,2})?)">\s*\$/.exec(tile)?.[1];
+    return [{
+      url: tomford.canonical(new URL(link[1]!, HOME)), title: titleCase(name), brand: 'Tom Ford', category: wanted, currency: 'USD', text: word.toLowerCase(),
+      imageUrl: /https:\/\/cdn\.media\.amplience\.net\/i\/tom_ford\/[\w-]+/.exec(tile)?.[0] ?? null,
+      variants: [{ colour: titleCase(LEADING.exec(name)?.[1] ?? ''), size: '', price: price ? Number(price) : null, availability: 'unknown' }],
+    }];
+  });
+}
 
 const tomford: StoreAdapter = {
   id: 'tomford', label: 'Tom Ford', matches: onHost('tomfordfashion.com'), canonical: withoutQuery,
@@ -54,21 +84,26 @@ const tomford: StoreAdapter = {
       images,
     };
   },
-  async discover(net, query) {
-    if (query.category !== 'tshirt') return [];
-    const page = await net.get(LISTING);
-    const $ = cheerio.load(page.text);
-    const seen = new Set<string>();
-    const out: Candidate[] = [];
-    for (const a of $('a[href]').toArray()) {
-      const m = /^\/en-us\/([a-z0-9-]+)\/[A-Z0-9-]+\.html(?:\?.*)?$/.exec($(a).attr('href') ?? '');
-      if (!m) continue;
-      const url = `https://www.tomfordfashion.com${$(a).attr('href')!.split('?')[0]}`;
-      if (seen.has(url)) continue;
-      seen.add(url);
-      out.push({ url, title: m[1]!.replace(/-/g, ' ') });
-    }
-    return out.slice(0, 24);
+  lists: {
+    categories: Object.keys(SECTIONS) as CategoryId[],
+    async read(net, category) {
+      const found = new Map<string, ListedPiece>();
+      let problem: unknown;
+      let answered = false;
+      for (const section of SECTIONS[category] ?? []) {
+        try {
+          const { text } = await net.get(`${HOME}/en-us/men/ready-to-wear/${section}/?start=0&sz=150`);
+          answered = true;
+          for (const p of listed(text, category)) if (!found.has(p.url)) found.set(p.url, p);
+        } catch (error) {
+          problem ??= error;
+          // A section that is gone for the season does not cost the others. After any other answer the shop is asked nothing more.
+          if (!(error instanceof FetchProblem) || error.code !== 'not_found') break;
+        }
+      }
+      if (problem && !answered) throw problem;
+      return [...found.values()].slice(0, 150);
+    },
   },
 };
 

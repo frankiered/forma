@@ -2,6 +2,38 @@
  "checks": [
   {
    "url": "https://www.boggi.com/",
+   "at": "2026-12-17T02:36:48.553Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 38,
+    "polo": 36,
+    "shirt": 41,
+    "knitwear": 45,
+    "jacket": 37,
+    "trousers": 54,
+    "jeans": 22,
+    "shorts": 6
+   }
+  },
+  {
+   "url": "https://www.boggi.com/",
+   "at": "2026-12-17T02:35:42.837Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 38,
+    "polo": 36,
+    "shirt": 41,
+    "knitwear": 45,
+    "jacket": 37,
+    "trousers": 54,
+    "jeans": 22,
+    "shorts": 6
+   }
+  },
+  {
+   "url": "https://www.boggi.com/",
    "at": "2026-12-16T20:29:55.851Z",
    "method": "http",
    "query": "white tee",

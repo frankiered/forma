@@ -2,6 +2,21 @@
  "checks": [
   {
    "url": "https://www.nn07.com/",
+   "at": "2026-12-17T02:35:50.173Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 23,
+    "polo": 9,
+    "shirt": 46,
+    "knitwear": 60,
+    "jacket": 28,
+    "trousers": 61,
+    "jeans": 16
+   }
+  },
+  {
+   "url": "https://www.nn07.com/",
    "at": "2026-12-16T20:41:13.248Z",
    "method": "http",
    "query": "cotton t-shirt",

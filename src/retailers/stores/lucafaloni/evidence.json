@@ -2,6 +2,22 @@
  "checks": [
   {
    "url": "https://www.lucafaloni.com/",
+   "at": "2026-12-17T02:35:46.789Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 30,
+    "polo": 89,
+    "shirt": 131,
+    "knitwear": 136,
+    "jacket": 40,
+    "trousers": 63,
+    "jeans": 10,
+    "shorts": 18
+   }
+  },
+  {
+   "url": "https://www.lucafaloni.com/",
    "at": "2026-12-16T20:32:34.680Z",
    "method": "http",
    "query": "t-shirt",

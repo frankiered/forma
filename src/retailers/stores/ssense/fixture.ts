@@ -32,5 +32,12 @@ export const product = `<html><head><title>Testmaker - Navy Crewneck T-shirt</ti
 
 export const withoutPayload = `<html><body><script type="application/ld+json">${JSON.stringify(ld)}</script></body></html>`;
 
-const link = (brand: string, slug: string, id: string) => `<a href="/en-us/men/product/${brand}/${slug}/${id}">x</a>`;
-export const listing = `<html><body>${link('testmaker', 'navy-crewneck-t-shirt', '100200300')}${link('testmaker', 'navy-crewneck-t-shirt', '100200300')}${link('othermaker', 'white-tee', '100200301')}<a href="/en-us/men/product/x">no</a><a href="/en-us/women/product/a/b/1">no</a></body></html>`;
+const listedAs = (id: number, maker: string, name: string, price: number, stock = 'InStock') => {
+  const url = `/en-us/men/product/${maker.toLowerCase()}/piece/${id}`;
+  return `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Product', name, sku: `${id}`, brand: { '@type': 'Brand', name: maker }, image: `https://img.example.net/${id}.jpg`, url,
+    offers: { '@type': 'Offer', price, priceCurrency: 'USD', availability: `https://schema.org/${stock}`, url },
+  })}</script>`;
+};
+/** One section: each piece is a schema.org Product of its own. */
+export const section = (...pieces: Parameters<typeof listedAs>[]) => `<html><body><script type="application/ld+json">{"@type":"BreadcrumbList","name":"Product"}</script>${pieces.map((p) => listedAs(...p)).join('')}</body></html>`;

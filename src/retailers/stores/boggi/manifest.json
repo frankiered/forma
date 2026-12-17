@@ -18,7 +18,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the US t-shirts listing (en_US/clothing/t-shirts/). 'white tee' returned two white or white-listed tee colour pages on 2026-12-16. Links only; long sleeves left out unless asked for.",
+      "note": "Lists of all eight garments from the US sections: tshirt 38, polo 36, shirt 41, knitwear 45, jacket 37, trousers 54, jeans 22, shorts 6. The shop gives twelve tiles a request, and at most three requests are made, so tees, shirts, knitwear, trousers, outerwear and blazers are only the first part of their sections. Each color is a piece with its own page, price and picture. No sizes and no stock in the lists. A swatch carries a color code without a name, so a few colors that no other tile names are empty. Shackets count as jackets and are mostly missing, because the overshirt section is read for shirts only. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -45,6 +45,7 @@
   "notes": [
     "robots.txt disallows */search? for crawlers, so the search address is a link for the person only.",
     "The page also shows the model's body (height, chest, waist). That is not read as a garment or body chart.",
-    "US storefront en_US served in USD on 2026-12-16."
+    "US storefront en_US served in USD on 2026-12-16.",
+    "The sections are read in the form that the page itself asks for (start, sz and format=page-element). The shop answers with twelve tiles whatever sz says."
   ]
 }

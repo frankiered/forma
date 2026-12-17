@@ -36,6 +36,14 @@ ${labels(['Body length (A)', 'Half chest (B)', 'Shoulder width (D)', 'Short Slee
     : [col(['S', '68', '52', '43', '22', '61']), col(['M', '70', '54', '45', '22,5', '63']), col(['L', '72', '57', '48', '23', '66'])].join('')}</div></div></div></div>
 <h2>How to take measures:</h2><p><strong>Chest (B):&nbsp;</strong>from the lower seam of the armholes, from side to side.</p></body></html>`;
 
-const tile = (id: string, name: string, kind: string, colour: string, slug: string) => `<div class="product-tile" data-analytics="{&quot;item_id&quot;:&quot;${id}&quot;,&quot;item_name&quot;:&quot;${name}&quot;,&quot;item_category2&quot;:&quot;T-Shirts&quot;,&quot;item_category3&quot;:&quot;${kind}&quot;,&quot;item_color&quot;:&quot;${colour}&quot;,&quot;price&quot;:88}" data-itemid="${id}">
-<a class="product-image-render" data-product-image-render href="https://www.boggi.com/en_US/${slug}-${id.slice(0, -2)}.html?dwvar_${id.slice(0, -2)}_color=X"></a></div>`;
-export const listing = `<html><body>${tile('TST24C000101', 'Sample Jersey T-shirt', 'Short Sleeve T-Shirt', 'Navy blue', 'sample-jersey-t-shirt')}${tile('TST24C000102', 'Sample Jersey T-shirt', 'Short Sleeve T-Shirt', 'White', 'sample-jersey-t-shirt')}${tile('TST24C000201', 'Long-sleeved Sample T-shirt', 'Long Sleeve T-Shirt', 'Navy blue', 'long-sleeved-sample-t-shirt')}</body></html>`;
+const tile = (name: string, kind: [string, string?], slug: string, own: { id: string; code: string; colour: string }, others: { id: string; code: string }[] = [], price = '88.00') => {
+  const model = own.id.slice(0, -2);
+  const info = JSON.stringify({ item_id: own.id, item_name: name, item_category2: kind[0], item_category3: kind[1], item_color: own.colour, price: 88 }).replaceAll('"', '&quot;');
+  const all = [own, ...others];
+  return `<div class="product-tile" data-analytics="${info}" data-itemid="${own.id}">
+<a class="product-image-render" data-product-image-render href="https://www.boggi.com/en_US/${slug}-${model}.html?dwvar_${model}_color=${own.code}"><img class="image-master" src="https://img.example.net/${own.id}.jpeg?sw=940&amp;sh=1358"></a>
+${all.map((c) => `<a href="https://www.boggi.com/en_US/${slug}-${model}.html?dwvar_${model}_color=${c.code}" class="swatch" data-pid="${c.id}" data-pname="${name}"><img data-thumb="{&quot;src&quot;:&quot;https://img.example.net/${c.id}.jpeg&quot;}"></a>`).join('')}
+${all.map((c) => `<div class="js-variation-pricing" data-pid="${c.id}"><span class="product-sales-price">$${price}</span></div>`).join('')}</div>`;
+};
+/** One answer of the shirt section: a shirt in three colors, one of them without a name anywhere, an overshirt, and a knitted polo that stands in the wrong place. */
+export const shirts = `<html><body>${tile('Sample Oxford Shirt', ['Shirts', 'Casual Shirts'], 'sample-oxford-shirt', { id: 'TST24C000101', code: 'NAVY', colour: 'Navy blue' }, [{ id: 'TST24C000102', code: 'WHIT' }, { id: 'TST24C000103', code: 'ODD' }])}${tile('Sample Overshirt', ['Overshirts & Shackets', 'Overshirts'], 'sample-overshirt', { id: 'TST24C000201', code: 'WHIT', colour: 'White' }, [], '1,188.00')}${tile('Knitted Polo', ['Knitwear', 'Knitted Polos & T-Shirts'], 'knitted-polo', { id: 'TST24C000301', code: 'NAVY', colour: 'Navy blue' })}</body></html>`;

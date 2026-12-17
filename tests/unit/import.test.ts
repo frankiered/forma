@@ -58,6 +58,12 @@ describe('size charts', () => {
     expect(cell(r, 'M', 'shoulder')!.cm).toBe(44);
     expect(cell(r, 'M', 'sleeveLength')!.cm).toBe(20);
   });
+  test('one row is read one way, also where its small sizes alone would look flat', () => {
+    const r = parseChart('Garment measurements in inches\nSize\tWaist\nXS\t28.5\nS\t30.5\nM\t32.5');
+    expect(r.measurements.map((m) => [m.size, m.cm])).toEqual([['XS', 36.195], ['S', 38.735], ['M', 41.275]]);
+    const wide = parseChart('Garment measurements in cm\nSize\tChest\nS\t50\nXL\t62\n5XL\t77');
+    expect(wide.measurements.map((m) => [m.size, m.cm])).toEqual([['S', 50], ['XL', 62], ['5XL', 77]]);
+  });
   test('label and value pairs need a size', () => {
     const text = 'Garment measured flat\nCHEST\n52 cm\nHEM: 49 cm';
     expect(parseChart(text).questions).toContain('size');

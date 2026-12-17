@@ -34,7 +34,7 @@ export interface SizeFacts { key: string; system: string; length: string }
 export function sizeFacts(size: string, length?: string): SizeFacts | null {
   if (!size.trim()) return null;
   const r = readSize(size);
-  const option = lengthName(length) ?? r.length ?? plainLetters(length, 20).trim();
+  const option = lengthName(length) ?? r.length ?? r.second ?? plainLetters(length, 20).trim();
   return { key: `${r.system ?? ''}|${r.size}|${option}`, system: r.system ?? (/^\d/.test(r.size) ? 'number' : 'letter'), length: option };
 }
 

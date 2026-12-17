@@ -26,3 +26,10 @@ export const sitemap = `<?xml version="1.0"?><urlset>
 <url><loc>https://www.zegna.com/us-en/shoes/sneakers/product.white-test-sneakers.11112224/</loc></url>
 <url><loc>https://www.zegna.com/it-it/abbigliamento/t-shirt/product.maglietta-sabbia.11112222/</loc></url>
 </urlset>`;
+
+/** One entry of the shop's public list. */
+export const entry = (code: string, name: string, over: Record<string, unknown> = {}) => ({
+  productCode: code, brand: 'Zegna', name, pdpUrl: `/us-en/ready-to-wear/sweaters/product.${name.toLowerCase().replaceAll(' ', '-')}.${code}/`, images: { default: `https://img.example.test/${code}?wid=2250` },
+  purchasePrice: '$1950.00', discountPrice: '', outOfStock: false, productSkus: [{ size: '48', stockOnline: '2' }, { size: '50', stockOnline: '0' }, { size: '52' }], ...over,
+});
+export const list = (elements: unknown[], totalProducts = elements.length) => JSON.stringify({ pageNumber: 0, numberProductsForPagination: 40, totalProducts, listElements: elements });

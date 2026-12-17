@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "Tee addresses from the regional sitemap (/en/us/sitemap.xml) by slug; one request; titles come from the slug. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
+      "note": "Lists of seven garments from the US sections: tshirt 23, polo 9, shirt 46, knitwear 60, jacket 28, trousers 61, jeans 16. No shorts: the shop had no such section on the day. Name, price, color and picture, each color on its own page. No sizes and no stock in the lists, and a few pieces name no color. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

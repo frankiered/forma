@@ -15,5 +15,29 @@ export const page = (sizeWord = 'Shirt Size') => `<html><head>
 })}</script></head><body><h1>Sample Brand Logo-Print Cotton-Jersey T-Shirt</h1>
 <p>Model is 185cm and is wearing a Medium</p></body></html>`;
 
-export const listing = `<html><body><script>{"items":[{"url":"/products/sample-brand-logo-print-cotton-jersey-t-shirt"},{"url":"/products/other-brand-checked-flannel-shirt"},
-{"url":"/products/third-brand-cotton-tee-black"},{"url":"/products/sample-brand-logo-print-cotton-jersey-t-shirt"},{"url":"https://evil.example/products/x-t-shirt"}]}</script></body></html>`;
+/** The shop's framework writes its page data as one flat list, where objects name keys and values by their place. */
+function flatten(value: unknown): unknown[] {
+  const flat: unknown[] = [];
+  const put = (v: unknown): number => {
+    if (v === null || v === undefined) return -5;
+    const place = flat.push(null) - 1;
+    flat[place] = Array.isArray(v) ? v.map(put) : typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [`_${put(k)}`, put(x)])) : v;
+    return place;
+  };
+  put(value);
+  return flat;
+}
+interface Offer { size: string; colour: string; stock: boolean; price?: string; length?: string }
+const firstOf = (o: Offer) => ({
+  id: `gid://${o.colour}/${o.size}/${o.length ?? ''}`, availableForSale: o.stock, price: { amount: o.price ?? '98.0', currencyCode: 'USD' }, image: { url: `https://img.example.net/${o.colour.toLowerCase().replace(' ', '-')}.jpg` },
+  selectedOptions: [{ name: 'Waist Size', value: o.size }, { name: 'Color', value: o.colour }, ...(o.length ? [{ name: 'Inseam Length', value: o.length }] : [])],
+});
+/** `options` holds, for each option of the shop, the first piece to be had with each of its values. */
+export const listed = (handle: string, title: string, options: Record<string, Offer[]>) => ({
+  title, handle, vendor: 'Sample Brand', productType: 'Clothing', images: { nodes: [{ url: `https://img.example.net/${handle}.jpg` }] },
+  options: Object.entries(options).map(([name, values]) => ({ name, optionValues: values.map((v, i) => ({ name: `${i}`, firstSelectableVariant: firstOf(v) })) })),
+});
+export const section = (nodes: ReturnType<typeof listed>[], endCursor = '') => {
+  const data = { loaderData: { root: { marketCurrency: 'USD' }, 'routes/men': { collection: { products: { nodes, pageInfo: { hasNextPage: !!endCursor, endCursor } } } } } };
+  return `<html><body><script>window.__reactRouterContext.streamController.enqueue(${JSON.stringify(`${JSON.stringify(flatten(data))}\n`)});</script></body></html>`;
+};

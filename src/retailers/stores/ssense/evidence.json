@@ -2,6 +2,22 @@
  "checks": [
   {
    "url": "https://www.ssense.com/",
+   "at": "2026-12-17T02:35:53.619Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 119,
+    "polo": 118,
+    "shirt": 120,
+    "knitwear": 111,
+    "jacket": 150,
+    "trousers": 115,
+    "jeans": 115,
+    "shorts": 114
+   }
+  },
+  {
+   "url": "https://www.ssense.com/",
    "at": "2026-12-16T20:38:44.087Z",
    "method": "http",
    "query": "cotton t-shirt",

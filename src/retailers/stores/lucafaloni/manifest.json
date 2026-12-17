@@ -18,7 +18,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the US t-shirts listing (en/us/shop/t-shirts). 't-shirt' returned three tee links on 2026-12-16; the page shows only the first cards, so the list is short. Links only; polos left out; long sleeves only when asked.",
+      "note": "Lists of all eight garments from the US sections: tshirt 30, polo 89, shirt 131, knitwear 136, jacket 40, trousers 63, jeans 10, shorts 18. Every color is a piece with its own page, price, picture and fabric. Sizes and stock are given only for the color in front of each style and are unknown for the others. A section shows its first dozen styles, so shirts, knitwear and trousers read two or three sections and may still miss a style. Colors that the shop has withdrawn (named OFFLINE or in its hidden category) are left out. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {

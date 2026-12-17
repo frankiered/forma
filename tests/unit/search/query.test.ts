@@ -59,6 +59,27 @@ describe('reading a request', () => {
   ])('sizes and lengths: %s', (text, sizes, length, system) => expect(ask(text)).toMatchObject({ sizes, length, sizeSystem: system }));
 });
 
+describe('the sizes of other clothes', () => {
+  test.each([
+    ['black jeans 32x30', ['32'], '30', null], ['jeans size 32/30', ['32'], '30', null], ['jeans W32 L30', ['32'], '30', null], ['32W x 30L chinos', ['32'], '30', null], ['jeans 33', ['33'], null, null], ['33 waist pants', ['33'], null, null],
+    ['chinos waist 33', ['33'], null, null], ['pants 34 waist 32 inseam', ['34'], '32', null], ['size 34 shorts', ['34'], null, null], ['navy chinos 32 under $100', ['32'], null, null], ['pants size IT 48', ['48'], null, null],
+    ['blazer 40R', ['40'], null, 'regular'], ['blazer size 40 short', ['40'], null, 'short'], ['navy blazer 42L', ['42'], null, 'long'], ['wool coat 40', ['40'], null, null],
+    ['dress shirt 15.5', ['15.5'], null, null], ['white oxford shirt 15.5/34', ['15.5'], '34', null], ['shirt neck 16', ['16'], null, null],
+    ['sweater large', ['L'], null, null], ['black jacket size XLarge', ['XL'], null, null], ['green hoodie medium', ['M'], null, null],
+  ])('%s', (text, sizes, second, length) => {
+    const q = ask(text);
+    expect([q.sizes, q.second ?? null, q.length, q.removed, q.unclear]).toEqual([sizes, second, length, [], []]);
+    expect(`${providerText(q)} ${JSON.stringify(forStores(q))}`.replace(/"maxPrice":\d+/, '')).not.toMatch(/\d/);
+  });
+  test.each(['jeans under 80', 'jeans for 60 dollars', 'pants with a waist of 84 cm', 'small logo tee', 'large check shirt', 'medium wash jeans', '90s jacket', 'jacket 100% wool', 'tee 42R'])('%s names no size', (text) => expect(ask(text).sizes).toEqual([]));
+  test('a size with its second number fits the filter and comes back from it', () => {
+    const u = understood(ask('black jeans 32x30'));
+    expect(u.size).toBe('32x30');
+    expect(withFilters(ask('black jeans'), { ...none, size: u.size })).toMatchObject({ sizes: ['32'], second: '30' });
+    expect(withFilters(ask('black jeans 32x30'), { ...none, size: '34' })).toMatchObject({ sizes: ['34'], second: null });
+  });
+});
+
 describe('words it does not know', () => {
   test('are named, and still searched as plain words', () => {
     const q = ask('navy kotn tee heavyweight');

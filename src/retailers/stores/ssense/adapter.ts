@@ -1,13 +1,44 @@
 import * as cheerio from 'cheerio';
-import type { StoreAdapter } from '@/retailers/contract';
+import type { CategoryId } from '@/domain/categories';
+import type { ListedPiece, StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost, withoutQuery } from '@/retailers/shared';
 import { parseChart, type ChartResult } from '@/server/import/chart';
-import { gtinFrom, plain, titleCase } from '@/server/import/facts';
+import { NOT_A_GARMENT, categoryFrom, gtinFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
 import type { ParsedVariant } from '@/server/import/types';
+import { FetchProblem } from '@/server/net/problem';
 
-const LISTING = 'https://www.ssense.com/en-us/men/t-shirts';
-const PRODUCT_LINK = /href="(\/en-us\/men\/product\/([\w-]+)\/([\w-]+)\/\d+)"/g;
+/** The shop's own sections. Each page holds the first 120 pieces, and robots.txt closes the pages after it. */
+const SECTIONS: Partial<Record<CategoryId, string[]>> = {
+  tshirt: ['t-shirts'], polo: ['polos'], shirt: ['shirts'], knitwear: ['sweaters'], jacket: ['jackets-coats', 'suits-blazers'], trousers: ['pants'], jeans: ['jeans'], shorts: ['shorts'],
+};
+/** Names begin with the color the shop files a piece under: "Black & White Striped Shirt". Only words from this list are taken. */
+const COLOUR = '(?:(?:dark|light) )?(?:off-white|black|white|gr[ae]y|navy|blue|indigo|green|khaki|olive|brown|tan|beige|taupe|cream|red|burgundy|pink|orange|yellow|purple|silver|gold|multicolou?r)';
+const LEADING = new RegExp(`^(?:SSENSE Exclusive )?(?:[\\w-]+-Pack )?(${COLOUR}(?:(?: & |, | and )${COLOUR})*) `, 'i');
+/** Pieces that stand in these sections and are none of the garments. */
+const SOMETHING_ELSE = /\b(suits?|tuxedos?|kilts?|skirts?|dress(es)?|jumpsuits?|coveralls?|leggings?|tights|tank tops?|bodysuits?)\b/i;
+
+/** Every piece stands in the page as a schema.org Product with name, maker, price, picture and address. Sizes are only on its own page. */
+function listed(html: string, wanted: CategoryId): ListedPiece[] {
+  return [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(\{[^<]*\})<\/script>/g)].flatMap((m): ListedPiece[] => {
+    if (!m[1]!.includes('"Product"')) return [];
+    let p: { '@type'?: string; name?: string; brand?: { name?: string }; url?: string; image?: string | string[]; offers?: { price?: number | string; priceCurrency?: string; availability?: string; url?: string } };
+    try {
+      p = JSON.parse(m[1]!) as typeof p;
+    } catch { return []; }
+    const name = plain(p.name);
+    const path = /\/en-us\/men\/product\/[\w%.-]+\/[\w%.-]+\/\d+/.exec(p.offers?.url ?? p.url ?? '')?.[0];
+    const kind = categoryFrom(name);
+    if (p['@type'] !== 'Product' || !name || !path || (kind ? kind !== wanted : NOT_A_GARMENT.test(name) || SOMETHING_ELSE.test(name))) return [];
+    const price = Number(p.offers?.price);
+    const image = [p.image].flat()[0];
+    return [{
+      url: ssense.canonical(new URL(path, 'https://www.ssense.com')), title: name, brand: plain(p.brand?.name, 80), category: wanted, currency: plain(p.offers?.priceCurrency, 3).toUpperCase(), imageUrl: image?.startsWith('https://') ? image : null,
+      // "In stock" here speaks of the piece and not of a size, so the stock of a size stays unknown.
+      variants: [{ colour: titleCase(LEADING.exec(name)?.[1] ?? ''), size: '', price: price > 0 ? price : null, availability: /OutOfStock|SoldOut/.test(p.offers?.availability ?? '') ? 'out_of_stock' : 'unknown' }],
+    }];
+  });
+}
 
 interface Sku { stock?: number; sku?: string; gtin?: string | null; size?: { name?: string }; measurements?: { metricName?: string; cm?: number }[] }
 const LABELS: Record<string, string> = { chest: 'Chest', length: 'Length', shoulder: 'Shoulder', sleeve_length: 'Sleeve length' };
@@ -88,19 +119,28 @@ const ssense: StoreAdapter = {
       reference: code, composition: composition.replace(/\.$/, ''), imageUrl: linked?.image ?? null, variants, fetchedAt, notes, fitText: description.slice(0, 400),
     }, description, charts);
   },
-  async discover(net, query) {
-    const page = await net.get(LISTING);
-    const seen = new Set<string>();
-    const found: { url: string; title: string }[] = [];
-    for (const m of page.text.matchAll(PRODUCT_LINK)) {
-      const url = `https://www.ssense.com${m[1]}`;
-      if (seen.has(url)) continue;
-      seen.add(url);
-      found.push({ url, title: `${m[2]} ${m[3]}`.replace(/-/g, ' ') });
-    }
-    const brands = query.brands.map((b) => b.toLowerCase().replace(/\s+/g, ' '));
-    const wanted = brands.length ? found.filter((c) => brands.some((b) => c.title.startsWith(b))) : found;
-    return wanted.slice(0, 40);
+  lists: {
+    categories: Object.keys(SECTIONS) as CategoryId[],
+    async read(net, category) {
+      const found = new Map<string, ListedPiece>();
+      let problem: unknown;
+      let answered = false;
+      for (const section of SECTIONS[category] ?? []) {
+        try {
+          const { text } = await net.get(`https://www.ssense.com/en-us/men/${section}`);
+          answered = true;
+          const pieces = listed(text, category);
+          // Two sections share the room, so that the second is not cut off by the first.
+          for (const p of pieces.slice(0, Math.floor(150 / SECTIONS[category]!.length))) if (!found.has(p.url)) found.set(p.url, p);
+        } catch (error) {
+          problem ??= error;
+          // A section that is gone for the season does not cost the others. After any other answer the shop is asked nothing more.
+          if (!(error instanceof FetchProblem) || error.code !== 'not_found') break;
+        }
+      }
+      if (problem && !answered) throw problem;
+      return [...found.values()].slice(0, 150);
+    },
   },
 };
 

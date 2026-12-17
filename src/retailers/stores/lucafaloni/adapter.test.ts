@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { chartItem, listing, page } from './fixture';
+import { chartItem, page, section } from './fixture';
 
 const url = 'https://lucafaloni.com/en/us/shop/sample-tee';
 const at = '2026-01-02T00:00:00.000Z';
@@ -77,12 +76,22 @@ describe('Luca Faloni', () => {
     expect(p.variants.every((v) => v.size === '')).toBe(true);
     expect(p.measurements).toEqual([]);
   });
-  test('discover reads one listing and offers tee links only, long sleeves only when asked', async () => {
-    const net = fakeNet({ 'https://lucafaloni.com/en/us/shop/t-shirts': listing });
-    const found = await adapter.discover!(net, parseRequest('tee'));
-    expect(found.map((c) => c.url)).toEqual(['https://lucafaloni.com/en/us/shop/white-sample-t-shirt', 'https://lucafaloni.com/en/us/shop/sky-blue-sample-t-shirt']);
+  const shop = 'https://lucafaloni.com/en/us/shop';
+  test('the tee list gives every color, with sizes and stock for the one in front', async () => {
+    const net = fakeNet({ [`${shop}/t-shirts`]: section });
+    const found = await adapter.lists!.read(net, 'tshirt');
+    // Colors the shop has withdrawn, named "OFFLINE" or kept in its hidden category, are left out. So is the polo.
+    expect(found.map((p) => p.url)).toEqual([`${shop}/white-sample-t-shirt`, `${shop}/sky-blue-sample-t-shirt`]);
+    expect(found[0]).toEqual({
+      url: `${shop}/white-sample-t-shirt`, title: 'Linen Jersey T-Shirt', brand: 'Luca Faloni', category: 'tshirt', currency: 'USD', composition: 'Linen Jersey', imageUrl: 'https://shop-images.example.net/white-sample-t-shirt.jpg',
+      variants: [{ colour: 'White', price: 165, size: 'S', availability: 'in_stock' }, { colour: 'White', price: 165, size: 'M', availability: 'out_of_stock' }],
+    });
+    expect(found[1]!.variants).toEqual([{ colour: 'Sky Blue', price: 165, size: '', availability: 'unknown' }]);
     expect(net.calls).toHaveLength(1);
-    const blue = await adapter.discover!(fakeNet({ 'https://lucafaloni.com/en/us/shop/t-shirts': listing }), parseRequest('blue tee'));
-    expect(blue.map((c) => c.url)).toEqual(['https://lucafaloni.com/en/us/shop/sky-blue-sample-t-shirt']);
+  });
+  test('an unexpected page lists nothing, and a missing section does not cost the others', async () => {
+    expect(await adapter.lists!.read(fakeNet({ [`${shop}/polos`]: '<html><body>Back soon</body></html>' }), 'polo')).toEqual([]);
+    expect((await adapter.lists!.read(fakeNet({ [`${shop}/zip-layers`]: '<html></html>' }), 'knitwear'))).toEqual([]);
+    await expect(adapter.lists!.read(fakeNet({}), 'shirt')).rejects.toThrow(FetchProblem);
   });
 });

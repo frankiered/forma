@@ -1,10 +1,11 @@
 import * as cheerio from 'cheerio';
-import type { Candidate, StoreAdapter } from '@/retailers/contract';
+import type { CategoryId } from '@/domain/categories';
+import type { ListedPiece, StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost } from '@/retailers/shared';
 import { parseChart, type ChartResult } from '@/server/import/chart';
-import { gtinFrom, plain, titleCase } from '@/server/import/facts';
+import { NOT_A_GARMENT, categoryFrom, gtinFrom, plain, titleCase } from '@/server/import/facts';
 import type { Availability, ParsedVariant } from '@/server/import/types';
-import { colourMatches } from '@/server/search/query';
+import { FetchProblem } from '@/server/net/problem';
 
 type Node = Record<string, unknown>;
 const isNode = (v: unknown): v is Node => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -89,6 +90,43 @@ function guideChart(text: string, groupId: string, sizes: string[]): ChartResult
 
 const stockOf = (v: unknown): Availability => (v === 'yes' ? 'in_stock' : v === 'no' ? 'out_of_stock' : 'unknown');
 
+/** The shop's own sections for each garment. A section shows its first dozen styles, each with all its colors. */
+const SECTIONS: Partial<Record<CategoryId, string[]>> = {
+  tshirt: ['t-shirts'], polo: ['polos'], shirt: ['shirts', 'linen-shirts'], knitwear: ['all-knitwear', 'silk-cashmere-knitwear', 'zip-layers'], jacket: ['outerwear', 'blazers'],
+  trousers: ['all-bottoms', 'cotton-trousers', 'wool-trousers'], jeans: ['jeans'], shorts: ['shorts'],
+};
+
+/** One section's page data. The cards give every color with its price and picture; the list beside them gives sizes and stock for the color in front. */
+function listed(text: string, wanted: CategoryId): ListedPiece[] {
+  const value = (key: string, from = 0) => { const i = after(text, key, from); return i < 0 ? null : valueAt(text, i); };
+  const page = value('"initialPage":');
+  const products = (isNode(page) && Array.isArray(page.cards) ? page.cards : []).filter(isNode).map((c) => c.product).filter(isNode)
+    .flatMap((p) => [p, ...(Array.isArray(p.relatedProducts) ? p.relatedProducts.filter(isNode) : [])]);
+  const front = value('"listing":', Math.max(0, text.indexOf('"initialPage":')));
+  const sizes = new Map((Array.isArray(front) ? front : []).filter(isNode).map((p) => [p.uri, Array.isArray(p.items) ? p.items.filter(isNode) : []]));
+  const currency = /"priceCurrency":"([A-Z]{3})"/.exec(text)?.[1] ?? '';
+  return products.flatMap((p): ListedPiece[] => {
+    const [name, named] = [plain(p.name, 120), plain(p.product_name_highlight_text, 80)];
+    // The shop keeps withdrawn colors in its data, in a hidden category and mostly named "OFFLINE". They are not for sale.
+    if (name === 'OFFLINE' || p.categoryUri === 'hidden-products') return [];
+    const fabric = named === named.toUpperCase() ? titleCase(named) : named;
+    const material = fabric || (Array.isArray(p.material) ? p.material.filter(isNode).map((m) => plain(m.name, 60)).join(', ') : '');
+    const title = `${fabric} ${name}`.trim();
+    const kind = categoryFrom(title);
+    if (!name || typeof p.uri !== 'string' || !/^[\w-]+$/.test(p.uri) || (kind ? kind !== wanted : NOT_A_GARMENT.test(title))) return [];
+    const swatch = Array.isArray(p.swatch_color) ? p.swatch_color.find(isNode) : undefined;
+    const images = isNode(p.media) && Array.isArray(p.media.full) ? p.media.full : [];
+    const image = images.find((i): i is string => typeof i === 'string' && i.startsWith('https://'));
+    const price = currency && typeof p.priceAsNumber === 'number' && p.priceAsNumber > 0 ? p.priceAsNumber : null;
+    const entry = { colour: titleCase(plain(swatch?.color_name, 80)), price };
+    const items = (sizes.get(p.uri) ?? []).slice(0, 40).map((i) => ({ ...entry, size: plain(i.name, 20), availability: stockOf(i.stock) })).filter((v) => v.size);
+    return [{
+      url: `${ORIGIN}/en/us/shop/${p.uri}`, title, brand: 'Luca Faloni', category: wanted, imageUrl: image ?? null, currency,
+      ...(new RegExp(FIBRES, 'i').test(material) ? { composition: material } : {}), variants: items.length ? items : [{ ...entry, size: '', availability: 'unknown' }],
+    }];
+  });
+}
+
 const lucaFaloni: StoreAdapter = {
   id: 'lucafaloni', label: 'Luca Faloni', matches: onHost('lucafaloni.com'),
   // The US storefront is the one the prices and sizes are read from, whichever region the link came from.
@@ -133,21 +171,29 @@ const lucaFaloni: StoreAdapter = {
     // Fibre shares in the loose sentences are left out: "85% extra-long cotton and 15% cashmere" must not read as 15% cashmere.
     }, `${description.replace(/\d{1,3}(?:\.\d)?\s?%/g, '')}. ${[...text.matchAll(/(?:<|\\u003c)li(?:>|\\u003e)([^<\\]{3,200}?)(?:<|\\u003c)\/li/g)].map((m) => m[1]!.replace(/\d{1,3}\s?%/g, '')).join('. ')}`, chart ? [chart] : []);
   },
-  /** One request: the t-shirt listing. Links only; long sleeves only when asked for. */
-  async discover(net, q) {
-    const page = await net.get(`${ORIGIN}/en/us/shop/t-shirts`);
-    const $ = cheerio.load(page.text);
-    const wantsLong = q.terms.some((t) => /long/i.test(t));
-    const out: Candidate[] = [];
-    for (const card of $('[data-slot="card"]').toArray()) {
-      const label = plain($(card).attr('aria-label'), 160);
-      const slug = /^\/en\/us\/shop\/([\w-]+)$/.exec($(card).find('a[href^="/en/us/shop/"]').first().attr('href') ?? '')?.[1];
-      if (!slug || !/\bt-?shirt/i.test(label) || /polo/i.test(label)) continue;
-      if (!wantsLong && /long[- ]sleeve/i.test(`${label} ${slug}`)) continue;
-      if (q.colours.length && !q.colours.some((c) => colourMatches(c, label))) continue;
-      if (!out.some((c) => c.url.endsWith(`/${slug}`))) out.push({ url: `${ORIGIN}/en/us/shop/${slug}`, title: label });
-    }
-    return out.slice(0, 12);
+  lists: {
+    categories: Object.keys(SECTIONS) as CategoryId[],
+    async read(net, category) {
+      const found = new Map<string, ListedPiece>();
+      let problem: unknown;
+      let answered = false;
+      for (const section of SECTIONS[category] ?? []) {
+        try {
+          const { text } = await net.get(`${ORIGIN}/en/us/shop/${section}`);
+          answered = true;
+          for (const p of listed(flight(text), category)) {
+            // The same color may lead one list and stand among the other colors in the next. The entry with sizes says more.
+            if (!found.has(p.url) || (p.variants[0]?.size && !found.get(p.url)!.variants[0]?.size)) found.set(p.url, p);
+          }
+        } catch (error) {
+          problem ??= error;
+          // A section that is gone for the season does not cost the others. After any other answer the shop is asked nothing more.
+          if (!(error instanceof FetchProblem) || error.code !== 'not_found') break;
+        }
+      }
+      if (problem && !answered) throw problem;
+      return [...found.values()].slice(0, 150);
+    },
   },
 };
 

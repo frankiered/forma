@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the men's polos and T-shirts listing. It returns polos too. It is a listing, not a search for the words: robots.txt closes addresses with parameters. Gave 15 links on 2026-12-16.",
+      "note": "Lists of all eight garments from the US sections, each read whole in one request: tshirt 23, polo 59, shirt 123, knitwear 84, jacket 120, trousers 84, jeans 21, shorts 31. Name, price, picture and the shop's own word for the garment. No sizes and no stock. Color stands there only as a three-letter code, so it is empty except for the few names that begin with a color. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -45,6 +45,7 @@
     "Host is tomfordfashion.com. tomford.com is a different (beauty) site and is not this store.",
     "Each colour is its own page, so the canonical address keeps the colour in the path. The colour code (WAB) and the SKU are not called style or colour codes on the page and are not recorded as such; the SKU goes in reference.",
     "The description says Sample size: 48. That is a model note, not fit evidence, and is not used.",
-    "Evidence: one T-shirt page checked 2026-12-16."
+    "Evidence: one T-shirt page checked 2026-12-16.",
+    "robots.txt closes the sort, search and refinement parameters. The start and sz parameters of the sections are open."
   ]
 }

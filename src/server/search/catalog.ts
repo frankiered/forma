@@ -23,11 +23,11 @@ export interface Known { product: ParsedProduct; words: string; /** Its own page
 /** The picture in the color that was asked for, where the store has one. */
 const pictureFor = (p: ListedPiece, q: ShoppingQuery) => p.pictures?.find((x) => q.colours.some((c) => colourMatches(c, x.colour)))?.imageUrl;
 
-/** The list is newer and knows price and stock. The page knows the measurements. */
+/** The list is newer and knows price, stock and the kind of garment. The page knows the measurements. */
 function known({ url, store, words, piece: p, seen_at, page, page_at }: Stored, q: ShoppingQuery): Known {
   const imageUrl = pictureFor(p, q);
   const variants = p.variants.map((v) => ({ ...v, currency: p.currency, note: '', url }));
-  if (page && page_at) return { product: page_at < seen_at && p.variants.some((v) => v.size) ? { ...page, variants, currency: p.currency, fetchedAt: seen_at, ...(imageUrl ? { imageUrl } : {}) } : { ...page, ...(imageUrl ? { imageUrl } : {}) }, words, opened: true };
+  if (page && page_at) return { product: page_at < seen_at && p.variants.some((v) => v.size) ? { ...page, variants, currency: p.currency, fetchedAt: seen_at, category: p.category, ...(imageUrl ? { imageUrl } : {}) } : { ...page, category: p.category, ...(imageUrl ? { imageUrl } : {}) }, words, opened: true };
   const product = assemble({ retailer: store, url, title: p.title, brand: p.brand, category: p.category, composition: p.composition, currency: p.currency, imageUrl: imageUrl ?? p.imageUrl, fitText: p.text ?? '', variants, fetchedAt: seen_at }, p.text ?? '', [], 'retailer_generic');
   return { product, words, opened: !!page_at };
 }

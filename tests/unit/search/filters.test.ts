@@ -29,6 +29,12 @@ describe('length options', () => {
   });
   test('a regular length is what M means', () => expect(size('tee size M', { size: 'M', length: 'Regular' })).toBe('confirmed'));
   test('a length nobody stated is unknown', () => expect(size('tee size M short', { size: 'M' })).toBe('possible'));
+  test.each([
+    ['jeans 32x30', { size: '32', length: '30' }, 'confirmed'], ['jeans 32x30', { size: '32x30' }, 'confirmed'], ['jeans 32x30', { size: 'W32 L30' }, 'confirmed'], ['jeans 32x30', { size: '32/32' }, 'excluded'], ['jeans 32x30', { size: '32', length: '32\"' }, 'excluded'],
+    ['jeans 32x30', { size: '32' }, 'possible'], ['jeans 32', { size: '32/34' }, 'confirmed'], ['jeans 32', { size: '32"' }, 'confirmed'], ['jeans 33', { size: '32/34' }, 'excluded'], ['chinos 34', { size: '34 Regular' }, 'confirmed'],
+    ['blazer 40R', { size: '40R' }, 'confirmed'], ['blazer 40', { size: '40 R' }, 'confirmed'], ['blazer 40R', { size: '40S' }, 'excluded'], ['blazer 40L', { size: '40', length: 'Long' }, 'confirmed'], ['blazer 40', { size: 'XLarge' }, 'excluded'], ['sweater XL', { size: 'XLarge' }, 'confirmed'],
+    ['dress shirt 15.5', { size: '15 1/2' }, 'confirmed'], ['dress shirt 15.5', { size: '15.5/34' }, 'confirmed'],
+  ])('%s against %j is %s', (q, v, status) => expect(size(q, v)).toBe(status));
   test('a size system that is not stated is unknown', () => {
     expect(size('IT 48 tee', { size: '48' })).toBe('possible');
     expect(size('IT 48 tee', { size: 'IT 48' })).toBe('confirmed');

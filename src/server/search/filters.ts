@@ -28,7 +28,9 @@ function sizeState(v: ProductFacts['variants'][number], q: ShoppingQuery): State
   if (!q.sizes.some((s) => readSize(s).size === offered.size)) return 'no';
   if (q.sizeSystem && offered.system && q.sizeSystem !== offered.system) return 'no';
   if (length ? length !== (q.length ?? 'regular') : false) return 'no';
-  return (q.length && q.length !== 'regular' && !length) || (q.sizeSystem && !offered.system) ? 'unknown' : 'yes';
+  const second = offered.second ?? /^\D{0,2}(\d{2})\D*$/.exec(v.length ?? '')?.[1] ?? null;
+  if (q.second && second && second !== q.second) return 'no';
+  return (q.second && !second) || (q.length && q.length !== 'regular' && !length) || (q.sizeSystem && !offered.system) ? 'unknown' : 'yes';
 }
 
 /** Checks a product against the request. Unknown never counts as a match, and never as a miss. */

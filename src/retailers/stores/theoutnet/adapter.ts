@@ -1,12 +1,18 @@
 import * as cheerio from 'cheerio';
-import type { StoreAdapter } from '@/retailers/contract';
+import type { CategoryId } from '@/domain/categories';
+import type { ListedPiece, StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost, withoutQuery } from '@/retailers/shared';
-import { categoryFrom, plain, titleCase } from '@/server/import/facts';
+import { NOT_A_GARMENT, categoryFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
 import type { ParsedVariant } from '@/server/import/types';
+import { FetchProblem } from '@/server/net/problem';
 
 const HOME = 'https://www.theoutnet.com';
-const TOPS = `${HOME}/en-us/collections/men-clothing-tops`;
+/** The shop's own sections and how many pages of each are read. A page holds twelve pieces, so only those in stock are asked for. robots.txt allows one filter. */
+const SECTIONS: Partial<Record<CategoryId, [section: string, pages: number][]>> = {
+  tshirt: [['tops/t-shirts', 3]], polo: [['tops/polo-shirts', 3]], shirt: [['tops', 3]], knitwear: [['knitwear', 2], ['tops/hoodies', 1]],
+  jacket: [['coats-and-jackets', 2], ['coats-and-jackets/blazers', 1]], trousers: [['pants', 3]], jeans: [['jeans', 3]], shorts: [['shorts', 3]],
+};
 
 /** The shop's offers name their size and colour only in the offer address, e.g. `?Shirt+Size=M&Color=Black`. */
 function fromAddress(address: string, key: RegExp): string {
@@ -18,6 +24,61 @@ function fromAddress(address: string, key: RegExp): string {
 
 type Node = Record<string, unknown>;
 const isNode = (v: unknown): v is Node => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/**
+ * The page data of the shop's framework is one flat list. An object names its keys and its values by their place in it: {"_5": 9}.
+ * Only the places that are asked for are opened, because a page holds thousands.
+ */
+function pageData(html: string) {
+  let flat: unknown[] = [];
+  const start = html.indexOf('streamController.enqueue("');
+  try {
+    flat = JSON.parse((JSON.parse(html.slice(html.indexOf('"', start), html.indexOf(');</script>', start))) as string).split('\n')[0]!) as unknown[];
+  } catch { /* no page data, so nothing is listed */ }
+  const open = (place: unknown): unknown => (Array.isArray(flat) && typeof place === 'number' && place >= 0 ? flat[place] : undefined);
+  const get = (from: unknown, ...names: string[]): unknown => names.reduce<unknown>((node, name) => (isNode(node) ? open(node[Object.keys(node).find((k) => open(Number(k.slice(1))) === name) ?? '']) : undefined), from);
+  const all = (from: unknown): unknown[] => (Array.isArray(from) && typeof from[0] !== 'string' ? from.map(open) : []);
+  return { root: open(0), get, all, values: (from: unknown) => (isNode(from) ? Object.values(from).map(open) : []) };
+}
+
+function listed(html: string, wanted: CategoryId): { pieces: ListedPiece[]; cursor: string } {
+  const { root, get, all, values } = pageData(html);
+  const products = values(get(root, 'loaderData')).map((route) => get(route, 'collection', 'products')).find(isNode);
+  const pieces = all(get(products, 'nodes')).flatMap((p): ListedPiece[] => {
+    const [title, type, handle] = [plain(get(p, 'title')), plain(get(p, 'productType'), 80), plain(get(p, 'handle'), 200)];
+    const kind = categoryFrom(title) ?? categoryFrom(type);
+    if (!title || !/^[\w-]+$/.test(handle) || (kind ? kind !== wanted : NOT_A_GARMENT.test(`${title} ${type}`))) return [];
+    // Each option names the first piece to be had with it, which gives every size of the first color and one size of the others.
+    const options = all(get(p, 'options'));
+    const seen = new Map<string, ListedPiece['variants'][number]>();
+    const pictures = new Map<string, string>();
+    let currency = '';
+    for (const v of options.flatMap((o) => all(get(o, 'optionValues'))).map((o) => get(o, 'firstSelectableVariant')).filter(isNode)) {
+      const chosen = all(get(v, 'selectedOptions')).map((o) => [plain(get(o, 'name'), 40), plain(get(o, 'value'), 40)] as const);
+      const named = (words: RegExp) => chosen.find(([name]) => words.test(name))?.[1] ?? '';
+      const [amount, stock, length] = [Number(get(v, 'price', 'amount')), get(v, 'availableForSale'), named(/inseam|length/i)];
+      currency ||= plain(get(v, 'price', 'currencyCode'), 3).toUpperCase();
+      const [colour, picture] = [titleCase(named(/colou?r/i)), plain(get(v, 'image', 'url'), 500)];
+      if (colour && picture.startsWith('https://') && !pictures.has(colour)) pictures.set(colour, picture);
+      seen.set(plain(get(v, 'id'), 80) || chosen.join(), {
+        colour, size: named(/^(?!.*(inseam|length)).*(size|waist)/i).slice(0, 20), ...(length ? { length: length.slice(0, 20) } : {}),
+        price: amount > 0 ? amount : null, availability: stock === true ? 'in_stock' : stock === false ? 'out_of_stock' : 'unknown',
+      });
+    }
+    const variants = [...seen.values()].slice(0, 60);
+    // Where colors or lengths multiply the sizes, the list leaves some out. One entry without a size says so, for each color.
+    if (variants.length < options.reduce<number>((n, o) => n * (all(get(o, 'optionValues')).length || 1), 1)) {
+      for (const colour of new Set(variants.map((v) => v.colour))) variants.push({ colour, size: '', price: variants.find((v) => v.colour === colour)!.price, availability: 'unknown' });
+    }
+    const image = plain(get(all(get(p, 'images', 'nodes'))[0], 'url'), 500);
+    return [{
+      url: theOutnet.canonical(new URL(`/en-us/products/${handle}`, HOME)), title, brand: plain(get(p, 'vendor'), 80), category: wanted, currency, text: type, imageUrl: image.startsWith('https://') ? image : null,
+      ...(pictures.size > 1 ? { pictures: [...pictures].slice(0, 20).map(([colour, imageUrl]) => ({ colour, imageUrl })) } : {}),
+      variants: variants.length ? variants : [{ colour: '', size: '', price: null, availability: 'unknown' }],
+    }];
+  });
+  return { pieces, cursor: get(products, 'pageInfo', 'hasNextPage') === true ? plain(get(products, 'pageInfo', 'endCursor'), 500) : '' };
+}
 
 /** One variant per offer in the page's Product data. The shared reader drops the offer address, which is where this shop puts the size. */
 function offersOf($: cheerio.CheerioAPI, pageUrl: string): ParsedVariant[] {
@@ -42,18 +103,39 @@ function offersOf($: cheerio.CheerioAPI, pageUrl: string): ParsedVariant[] {
 
 /** Sells men's and women's designer goods at reduced prices. The goods are new. */
 const theOutnet: StoreAdapter = {
-  id: 'theoutnet', label: 'THE OUTNET', matches: onHost('theoutnet.com'), canonical: withoutQuery,
+  id: 'theoutnet', label: 'THE OUTNET', matches: onHost('theoutnet.com'),
+  // The shop answers with and without "www". One product keeps one address.
+  canonical: (url) => withoutQuery(new URL(`${url.pathname}${url.search}`, HOME)),
   async read(net, url, { fresh }) {
     return [{ url, text: (await net.get(url, { fresh })).text, kind: 'page' }];
   },
-  async discover(net) {
-    const page = await net.get(TOPS, {});
-    // The listing carries its products as data inside the page, as "/products/<handle>", not as ordinary links.
-    const seen = new Set<string>();
-    for (const m of page.text.matchAll(/(?<![\w/.-])\/products\/([a-z0-9-]{3,120})(?![\w-])/g)) {
-      if (/(^|-)(t-shirt|tee|tshirt)(-|$)/.test(m[1]!)) seen.add(`${HOME}/en-us/products/${m[1]}`);
-    }
-    return [...seen].slice(0, 30).map((url) => ({ url, title: titleCase(url.split('/').at(-1)!.replace(/-/g, ' ')) }));
+  lists: {
+    categories: Object.keys(SECTIONS) as CategoryId[],
+    async read(net, category) {
+      const found = new Map<string, ListedPiece>();
+      let problem: unknown;
+      let answered = false;
+      sections: for (const [section, pages] of SECTIONS[category] ?? []) {
+        let next = '';
+        for (let page = 0; page < pages; page++) {
+          try {
+            const { text } = await net.get(`https://theoutnet.com/en-us/men/clothing/${section}?filter.available=true${next && `&direction=next&cursor=${encodeURIComponent(next)}`}`);
+            answered = true;
+            const { pieces, cursor } = listed(text, category);
+            for (const p of pieces) if (!found.has(p.url)) found.set(p.url, p);
+            next = cursor;
+            if (!next) break;
+          } catch (error) {
+            problem ??= error;
+            // A section that is gone for the season does not cost the others. After any other answer the shop is asked nothing more.
+            if (!(error instanceof FetchProblem) || error.code !== 'not_found') break sections;
+            break;
+          }
+        }
+      }
+      if (problem && !answered) throw problem;
+      return [...found.values()].slice(0, 150);
+    },
   },
   parse(sources, url, fetchedAt) {
     const $ = cheerio.load(sources.find((s) => s.kind === 'page')?.text ?? '');

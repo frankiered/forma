@@ -17,6 +17,6 @@ export function readEntry(text: string, stores: StoreManifest[] = STORE_MANIFEST
 /** The request as the contract's filters, so both clients can show and change it. */
 export const understood = (q: ShoppingQuery) => ({
   brand: q.brands.join(', ').slice(0, 60), colour: q.colours.join(', ').slice(0, 40), composition: q.composition.join(', ').slice(0, 60), hem: q.hem && q.hem !== 'unknown' ? q.hem : ('' as const),
-  size: [q.sizeSystem, q.sizes[0], q.length].filter(Boolean).join(' ').slice(0, 20), maxPrice: q.maxPrice === null ? '' : String(q.maxPrice), currency: q.currency, inStockOnly: q.inStockOnly, condition: q.condition, stores: q.stores,
+  size: [q.sizeSystem, [q.sizes[0], q.second].filter(Boolean).join('x'), q.length].filter(Boolean).join(' ').slice(0, 20), maxPrice: q.maxPrice === null ? '' : String(q.maxPrice), currency: q.currency, inStockOnly: q.inStockOnly, condition: q.condition, stores: q.stores,
   category: q.category, fitWords: q.fitWords,
 });

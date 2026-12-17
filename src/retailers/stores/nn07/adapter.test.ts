@@ -1,11 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import type { Net } from '@/server/net/problem';
-import { parseRequest } from '@/server/search/query';
+import { FetchProblem, type Net } from '@/server/net/problem';
 import nn07 from './adapter';
-import { URL_NN, page, sitemap } from './fixture';
+import { URL_NN, overshirts, page } from './fixture';
 
 const at = '2026-12-16T00:00:00Z';
 const parse = (html = page()) => nn07.parse([{ url: URL_NN, text: html, kind: 'page' }], URL_NN, at);
+
+const listNet = (pages: Record<string, string | FetchProblem>): Net & { calls: string[] } => {
+  const calls: string[] = [];
+  return {
+    calls,
+    get: async (address) => {
+      calls.push(address);
+      const answer = pages[address] ?? new FetchProblem('not_found', 'No page');
+      if (answer instanceof FetchProblem) throw answer;
+      return { url: address, status: 200, contentType: 'text/html', text: answer, bytes: new Uint8Array(), fetchedAt: at };
+    },
+  };
+};
 
 describe('nn07', () => {
   it('owns its host and keeps the US storefront path', () => {
@@ -49,11 +61,21 @@ describe('nn07', () => {
   it('gives no measurements when the page state is missing', () => {
     expect(parse('<html></html>').measurements).toEqual([]);
   });
-  it('lists tee addresses from the sitemap in one request and skips other garments', async () => {
-    const urls: string[] = [];
-    const text = sitemap.replace('</urlset>', '<url><loc>https://www.nn07.com/en/us/theo-1420-chino-khaki</loc></url></urlset>');
-    const net: Net = { get: async (url) => { urls.push(url); return { url, status: 200, contentType: 'application/xml', text, bytes: new Uint8Array(), fetchedAt: at }; } };
-    expect(await nn07.discover!(net, parseRequest('nn07 tee'))).toEqual([{ url: URL_NN, title: 'Test Tee 9999 Black' }]);
-    expect(urls).toHaveLength(1);
+  const shop = 'https://www.nn07.com/en/us';
+  it('lists shirts and overshirts with price and color, and leaves a blazer out', async () => {
+    const net = listNet({ [`${shop}/overshirts`]: overshirts });
+    expect(await nn07.lists!.read(net, 'shirt')).toEqual([
+      { url: `${shop}/test-overshirt-1-dark-army`, title: 'Test Boxy wool overshirt', brand: 'NN.07', category: 'shirt', currency: 'USD', imageUrl: `https://images.example.net/test-overshirt-1-dark-army.jpg`, composition: '100% wool', text: 'Overshirt in 100% wool.', variants: [{ colour: 'Dark Army', size: '', price: 350, availability: 'unknown' }] },
+      // The badge is not the name, a space stands between the thousands, and the lower price is the one to pay.
+      { url: `${shop}/sample-2-black`, title: 'Sample Goat suede overshirt', brand: 'NN.07', category: 'shirt', currency: 'USD', imageUrl: `https://images.example.net/sample-2-black.jpg`, text: 'Heavy suede.', variants: [{ colour: '', size: '', price: 1090, availability: 'unknown' }] },
+    ]);
+    expect(net.calls).toEqual([`${shop}/shirts`, `${shop}/overshirts`]);
+    expect((await nn07.lists!.read(listNet({ [`${shop}/overshirts`]: overshirts }), 'jacket')).map((p) => p.title)).toEqual(['Blaze Double breasted wool blazer']);
+  });
+  it('lists nothing from an unexpected page and asks nothing more after a refusal', async () => {
+    expect(await nn07.lists!.read(listNet({ [`${shop}/pants/jeans`]: '<html><article>Hello</article></html>' }), 'jeans')).toEqual([]);
+    const refused = listNet({ [`${shop}/shirts`]: new FetchProblem('blocked', 'No') });
+    await expect(nn07.lists!.read(refused, 'shirt')).rejects.toThrow('No');
+    expect(refused.calls).toHaveLength(1);
   });
 });

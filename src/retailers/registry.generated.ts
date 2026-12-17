@@ -381,7 +381,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "verified",
-        "note": "One request to the US t-shirts listing (en_US/clothing/t-shirts/). 'white tee' returned two white or white-listed tee colour pages on 2026-12-16. Links only; long sleeves left out unless asked for.",
+        "note": "Lists of all eight garments from the US sections: tshirt 38, polo 36, shirt 41, knitwear 45, jacket 37, trousers 54, jeans 22, shorts 6. The shop gives twelve tiles a request, and at most three requests are made, so tees, shirts, knitwear, trousers, outerwear and blazers are only the first part of their sections. Each color is a piece with its own page, price and picture. No sizes and no stock in the lists. A swatch carries a color code without a name, so a few colors that no other tile names are empty. Shackets count as jackets and are mostly missing, because the overshirt section is read for shirts only. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -408,7 +408,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "notes": [
       "robots.txt disallows */search? for crawlers, so the search address is a link for the person only.",
       "The page also shows the model's body (height, chest, waist). That is not read as a garment or body chart.",
-      "US storefront en_US served in USD on 2026-12-16."
+      "US storefront en_US served in USD on 2026-12-16.",
+      "The sections are read in the form that the page itself asks for (start, sz and format=page-element). The shop answers with twelve tiles whatever sz says."
     ]
   },
   {
@@ -1167,7 +1168,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "verified",
-        "note": "One request to the US t-shirts listing (en/us/shop/t-shirts). 't-shirt' returned three tee links on 2026-12-16; the page shows only the first cards, so the list is short. Links only; polos left out; long sleeves only when asked.",
+        "note": "Lists of all eight garments from the US sections: tshirt 30, polo 89, shirt 131, knitwear 136, jacket 40, trousers 63, jeans 10, shorts 18. Every color is a piece with its own page, price, picture and fabric. Sizes and stock are given only for the color in front of each style and are unknown for the others. A section shows its first dozen styles, so shirts, knitwear and trousers read two or three sections and may still miss a style. Colors that the shop has withdrawn (named OFFLINE or in its hidden category) are left out. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -1502,7 +1503,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "verified",
-        "note": "Tee addresses from the regional sitemap (/en/us/sitemap.xml) by slug; one request; titles come from the slug. Confirmed by a saved live search check (npm run check:store --discover) on 2026-12-16.",
+        "note": "Lists of seven garments from the US sections: tshirt 23, polo 9, shirt 46, knitwear 60, jacket 28, trousers 61, jeans 16. No shorts: the shop had no such section on the day. Name, price, color and picture, each color on its own page. No sizes and no stock in the lists, and a few pieces name no color. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -2039,7 +2040,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "verified",
-        "note": "One request to the men's T-shirts listing, filtered by maker. It is a listing, not a search for the words. Gave 20 links on 2026-12-16.",
+        "note": "Lists of all eight garments from the men's sections, with the maker on each piece: tshirt 119, polo 118, shirt 120, knitwear 111, jacket 150, trousers 115, jeans 115, shorts 114. Only the first 120 pieces of a section, because robots.txt closes the pages after it. Jackets take 75 each from coats and from blazers; suits, skirts and the like are left out. Price, picture, and the color that the name begins with. No sizes, and stock is stated for the piece only, so it stays unknown unless the piece is sold out. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -2236,8 +2237,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "partial",
-        "note": "One request to the men's tops collection page; T-shirt links are read from the data inside it. Only the first page of the list, and it gave a single T-shirt on the day. The site's own SearchAction address is malformed, so searchUrl is null.",
+        "status": "verified",
+        "note": "Lists of all eight garments from the men's sections, with the maker on each piece: tshirt 36, polo 36, shirt 24, knitwear 35, jacket 23, trousers 36, jeans 36, shorts 36. Three requests of twelve pieces, with the shop's own in-stock filter, so this is the first part of a much larger range (about 1,560 tops). Price, color, sizes, stock and, where a piece has several colors, a picture for each. The shop names every size of one color only; for the other colors a size that is not named is unknown. Shirts have no section, so they are picked out of the tops. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -2264,7 +2265,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "notes": [
       "Sells menswear as well as womenswear: men's collections (clothing, tops, polo shirts, designers) exist as of 2026-12-16.",
       "Designer goods and past seasons at reduced prices. They are new, not used. Current price only; no compare-at price is read.",
-      "Brand is the designer, kept apart from the store. The sku is not a named style code, so styleCode is not set."
+      "Brand is the designer, kept apart from the store. The sku is not a named style code, so styleCode is not set.",
+      "The sections answer at theoutnet.com without www. Product addresses are kept with www, so one product has one address. robots.txt allows one filter in an address and closes two."
     ]
   },
   {
@@ -2380,7 +2382,7 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "capabilities": {
       "discovery": {
         "status": "verified",
-        "note": "One request to the men's polos and T-shirts listing. It returns polos too. It is a listing, not a search for the words: robots.txt closes addresses with parameters. Gave 15 links on 2026-12-16.",
+        "note": "Lists of all eight garments from the US sections, each read whole in one request: tshirt 23, polo 59, shirt 123, knitwear 84, jacket 120, trousers 84, jeans 21, shorts 31. Name, price, picture and the shop's own word for the garment. No sizes and no stock. Color stands there only as a three-letter code, so it is empty except for the few names that begin with a color. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -2408,7 +2410,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       "Host is tomfordfashion.com. tomford.com is a different (beauty) site and is not this store.",
       "Each colour is its own page, so the canonical address keeps the colour in the path. The colour code (WAB) and the SKU are not called style or colour codes on the page and are not recorded as such; the SKU goes in reference.",
       "The description says Sample size: 48. That is a model note, not fit evidence, and is not used.",
-      "Evidence: one T-shirt page checked 2026-12-16."
+      "Evidence: one T-shirt page checked 2026-12-16.",
+      "robots.txt closes the sort, search and refinement parameters. The start and sz parameters of the sections are open."
     ]
   },
   {
@@ -2768,8 +2771,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "unavailable",
-        "note": "The shop's public product list can be read, but at 6 MB it is larger than the 4 MB that Forma's online reader may take in for one store, so a search does not use it. A pasted link works.",
+        "status": "verified",
+        "note": "Lists of seven garments from the public data that the US category pages read: tshirt 23, polo 41, shirt 60, knitwear 73, jacket 104, trousers 71, jeans 24. No shorts: the shop had no such section on the day. Price, picture, every size with its online stock, and the color that the name begins with, which some jackets and shirts do not have. The sections that are read were complete on the day. Chore jackets that stand only among the overshirts, and the few joggers, are missing, because three requests are made for each garment. The 6 MB product sitemap is not used. Confirmed by a saved live check (npm run check:store --lists) on 2026-12-16.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -2778,14 +2781,14 @@ export const STORE_MANIFESTS: StoreManifest[] = [
         "checkedAt": "2026-12-16"
       },
       "sizes": {
-        "status": "untested",
-        "note": "The page draws its size list with a script after it loads, so an ordinary request does not contain it. The page the person has open may show it, which nobody has checked.",
-        "checkedAt": null
+        "status": "partial",
+        "note": "The lists give every size of a piece. The product page draws its size list with a script after it loads, so a pasted link shows none.",
+        "checkedAt": "2026-12-16"
       },
       "availability": {
-        "status": "untested",
-        "note": "The page draws its size list with a script after it loads, so an ordinary request does not contain it. The page the person has open may show it, which nobody has checked.",
-        "checkedAt": null
+        "status": "partial",
+        "note": "The lists give the online stock of each size. The product page draws it with a script after it loads, so a pasted link shows none.",
+        "checkedAt": "2026-12-16"
       },
       "measurements": {
         "status": "partial",
@@ -2796,7 +2799,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "notes": [
       "Sizes are Italian (44, 46, 50 ...) and are kept as the shop writes them. The page lists INT, US and UK equivalents but they are not used to rename sizes.",
       "Table rows sit inside template tags; the adapter removes the tags before reading them.",
-      "Evidence: one US T-shirt page checked 2026-12-16."
+      "Evidence: one US T-shirt page checked 2026-12-16.",
+      "The category pages are empty as fetched. Their own script asks listing-grid.elementList.json for the products, and robots.txt allows that address."
     ]
   }
 ];

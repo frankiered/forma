@@ -39,6 +39,17 @@ export const page = (o: Options = {}) => {
   return `<html><head><script type="application/ld+json">${JSON.stringify(ld)}</script></head><body><h1>Sample</h1>${o.noItems ? '' : push}</body></html>`;
 };
 
-const card = (slug: string, label: string) => `<div data-slot="card" aria-label="${label}"><a aria-label="${label} - view product details" href="/en/us/shop/${slug}"></a></div>`;
-export const listing = `<html><body>${card('white-sample-t-shirt', 'T-Shirt, Cashmere-Cotton, White')}${card('sky-blue-sample-t-shirt', 'T-Shirt, Linen Jersey, Sky Blue')}${card('light-grey-long-sleeved-sample-t-shirt', 'Long-Sleeved T-Shirt, Silk-Cotton, Light Grey')}${card('sample-polo-shirt', 'Polo Shirt, Silk-Cotton, Navy')}
-<a href="/en/us/shop/linen-jersey-t-shirts">Linen</a></body></html>`;
+interface Colour { uri: string; colour: string; name?: string; hidden?: boolean }
+const listedAs = (name: string, fabric: string, price: number, c: Colour) => ({
+  name: c.name ?? name, product_name_highlight_text: fabric, material: [{ name: fabric }], uri: c.uri, priceAsNumber: price, categoryUri: c.hidden ? 'hidden-products' : 'cotton',
+  swatch_color: [{ color_name: c.colour }], media: { full: [`https://shop-images.example.net/${c.uri}.jpg`] },
+});
+const cardOf = (name: string, fabric: string, price: number, [front, ...others]: [Colour, ...Colour[]]) => ({ product: { ...listedAs(name, fabric, price, front), relatedProducts: others.map((o) => listedAs(name, fabric, price, o)) } });
+const cards = [
+  cardOf('T-Shirt', 'Linen Jersey', 165, [{ uri: 'white-sample-t-shirt', colour: 'White' }, { uri: 'sky-blue-sample-t-shirt', colour: 'Sky blue' }, { uri: 'red-sample-t-shirt', colour: 'Red', name: 'OFFLINE', hidden: true }, { uri: 'old-sample-t-shirt', colour: 'Grey', hidden: true }]),
+  cardOf('Polo Shirt', 'SILK-COTTON', 195, [{ uri: 'navy-sample-polo', colour: 'Navy' }]),
+];
+const sizesInFront = [{ uri: 'white-sample-t-shirt', items: [{ name: 'S', stock: 'yes' }, { name: 'M', stock: 'no' }] }];
+const chunk = (data: string) => `<script>self.__next_f.push([1,${JSON.stringify(data)}])</script>`;
+/** A section: the cards with every color, then sizes and stock for the color in front. */
+export const section = `<html><body>${chunk(`1:{"initialPage":${JSON.stringify({ cards, total: 2 })},"listing":${JSON.stringify(sizesInFront)}}`)}${chunk('2:{"offers":{"priceCurrency":"USD"}}')}</body></html>`;

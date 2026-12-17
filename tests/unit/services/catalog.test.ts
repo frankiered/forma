@@ -163,6 +163,13 @@ describe('a search', () => {
     await database.admin.query("update shops.pieces set seen_at = now() - interval '15 days' where url like '%old-pant'");
     expect(titles(await search('pants'))).toEqual(['New Pant']);
   });
+  test('a piece stays what its list says it is, also after its page was read', async () => {
+    const harrington = piece('Reps Harrington', { category: 'jacket' });
+    await keep('jamesperse', 'jacket', [harrington]);
+    await allFresh('jacket');
+    await database.admin.query('update shops.pieces set page = $1, page_at = now() where url = $2', [JSON.stringify({ ...page({ url: harrington.url, title: harrington.title }), category: 'tshirt' }), harrington.url]);
+    expect(titles(await search('jackets'))).toEqual(['Reps Harrington']);
+  });
   test('a rare fabric counts as much as a kind of garment, and a common one does not', async () => {
     const knit = (title: string, over: Partial<ListedPiece> = {}) => piece(title, { category: 'knitwear', ...over });
     await keep('jamesperse', 'knitwear', [knit('Ribbed Crew'), knit('Merino Wool Crew'), knit('Grade-A Cashmere Crew'), knit('Soft Cardigan', { composition: '100% cashmere' })]);

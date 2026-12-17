@@ -29,7 +29,7 @@ function numbersIn(text: string): { value: number; unit: 'cm' | 'in' | null }[] 
 }
 const near = (a: number, b: number) => Math.abs(a - b) < 0.006;
 
-const sizeKey = (label: string) => { const { system, size, length } = readSize(label); return `${system}|${size}|${length}`; };
+const sizeKey = (label: string) => { const { system, size, length, second } = readSize(label); return `${system}|${size}|${length}|${second}`; };
 export const sameSize = (a: string, b: string): boolean => sizeKey(a) === sizeKey(b);
 
 function fieldOf(name: string, value: number | string, category: string): string | null {
