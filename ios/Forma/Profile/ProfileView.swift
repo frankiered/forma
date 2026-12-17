@@ -19,7 +19,8 @@ struct ProfileView: View {
     var body: some View {
         Page {
             Headline("Profile")
-            if let me = model.me { Quiet(me.email) }
+            // Smaller rather than broken over two lines with a hyphen that is not part of the address.
+            if let me = model.me { Quiet(me.email).lineLimit(1).minimumScaleFactor(0.5) }
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(pages, id: \.route) { page in
                     Hairline()

@@ -43,7 +43,7 @@ class ScreenTest: XCTestCase {
 
     func bring(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         var tries = 0
-        while !element.isHittable, tries < 14 {
+        while !element.isHittable, tries < 40 {
             app.swipeUp(velocity: .slow)
             tries += 1
         }

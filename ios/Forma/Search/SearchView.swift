@@ -6,24 +6,32 @@ struct SearchView: View {
     @State private var runner = Runner()
     @State private var store: StoreAddress?
     @FocusState private var isFieldFocused: Bool
+    private static let button = "look"
 
     var body: some View {
         @Bindable var search = model.search
-        Page {
-            Headline("Paste a link, or say what you want.")
-            field(text: $search.text)
-            if let waiting = model.inbox.waiting {
-                Notice("A shared link is waiting.", detail: Words.host(waiting.page.url))
+        ScrollViewReader { page in
+            Page {
+                Headline("Paste a link, or say what you want.")
+                field(text: $search.text)
+                if let waiting = model.inbox.waiting {
+                    Notice("A shared link is waiting.", detail: Words.host(waiting.page.url))
+                }
+                if !model.connection.isOnline {
+                    Notice("You are offline.", detail: "Saved pieces can still be opened. Searching and reading links need a connection.")
+                }
+                JobsView(browse: { store = StoreAddress(url: $0) })
+                if search.state != nil || search.isRunning || search.problem != nil {
+                    SearchResults(browse: { store = StoreAddress(url: $0) })
+                } else {
+                    SavedRail()
+                    past
+                }
             }
-            if !model.connection.isOnline {
-                Notice("You are offline.", detail: "Saved pieces can still be opened. Searching and reading links need a connection.")
-            }
-            JobsView(browse: { store = StoreAddress(url: $0) })
-            if search.state != nil || search.isRunning || search.problem != nil {
-                SearchResults(browse: { store = StoreAddress(url: $0) })
-            } else {
-                SavedRail()
-                past
+            .onChange(of: search.text) {
+                // With large text the keyboard covers the end of the field and its button, so the page follows the typing.
+                guard isFieldFocused else { return }
+                Task { page.scrollTo(Self.button, anchor: .bottom) }
             }
         }
         .fullScreenCover(item: $store) { BrowserView(start: $0.url) }
@@ -32,8 +40,7 @@ struct SearchView: View {
     private func field(text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             TextField("Link or words", text: text, prompt: Text("Navy tee with a straight hem").foregroundStyle(.softInk), axis: .vertical)
-                // As tall as the text. A field that scrolls inside would keep the page from moving when the text is large.
-                .lineLimit(1...)
+                .lineLimit(1...5)
                 .focused($isFieldFocused)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -51,6 +58,7 @@ struct SearchView: View {
                 .buttonStyle(.inkButton)
                 .disabled(runner.isBusy || text.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).count < 2)
                 .accessibilityIdentifier("search.look")
+                .id(Self.button)
             Wrap(spacing: 20) {
                 PastePage { page in take(page) }
                 if !text.wrappedValue.isEmpty {
