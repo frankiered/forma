@@ -1,0 +1,483 @@
+{
+ "a": {
+  "product": {
+   "id": "00000000-0000-4000-8000-000100000002",
+   "version": 1,
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "updatedAt": "2026-12-16T15:04:05.123456Z",
+   "title": "Fine Merino Tee",
+   "brand": "Fixture Mill",
+   "store": {
+    "id": "fixturemill",
+    "name": "Fixture Mill"
+   },
+   "url": "https://www.fixturemill.example/us/p1002.html",
+   "category": "tshirt",
+   "condition": "new",
+   "seller": null,
+   "imageUrl": "https://pictures.example/tee-2.jpg",
+   "priceFrom": 95,
+   "priceTo": 95,
+   "currency": "USD",
+   "availability": "in_stock",
+   "checkedAt": "2026-12-16T15:04:05.123456Z",
+   "stale": false,
+   "verdict": "try_first",
+   "closestSize": "M",
+   "headline": "Try the medium first."
+  },
+  "size": "M",
+  "analysis": {
+   "size": "M",
+   "verdict": "try_first",
+   "verdictText": "Try it first",
+   "summary": "Try the large before you keep it. The sides stand away from you.",
+   "compromise": "Softer, with shorter sleeves.",
+   "reasons": [
+    "The shoulder seam lands where yours does."
+   ],
+   "score": null,
+   "scoreRange": [
+    58,
+    71
+   ],
+   "withheldBecause": "The collar is not published, so the score is a range.",
+   "coverage": 96,
+   "evidence": {
+    "level": "high",
+    "reasons": [
+     "Eight of nine numbers come from the product page."
+    ]
+   },
+   "confidence": {
+    "level": "medium",
+    "reasons": [
+     "The shop does not say where it measures the length from."
+    ]
+   },
+   "silhouette": "resolved",
+   "nearest": {
+    "garmentId": "00000000-0000-4000-8000-000300000001",
+    "label": "Alpha Cotton Tee",
+    "claim": "closest",
+    "sameFabric": true
+   },
+   "fields": [
+    {
+     "field": "shoulder",
+     "label": "Shoulder",
+     "cm": 44.5,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 42,
+       "max": 43.5
+      }
+     ],
+     "position": "above",
+     "ownedCm": 42,
+     "differenceCm": 2.5,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "chest",
+     "label": "Chest",
+     "cm": 54,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 50,
+       "max": 52
+      }
+     ],
+     "position": "above",
+     "ownedCm": 52,
+     "differenceCm": 2,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "waist",
+     "label": "Midsection",
+     "cm": 49.5,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 44.5,
+       "max": 47
+      }
+     ],
+     "position": "above",
+     "ownedCm": 49.5,
+     "differenceCm": 0,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "hem",
+     "label": "Hem",
+     "cm": 49.5,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 45.5,
+       "max": 47
+      }
+     ],
+     "position": "above",
+     "ownedCm": 48.5,
+     "differenceCm": 1,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "frontLength",
+     "label": "Front length",
+     "cm": 70,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 63,
+       "max": 66
+      }
+     ],
+     "position": "above",
+     "ownedCm": 64,
+     "differenceCm": 6,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "sleeveLength",
+     "label": "Sleeve length",
+     "cm": 21.5,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 20,
+       "max": 21.5
+      }
+     ],
+     "position": "within",
+     "ownedCm": 18,
+     "differenceCm": 3.5,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "sleeveOpening",
+     "label": "Sleeve opening",
+     "cm": 19,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 17.5,
+       "max": 18.5
+      }
+     ],
+     "position": "above",
+     "ownedCm": 17.5,
+     "differenceCm": 1.5,
+     "comparable": false,
+     "landmark": "similar"
+    },
+    {
+     "field": "collar",
+     "label": "Collar",
+     "cm": null,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 20.5,
+       "max": 21.5
+      }
+     ],
+     "position": "unknown",
+     "ownedCm": 21,
+     "differenceCm": null,
+     "comparable": true,
+     "landmark": null
+    }
+   ],
+   "risks": [],
+   "shape": [
+    "The body is straight from chest to hem."
+   ],
+   "missing": [
+    "Collar"
+   ],
+   "alterations": []
+  }
+ },
+ "b": {
+  "product": {
+   "id": "00000000-0000-4000-8000-000100000003",
+   "version": 1,
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "updatedAt": "2026-12-16T15:04:05.123456Z",
+   "title": "Curved Hem Tee",
+   "brand": "Demo Goods",
+   "store": {
+    "id": "demogoods",
+    "name": "Demo Goods"
+   },
+   "url": "https://www.demogoods.example/us/p1003.html",
+   "category": "tshirt",
+   "condition": "new",
+   "seller": null,
+   "imageUrl": "https://pictures.example/tee-3.jpg",
+   "priceFrom": 42,
+   "priceTo": 42,
+   "currency": "USD",
+   "availability": "in_stock",
+   "checkedAt": "2026-12-16T15:04:05.123456Z",
+   "stale": true,
+   "verdict": "skip",
+   "closestSize": null,
+   "headline": "Leave this one."
+  },
+  "size": "L",
+  "analysis": {
+   "size": "XL",
+   "verdict": "skip",
+   "verdictText": "Skip",
+   "summary": "Leave the extra large. It is a different garment on you.",
+   "compromise": "The shoulder drops four centimeters.",
+   "reasons": [
+    "The shoulder seam lands where yours does."
+   ],
+   "score": 12,
+   "scoreRange": null,
+   "withheldBecause": null,
+   "coverage": 96,
+   "evidence": {
+    "level": "high",
+    "reasons": [
+     "Eight of nine numbers come from the product page."
+    ]
+   },
+   "confidence": {
+    "level": "medium",
+    "reasons": [
+     "The shop does not say where it measures the length from."
+    ]
+   },
+   "silhouette": "resolved",
+   "nearest": {
+    "garmentId": "00000000-0000-4000-8000-000300000001",
+    "label": "Alpha Cotton Tee",
+    "claim": "closest",
+    "sameFabric": true
+   },
+   "fields": [
+    {
+     "field": "shoulder",
+     "label": "Shoulder",
+     "cm": 46.5,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 42,
+       "max": 43.5
+      }
+     ],
+     "position": "above",
+     "ownedCm": 42,
+     "differenceCm": 4.5,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "chest",
+     "label": "Chest",
+     "cm": 57,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 50,
+       "max": 52
+      }
+     ],
+     "position": "above",
+     "ownedCm": 52,
+     "differenceCm": 5,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "waist",
+     "label": "Midsection",
+     "cm": 52.5,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 44.5,
+       "max": 47
+      }
+     ],
+     "position": "above",
+     "ownedCm": 49.5,
+     "differenceCm": 3,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "hem",
+     "label": "Hem",
+     "cm": 52.5,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 45.5,
+       "max": 47
+      }
+     ],
+     "position": "above",
+     "ownedCm": 48.5,
+     "differenceCm": 4,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "frontLength",
+     "label": "Front length",
+     "cm": 72,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 63,
+       "max": 66
+      }
+     ],
+     "position": "above",
+     "ownedCm": 64,
+     "differenceCm": 8,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "sleeveLength",
+     "label": "Sleeve length",
+     "cm": 22.5,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 20,
+       "max": 21.5
+      }
+     ],
+     "position": "above",
+     "ownedCm": 18,
+     "differenceCm": 4.5,
+     "comparable": true,
+     "landmark": "similar"
+    },
+    {
+     "field": "sleeveOpening",
+     "label": "Sleeve opening",
+     "cm": 20,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 17.5,
+       "max": 18.5
+      }
+     ],
+     "position": "above",
+     "ownedCm": 17.5,
+     "differenceCm": 2.5,
+     "comparable": false,
+     "landmark": "similar"
+    },
+    {
+     "field": "collar",
+     "label": "Collar",
+     "cm": null,
+     "bands": [
+      {
+       "fabric": "low",
+       "min": 20.5,
+       "max": 21.5
+      }
+     ],
+     "position": "unknown",
+     "ownedCm": 21,
+     "differenceCm": null,
+     "comparable": true,
+     "landmark": null
+    }
+   ],
+   "risks": [],
+   "shape": [
+    "The body is straight from chest to hem."
+   ],
+   "missing": [
+    "Collar"
+   ],
+   "alterations": []
+  }
+ },
+ "owned": {
+  "garmentId": "00000000-0000-4000-8000-000300000001",
+  "label": "Alpha Cotton Tee"
+ },
+ "better": "a",
+ "why": "The merino tee is closer to you. The other one spreads at the hem.",
+ "rows": [
+  {
+   "field": "shoulder",
+   "label": "Shoulder",
+   "aCm": 42.5,
+   "bCm": 46.5,
+   "ownedCm": 42,
+   "differenceCm": 4,
+   "comparable": true
+  },
+  {
+   "field": "chest",
+   "label": "Chest",
+   "aCm": 51,
+   "bCm": 57,
+   "ownedCm": 52,
+   "differenceCm": 6,
+   "comparable": true
+  },
+  {
+   "field": "waist",
+   "label": "Midsection",
+   "aCm": 46.5,
+   "bCm": 52.5,
+   "ownedCm": 49.5,
+   "differenceCm": 6,
+   "comparable": true
+  },
+  {
+   "field": "hem",
+   "label": "Hem",
+   "aCm": 46.5,
+   "bCm": 52.5,
+   "ownedCm": 48.5,
+   "differenceCm": 6,
+   "comparable": false
+  },
+  {
+   "field": "frontLength",
+   "label": "Front length",
+   "aCm": 68,
+   "bCm": 72,
+   "ownedCm": 64,
+   "differenceCm": 4,
+   "comparable": true
+  },
+  {
+   "field": "collar",
+   "label": "Collar",
+   "aCm": null,
+   "bCm": 21,
+   "ownedCm": 21,
+   "differenceCm": null,
+   "comparable": true
+  }
+ ]
+}

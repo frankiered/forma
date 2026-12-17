@@ -1,0 +1,30 @@
+{
+ "items": [
+  {
+   "id": "anthropic",
+   "name": "Claude",
+   "manual": {
+    "label": "Open chat and paste",
+    "openUrl": "https://claude.ai/new"
+   },
+   "automatic": {
+    "available": false,
+    "reason": "Automatic answers are switched off. They would cost money.",
+    "readMore": "https://example.com/"
+   }
+  },
+  {
+   "id": "openai",
+   "name": "ChatGPT",
+   "manual": {
+    "label": "Open chat and paste",
+    "openUrl": "https://chatgpt.com/"
+   },
+   "automatic": {
+    "available": false,
+    "reason": "Automatic answers are switched off. They would cost money.",
+    "readMore": "https://example.com/"
+   }
+  }
+ ]
+}

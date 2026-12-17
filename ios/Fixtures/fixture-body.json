@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "id": "00000000-0000-4000-8000-000200000001",
+   "version": 1,
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "updatedAt": "2026-12-16T15:04:05.123456Z",
+   "label": "Example body",
+   "measuredOn": "2026-11-02",
+   "notes": "Invented numbers for tests and demos.",
+   "data": {
+    "context": {
+     "heightCm": 175,
+     "weightLb": 160,
+     "bodyFatPct": 16,
+     "ageAtIntake": 30,
+     "handedness": "left"
+    },
+    "values": {
+     "neck": 38,
+     "upperChest": 99,
+     "fullChest": 96,
+     "underChest": 87,
+     "naturalWaist": 79,
+     "navel": 82,
+     "trouserWaist": 84,
+     "highHip": 92,
+     "seat": 97,
+     "shoulderCircumference": 118,
+     "shoulderWidthAnatomical": 46,
+     "acrossBack": 43,
+     "acrossFront": null
+    },
+    "pairs": {
+     "wrists": {
+      "left": 17,
+      "right": 17
+     },
+     "forearms": {
+      "left": 27.5,
+      "right": null
+     }
+    },
+    "unknown": [
+     "Biceps, flexed"
+    ]
+   }
+  },
+  {
+   "id": "00000000-0000-4000-8000-000200000002",
+   "version": 1,
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "updatedAt": "2026-12-16T15:04:05.123456Z",
+   "label": "Example body",
+   "measuredOn": "2026-01-01",
+   "notes": "",
+   "data": {
+    "context": {
+     "heightCm": 175,
+     "weightLb": 160,
+     "bodyFatPct": 16,
+     "ageAtIntake": 30,
+     "handedness": "left"
+    },
+    "values": {
+     "neck": 38,
+     "upperChest": 99,
+     "fullChest": 96,
+     "underChest": 87,
+     "naturalWaist": 79,
+     "navel": 83,
+     "trouserWaist": 84,
+     "highHip": 92,
+     "seat": 97,
+     "shoulderCircumference": 118,
+     "shoulderWidthAnatomical": 46,
+     "acrossBack": 43,
+     "acrossFront": null
+    },
+    "pairs": {
+     "wrists": {
+      "left": 17,
+      "right": 17
+     },
+     "forearms": {
+      "left": 27.5,
+      "right": null
+     }
+    },
+    "unknown": [
+     "Biceps, flexed"
+    ]
+   }
+  }
+ ]
+}

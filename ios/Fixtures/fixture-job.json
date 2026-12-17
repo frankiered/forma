@@ -1,0 +1,17 @@
+{
+ "id": "00000000-0000-4000-8000-000800000001",
+ "kind": "import",
+ "status": "queued",
+ "message": "Waiting to read the page at samplehouse.example",
+ "code": "ok",
+ "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+ "store": {
+  "id": "samplehouse",
+  "name": "Sample House"
+ },
+ "productId": null,
+ "attempts": 0,
+ "retryAt": null,
+ "createdAt": "2026-12-16T15:04:05.123456Z",
+ "updatedAt": "2026-12-16T15:04:05.123456Z"
+}

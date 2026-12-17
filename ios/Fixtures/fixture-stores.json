@@ -1,0 +1,149 @@
+{
+ "items": [
+  {
+   "id": "samplehouse",
+   "name": "Sample House",
+   "group": "core",
+   "home": "https://www.samplehouse.example/",
+   "condition": "new",
+   "searchUrl": null,
+   "capabilities": {
+    "discovery": {
+     "status": "partial",
+     "note": "Search works by brand.",
+     "checkedAt": "2026-12-15"
+    },
+    "import": {
+     "status": "verified",
+     "note": "Product pages are read.",
+     "checkedAt": "2026-12-15"
+    },
+    "sizes": {
+     "status": "verified",
+     "note": "",
+     "checkedAt": "2026-12-15"
+    },
+    "availability": {
+     "status": "verified",
+     "note": "",
+     "checkedAt": "2026-12-15"
+    },
+    "measurements": {
+     "status": "untested",
+     "note": "Nobody has looked yet.",
+     "checkedAt": null
+    }
+   }
+  },
+  {
+   "id": "closedmill",
+   "name": "Closed Mill",
+   "group": "premium",
+   "home": "https://www.closedmill.example/",
+   "condition": "new",
+   "searchUrl": null,
+   "capabilities": {
+    "discovery": {
+     "status": "partial",
+     "note": "Search works by brand.",
+     "checkedAt": "2026-12-15"
+    },
+    "import": {
+     "status": "blocked",
+     "note": "Only opens for real browsers. Open the page and share it.",
+     "checkedAt": "2026-12-15"
+    },
+    "sizes": {
+     "status": "verified",
+     "note": "",
+     "checkedAt": "2026-12-15"
+    },
+    "availability": {
+     "status": "verified",
+     "note": "",
+     "checkedAt": "2026-12-15"
+    },
+    "measurements": {
+     "status": "untested",
+     "note": "Nobody has looked yet.",
+     "checkedAt": null
+    }
+   }
+  },
+  {
+   "id": "demogoods",
+   "name": "Demo Goods",
+   "group": "multibrand",
+   "home": "https://www.demogoods.example/",
+   "condition": "new",
+   "searchUrl": null,
+   "capabilities": {
+    "discovery": {
+     "status": "partial",
+     "note": "Search works by brand.",
+     "checkedAt": "2026-12-15"
+    },
+    "import": {
+     "status": "verified",
+     "note": "Product pages are read.",
+     "checkedAt": "2026-12-15"
+    },
+    "sizes": {
+     "status": "verified",
+     "note": "",
+     "checkedAt": "2026-12-15"
+    },
+    "availability": {
+     "status": "verified",
+     "note": "",
+     "checkedAt": "2026-12-15"
+    },
+    "measurements": {
+     "status": "untested",
+     "note": "Nobody has looked yet.",
+     "checkedAt": null
+    }
+   }
+  },
+  {
+   "id": "secondturn",
+   "name": "Second Turn",
+   "group": "resale",
+   "home": "https://www.secondturn.example/",
+   "condition": "used",
+   "searchUrl": null,
+   "capabilities": {
+    "discovery": {
+     "status": "partial",
+     "note": "Search works by brand.",
+     "checkedAt": "2026-12-15"
+    },
+    "import": {
+     "status": "partial",
+     "note": "Product pages are read.",
+     "checkedAt": "2026-12-15"
+    },
+    "sizes": {
+     "status": "verified",
+     "note": "",
+     "checkedAt": "2026-12-15"
+    },
+    "availability": {
+     "status": "verified",
+     "note": "",
+     "checkedAt": "2026-12-15"
+    },
+    "measurements": {
+     "status": "untested",
+     "note": "Nobody has looked yet.",
+     "checkedAt": null
+    }
+   }
+  }
+ ],
+ "totals": {
+  "verified": 2,
+  "partial": 1,
+  "blocked": 1
+ }
+}

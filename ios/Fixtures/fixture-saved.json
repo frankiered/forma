@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "id": "00000000-0000-4000-8000-000700000001",
+   "version": 1,
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "updatedAt": "2026-12-16T15:04:05.123456Z",
+   "product": {
+    "id": "00000000-0000-4000-8000-000100000002",
+    "version": 1,
+    "createdAt": "2026-12-16T15:04:05.123456Z",
+    "updatedAt": "2026-12-16T15:04:05.123456Z",
+    "title": "Fine Merino Tee",
+    "brand": "Fixture Mill",
+    "store": {
+     "id": "fixturemill",
+     "name": "Fixture Mill"
+    },
+    "url": "https://www.fixturemill.example/us/p1002.html",
+    "category": "tshirt",
+    "condition": "new",
+    "seller": null,
+    "imageUrl": "https://pictures.example/tee-2.jpg",
+    "priceFrom": 95,
+    "priceTo": 95,
+    "currency": "USD",
+    "availability": "in_stock",
+    "checkedAt": "2026-12-16T15:04:05.123456Z",
+    "stale": false,
+    "verdict": "try_first",
+    "closestSize": "M",
+    "headline": "Try the medium first."
+   },
+   "size": "M",
+   "colour": "Charcoal",
+   "note": "For the office",
+   "verdict": "try_first",
+   "sentence": "Try the medium first. The knit gives, and the sleeves are short.",
+   "predictedAt": "2026-12-16T15:04:05.123456Z",
+   "offer": {
+    "price": 95,
+    "currency": "USD",
+    "availability": "in_stock",
+    "checkedAt": "2026-12-16T15:04:05.123456Z",
+    "stale": false,
+    "url": "https://www.fixturemill.example/us/p1002.html"
+   }
+  },
+  {
+   "id": "00000000-0000-4000-8000-000700000002",
+   "version": 1,
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "updatedAt": "2026-12-16T15:04:05.123456Z",
+   "product": {
+    "id": "00000000-0000-4000-8000-000100000003",
+    "version": 1,
+    "createdAt": "2026-12-16T15:04:05.123456Z",
+    "updatedAt": "2026-12-16T15:04:05.123456Z",
+    "title": "Curved Hem Tee",
+    "brand": "Demo Goods",
+    "store": {
+     "id": "demogoods",
+     "name": "Demo Goods"
+    },
+    "url": "https://www.demogoods.example/us/p1003.html",
+    "category": "tshirt",
+    "condition": "new",
+    "seller": null,
+    "imageUrl": "https://pictures.example/tee-3.jpg",
+    "priceFrom": 42,
+    "priceTo": 42,
+    "currency": "USD",
+    "availability": "in_stock",
+    "checkedAt": "2026-12-16T15:04:05.123456Z",
+    "stale": true,
+    "verdict": "skip",
+    "closestSize": null,
+    "headline": "Leave this one."
+   },
+   "size": "L",
+   "colour": "White",
+   "note": "",
+   "verdict": "skip",
+   "sentence": "Leave this one. The hem spreads away from you.",
+   "predictedAt": "2026-12-16T15:04:05.123456Z",
+   "offer": {
+    "price": 42,
+    "currency": "USD",
+    "availability": "in_stock",
+    "checkedAt": "2026-12-01T10:00:00Z",
+    "stale": true,
+    "url": "https://www.demogoods.example/us/p1003.html"
+   }
+  }
+ ]
+}

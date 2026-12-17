@@ -1,0 +1,53 @@
+{
+ "questions": [],
+ "measurements": [
+  {
+   "size": "M",
+   "field": "chest",
+   "label": "Chest",
+   "cm": 52,
+   "originalValue": 52,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "unknown",
+   "excerpt": "M 52"
+  },
+  {
+   "size": "M",
+   "field": "frontLength",
+   "label": "Front length",
+   "cm": 70,
+   "originalValue": 70,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "unknown",
+   "excerpt": "M 70"
+  },
+  {
+   "size": "L",
+   "field": "chest",
+   "label": "Chest",
+   "cm": 55,
+   "originalValue": 55,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "unknown",
+   "excerpt": "L 55"
+  }
+ ],
+ "bodyRanges": [
+  {
+   "size": "M",
+   "measure": "chest",
+   "minCm": 96,
+   "maxCm": 101,
+   "original": "96-101"
+  }
+ ],
+ "leftOut": [
+  {
+   "what": "Weight",
+   "why": "It is not a measurement."
+  }
+ ]
+}

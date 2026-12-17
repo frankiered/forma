@@ -1,0 +1,81 @@
+{
+ "items": [
+  {
+   "id": "00000000-0000-4000-8000-001000000001",
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "productId": "00000000-0000-4000-8000-000100000002",
+   "productTitle": "Fine Merino Tee",
+   "size": "M",
+   "colour": "Charcoal",
+   "decision": "kept",
+   "happenedOn": "2026-12-12",
+   "ratings": {
+    "chest": 0,
+    "sleeveLength": -1
+   },
+   "overall": 8,
+   "movement": "",
+   "rideUp": 1,
+   "notes": "Wears well under a jacket.",
+   "garmentId": null,
+   "predictedFirst": true,
+   "verdict": "try_first",
+   "review": [
+    {
+     "region": "chest",
+     "label": "Chest",
+     "predicted": "fine",
+     "felt": 0,
+     "agrees": true
+    },
+    {
+     "region": "sleeveLength",
+     "label": "Sleeve length",
+     "predicted": "tight",
+     "felt": -1,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-001000000002",
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "productId": "00000000-0000-4000-8000-000100000003",
+   "productTitle": "Curved Hem Tee",
+   "size": "L",
+   "colour": "White",
+   "decision": "returned",
+   "happenedOn": "2026-12-02",
+   "ratings": {
+    "hemWidth": 3
+   },
+   "overall": 3,
+   "movement": "",
+   "rideUp": null,
+   "notes": "",
+   "garmentId": null,
+   "predictedFirst": true,
+   "verdict": "skip",
+   "review": []
+  }
+ ],
+ "report": {
+  "unseen": 1,
+  "regionsChecked": 2,
+  "regionsAgreed": 2,
+  "byVerdict": [
+   {
+    "verdict": "try_first",
+    "tees": 1,
+    "kept": 1,
+    "returned": 0
+   },
+   {
+    "verdict": "skip",
+    "tees": 1,
+    "kept": 0,
+    "returned": 1
+   }
+  ]
+ }
+}

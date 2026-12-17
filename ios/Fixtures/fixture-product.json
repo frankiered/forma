@@ -1,0 +1,1514 @@
+{
+ "id": "00000000-0000-4000-8000-000100000001",
+ "version": 1,
+ "createdAt": "2026-12-16T15:04:05.123456Z",
+ "updatedAt": "2026-12-16T15:04:05.123456Z",
+ "title": "Heavy Cotton Tee",
+ "brand": "Sample House",
+ "store": {
+  "id": "samplehouse",
+  "name": "Sample House"
+ },
+ "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+ "category": "tshirt",
+ "condition": "new",
+ "seller": null,
+ "imageUrl": "https://pictures.example/tee-1.jpg",
+ "priceFrom": 59,
+ "priceTo": 59,
+ "currency": "USD",
+ "availability": "in_stock",
+ "checkedAt": "2026-12-16T15:04:05.123456Z",
+ "stale": false,
+ "reference": "1001",
+ "styleCode": "SH-1001",
+ "composition": "100% cotton",
+ "stretch": "low",
+ "cut": "standard",
+ "hemType": "straight",
+ "fitText": "Regular fit",
+ "notes": "",
+ "country": "US",
+ "images": [
+  "https://pictures.example/tee-1.jpg",
+  "https://pictures.example/tee-1b.jpg",
+  "https://pictures.example/tee-1c.jpg"
+ ],
+ "colours": [
+  "Navy",
+  "Ecru",
+  "White"
+ ],
+ "sizes": [
+  "S",
+  "M",
+  "L",
+  "XL"
+ ],
+ "variants": [
+  {
+   "colour": "Navy",
+   "size": "S",
+   "price": 59,
+   "currency": "USD",
+   "availability": "in_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=navy",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "Navy",
+   "size": "M",
+   "price": 59,
+   "currency": "USD",
+   "availability": "in_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=navy",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "Navy",
+   "size": "L",
+   "price": 59,
+   "currency": "USD",
+   "availability": "in_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=navy",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "Navy",
+   "size": "XL",
+   "price": 59,
+   "currency": "USD",
+   "availability": "out_of_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=navy",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "Ecru",
+   "size": "S",
+   "price": 59,
+   "currency": "USD",
+   "availability": "in_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=ecru",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "Ecru",
+   "size": "M",
+   "price": 59,
+   "currency": "USD",
+   "availability": "in_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=ecru",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "Ecru",
+   "size": "L",
+   "price": 59,
+   "currency": "USD",
+   "availability": "in_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=ecru",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "Ecru",
+   "size": "XL",
+   "price": 59,
+   "currency": "USD",
+   "availability": "out_of_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=ecru",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "White",
+   "size": "S",
+   "price": 59,
+   "currency": "USD",
+   "availability": "in_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=white",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "White",
+   "size": "M",
+   "price": 59,
+   "currency": "USD",
+   "availability": "in_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=white",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "White",
+   "size": "L",
+   "price": 59,
+   "currency": "USD",
+   "availability": "in_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=white",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "colour": "White",
+   "size": "XL",
+   "price": 59,
+   "currency": "USD",
+   "availability": "out_of_stock",
+   "note": "",
+   "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html?v=white",
+   "checkedAt": "2026-12-16T15:04:05.123456Z"
+  }
+ ],
+ "measurements": [
+  {
+   "id": "S-shoulder",
+   "size": "S",
+   "field": "shoulder",
+   "label": "Shoulder",
+   "cm": 41,
+   "originalValue": 41,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Shoulder 41",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "S-chest",
+   "size": "S",
+   "field": "chest",
+   "label": "Chest",
+   "cm": 48.5,
+   "originalValue": 48.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Chest 48.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "S-waist",
+   "size": "S",
+   "field": "waist",
+   "label": "Midsection",
+   "cm": 44,
+   "originalValue": 44,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Midsection 44",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "S-hem",
+   "size": "S",
+   "field": "hem",
+   "label": "Hem",
+   "cm": 44.5,
+   "originalValue": 44.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Hem 44.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "S-frontLength",
+   "size": "S",
+   "field": "frontLength",
+   "label": "Front length",
+   "cm": 66,
+   "originalValue": 66,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Front length 66",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "S-sleeveLength",
+   "size": "S",
+   "field": "sleeveLength",
+   "label": "Sleeve length",
+   "cm": 19.5,
+   "originalValue": 19.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Sleeve length 19.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "S-sleeveOpening",
+   "size": "S",
+   "field": "sleeveOpening",
+   "label": "Sleeve opening",
+   "cm": 17,
+   "originalValue": 17,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Sleeve opening 17",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "M-shoulder",
+   "size": "M",
+   "field": "shoulder",
+   "label": "Shoulder",
+   "cm": 42.5,
+   "originalValue": 42.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Shoulder 42.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "M-chest",
+   "size": "M",
+   "field": "chest",
+   "label": "Chest",
+   "cm": 51,
+   "originalValue": 51,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Chest 51",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "M-waist",
+   "size": "M",
+   "field": "waist",
+   "label": "Midsection",
+   "cm": 46.5,
+   "originalValue": 46.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Midsection 46.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "M-hem",
+   "size": "M",
+   "field": "hem",
+   "label": "Hem",
+   "cm": 46.5,
+   "originalValue": 46.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Hem 46.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "M-frontLength",
+   "size": "M",
+   "field": "frontLength",
+   "label": "Front length",
+   "cm": 68,
+   "originalValue": 68,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Front length 68",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "M-sleeveLength",
+   "size": "M",
+   "field": "sleeveLength",
+   "label": "Sleeve length",
+   "cm": 20.5,
+   "originalValue": 20.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Sleeve length 20.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "M-sleeveOpening",
+   "size": "M",
+   "field": "sleeveOpening",
+   "label": "Sleeve opening",
+   "cm": 18,
+   "originalValue": 18,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Sleeve opening 18",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "L-shoulder",
+   "size": "L",
+   "field": "shoulder",
+   "label": "Shoulder",
+   "cm": 44.5,
+   "originalValue": 44.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Shoulder 44.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "L-chest",
+   "size": "L",
+   "field": "chest",
+   "label": "Chest",
+   "cm": 54,
+   "originalValue": 54,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Chest 54",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "L-waist",
+   "size": "L",
+   "field": "waist",
+   "label": "Midsection",
+   "cm": 49.5,
+   "originalValue": 49.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Midsection 49.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "L-hem",
+   "size": "L",
+   "field": "hem",
+   "label": "Hem",
+   "cm": 49.5,
+   "originalValue": 49.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Hem 49.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "L-frontLength",
+   "size": "L",
+   "field": "frontLength",
+   "label": "Front length",
+   "cm": 70,
+   "originalValue": 70,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Front length 70",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "L-sleeveLength",
+   "size": "L",
+   "field": "sleeveLength",
+   "label": "Sleeve length",
+   "cm": 21.5,
+   "originalValue": 21.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Sleeve length 21.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "L-sleeveOpening",
+   "size": "L",
+   "field": "sleeveOpening",
+   "label": "Sleeve opening",
+   "cm": 19,
+   "originalValue": 19,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Sleeve opening 19",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "XL-shoulder",
+   "size": "XL",
+   "field": "shoulder",
+   "label": "Shoulder",
+   "cm": 46.5,
+   "originalValue": 46.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Shoulder 46.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "XL-chest",
+   "size": "XL",
+   "field": "chest",
+   "label": "Chest",
+   "cm": 57,
+   "originalValue": 57,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Chest 57",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "XL-waist",
+   "size": "XL",
+   "field": "waist",
+   "label": "Midsection",
+   "cm": 52.5,
+   "originalValue": 52.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Midsection 52.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "XL-hem",
+   "size": "XL",
+   "field": "hem",
+   "label": "Hem",
+   "cm": 52.5,
+   "originalValue": 52.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Hem 52.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "XL-frontLength",
+   "size": "XL",
+   "field": "frontLength",
+   "label": "Front length",
+   "cm": 72,
+   "originalValue": 72,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Front length 72",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "XL-sleeveLength",
+   "size": "XL",
+   "field": "sleeveLength",
+   "label": "Sleeve length",
+   "cm": 22.5,
+   "originalValue": 22.5,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Sleeve length 22.5",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  },
+  {
+   "id": "XL-sleeveOpening",
+   "size": "XL",
+   "field": "sleeveOpening",
+   "label": "Sleeve opening",
+   "cm": 20,
+   "originalValue": 20,
+   "originalUnit": "cm",
+   "method": "flat_retailer",
+   "landmark": "similar",
+   "reliability": "retailer_product",
+   "origin": "import",
+   "chosen": false,
+   "inUse": true,
+   "excerpt": "Sleeve opening 20",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z"
+  }
+ ],
+ "disagreements": [],
+ "evidence": [
+  {
+   "field": "composition",
+   "value": "100% cotton",
+   "excerpt": "Made from 100% cotton jersey, 240 g.",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "reliability": "retailer_product",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z",
+   "editedByYou": false
+  },
+  {
+   "field": "hemType",
+   "value": "Straight",
+   "excerpt": "",
+   "sourceUrl": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
+   "reliability": "manual",
+   "fetchedAt": "2026-12-16T15:04:05.123456Z",
+   "editedByYou": true
+  }
+ ],
+ "importNotes": [
+  "The size guide was read from the page."
+ ],
+ "leftOut": [
+  {
+   "what": "Collar",
+   "why": "The shop gives no number for it."
+  }
+ ],
+ "measurable": [
+  {
+   "key": "shoulder",
+   "label": "Shoulder",
+   "how": "Across the back, shoulder seam to shoulder seam.",
+   "loop": false
+  },
+  {
+   "key": "chest",
+   "label": "Chest",
+   "how": "Pit to pit, flat.",
+   "loop": true
+  },
+  {
+   "key": "waist",
+   "label": "Midsection",
+   "how": "Across the body, 20 cm below the pits.",
+   "loop": true
+  },
+  {
+   "key": "hem",
+   "label": "Hem",
+   "how": "Across the bottom edge.",
+   "loop": true
+  },
+  {
+   "key": "frontLength",
+   "label": "Front length",
+   "how": "High shoulder beside the collar, down to the bottom.",
+   "loop": false
+  },
+  {
+   "key": "sleeveLength",
+   "label": "Sleeve length",
+   "how": "Outer seam, shoulder to sleeve edge.",
+   "loop": false
+  },
+  {
+   "key": "sleeveOpening",
+   "label": "Sleeve opening",
+   "how": "Across the sleeve edge, flat.",
+   "loop": true
+  },
+  {
+   "key": "collar",
+   "label": "Collar",
+   "how": "Inside width of the collar.",
+   "loop": false
+  }
+ ],
+ "chosen": {
+  "colour": "Navy",
+  "size": "M"
+ },
+ "analysis": {
+  "calibrated": true,
+  "engineVersion": "1.0.0",
+  "closestSize": "M",
+  "provisional": false,
+  "goodBuy": true,
+  "headline": "Take the medium.",
+  "sentence": "Take the medium. The chest is yours; the length runs two centimeters long.",
+  "verdict": "strong",
+  "sizes": [
+   {
+    "size": "S",
+    "verdict": "skip",
+    "verdictText": "Skip",
+    "summary": "Leave the small. The chest is a size too close.",
+    "compromise": "The chest would pull when you reach.",
+    "reasons": [
+     "The shoulder seam lands where yours does."
+    ],
+    "score": 41,
+    "scoreRange": null,
+    "withheldBecause": null,
+    "coverage": 96,
+    "evidence": {
+     "level": "high",
+     "reasons": [
+      "Eight of nine numbers come from the product page."
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "reasons": [
+      "The shop does not say where it measures the length from."
+     ]
+    },
+    "silhouette": "resolved",
+    "nearest": {
+     "garmentId": "00000000-0000-4000-8000-000300000001",
+     "label": "Alpha Cotton Tee",
+     "claim": "closest",
+     "sameFabric": true
+    },
+    "fields": [
+     {
+      "field": "shoulder",
+      "label": "Shoulder",
+      "cm": 41,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 42,
+        "max": 43.5
+       }
+      ],
+      "position": "below",
+      "ownedCm": 42,
+      "differenceCm": -1,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "chest",
+      "label": "Chest",
+      "cm": 48.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 50,
+        "max": 52
+       }
+      ],
+      "position": "below",
+      "ownedCm": 52,
+      "differenceCm": -3.5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "waist",
+      "label": "Midsection",
+      "cm": 44,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 44.5,
+        "max": 47
+       }
+      ],
+      "position": "below",
+      "ownedCm": 49.5,
+      "differenceCm": -5.5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "hem",
+      "label": "Hem",
+      "cm": 44.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 45.5,
+        "max": 47
+       }
+      ],
+      "position": "below",
+      "ownedCm": 48.5,
+      "differenceCm": -4,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "frontLength",
+      "label": "Front length",
+      "cm": 66,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 63,
+        "max": 66
+       }
+      ],
+      "position": "within",
+      "ownedCm": 64,
+      "differenceCm": 2,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "sleeveLength",
+      "label": "Sleeve length",
+      "cm": 19.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 20,
+        "max": 21.5
+       }
+      ],
+      "position": "below",
+      "ownedCm": 18,
+      "differenceCm": 1.5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "sleeveOpening",
+      "label": "Sleeve opening",
+      "cm": 17,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 17.5,
+        "max": 18.5
+       }
+      ],
+      "position": "below",
+      "ownedCm": 17.5,
+      "differenceCm": -0.5,
+      "comparable": false,
+      "landmark": "similar"
+     },
+     {
+      "field": "collar",
+      "label": "Collar",
+      "cm": null,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 20.5,
+        "max": 21.5
+       }
+      ],
+      "position": "unknown",
+      "ownedCm": 21,
+      "differenceCm": null,
+      "comparable": true,
+      "landmark": null
+     }
+    ],
+    "risks": [
+     {
+      "code": "chest_tight",
+      "severity": "serious",
+      "text": "The chest is 1.5 cm below the closest tee you have worn."
+     }
+    ],
+    "shape": [
+     "The body is straight from chest to hem."
+    ],
+    "missing": [
+     "Collar"
+    ],
+    "alterations": []
+   },
+   {
+    "size": "M",
+    "verdict": "strong",
+    "verdictText": "Strong match",
+    "summary": "Take the medium. The chest is yours; the length runs two centimeters long.",
+    "compromise": "You gain a clean waist and give up a little on length.",
+    "reasons": [
+     "The shoulder seam lands where yours does."
+    ],
+    "score": 88,
+    "scoreRange": null,
+    "withheldBecause": null,
+    "coverage": 96,
+    "evidence": {
+     "level": "high",
+     "reasons": [
+      "Eight of nine numbers come from the product page."
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "reasons": [
+      "The shop does not say where it measures the length from."
+     ]
+    },
+    "silhouette": "resolved",
+    "nearest": {
+     "garmentId": "00000000-0000-4000-8000-000300000001",
+     "label": "Alpha Cotton Tee",
+     "claim": "closest",
+     "sameFabric": true
+    },
+    "fields": [
+     {
+      "field": "shoulder",
+      "label": "Shoulder",
+      "cm": 42.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 42,
+        "max": 43.5
+       }
+      ],
+      "position": "within",
+      "ownedCm": 42,
+      "differenceCm": 0.5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "chest",
+      "label": "Chest",
+      "cm": 51,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 50,
+        "max": 52
+       }
+      ],
+      "position": "within",
+      "ownedCm": 52,
+      "differenceCm": -1,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "waist",
+      "label": "Midsection",
+      "cm": 46.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 44.5,
+        "max": 47
+       }
+      ],
+      "position": "within",
+      "ownedCm": 49.5,
+      "differenceCm": -3,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "hem",
+      "label": "Hem",
+      "cm": 46.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 45.5,
+        "max": 47
+       }
+      ],
+      "position": "within",
+      "ownedCm": 48.5,
+      "differenceCm": -2,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "frontLength",
+      "label": "Front length",
+      "cm": 68,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 63,
+        "max": 66
+       }
+      ],
+      "position": "above",
+      "ownedCm": 64,
+      "differenceCm": 4,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "sleeveLength",
+      "label": "Sleeve length",
+      "cm": 20.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 20,
+        "max": 21.5
+       }
+      ],
+      "position": "within",
+      "ownedCm": 18,
+      "differenceCm": 2.5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "sleeveOpening",
+      "label": "Sleeve opening",
+      "cm": 18,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 17.5,
+        "max": 18.5
+       }
+      ],
+      "position": "within",
+      "ownedCm": 17.5,
+      "differenceCm": 0.5,
+      "comparable": false,
+      "landmark": "similar"
+     },
+     {
+      "field": "collar",
+      "label": "Collar",
+      "cm": null,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 20.5,
+        "max": 21.5
+       }
+      ],
+      "position": "unknown",
+      "ownedCm": 21,
+      "differenceCm": null,
+      "comparable": true,
+      "landmark": null
+     }
+    ],
+    "risks": [
+     {
+      "code": "ride_up",
+      "severity": "note",
+      "text": "It should stay down when you reach up."
+     }
+    ],
+    "shape": [
+     "The body is straight from chest to hem."
+    ],
+    "missing": [
+     "Collar"
+    ],
+    "alterations": [
+     "Take up the hem by two centimeters."
+    ]
+   },
+   {
+    "size": "L",
+    "verdict": "try_first",
+    "verdictText": "Try it first",
+    "summary": "Try the large before you keep it. The sides stand away from you.",
+    "compromise": "More room to move, less shape at the waist.",
+    "reasons": [
+     "The shoulder seam lands where yours does."
+    ],
+    "score": null,
+    "scoreRange": [
+     58,
+     71
+    ],
+    "withheldBecause": "The collar is not published, so the score is a range.",
+    "coverage": 96,
+    "evidence": {
+     "level": "high",
+     "reasons": [
+      "Eight of nine numbers come from the product page."
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "reasons": [
+      "The shop does not say where it measures the length from."
+     ]
+    },
+    "silhouette": "resolved",
+    "nearest": {
+     "garmentId": "00000000-0000-4000-8000-000300000001",
+     "label": "Alpha Cotton Tee",
+     "claim": "closest",
+     "sameFabric": true
+    },
+    "fields": [
+     {
+      "field": "shoulder",
+      "label": "Shoulder",
+      "cm": 44.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 42,
+        "max": 43.5
+       }
+      ],
+      "position": "above",
+      "ownedCm": 42,
+      "differenceCm": 2.5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "chest",
+      "label": "Chest",
+      "cm": 54,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 50,
+        "max": 52
+       }
+      ],
+      "position": "above",
+      "ownedCm": 52,
+      "differenceCm": 2,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "waist",
+      "label": "Midsection",
+      "cm": 49.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 44.5,
+        "max": 47
+       }
+      ],
+      "position": "above",
+      "ownedCm": 49.5,
+      "differenceCm": 0,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "hem",
+      "label": "Hem",
+      "cm": 49.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 45.5,
+        "max": 47
+       }
+      ],
+      "position": "above",
+      "ownedCm": 48.5,
+      "differenceCm": 1,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "frontLength",
+      "label": "Front length",
+      "cm": 70,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 63,
+        "max": 66
+       }
+      ],
+      "position": "above",
+      "ownedCm": 64,
+      "differenceCm": 6,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "sleeveLength",
+      "label": "Sleeve length",
+      "cm": 21.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 20,
+        "max": 21.5
+       }
+      ],
+      "position": "within",
+      "ownedCm": 18,
+      "differenceCm": 3.5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "sleeveOpening",
+      "label": "Sleeve opening",
+      "cm": 19,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 17.5,
+        "max": 18.5
+       }
+      ],
+      "position": "above",
+      "ownedCm": 17.5,
+      "differenceCm": 1.5,
+      "comparable": false,
+      "landmark": "similar"
+     },
+     {
+      "field": "collar",
+      "label": "Collar",
+      "cm": null,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 20.5,
+        "max": 21.5
+       }
+      ],
+      "position": "unknown",
+      "ownedCm": 21,
+      "differenceCm": null,
+      "comparable": true,
+      "landmark": null
+     }
+    ],
+    "risks": [],
+    "shape": [
+     "The body is straight from chest to hem."
+    ],
+    "missing": [
+     "Collar"
+    ],
+    "alterations": []
+   },
+   {
+    "size": "XL",
+    "verdict": "skip",
+    "verdictText": "Skip",
+    "summary": "Leave the extra large. It is a different garment on you.",
+    "compromise": "The shoulder drops four centimeters.",
+    "reasons": [
+     "The shoulder seam lands where yours does."
+    ],
+    "score": 12,
+    "scoreRange": null,
+    "withheldBecause": null,
+    "coverage": 96,
+    "evidence": {
+     "level": "high",
+     "reasons": [
+      "Eight of nine numbers come from the product page."
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "reasons": [
+      "The shop does not say where it measures the length from."
+     ]
+    },
+    "silhouette": "resolved",
+    "nearest": {
+     "garmentId": "00000000-0000-4000-8000-000300000001",
+     "label": "Alpha Cotton Tee",
+     "claim": "closest",
+     "sameFabric": true
+    },
+    "fields": [
+     {
+      "field": "shoulder",
+      "label": "Shoulder",
+      "cm": 46.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 42,
+        "max": 43.5
+       }
+      ],
+      "position": "above",
+      "ownedCm": 42,
+      "differenceCm": 4.5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "chest",
+      "label": "Chest",
+      "cm": 57,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 50,
+        "max": 52
+       }
+      ],
+      "position": "above",
+      "ownedCm": 52,
+      "differenceCm": 5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "waist",
+      "label": "Midsection",
+      "cm": 52.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 44.5,
+        "max": 47
+       }
+      ],
+      "position": "above",
+      "ownedCm": 49.5,
+      "differenceCm": 3,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "hem",
+      "label": "Hem",
+      "cm": 52.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 45.5,
+        "max": 47
+       }
+      ],
+      "position": "above",
+      "ownedCm": 48.5,
+      "differenceCm": 4,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "frontLength",
+      "label": "Front length",
+      "cm": 72,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 63,
+        "max": 66
+       }
+      ],
+      "position": "above",
+      "ownedCm": 64,
+      "differenceCm": 8,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "sleeveLength",
+      "label": "Sleeve length",
+      "cm": 22.5,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 20,
+        "max": 21.5
+       }
+      ],
+      "position": "above",
+      "ownedCm": 18,
+      "differenceCm": 4.5,
+      "comparable": true,
+      "landmark": "similar"
+     },
+     {
+      "field": "sleeveOpening",
+      "label": "Sleeve opening",
+      "cm": 20,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 17.5,
+        "max": 18.5
+       }
+      ],
+      "position": "above",
+      "ownedCm": 17.5,
+      "differenceCm": 2.5,
+      "comparable": false,
+      "landmark": "similar"
+     },
+     {
+      "field": "collar",
+      "label": "Collar",
+      "cm": null,
+      "bands": [
+       {
+        "fabric": "low",
+        "min": 20.5,
+        "max": 21.5
+       }
+      ],
+      "position": "unknown",
+      "ownedCm": 21,
+      "differenceCm": null,
+      "comparable": true,
+      "landmark": null
+     }
+    ],
+    "risks": [],
+    "shape": [
+     "The body is straight from chest to hem."
+    ],
+    "missing": [
+     "Collar"
+    ],
+    "alterations": []
+   }
+  ],
+  "notes": [],
+  "unranked": [],
+  "bodyGuidance": null,
+  "settle": [],
+  "questionForShop": "Hello. Is the front length of the Heavy Cotton Tee in size M measured from the high shoulder point beside the collar? And what is the width inside the collar? Thank you.",
+  "owned": {
+   "garmentId": "00000000-0000-4000-8000-000300000001",
+   "label": "Alpha Cotton Tee"
+  }
+ }
+}

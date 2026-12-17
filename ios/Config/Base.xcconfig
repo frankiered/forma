@@ -1,0 +1,17 @@
+#include "Brand.xcconfig"
+#include "Site.xcconfig"
+
+// Off by default, because a free personal team may not offer App Groups.
+// To turn it on, set both in Local.xcconfig:
+//   FORMA_APP_GROUP = group.app.forma.personal
+//   FORMA_ENTITLEMENTS = Config/AppGroup.entitlements
+FORMA_APP_GROUP =
+FORMA_ENTITLEMENTS =
+FORMA_TEAM =
+
+// The Keychain refuses an app without an identifier, and an unsigned simulator build has none.
+// Only a simulator build with signing switched off gets this stand-in.
+FORMA_UNSIGNED_NO[sdk=iphonesimulator*] = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$(SRCROOT)/Config/Simulator.entitlements"
+
+// Your own team, bundle id and App Group. This file is never committed.
+#include? "Local.xcconfig"

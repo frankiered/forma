@@ -1,0 +1,16 @@
+{
+ "unit": "cm",
+ "country": "US",
+ "currency": "USD",
+ "priceCap": 120,
+ "hem": "straight",
+ "brands": [
+  "Sample House",
+  "Fixture Mill"
+ ],
+ "usualSize": "M",
+ "minimalBranding": true,
+ "styleGoal": "Clean waist, easy movement.",
+ "offline": false,
+ "version": 1
+}

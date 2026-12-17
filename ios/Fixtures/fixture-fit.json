@@ -1,0 +1,145 @@
+{
+ "current": {
+  "version": 2,
+  "parent": 1,
+  "settings": {
+   "calibratedCategories": [
+    "tshirt"
+   ],
+   "weights": {
+    "shoulder": 18,
+    "chest": 17,
+    "waist": 20,
+    "hem": 15,
+    "frontLength": 12,
+    "sleeveLength": 8,
+    "sleeveOpening": 6,
+    "collar": 4
+   },
+   "scales": {
+    "shoulder": 1,
+    "chest": 1,
+    "waist": 1,
+    "hem": 1,
+    "frontLength": 1.5,
+    "sleeveLength": 1,
+    "sleeveOpening": 0.5,
+    "collar": 1
+   },
+   "bands": {
+    "low": {
+     "shoulder": {
+      "min": 42,
+      "max": 43.5
+     },
+     "chest": {
+      "min": 50,
+      "max": 52
+     },
+     "waist": {
+      "min": 44.5,
+      "max": 47
+     },
+     "hem": {
+      "min": 45.5,
+      "max": 47
+     },
+     "frontLength": {
+      "min": 63,
+      "max": 66
+     },
+     "sleeveLength": {
+      "min": 20,
+      "max": 21.5
+     },
+     "sleeveOpening": {
+      "min": 17.5,
+      "max": 18.5
+     },
+     "collar": {
+      "min": 20.5,
+      "max": 21.5
+     }
+    },
+    "medium": {
+     "shoulder": {
+      "min": 43,
+      "max": 45
+     },
+     "chest": {
+      "min": 46.5,
+      "max": 48.5
+     },
+     "waist": {
+      "min": 43,
+      "max": 45
+     },
+     "hem": {
+      "min": 44.5,
+      "max": 45.5
+     },
+     "frontLength": {
+      "min": 63,
+      "max": 66
+     },
+     "sleeveLength": {
+      "min": 20,
+      "max": 21.5
+     },
+     "sleeveOpening": {
+      "min": 17.5,
+      "max": 18.5
+     },
+     "collar": {
+      "min": 20.5,
+      "max": 21.5
+     }
+    }
+   },
+   "minCoverage": 60,
+   "goodCoverage": 70,
+   "strongScore": 85,
+   "tryFirstScore": 65,
+   "chestSeriousBelowCm": 2,
+   "shoulderSeriousBelowCm": 1.5,
+   "similarDistance": 1,
+   "silhouetteWarning": {
+    "waistAtLeast": 50,
+    "hemAtLeast": 51
+   },
+   "feedback": {
+    "minItems": 3,
+    "stepCm": 0.5
+   }
+  },
+  "history": [
+   {
+    "version": 2,
+    "reason": "Longer sleeves are fine",
+    "createdAt": "2026-12-16T15:04:05.123456Z"
+   },
+   {
+    "version": 1,
+    "reason": "",
+    "createdAt": "2026-11-02T10:00:00Z"
+   }
+  ]
+ },
+ "suggestions": [
+  {
+   "id": "low-frontLength",
+   "field": "frontLength",
+   "label": "Front length",
+   "fabric": "low",
+   "before": {
+    "min": 63,
+    "max": 66
+   },
+   "after": {
+    "min": 63,
+    "max": 66.5
+   },
+   "reason": "Three tees you kept are a little longer than your range."
+  }
+ ]
+}

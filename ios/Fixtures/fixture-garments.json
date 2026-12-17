@@ -1,0 +1,363 @@
+{
+ "items": [
+  {
+   "id": "00000000-0000-4000-8000-000300000001",
+   "version": 1,
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "updatedAt": "2026-12-16T15:04:05.123456Z",
+   "name": "Alpha Cotton Tee",
+   "brand": "Fixture Mill",
+   "reference": "FX-100",
+   "labelSize": "M",
+   "category": "tshirt",
+   "colour": "Navy",
+   "composition": "100% cotton",
+   "stretch": "low",
+   "cut": "standard",
+   "hemType": "straight",
+   "washState": "Washed",
+   "isReference": true,
+   "isSeed": false,
+   "overall": 8,
+   "feedback": {
+    "shoulders": 0,
+    "chest": 1,
+    "waist": 2,
+    "sleeveLength": -1
+   },
+   "currentFeedback": {
+    "shoulders": 0,
+    "chest": 1,
+    "waist": 2,
+    "sleeveLength": -1,
+    "bodyLength": 0
+   },
+   "notes": "Good shoulders, loose sides.",
+   "measurements": [
+    {
+     "field": "shoulder",
+     "label": "Shoulder",
+     "cm": 42,
+     "originalValue": 42,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "chest",
+     "label": "Chest",
+     "cm": 52,
+     "originalValue": 52,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "waist",
+     "label": "Midsection",
+     "cm": 49.5,
+     "originalValue": 49.5,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "hem",
+     "label": "Hem",
+     "cm": 48.5,
+     "originalValue": 48.5,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "frontLength",
+     "label": "Front length",
+     "cm": 64,
+     "originalValue": 64,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "sleeveLength",
+     "label": "Sleeve length",
+     "cm": 18,
+     "originalValue": 18,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "sleeveOpening",
+     "label": "Sleeve opening",
+     "cm": 17.5,
+     "originalValue": 17.5,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "collar",
+     "label": "Collar",
+     "cm": 21,
+     "originalValue": 21,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    }
+   ],
+   "photos": [
+    {
+     "id": "00000000-0000-4000-8000-000400000001",
+     "caption": "Front, on a hanger",
+     "url": "https://pictures.example/owned-1.jpg",
+     "expiresAt": "2026-12-16T16:04:05Z"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000400000002",
+     "caption": "",
+     "url": "https://pictures.example/owned-2.jpg",
+     "expiresAt": "2026-12-16T16:04:05Z"
+    }
+   ],
+   "wears": [
+    {
+     "id": "00000000-0000-4000-8000-000500000001",
+     "createdAt": "2026-12-16T15:04:05.123456Z",
+     "wornOn": "2026-12-10",
+     "ratings": {
+      "chest": 1,
+      "waist": 2
+     },
+     "overall": 8,
+     "movement": "Easy when reaching.",
+     "rideUp": 0,
+     "notes": ""
+    }
+   ],
+   "washes": [
+    {
+     "id": "00000000-0000-4000-8000-000600000001",
+     "createdAt": "2026-12-16T15:04:05.123456Z",
+     "washedOn": "2026-12-11",
+     "method": "Cold, hung to dry",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000300000002",
+   "version": 1,
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "updatedAt": "2026-12-16T15:04:05.123456Z",
+   "name": "Beta Stretch Tee",
+   "brand": "Sample House",
+   "reference": "SH-200",
+   "labelSize": "M",
+   "category": "tshirt",
+   "colour": "Black",
+   "composition": "94% cotton, 6% elastane",
+   "stretch": "medium",
+   "cut": "standard",
+   "hemType": "straight",
+   "washState": "Washed twice",
+   "isReference": true,
+   "isSeed": false,
+   "overall": 8.5,
+   "feedback": {
+    "chest": -1,
+    "bodyLength": 1
+   },
+   "currentFeedback": {
+    "chest": -1,
+    "bodyLength": 1
+   },
+   "notes": "Best waist.",
+   "measurements": [
+    {
+     "field": "shoulder",
+     "label": "Shoulder",
+     "cm": 43.5,
+     "originalValue": 43.5,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "chest",
+     "label": "Chest",
+     "cm": 45.5,
+     "originalValue": 45.5,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "waist",
+     "label": "Midsection",
+     "cm": 45,
+     "originalValue": 45,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "hem",
+     "label": "Hem",
+     "cm": 45.5,
+     "originalValue": 45.5,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "frontLength",
+     "label": "Front length",
+     "cm": 68,
+     "originalValue": 68,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "sleeveLength",
+     "label": "Sleeve length",
+     "cm": 21.5,
+     "originalValue": 21.5,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    }
+   ],
+   "photos": [
+    {
+     "id": "00000000-0000-4000-8000-000400000003",
+     "caption": "Front",
+     "url": "https://pictures.example/owned-3.jpg",
+     "expiresAt": "2026-12-16T16:04:05Z"
+    }
+   ],
+   "wears": [],
+   "washes": []
+  },
+  {
+   "id": "00000000-0000-4000-8000-000300000003",
+   "version": 1,
+   "createdAt": "2026-12-16T15:04:05.123456Z",
+   "updatedAt": "2026-12-16T15:04:05.123456Z",
+   "name": "Gamma Curved Tee",
+   "brand": "Demo Goods",
+   "reference": "DG-300",
+   "labelSize": "M",
+   "category": "tshirt",
+   "colour": "Gray",
+   "composition": "100% cotton",
+   "stretch": "none",
+   "cut": "unusual",
+   "hemType": "curved",
+   "washState": "Washed",
+   "isReference": false,
+   "isSeed": false,
+   "overall": null,
+   "feedback": {},
+   "currentFeedback": {},
+   "notes": "",
+   "measurements": [
+    {
+     "field": "shoulder",
+     "label": "Shoulder",
+     "cm": 47,
+     "originalValue": 47,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "chest",
+     "label": "Chest",
+     "cm": 49.5,
+     "originalValue": 49.5,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "waist",
+     "label": "Midsection",
+     "cm": 50.5,
+     "originalValue": 50.5,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    },
+    {
+     "field": "hem",
+     "label": "Hem",
+     "cm": 52,
+     "originalValue": 52,
+     "originalUnit": "cm",
+     "method": "flat_rested",
+     "landmark": "same",
+     "reliability": "owner_measured",
+     "washState": "Washed",
+     "source": ""
+    }
+   ],
+   "photos": [],
+   "wears": [],
+   "washes": []
+  }
+ ]
+}
