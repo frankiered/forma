@@ -21,6 +21,9 @@ describe('a page that arrives while its refused link is on screen', () => {
   it('is recognized by its address', () => {
     expect(arrivedSince(refused, [refused, sent])).toBe('p1');
   });
+  it('can be the same piece of work, when a computer at home opened the page after all', () => {
+    expect(arrivedSince(refused, [{ ...refused, status: 'done', productId: 'p9' }])).toBe('p9');
+  });
   it('is not mistaken for another page, an older one or one still being read', () => {
     expect(arrivedSince(refused, [{ ...sent, url: 'https://shop.example/polo' }])).toBeNull();
     expect(arrivedSince(refused, [{ ...sent, createdAt: '2026-06-01T09:00:00Z' }])).toBeNull();

@@ -14,6 +14,8 @@ struct Job: Codable, Hashable, Identifiable {
     let status: Status
     let message: String
     let code: Code
+    /// The page waits for the reader on the owner's computer. If that opens it, this same job ends with a product.
+    let atHome: Bool
     let url: String?
     let store: StoreRef?
     let productId: String?
@@ -36,7 +38,7 @@ struct SearchFilters: Codable, Hashable {
     var maxPrice = ""
     var currency = "USD"
     var inStockOnly = false
-    var condition = "new"
+    var condition = "any"
     var stores: [String] = []
 }
 
@@ -89,6 +91,35 @@ struct SearchState: Codable, Hashable {
     let unverified: [UncheckedLink]
     let openAtStore: [StoreSearch]
     let messages: [String]
+    /// Pieces before and after narrowing. `live` holds the first of them.
+    let found: Int
+    let total: Int
+    let facets: Facets
+}
+
+/// One thing to choose, and how many pieces it would show with the other choices as they are.
+struct FacetChoice: Codable, Hashable, Identifiable {
+    let value: String
+    let label: String
+    let count: Int
+
+    var id: String { value }
+}
+
+struct PriceSpan: Codable, Hashable {
+    let min: Double?
+    let max: Double?
+}
+
+struct Facets: Codable, Hashable {
+    let stores: [FacetChoice]
+    let brands: [FacetChoice]
+    let colours: [FacetChoice]
+    let sizes: [FacetChoice]
+    let conditions: [FacetChoice]
+    let inStock: Int
+    let mySize: Int
+    let price: PriceSpan
 }
 
 struct PastSearch: Codable, Hashable, Identifiable {

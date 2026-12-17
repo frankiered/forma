@@ -40,7 +40,7 @@ export function matchFilters(p: ProductFacts, q: ShoppingQuery): Match {
   if (q.brands.length) checks.brand = p.brand ? known(q.brands.some((b) => `${p.brand} ${p.title}`.toLowerCase().includes(b.toLowerCase()))) : 'unknown';
   if (q.stores.length) checks.store = p.store === undefined ? 'unknown' : known(q.stores.includes(p.store ?? ''));
   if (q.condition === 'used') checks.condition = !p.condition || p.condition === 'unknown' ? 'unknown' : known(p.condition === 'used');
-  else if (q.condition === 'new' && p.condition === 'used') checks.condition = 'no';
+  else if (q.condition === 'new' && p.condition && p.condition !== 'new') checks.condition = p.condition === 'used' ? 'no' : 'unknown';
   if (q.composition.length) {
     const named = q.composition.every((c) => p.composition.toLowerCase().includes(c));
     const only = /\b100\s?%/.test(p.composition) ? 'yes' : /\d\s?%/.test(p.composition) ? 'no' : 'unknown';

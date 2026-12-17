@@ -22,10 +22,10 @@ export function rankHits(hits: SearchHit[], { likedBrands = [], behind }: { like
   return sorted.filter((h) => !seen.has(h.url) && seen.add(h.url));
 }
 
-/** `The Linen Pant | Black` and `The Linen Pant | Navy` are one piece with two addresses. */
-function nameOf(h: SearchHit): string {
+/** `The Linen Pant | Black` and `The Linen Pant | Navy` are one piece with two addresses. One that the person has saved stays by itself. */
+export function nameOf(h: SearchHit): string {
   const name = h.colours.reduce((t, c) => t.replace(c.toLowerCase(), ' '), h.title.toLowerCase());
-  return `${h.store?.id ?? h.url}:${h.brand.toLowerCase()}:${name.replace(/[^\p{L}\d]+/gu, ' ').trim()}`;
+  return `${h.productId ?? ''}:${h.store?.id ?? h.url}:${h.brand.toLowerCase()}:${name.replace(/[^\p{L}\d]+/gu, ' ').trim()}`;
 }
 /** Many stores list each color by itself. The first of them stays, because the hits are in order, and it names the colors of the others. */
 export function oncePerPiece(hits: SearchHit[]): SearchHit[] {

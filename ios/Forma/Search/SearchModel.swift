@@ -11,10 +11,14 @@ final class SearchModel {
     private(set) var isStarting = false
     private(set) var problem: String?
     private(set) var past: [PastSearch] = []
+    private(set) var narrowing = Narrowing()
+    private(set) var isNarrowing = false
 
     private let client: APIClient
     private let interval: Duration
     @ObservationIgnored private var loop: Task<Void, Never>?
+    @ObservationIgnored private var asking: Task<Void, Never>?
+    @ObservationIgnored private var narrowingFailed = false
     @ObservationIgnored private var searched = ""
 
     init(client: APIClient, interval: Duration = .seconds(2)) {
@@ -24,11 +28,13 @@ final class SearchModel {
 
     var isRunning: Bool { isStarting || (state?.job.isActive ?? false) }
 
+    /// Everything in one line, for an order in which the saved pieces have their place too.
+    var inOrder: [SearchHit] { narrowing.order == .best ? [] : state?.live ?? [] }
     /// Both lists in three groups with plain names.
     var confirmed: [SearchHit] { hits("confirmed") }
     var possible: [SearchHit] { hits("possible") }
     private func hits(_ match: String) -> [SearchHit] {
-        guard let state else { return [] }
+        guard let state, narrowing.order == .best else { return [] }
         var seen = Set<String>()
         return (state.saved + state.live).filter { $0.match == match && seen.insert($0.url).inserted }
     }
@@ -40,13 +46,17 @@ final class SearchModel {
             return
         }
         loop?.cancel()
+        asking?.cancel()
         isStarting = true
         problem = nil
+        narrowingFailed = false
         if words != searched { filters = filtersForNewWords() }
         searched = words
         do {
             let answer = try await client.send(API.search(words, filters: JSONValue(encoding: filters)))
             state = answer
+            narrowing = Narrowing()
+            isNarrowing = false
             filters = answer.understood
             isStarting = false
             follow()
@@ -55,6 +65,57 @@ final class SearchModel {
             isStarting = false
             problem = error.words
         }
+    }
+
+    // Order and choices ---------------------------------------------------------------
+
+    /// Another choice shows another list, so it starts at its top.
+    func change(_ edit: (inout Narrowing) -> Void) {
+        var next = narrowing
+        next.limit = Narrowing.page
+        edit(&next)
+        show(next)
+    }
+
+    var canShowMore: Bool {
+        guard let state else { return false }
+        return state.total > narrowing.limit && narrowing.limit < Narrowing.most
+    }
+    func showMore() {
+        var next = narrowing
+        next.limit = min(next.limit + Narrowing.page, Narrowing.most)
+        show(next)
+    }
+
+    private func show(_ next: Narrowing) {
+        guard next != narrowing, state != nil else { return }
+        narrowing = next
+        asking?.cancel()
+        asking = Task { await narrow() }
+    }
+
+    /// Only the answer to the newest choice is shown.
+    func narrow() async {
+        guard let id = state?.job.id else { return }
+        let asked = narrowing
+        isNarrowing = true
+        do {
+            let answer = try await client.send(API.search(id: id, asked))
+            guard asked == narrowing, state?.job.id == id else { return }
+            state = answer
+            problem = nil
+            narrowingFailed = false
+        } catch {
+            guard asked == narrowing, state?.job.id == id else { return }
+            problem = error.words
+            narrowingFailed = true
+        }
+        isNarrowing = false
+    }
+
+    /// After a problem: asks again for what did not arrive.
+    func again() async {
+        if narrowingFailed { await narrow() } else { await run() }
     }
 
     /// What the last sentence meant does not carry over to a new one. A filter changed by hand does.
@@ -81,8 +142,12 @@ final class SearchModel {
     func clear() {
         loop?.cancel()
         loop = nil
+        asking?.cancel()
         searched = ""
         state = nil
+        narrowing = Narrowing()
+        isNarrowing = false
+        narrowingFailed = false
         problem = nil
         text = ""
         filters = SearchFilters()
@@ -110,8 +175,10 @@ final class SearchModel {
     /// Returns false when there is nothing left to wait for.
     private func check(_ id: String) async -> Bool {
         do {
-            let answer = try await client.send(API.search(id: id))
+            let asked = narrowing
+            let answer = try await client.send(API.search(id: id, asked))
             guard !Task.isCancelled, state?.job.id == id else { return false }
+            guard asked == narrowing else { return true }
             state = answer
             problem = nil
             return answer.job.isActive

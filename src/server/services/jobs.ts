@@ -6,9 +6,10 @@ import { attempt, type Db } from '../db/db';
 import { camel, change, insert, lock } from '../db/rows';
 import type { ParsedProduct } from '../import/types';
 import { looksLikeBotCheck } from '../net/check';
+import { pieceAt } from '../search/catalog';
 import { isStale, storeOf } from './analysis';
 import { Problem, gone } from './problem';
-import { canonicalAddress, findProduct, getProduct, productAt, saveImported } from './products';
+import { canonicalAddress, findProduct, getProduct, productAt, saveImported, type Product } from './products';
 import { pageResult } from './results';
 import { refreshSaved } from './saved';
 import { shareWithSame } from './sharing';
@@ -16,18 +17,18 @@ import { applySearch } from './search';
 import { getPreferences } from './settings';
 
 export interface JobRow {
-  id: string; kind: Job['kind']; status: Job['status']; code: Job['code']; message: string; url: string | null; store: string; payload: Record<string, unknown>; dedupeKey: string | null; targetId: string | null;
+  id: string; kind: Job['kind']; status: Job['status']; code: Job['code']; message: string; url: string | null; store: string; payload: Record<string, unknown>; browserOk: boolean; dedupeKey: string | null; targetId: string | null;
   productId: string | null; attempts: number; retryAt: string | null; result: unknown; appliedAt: string | null; createdAt: string; updatedAt: string;
 }
 const MOST_WAITING = 20;
 const MOST_A_DAY = 200;
 const ACTIVE = "status in ('queued', 'running', 'waiting')";
-const COLUMNS = 'id, kind, status, code, message, url, store, payload, dedupe_key, target_id, product_id, attempts, retry_at, applied_at, created_at, updated_at';
+const COLUMNS = 'id, kind, status, code, message, url, store, payload, browser_ok, dedupe_key, target_id, product_id, attempts, retry_at, applied_at, created_at, updated_at';
 
 /** Read, but not taken in yet. People see that as still running, because the product or the results are not there. */
 export const untaken = (j: JobRow): boolean => j.status === 'done' && !j.appliedAt;
 export const jobView = (j: JobRow): Job => ({
-  id: j.id, kind: j.kind, status: untaken(j) ? 'running' : j.status, message: j.message, code: j.code, url: j.url, store: j.kind === 'search' ? null : storeOf(j.store, j.url), productId: j.productId, attempts: j.attempts, retryAt: j.retryAt, createdAt: j.createdAt, updatedAt: j.updatedAt,
+  id: j.id, kind: j.kind, status: untaken(j) ? 'running' : j.status, message: j.message, code: j.code, atHome: j.status === 'failed' && j.code === 'needs_page' && j.browserOk, url: j.url, store: j.kind === 'search' ? null : storeOf(j.store, j.url), productId: j.productId, attempts: j.attempts, retryAt: j.retryAt, createdAt: j.createdAt, updatedAt: j.updatedAt,
 });
 const rows = async (db: Db, rest: string, params: unknown[] = []): Promise<JobRow[]> => (await db.query(`select ${COLUMNS} from jobs ${rest}`, params)).map((r) => camel<JobRow>(r));
 async function jobRow(db: Db, id: string): Promise<JobRow> {
@@ -43,9 +44,10 @@ export const listJobs = async (db: Db, active?: boolean): Promise<Job[]> =>
 /** Whether a page may be asked for, and what to say when it may not. The store's own record decides. */
 function wayTo(url: URL): { ask: boolean; browserOk: boolean; message: string } {
   const adapter = adapterFor(url);
-  return adapter.read
-    ? { ask: true, browserOk: !!storeFor(url)?.retrieval.includes('browser'), message: `Waiting to read the page at ${host(url.href)}` }
-    : { ask: false, browserOk: !!storeFor(url)?.retrieval.includes('browser'), message: `${storeFor(url)?.name ?? adapter.label} does not let tools read its pages. Open the page yourself, then share it with Forma.` };
+  const name = storeFor(url)?.name ?? adapter.label;
+  const browserOk = !!storeFor(url)?.retrieval.includes('browser');
+  if (adapter.read) return { ask: true, browserOk, message: `Waiting to read the page at ${host(url.href)}` };
+  return { ask: false, browserOk, message: browserOk ? `${name} opens only in a browser. The reader on your computer opens this page when it runs. You can also open it yourself, then share it with Forma.` : `${name} does not let tools read its pages. Open the page yourself, then share it with Forma.` };
 }
 const PAUSED = { status: 'failed', code: 'paused', message: 'Offline mode is on, so nothing was read. Turn it off in your preferences, or share the page from your browser.' } as const;
 const fresh = { attempts: 0, retryAt: null, lease: null, leaseUntil: null, askedAt: null, asked: 0, result: null, appliedAt: null };
@@ -67,10 +69,12 @@ async function queue(db: Db, kind: 'import' | 'refresh', url: URL, canonical: st
   const [last] = await rows(db, 'where dedupe_key = $1 order by seq desc limit 1', [canonical]);
   if (kind === 'import' && product && !o.fresh && !isStale(product.fetchedAt)) {
     if (last?.status === 'done' && last.productId === product.id) return jobView(last);
-    const [done] = await insert<JobRow>(db, 'jobs', [{ kind, status: 'done', message: 'You already have this one', url: canonical, store: product.retailer, via: o.via, dedupeKey: canonical, productId: product.id, appliedAt: new Date().toISOString() }]);
+    const [done] = await insert<JobRow>(db, 'jobs', [{ kind, status: 'done', message: 'You already have this one', url: canonical, store: product.retailer, via: o.via, dedupeKey: last?.code === 'needs_page' ? null : canonical, productId: product.id, appliedAt: new Date().toISOString() }]);
     return jobView(done!);
   }
   const way = wayTo(url);
+  const listed = way.ask ? null : await pieceAt(db, canonical);
+  if (listed) return fromShelf(db, kind, canonical, listed, product, way.browserOk, o);
   if (!way.ask && last?.status === 'failed' && last.code === 'needs_page') return jobView(last);
   await checkLimits(db);
   const start = (await getPreferences(db)).offline ? PAUSED : way.ask ? { status: 'queued', message: way.message } : { status: 'failed', code: 'needs_page', message: way.message };
@@ -79,6 +83,22 @@ async function queue(db: Db, kind: 'import' | 'refresh', url: URL, canonical: st
   }]);
   return jobView(row!);
 }
+/**
+ * A store that the server may not open has told its list to the reader at home, so the piece is here already. Where the list has no sizes, the page itself
+ * still waits for that reader as a second job. It is the newer of the two, because the reader takes only the newest job for a page.
+ */
+async function fromShelf(db: Db, kind: 'import' | 'refresh', canonical: string, { product: listed, whole }: NonNullable<Awaited<ReturnType<typeof pieceAt>>>, before: Product | null, browserOk: boolean, o: { sharedUrl: string; via: string }): Promise<Job> {
+  const sized = listed.variants.some((v) => v.size);
+  const name = storeFor(new URL(canonical))?.name ?? 'The store';
+  const notes = sized ? listed.notes : [...listed.notes, `${name}’s list does not name its sizes. They follow when the reader on your computer has opened the page, or when you share the page with Forma.`];
+  // Sizes from a page that was read before are worth more than a newer list without any.
+  const done = before?.sizes.length && !sized ? { status: 'done' as const, code: 'ok' as const, message: 'You already have this one', productId: before.id } : await store(db, { ...listed, notes }, adapterFor(new URL(o.sharedUrl)).chosen?.(new URL(o.sharedUrl), listed) ?? null, before?.id ?? null);
+  const row = { kind, url: canonical, store: listed.retailer, via: o.via, dedupeKey: canonical };
+  const [job] = await insert<JobRow>(db, 'jobs', [{ ...row, ...done, appliedAt: new Date().toISOString() }]);
+  if (!whole && browserOk && done.productId) await insert(db, 'jobs', [{ ...row, kind: 'refresh', status: 'failed', code: 'needs_page', message: 'The sizes follow when the reader on your computer has opened the page.', browserOk, targetId: done.productId, payload: { fresh: true, light: false, sharedUrl: o.sharedUrl } }]);
+  return jobView(job!);
+}
+
 export async function queueImport(db: Db, input: z.output<typeof importInput>): Promise<Job> {
   const { url, canonical } = canonicalAddress(input.url);
   return queue(db, 'import', url, canonical, { sharedUrl: url.href, via: input.via, fresh: input.fresh, light: false });

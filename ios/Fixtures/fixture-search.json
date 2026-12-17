@@ -5,6 +5,7 @@
   "status": "running",
   "message": "Asking three stores",
   "code": "ok",
+  "atHome": false,
   "url": null,
   "store": null,
   "productId": null,
@@ -22,7 +23,7 @@
   "maxPrice": "90",
   "currency": "USD",
   "inStockOnly": false,
-  "condition": "new",
+  "condition": "any",
   "stores": [],
   "category": "tshirt",
   "fitWords": [
@@ -63,5 +64,55 @@
  "live": [],
  "unverified": [],
  "openAtStore": [],
- "messages": []
+ "messages": [],
+ "found": 1,
+ "total": 1,
+ "facets": {
+  "stores": [
+   {
+    "value": "samplehouse",
+    "label": "Sample House",
+    "count": 1
+   }
+  ],
+  "brands": [
+   {
+    "value": "sample house",
+    "label": "Sample House",
+    "count": 1
+   }
+  ],
+  "colours": [
+   {
+    "value": "navy",
+    "label": "Navy",
+    "count": 1
+   }
+  ],
+  "sizes": [
+   {
+    "value": "L",
+    "label": "L",
+    "count": 1
+   },
+   {
+    "value": "M",
+    "label": "M",
+    "count": 1
+   }
+  ],
+  "conditions": [
+   {
+    "value": "new",
+    "label": "New",
+    "count": 1
+   }
+  ],
+  "inStock": 1,
+  "mySize": 1,
+  "price": {
+   "min": 59,
+   "max": 59
+  }
+ }
 }

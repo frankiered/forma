@@ -106,7 +106,7 @@ test('search results stream in, can be narrowed, and lead to a piece', async ({ 
   await signIn(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'Filters' }).click();
-  await page.getByRole('radio', { name: 'Either' }).check();
+  await expect(page.getByRole('radio', { name: 'New and used' })).toBeChecked();
   await page.getByLabel('Paste a link, or say what you want').fill('navy cotton tee, straight hem');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page).toHaveURL(/\/search\//);
@@ -115,6 +115,57 @@ test('search results stream in, can be narrowed, and lead to a piece', async ({ 
   expect(understood.condition).toBe('any');
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Matches every filter' })).toBeVisible();
+});
+
+test('what was found can be sorted, filtered and looked through to the end', async ({ page }, info) => {
+  await signIn(page);
+  const { job } = await ask(page, 'POST /search', '/search', { text: 'every pair of trousers' });
+  await page.goto(`/search/${job.id}`);
+  const titles = () => page.locator('article.look h3').allInnerTexts();
+  await expect(page.getByText(/^146 pieces\./)).toBeVisible();
+  await page.getByLabel('Sort by').selectOption({ label: 'Lowest price' });
+  await expect(page.getByRole('heading', { name: 'Lowest price first' })).toBeVisible();
+  await expect(async () => expect((await titles()).slice(0, 3)).toEqual(['Trousers number 1', 'Trousers number 2', 'Trousers number 3'])).toPass();
+
+  await page.getByRole('button', { name: 'Filter', exact: true }).click();
+  const sheet = page.getByRole('dialog', { name: 'Filter' });
+  await sheet.getByRole('radio', { name: 'Used', exact: true }).check();
+  await sheet.getByRole('checkbox', { name: /^Sartoria Finta/ }).check();
+  await sheet.getByLabel('Up to').fill('60.00');
+  await sheet.getByLabel('Up to').press('Enter');
+  await page.waitForLoadState('networkidle');
+  await page.screenshot({ path: `${SHOTS}/results-filter-${info.project.name}.png`, animations: 'disabled' });
+  await checkAccess(page);
+  await sheet.getByRole('button', { name: /^Show \d+ pieces$/ }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Filter, 3 on' })).toBeFocused();
+  for (const look of await page.locator('article.look').all()) await expect(look).toContainText('Used.');
+
+  await page.screenshot({ path: `${SHOTS}/results-narrowed-${info.project.name}.png`, animations: 'disabled' });
+  // The address holds all of it, so reloading, going back and sending the link to yourself give the same page.
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Remove Up to $60' })).toBeVisible();
+  await expect(page.getByLabel('Sort by')).toHaveValue('price_up');
+  await page.getByRole('button', { name: 'Remove Up to $60' }).click();
+  await expect(page.getByRole('button', { name: 'Filter, 2 on' })).toBeVisible();
+  await page.getByRole('button', { name: 'Clear all' }).click();
+  await expect(page.getByText(/^146 pieces\./)).toBeVisible();
+
+  await expect(page.locator('article.look')).toHaveCount(60);
+  await page.getByRole('button', { name: 'Show 60 more' }).click();
+  await expect(page.locator('article.look')).toHaveCount(120);
+  await page.getByRole('button', { name: 'Show 26 more' }).click();
+  await expect(page.locator('article.look')).toHaveCount(146);
+  await expect(page.getByRole('button', { name: /^Show \d+ more/ })).toHaveCount(0);
+});
+
+test('filters that leave nothing say so, and can be taken away', async ({ page }) => {
+  await signIn(page);
+  const { job } = await ask(page, 'POST /search', '/search', { text: 'every pair of trousers' });
+  await page.goto(`/search/${job.id}?min=900&sort=nonsense`);
+  await expect(page.getByRole('heading', { name: 'Nothing is left with these filters' })).toBeVisible();
+  await page.getByRole('button', { name: 'Clear all filters' }).click();
+  await expect(page.locator('article.look')).toHaveCount(60);
 });
 
 test('pieces found store by store never move what is already on the page', async ({ page }) => {

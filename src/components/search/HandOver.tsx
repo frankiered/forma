@@ -44,6 +44,7 @@ export function HandOver({ job }: { job: Job }) {
     <div className="page"><div className="reading">
       <h1 aria-live="polite">{arrived ? 'It arrived. Opening the piece' : title}</h1>
       <p className="soft">{shop} shows its pages to people, not to tools. Many shops do, so this is a usual step.</p>
+      {job.atHome && <p>If the reader on your computer is running, it opens this page by itself and the piece appears here in about a minute.</p>}
       {job.url && <a className="button" href={job.url} target="_blank" rel="noopener noreferrer">Open it at {shop}</a>}
       <ol className="steps">{steps.map((s) => <li key={s}>{s}</li>)}</ol>
       <p className="inline-links"><Link href="/help/sharing">{help}</Link><Link href={`/products/new${job.url ? `?url=${encodeURIComponent(job.url)}` : ''}`}>Type the piece in instead</Link><Link href="/">Use another link</Link></p>

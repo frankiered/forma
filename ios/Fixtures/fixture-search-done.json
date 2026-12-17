@@ -5,6 +5,7 @@
   "status": "done",
   "message": "Finished",
   "code": "ok",
+  "atHome": false,
   "url": null,
   "store": null,
   "productId": null,
@@ -22,7 +23,7 @@
   "maxPrice": "90",
   "currency": "USD",
   "inStockOnly": false,
-  "condition": "new",
+  "condition": "any",
   "stores": [],
   "category": "tshirt",
   "fitWords": [
@@ -142,5 +143,75 @@
  ],
  "messages": [
   "One store was skipped because it only opens for real browsers."
- ]
+ ],
+ "found": 3,
+ "total": 3,
+ "facets": {
+  "stores": [
+   {
+    "value": "demogoods",
+    "label": "Demo Goods",
+    "count": 1
+   },
+   {
+    "value": "fixturemill",
+    "label": "Fixture Mill",
+    "count": 1
+   },
+   {
+    "value": "samplehouse",
+    "label": "Sample House",
+    "count": 1
+   }
+  ],
+  "brands": [
+   {
+    "value": "demo goods",
+    "label": "Demo Goods",
+    "count": 1
+   },
+   {
+    "value": "fixture mill",
+    "label": "Fixture Mill",
+    "count": 1
+   },
+   {
+    "value": "sample house",
+    "label": "Sample House",
+    "count": 1
+   }
+  ],
+  "colours": [
+   {
+    "value": "navy",
+    "label": "Navy",
+    "count": 3
+   }
+  ],
+  "sizes": [
+   {
+    "value": "L",
+    "label": "L",
+    "count": 3
+   },
+   {
+    "value": "M",
+    "label": "M",
+    "count": 3
+   }
+  ],
+  "conditions": [
+   {
+    "value": "new",
+    "label": "New",
+    "count": 3
+   }
+  ],
+  "inStock": 3,
+  "mySize": 2,
+  "price": {
+   "min": 48,
+   "max": 95
+  }
+ }
 }

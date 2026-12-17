@@ -7,7 +7,7 @@ import { Check, Choice, Field, Select } from '@/components/ui/Field';
 import { useApi } from '@/lib/data';
 
 export type Filters = Required<NonNullable<Input<'POST /search'>['filters']>>;
-export const NO_FILTERS: Filters = { brand: '', colour: '', composition: '', hem: '', size: '', maxPrice: '', currency: 'USD', inStockOnly: false, condition: 'new', stores: [] };
+export const NO_FILTERS: Filters = { brand: '', colour: '', composition: '', hem: '', size: '', maxPrice: '', currency: 'USD', inStockOnly: false, condition: 'any', stores: [] };
 const MONEY = ['USD', 'EUR', 'GBP', 'CAD', 'MXN'] as const;
 
 /** The filters in one sentence, so a folded panel hides nothing. */
@@ -28,7 +28,7 @@ export function FilterFields({ value: f, onChange }: { value: Filters; onChange:
   const stores = (data?.items ?? []).filter((s) => s.name.toLowerCase().includes(find.trim().toLowerCase()));
   return (
     <div className="filters" id="filters">
-      <Choice legend="Condition" hideLegend name="condition" value={f.condition} onChange={(v) => set('condition', v)} options={[{ value: 'new', label: 'New' }, { value: 'used', label: 'Used' }, { value: 'any', label: 'Either' }]} />
+      <Choice legend="Condition" hideLegend name="condition" value={f.condition} onChange={(v) => set('condition', v)} options={[{ value: 'any', label: 'New and used' }, { value: 'new', label: 'New' }, { value: 'used', label: 'Used' }]} />
       <div className="fields">
         <Field label="Color" maxLength={40} {...text('colour')} />
         <Field label="Size" maxLength={20} {...text('size')} />

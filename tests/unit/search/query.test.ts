@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'vitest';
+import { STORE_MANIFESTS } from '@/retailers';
+import type { StoreManifest } from '@/retailers/contract';
 import { readEntry, understood } from '@/server/search/entry';
 import { withoutPersonal } from '@/server/search/personal';
 import { forStores, parseRequest, providerText, requestMessages, withFilters } from '@/server/search/query';
@@ -25,7 +27,7 @@ describe('two ways in', () => {
 
 describe('reading a request', () => {
   test('the example from the brief', () => {
-    expect(ask('dark navy fitted cotton tees under $80 with a straight hem')).toMatchObject({ url: null, colours: ['navy'], maxPrice: 80, currency: 'USD', composition: ['cotton'], hem: 'straight', fitWords: ['fitted'], category: 'tshirt', condition: 'new', stores: [], clear: true });
+    expect(ask('dark navy fitted cotton tees under $80 with a straight hem')).toMatchObject({ url: null, colours: ['navy'], maxPrice: 80, currency: 'USD', composition: ['cotton'], hem: 'straight', fitWords: ['fitted'], category: 'tshirt', condition: 'any', stores: [], clear: true });
   });
   test.each([
     ['black tee below €50', { maxPrice: 50, currency: 'EUR', colours: ['black'] }],
@@ -37,7 +39,7 @@ describe('reading a request', () => {
 
   test.each([
     ['used navy tee', 'used'], ['vintage white tee', 'used'], ['pre-owned polo', 'used'], ['preloved knit', 'used'], ['second hand jeans', 'used'], ['secondhand tee', 'used'],
-    ['vintage wash tee', 'new'], ['navy tee', 'new'], ['brand new navy tee', 'new'], ['new or used tee', 'any'], ['tee in any condition', 'any'], ['navy tee on Grailed', 'used'], ['navy tee on eBay', 'any'], ['navy tee at THE OUTNET', 'new'],
+    ['vintage wash tee', 'any'], ['navy tee', 'any'], ['brand new navy tee', 'new'], ['navy tee, not used', 'new'], ['new navy tee', 'any'], ['new or used tee', 'any'], ['tee in any condition', 'any'], ['navy tee on Grailed', 'used'], ['navy tee on eBay', 'any'], ['navy tee at THE OUTNET', 'any'],
   ])('condition: %s', (text, condition) => expect(ask(text).condition).toBe(condition));
 
   test.each([
@@ -130,11 +132,12 @@ describe('filters beside the request', () => {
     expect(q).toMatchObject({ condition: 'used', stores: ['grailed'], sizes: ['M'], length: 'short' });
     expect(withFilters(ask('navy tee'), { ...none, size: 'IT 48' })).toMatchObject({ sizes: ['48'], sizeSystem: 'IT' });
   });
-  test('the default condition does not undo what the words said', () => expect(withFilters(ask('used navy tee'), { ...none, condition: 'new' }).condition).toBe('used'));
+  test('the default condition does not undo what the words said', () => expect(withFilters(ask('used navy tee'), { ...none, condition: 'any' }).condition).toBe('used'));
+  test('a condition that was picked counts for more than the words', () => expect(withFilters(ask('used navy tee'), { ...none, condition: 'new' }).condition).toBe('new'));
   test('a length from the filter replaces the one in the words', () => expect(withFilters(ask('tee size M short'), { ...none, size: 'L' })).toMatchObject({ sizes: ['L'], length: null }));
   test('what was understood fits the contract', () => {
     const u = understood(withFilters(ask('Theory pima tee under €90 size M tall straight hem in stock at Nordstrom'), none));
-    expect(u).toEqual({ brand: 'Theory', colour: '', composition: 'pima', hem: 'straight', size: 'M tall', maxPrice: '90', currency: 'EUR', inStockOnly: true, condition: 'new', stores: ['nordstrom'], category: 'tshirt', fitWords: [] });
+    expect(u).toEqual({ brand: 'Theory', colour: '', composition: 'pima', hem: 'straight', size: 'M tall', maxPrice: '90', currency: 'EUR', inStockOnly: true, condition: 'any', stores: ['nordstrom'], category: 'tshirt', fitWords: [] });
     expect(searchFilters.parse(u)).toMatchObject({ brand: 'Theory' });
   });
 });
@@ -166,4 +169,17 @@ test('digits of any script stay out of what is sent', () => {
     const q = parseRequest(text);
     expect(`${providerText(q)} ${q.terms.join(' ')}`, text).not.toMatch(/\p{N}/u);
   }
+});
+
+describe('a brand’s own second-hand shop', () => {
+  const used = (id: string, name: string, host: string): StoreManifest => ({ ...STORE_MANIFESTS.find((m) => m.id === 'grailed')!, id, name, hosts: [host], worker: 'USED', condition: 'used', group: 'resale' });
+  const stores = [...STORE_MANIFESTS.filter((m) => m.worker !== 'USED'), used('levissecondhand', 'Levi’s SecondHand', 'secondhand.levi.com'), used('arcteryxregear', 'Arc’teryx ReGEAR', 'www.resale.arcteryx.com'), used('carharttreworked', 'Carhartt Reworked', 'reworked.carhartt.com'), used('marrkt', 'Marrkt', 'marrkt.com')];
+  const named = (text: string) => { const e = readEntry(text, stores); return e.kind === 'request' ? e.query.stores : null; };
+  test('is not named by an everyday word or a brand that its address happens to hold', () => {
+    for (const text of ['secondhand leather jacket', 'arcteryx jacket', 'reworked denim shirt', 'resale jeans']) expect(named(text), text).toEqual([]);
+  });
+  test('is named by its own name', () => {
+    expect(named('jacket at Marrkt')).toEqual(['marrkt']);
+    expect(named('jeans from Levi’s SecondHand')).toEqual(['levissecondhand']);
+  });
 });

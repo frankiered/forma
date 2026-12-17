@@ -126,7 +126,7 @@ function viewJob(w, job, speed) {
   const live = age < running ? { status: 'queued', message: 'Waiting to start' } : { status: 'running', message: job.kind === 'search' ? 'Reading pages at the shops' : `Reading the page at ${name(job)}` };
   if (job.plan.waits && !job.ended) Object.assign(live, { status: 'waiting', code: 'rate_limited', message: `${name(job)} asked for a pause. Forma will try again by itself.`, retryAt: new Date(job.started + ends / speed).toISOString() });
   const { id, kind, url, store, attempts, createdAt, updatedAt, productId } = job;
-  return { id, kind, url, store, attempts, createdAt, updatedAt, productId, code: 'ok', retryAt: null, ...live, ...job.ended };
+  return { id, kind, url, store, attempts, createdAt, updatedAt, productId, code: 'ok', atHome: false, retryAt: null, ...live, ...job.ended };
 }
 const keepProduct = (w, key) => {
   const there = w.products.find((p) => p.key === key);
@@ -156,7 +156,33 @@ const hit = (w, key, match, notConfirmed = []) => {
     sizesInStock: c.sizes.filter((s) => !c.sold.includes(s)), availability: 'in_stock', checkedAt: p?.checkedAt ?? now(), match, notConfirmed, verdict: a?.verdict ?? null, closestSize: a?.closestSize ?? null, start: null,
   };
 };
-function viewSearch(w, s, speed) {
+const tally = (hits, of) => {
+  const seen = new Map();
+  for (const h of hits) for (const [value, label] of of(h)) seen.set(value, { value, label, count: (seen.get(value)?.count ?? 0) + 1 });
+  return [...seen.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+};
+/** A short form of what the server does with the wanted order and the choices. Its own tests hold it to more than this. */
+function narrowed({ saved, live, ...rest }, view) {
+  const v = { sort: 'best', condition: 'any', stores: '', brands: '', colours: '', sizes: '', min: '', max: '', inStock: 'false', mySize: 'false', limit: '60', ...view };
+  const all = [...saved, ...live.filter((h) => !saved.some((m) => m.url === h.url))];
+  const on = (text, values) => !text || values.some((x) => text.toLowerCase().split('|').includes(x.toLowerCase()));
+  const mine = (h) => h.sizesInStock.includes(h.start?.size ?? h.closestSize);
+  const left = all.filter((h) => (v.condition === 'any' || h.condition === v.condition) && on(v.stores, [h.store?.id ?? '']) && on(v.brands, [h.brand]) && on(v.colours, h.colours) && on(v.sizes, h.sizesInStock)
+    && (!v.min || h.priceFrom >= Number(v.min)) && (!v.max || (h.priceFrom !== null && h.priceFrom <= Number(v.max))) && (v.inStock === 'false' || h.availability === 'in_stock') && (v.mySize === 'false' || mine(h)));
+  const way = { price_up: (a, b) => (a.priceFrom ?? 1e9) - (b.priceFrom ?? 1e9), price_down: (a, b) => (b.priceFrom ?? -1) - (a.priceFrom ?? -1), brand: (a, b) => a.brand.localeCompare(b.brand) }[v.sort];
+  if (way) left.sort(way);
+  const shown = left.slice(0, Number(v.limit));
+  const prices = all.flatMap((h) => (h.priceFrom === null ? [] : [h.priceFrom]));
+  return {
+    ...rest, saved: shown.filter((h) => saved.includes(h)), live: way ? shown : shown.filter((h) => !saved.includes(h)), found: all.length, total: left.length,
+    facets: {
+      stores: tally(all, (h) => (h.store ? [[h.store.id, h.store.name]] : [])), brands: tally(all, (h) => [[h.brand.toLowerCase(), h.brand]]), colours: tally(all, (h) => h.colours.map((c) => [c.toLowerCase(), c])), sizes: tally(all, (h) => h.sizesInStock.map((x) => [x, x])),
+      conditions: tally(all, (h) => [[h.condition, h.condition === 'used' ? 'Used' : 'New']]), inStock: all.filter((h) => h.availability === 'in_stock').length, mySize: all.filter(mine).length, price: { min: prices.length ? Math.min(...prices) : null, max: prices.length ? Math.max(...prices) : null },
+    },
+  };
+}
+function viewSearch(w, s, speed, view) { return narrowed(wholeSearch(w, s, speed), view); }
+function wholeSearch(w, s, speed) {
   const age = ((Date.now() - s.job.started) * speed) / s.pace;
   const job = viewJob(w, s.job, speed);
   const nothing = /nothing/i.test(s.text);
@@ -174,7 +200,7 @@ function viewSearch(w, s, speed) {
   // The stores' lists of everything else are known already, so the whole answer is there at once.
   if (!tees) {
     const pair = (title, over) => ({ ...hit(w, 'pleated-trousers', 'confirmed'), productId: null, url: `https://${SHOPS.finta.host}/${title.toLowerCase().replaceAll(' ', '-')}`, title, verdict: null, closestSize: null, checkedAt: new Date(Date.now() - 5 * 3_600_000).toISOString(), ...over });
-    const found = nothing ? [] : [pair('Cotton drill trousers', { closestSize: '48', start: { size: '48', soldOut: false } }), pair('Linen drawstring trousers', { start: { size: '50', soldOut: true }, sizesInStock: ['46', '48'] }), pair('Wool flannel trousers', { sizesInStock: ['S', 'M', 'L'] }), pair('Corduroy trousers', { sizesInStock: [], availability: 'in_stock' }), pair('Pleated evening trousers', { sizesInStock: [], availability: 'out_of_stock' })];
+    const found = nothing ? [] : [pair('Cotton drill trousers', { closestSize: '48', start: { size: '48', soldOut: false } }), pair('Linen drawstring trousers', { start: { size: '50', soldOut: true }, sizesInStock: ['46', '48'] }), pair('Wool flannel trousers', { sizesInStock: ['S', 'M', 'L'] }), pair('Corduroy trousers', { sizesInStock: [], availability: 'in_stock' }), pair('Pleated evening trousers', { sizesInStock: [], availability: 'out_of_stock' }), ...(/every/i.test(s.text) ? Array.from({ length: 140 }, (_, i) => pair(`Trousers number ${i + 1}`, { priceFrom: 40 + i, condition: i % 4 ? 'new' : 'used', store: ref(i % 3 ? 'finta' : 'secondo') })) : [])];
     const ended = { ...job, status: 'done', message: 'Search finished', code: 'ok' };
     return { job: ended, understood: { ...s.filters, category: 'trousers', fitWords: [] }, saved, live: found.filter(fits), unverified: [], openAtStore: Object.keys(SHOPS).map((k) => ({ store: ref(k), url: `https://${SHOPS[k].host}/search?q=${encodeURIComponent(s.text)}` })), messages: ['No piece mentions pleated, so these are the nearest there are.'] };
   }
@@ -235,7 +261,7 @@ function handle({ w, name: call, id, body, query, speed, base, host }) {
   const list = (items) => ({ items });
   const ok = { ok: true };
   const remove = (key) => { find(w[key], id); w[key] = w[key].filter((x) => x.id !== id); return ok; };
-  const search = (s) => viewSearch(w, s, speed);
+  const search = (s, view) => viewSearch(w, s, speed, view);
   const fit = () => ({ current: w.fit, suggestions: w.suggestions });
   const calls = {
     'GET /me': () => w.me,
@@ -332,12 +358,12 @@ function handle({ w, name: call, id, body, query, speed, base, host }) {
       // A request with the word "slow" takes as long as a real one, about 15 seconds at normal speed.
       const pace = /slow/i.test(body.text) ? 4 : 1;
       const j = makeJob(w, 'search', null, { ends: 3600 * pace });
-      const s = { pace, text: body.text, job: j, filters: { brand: '', colour: '', composition: '', hem: '', size: '', maxPrice: '', currency: 'USD', inStockOnly: false, condition: 'new', stores: [], ...body.filters } };
+      const s = { pace, text: body.text, job: j, filters: { brand: '', colour: '', composition: '', hem: '', size: '', maxPrice: '', currency: 'USD', inStockOnly: false, condition: 'any', stores: [], ...body.filters } };
       w.searches.set(j.id, s);
       w.history.unshift({ id: j.id, text: body.text, createdAt: now() });
       return search(s);
     },
-    'GET /search/:id': () => { if (!w.searches.has(id)) throw missing(); return search(w.searches.get(id)); },
+    'GET /search/:id': () => { if (!w.searches.has(id)) throw missing(); return search(w.searches.get(id), query); },
     'GET /searches': () => list(w.history),
     'DELETE /searches': () => { w.history = []; return ok; },
     'GET /stores': () => ({ items: STORES, totals: STORES.reduce((t, s) => ({ ...t, [s.capabilities.import.status]: (t[s.capabilities.import.status] ?? 0) + 1 }), {}) }),

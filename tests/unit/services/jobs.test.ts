@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { STORE_MANIFESTS } from '@/retailers';
+import type { ListedPiece } from '@/retailers/contract';
 import type { Db } from '@/server/db/db';
 import type { ParsedProduct } from '@/server/import/types';
+import { toRow } from '@/server/search/catalog';
 import { cancelJob, finishJobs, getJob, importPage, jobsToAsk, listJobs, queueImport, queueRefresh, retryJob, tidy } from '@/server/services/jobs';
 import { logOutcome } from '@/server/services/outcomes';
 import { getPrediction } from '@/server/services/predictions';
@@ -97,12 +99,20 @@ describe('a store that refuses tools', () => {
       expect((await raw(job.id)).browser_ok, store.id).toBe(store.retrieval.includes('browser'));
     }
   }, 60_000);
+  test('is offered to the browser at home when its record allows one, and to nobody else', async () => {
+    await database.admin.query('delete from app.jobs');
+    const { id } = await add('https://www.zara.com/us/en/invented-tee-p1.html');
+    expect(await me.run(jobsToAsk)).toEqual([]);
+    expect(await edge.call<object | null>("public.claim_browser_job('home')", [])).toMatchObject({ id, store: 'zara', url: 'https://www.zara.com/us/en/invented-tee-p1.html' });
+  });
   test('is never offered to a browser when its record lists only the open page', async () => {
+    await database.admin.query('delete from app.jobs');
     const store = STORE_MANIFESTS.find((m) => m.retrieval.join() === 'page')!;
     await add(`https://${store.hosts[0]}/p/invented-tee`);
     expect(await edge.call<object | null>("public.claim_browser_job('computer')", [])).toBeNull();
   });
   test('an unknown shop that refuses is not offered to a browser either', async () => {
+    await database.admin.query('delete from app.jobs');
     const { id } = await add();
     await edge.fail(id, (await edge.claim(id))!.lease, 'needs_page', 'Refused.');
     expect((await raw(id)).browser_ok).toBe(false);
@@ -111,6 +121,55 @@ describe('a store that refuses tools', () => {
   test('keeps the same job when the link is shared again', async () => {
     const url = `https://${refusing[0]!.hosts[0]}/p/invented-tee`;
     expect((await add(url)).id).toBe((await add(url)).id);
+  });
+});
+
+describe('a piece of a store that only opens in a browser', () => {
+  const tee = 'https://www.zara.com/us/en/invented-tee-p09990001.html';
+  const listed = (over: Partial<ListedPiece> = {}): ListedPiece => ({ url: tee, title: 'Invented Tee', brand: 'Zara', category: 'tshirt', imageUrl: null, currency: 'USD', condition: 'new', variants: [{ colour: 'White', size: '', price: 29.9, availability: 'in_stock' }], ...over });
+  const shelve = (p: ListedPiece) => edge.call('public.save_list($1, $2, $3::jsonb, $4)', ['zara', 'tshirt', JSON.stringify([toRow(p, 0)]), '']);
+  const forBrowser = () => edge.call<{ id: string; lease: string; kind: string } | null>("public.claim_browser_job('home')", []);
+  beforeEach(async () => { await database.admin.query('delete from app.jobs'); await database.admin.query('delete from shops.pieces'); });
+
+  test('opens at once with what the store’s list said', async () => {
+    await shelve(listed());
+    const job = await add(`${tee}?v1=3`);
+    expect(job).toMatchObject({ status: 'done', code: 'ok', store: { id: 'zara' }, productId: expect.any(String) });
+    const p = await me.run((db) => getProduct(db, job.productId!));
+    expect(p).toMatchObject({ title: 'Invented Tee', brand: 'Zara', canonicalUrl: tee });
+    expect(p.importNotes.notes.join(' ')).toMatch(/list does not name its sizes/i);
+  });
+  test('and its sizes follow when the computer at home has opened the page, also after it was opened again', async () => {
+    await shelve(listed());
+    const { productId } = await add(tee);
+    await me.run(finishJobs);
+    expect(await add(tee)).toMatchObject({ status: 'done', productId });
+    const work = await forBrowser();
+    expect(work).toMatchObject({ kind: 'refresh' });
+    await edge.complete(work!.id, work!.lease, { product: page({ url: tee, retailer: 'zara', title: 'INVENTED TEE', variants: [{ colour: 'White', size: 'M', price: 29.9, currency: 'USD', availability: 'in_stock', note: '', url: tee }] }), chosen: null });
+    await me.run(finishJobs);
+    expect((await me.run((db) => getProduct(db, productId!))).sizes).toContain('M');
+    expect(await forBrowser()).toBeNull();
+  });
+  test('is not opened again when the list already had sizes and numbers', async () => {
+    await shelve(listed({ variants: [{ colour: 'White', size: 'M', price: 60, availability: 'in_stock' }], chart: { rows: [['Size', 'Chest/bust'], ['M', '104 cm']], about: 'Garment measurements. Contours are doubled.' } }));
+    const { productId } = await add(tee);
+    expect((await me.run((db) => getProduct(db, productId!))).resolved.M?.measurements.chest?.cm).toBe(52);
+    expect(await forBrowser()).toBeNull();
+  });
+  test('that is on no list waits for the computer at home, and the same job becomes the piece', async () => {
+    const job = await add(tee);
+    expect(job).toMatchObject({ status: 'failed', code: 'needs_page', atHome: true });
+    const work = await forBrowser();
+    expect(work!.id).toBe(job.id);
+    expect(await add('https://www.grailed.com/listings/1')).toMatchObject({ code: 'needs_page', atHome: false });
+  });
+  test('asking for a newer price takes the newest list', async () => {
+    await shelve(listed());
+    const { productId } = await add(tee);
+    await shelve(listed({ variants: [{ colour: 'White', size: '', price: 19.9, availability: 'in_stock' }] }));
+    expect(await me.run((db) => queueRefresh(db, productId!))).toMatchObject({ status: 'done', productId });
+    expect((await me.run((db) => getProduct(db, productId!))).variants[0]!.price).toBe(19.9);
   });
 });
 

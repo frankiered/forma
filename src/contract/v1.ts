@@ -99,6 +99,8 @@ export const job = z.object({
   message: z.string(),
   /** needs_page: open the page yourself and share it. A waiting job continues at `retryAt`. */
   code: z.enum(['ok', 'needs_page', 'blocked', 'robots', 'not_a_product', 'not_found', 'rate_limited', 'network', 'paused', 'cancelled', 'failed']),
+  /** The page waits for the reader on the owner's computer, which may still open it. Then this same job ends with a product. */
+  atHome: z.boolean(),
   url: z.string().nullable(), store: storeRef.nullable(), productId: id.nullable(), attempts: z.number().int(), retryAt: moment.nullable(), createdAt: moment, updatedAt: moment,
 });
 export const importInput = z.object({ url: text(2000).min(8), via: z.enum(['paste', 'share', 'bookmarklet', 'search', 'ai']).default('paste'), fresh: z.boolean().default(false) });
@@ -118,7 +120,7 @@ export const chartResult = z.object({
 // Search -----------------------------------------------------------------------
 export const searchFilters = z.object({
   brand: text(60).default(''), colour: text(40).default(''), composition: text(60).default(''), hem: z.enum(['', 'straight', 'curved', 'split']).default(''), size: text(20).default(''), maxPrice: text(12).default(''), currency: text(3).default('USD'),
-  inStockOnly: z.boolean().default(false), condition: z.enum(['new', 'used', 'any']).default('new'), stores: z.array(text(40)).max(55).default([]),
+  inStockOnly: z.boolean().default(false), condition: z.enum(['new', 'used', 'any']).default('any'), stores: z.array(text(40)).max(100).default([]),
 });
 export const searchInput = z.object({ text: text(2000).min(2), filters: searchFilters.prefault({}) });
 export const searchHit = z.object({
@@ -128,12 +130,31 @@ export const searchHit = z.object({
   /** The size to start with where nothing is scored. It may be a waist without its length, or two sizes: `33 or 34`. */
   start: z.object({ size: z.string(), soldOut: z.boolean() }).nullable(),
 });
+const flag = z.enum(['true', 'false']).default('false');
+/**
+ * How the pieces that were found are put in order and narrowed. Nothing is searched again. Several values are joined with `|`, as they stand in `facets`.
+ * `sizes` and `mySize` leave out what is sold out in those sizes. With `min` or `max`, only pieces with a price in the currency of the search are left.
+ */
+export const searchView = z.object({
+  sort: z.enum(['best', 'price_up', 'price_down', 'brand']).default('best'), condition: z.enum(['any', 'new', 'used']).default('any'),
+  stores: text(3000).default(''), brands: text(3000).default(''), colours: text(300).default(''), sizes: text(600).default(''),
+  min: z.string().regex(/^\d{0,6}$/).default(''), max: z.string().regex(/^\d{0,6}$/).default(''), inStock: flag, mySize: flag,
+  /** So many pieces in `live`. */
+  limit: z.string().regex(/^\d{1,3}$/).default('60'),
+});
+const choices = z.array(z.object({ value: z.string(), label: z.string(), /** Pieces it would show, with the other filters as they are. */ count: z.number().int() }));
+export const searchFacets = z.object({
+  stores: choices, brands: choices, colours: choices, sizes: choices, conditions: choices, inStock: z.number().int(), mySize: z.number().int(),
+  price: z.object({ min: z.number().nullable(), max: z.number().nullable() }),
+});
 export const searchState = z.object({
   job, understood: searchFilters.extend({ category: categorySchema, fitWords: z.array(z.string()) }), saved: z.array(searchHit), live: z.array(searchHit),
   /** Links nobody could check. Never shown as results. */
   unverified: z.array(z.object({ url: z.string(), title: z.string(), reason: z.string(), store: storeRef.nullable() })),
   /** The stores' own search pages, for the person to open. */
   openAtStore: z.array(z.object({ store: storeRef, url: z.string() })), messages: z.array(z.string()),
+  /** Pieces before and after narrowing. `live` holds the first of them. In any other order than `best`, saved pieces stand in `live` too, in their place. */
+  found: z.number().int(), total: z.number().int(), facets: searchFacets,
 });
 export const capability = z.object({ status: z.enum(['verified', 'partial', 'blocked', 'unavailable', 'untested']), note: z.string(), checkedAt: z.string().nullable() });
 export const store = z.object({
@@ -245,7 +266,7 @@ export const ENDPOINTS = {
   'POST /charts/read': e(chartInput, chartResult, 'Reads a pasted size chart. Saves nothing.'),
 
   'POST /search': e(searchInput, searchState, 'Answers at once with what is known: saved pieces and the stores’ lists. While the job runs, GET /search/:id may have more.'),
-  'GET /search/:id': e(none, searchState),
+  'GET /search/:id': e(searchView, searchState, 'Sorts and narrows all that was found, not only the pieces that were sent before'),
   'GET /searches': e(none, list(z.object({ id, text: z.string(), createdAt: moment }))),
   'DELETE /searches': e(none, ok, 'Forgets the search history'),
   'GET /stores': e(none, z.object({ items: z.array(store), totals: z.record(z.string(), z.number()) }), 'What each store allows, with dates'),

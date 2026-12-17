@@ -59,6 +59,8 @@ final class JobCenter {
     }
 
     func cancel(_ job: Job) async throws { follow(try await client.send(API.cancel(job: job.id))) }
+    /// A page that waits for the reader on the owner's computer may have been opened by now.
+    func look(_ job: Job) async throws { follow(try await client.send(API.job(job.id))) }
     func retry(_ job: Job) async throws { follow(try await client.send(API.retry(job: job.id))) }
 
     /// Waits until a job ends. Leaving the screen cancels the wait, not the job.

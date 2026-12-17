@@ -10,16 +10,46 @@ struct SearchResults: View {
         VStack(alignment: .leading, spacing: 28) {
             if search.isRunning { Loading(search.state?.job.message ?? "Looking through your saved pieces first") }
             Problem(search.problem)
-            if search.problem != nil { Button("Try again") { Task { await model.search.run() } }.buttonStyle(.quietButton) }
+            if search.problem != nil { Button("Try again") { Task { await model.search.again() } }.buttonStyle(.quietButton) }
             if search.state != nil { FiltersView() }
             ForEach(search.state?.messages ?? [], id: \.self) { Quiet($0) }
-            group("Matches every filter", search.confirmed)
-            group("Might match", search.possible)
-            if !search.isRunning, search.state != nil, search.confirmed.isEmpty, search.possible.isEmpty {
-                Notice("Nothing was found.", detail: "Loosen a filter, or open a store below and look there yourself.")
+            if let state = search.state, state.found > 1 {
+                Quiet(count(state))
+                NarrowView()
+            }
+            Group {
+                group(search.narrowing.order.title, search.inOrder)
+                group("Matches every filter", search.confirmed)
+                group("Might match", search.possible)
+            }
+            .opacity(search.isNarrowing ? 0.5 : 1)
+            more
+            if !search.isRunning, !search.isNarrowing, let state = search.state, state.total == 0 {
+                if state.found > 0, search.narrowing.count > 0 {
+                    Notice("Nothing is left with these filters.", detail: "Take one away to see more of what was found.")
+                } else {
+                    Notice("Nothing was found.", detail: "Loosen a filter, or open a store below and look there yourself.")
+                }
             }
             unchecked(search.state?.unverified ?? [])
             stores(search.state?.openAtStore ?? [])
+        }
+    }
+
+    private func count(_ state: SearchState) -> String {
+        state.total < state.found ? "\(state.total) of \(state.found) pieces." : "\(state.found) pieces."
+    }
+
+    @ViewBuilder private var more: some View {
+        let search = model.search
+        if search.canShowMore, let state = search.state {
+            VStack(alignment: .leading, spacing: 8) {
+                Button(search.isNarrowing ? "One moment" : "Show \(min(Narrowing.page, state.total - search.narrowing.limit)) more") { search.showMore() }
+                    .buttonStyle(.lineButton)
+                    .disabled(search.isNarrowing)
+                    .accessibilityIdentifier("results.more")
+                Quiet("\(search.narrowing.limit) of \(state.total) shown")
+            }
         }
     }
 
@@ -76,6 +106,7 @@ private struct HitCell: View {
                     Photograph(address: hit.imageUrl, description: hit.title)
                     Text(hit.title).font(.subheadline.weight(.medium)).lineLimit(3).multilineTextAlignment(.leading)
                     Quiet([hit.store?.name ?? hit.brand, Words.money(hit.priceFrom, hit.currency)].joined(separator: ", "))
+                    if hit.condition == .used { Quiet("Used") }
                     if let verdict = hit.verdict {
                         Text(sized(verdict)).font(.footnote.weight(.medium)).foregroundStyle(verdict.color)
                     } else if let start = hit.start {

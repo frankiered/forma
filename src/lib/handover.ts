@@ -16,6 +16,6 @@ const place = (url: string | null) => {
   }
 };
 type Seen = Pick<Job, 'id' | 'url' | 'createdAt' | 'status' | 'productId'>;
-/** The piece that came in by hand after a shop refused the same page. */
+/** The piece that came in after a shop refused the same page: sent by hand, or opened by the reader at home, which finishes the refused job itself. */
 export const arrivedSince = (refused: Seen, jobs: readonly Seen[]): string | null =>
-  jobs.find((j) => j.id !== refused.id && j.status === 'done' && j.productId && j.createdAt > refused.createdAt && place(j.url) !== null && place(j.url) === place(refused.url))?.productId ?? null;
+  jobs.find((j) => j.status === 'done' && j.productId && (j.id === refused.id || (j.createdAt > refused.createdAt && place(j.url) !== null && place(j.url) === place(refused.url))))?.productId ?? null;

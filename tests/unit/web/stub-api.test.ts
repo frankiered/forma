@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ApiError, createClient, type CallOptions, type Params } from '@/contract/client';
 import { ENDPOINTS, errorBody, type EndpointName, type Input, type Output } from '@/contract/v1';
+import { STORE_MANIFESTS } from '@/retailers';
 import { startStub, type Stub } from '../../e2e/stub-api.mjs';
 
 let stub: Stub;
@@ -156,9 +157,14 @@ describe('the stand-in API answers as the contract says', () => {
     const last = await call('GET /search/:id', {}, { id: first.job.id });
     expect(new Set(last.live.map((h) => h.match))).toEqual(new Set(['confirmed', 'possible']));
     expect(last.unverified.length).toBeGreaterThan(0);
-    expect((await call('GET /searches', {})).items[0]!.text).toBe('navy tee');
+    const many = await call('POST /search', { text: 'every pair of trousers', filters: {} });
+    const cheap = await call('GET /search/:id', { sort: 'price_up', condition: 'used', limit: '10' }, { id: many.job.id });
+    expect(cheap.live).toHaveLength(10);
+    expect(cheap.live.every((h) => h.condition === 'used')).toBe(true);
+    expect([cheap.total < cheap.found, cheap.facets.conditions.map((c) => c.value).sort()]).toEqual([true, ['new', 'used']]);
+    expect((await call('GET /searches', {})).items.map((x) => x.text)).toContain('navy tee');
     await call('DELETE /searches', {});
-    expect((await call('GET /stores', {})).items).toHaveLength(55);
+    expect((await call('GET /stores', {})).items).toHaveLength(STORE_MANIFESTS.length);
 
     const saved = (await call('GET /saved', {})).items;
     const p = (await call('GET /products', {})).items[0]!;

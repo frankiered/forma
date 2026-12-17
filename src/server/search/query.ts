@@ -37,8 +37,6 @@ const COLOURS: [string, RegExp][] = [
   ['blue', /\bblue\b/i], ['brown', /\b(brown|chocolate)\b/i], ['olive', /\bolive\b/i], ['green', /\bgreen\b/i], ['beige', /\b(beige|stone|sand|tan)\b/i], ['burgundy', /\b(burgundy|wine)\b/i], ['red', /\bred\b/i],
   ['khaki', /\bkhaki\b/i], ['pink', /\bpink\b/i], ['purple', /\bpurple\b/i], ['yellow', /\byellow\b/i], ['orange', /\borange\b/i],
 ];
-/** The same names for the database, which writes the edge of a word differently. */
-export const patternOf = (colour: string): string => (COLOURS.find(([name]) => name === colour.toLowerCase())?.[1].source ?? colour.replace(/[^\p{L}\d]+/gu, '.')).replaceAll('\\b', '\\y');
 /** Every colour a text names, in our words. */
 export const coloursIn = (text: string): string[] => COLOURS.filter(([, re]) => re.test(text)).map(([name]) => name);
 /** The same names applied to what a shop calls its colour. */
@@ -62,6 +60,7 @@ export const isDescription = (w: string): boolean => KNOWN.test(w);
 const understands = (w: string): boolean => KNOWN.test(w) || KIND_OF.test(w) || !!garmentIn(w);
 
 const USED = /\b(?:pre[- ]?(?:owned|loved|worn)|second[- ]?hand|used|thrift(?:ed)?|resale|vintage(?![- ](?:wash|washed|fit|style|inspired|look|feel)))\b/i;
+const ONLY_NEW = /\b(?:brand[- ]new|only new|new only|unworn|not used|never worn|new with tags)\b/i;
 const ANY_CONDITION = /\b(?:new (?:or|and) (?:used|pre[- ]?owned|second[- ]?hand|vintage)|used or new|(?:in )?any condition)\b/i;
 const LENGTH = String.raw`(?:[\s-]+(?:short|tall|long|regular)\b(?![\s-]*sleeve))`;
 const LETTER = String.raw`x{0,4}[sl]|m|[2-5]xl|x-?small|small|medium|x-?large|large`;
@@ -80,7 +79,7 @@ const ONLY_LENGTH = /\b(short|tall|long)[\s-](?:lengths?|sizes?|inseam)\b|\b(tal
 /** Reads a request, or a bare address. Store names are only known when they are passed in; `readEntry` does that. */
 export function parseRequest(input: string, names: StoreName[] = []): ShoppingQuery {
   const query: ShoppingQuery = {
-    url: null, brands: [], colours: [], composition: [], fitWords: [], sizes: [], length: null, sizeSystem: null, maxPrice: null, currency: 'USD', hem: null, inStockOnly: false, category: 'tshirt', condition: 'new', stores: [],
+    url: null, brands: [], colours: [], composition: [], fitWords: [], sizes: [], length: null, sizeSystem: null, maxPrice: null, currency: 'USD', hem: null, inStockOnly: false, category: 'tshirt', condition: 'any', stores: [],
     terms: [], unclear: [], clear: true, removed: [],
   };
   const whole = input.trim().slice(0, 2000);
@@ -125,9 +124,10 @@ export function parseRequest(input: string, names: StoreName[] = []): ShoppingQu
   query.stores = named.stores.map((s) => s.id!);
 
   const any = take(ANY_CONDITION);
-  const used = !any && take(USED);
+  const unused = !any && take(ONLY_NEW);
+  const used = !any && !unused && take(USED);
   const kinds = new Set(named.stores.map((s) => s.condition));
-  query.condition = any ? 'any' : used ? 'used' : kinds.size === 1 && kinds.has('used') ? 'used' : kinds.has('mixed') || kinds.has('used') ? 'any' : 'new';
+  query.condition = any ? 'any' : used ? 'used' : unused ? 'new' : kinds.size === 1 && kinds.has('used') ? 'used' : 'any';
 
   for (const pattern of SIZES) {
     for (let m = take(pattern); m && query.sizes.length < 6; m = take(pattern)) sized(readSize(m[1]!));
@@ -147,7 +147,7 @@ export function parseRequest(input: string, names: StoreName[] = []): ShoppingQu
   const left = text.split(/[^\p{L}\d'-]+/u).map((w) => w.replace(/^['-]+|['-]+$/g, '')).filter((w) => w && !FILLER.test(w) && !BODY.test(w) && !seen.includes(w.toLowerCase()) && !COLOURS.some(([, re]) => re.test(w)) && !BARE.test(w));
   query.terms = left.filter((w) => w.length > 1 && !/\d/.test(w)).map((w) => (garmentIn(w) ? singular(w) : w)).slice(0, 10);
   query.unclear = [...new Set(left.filter((w) => /\d/.test(w) || (w.length > 1 && !understands(w))))].slice(0, 10);
-  query.clear = !!(category || any || used || query.brands.length || query.stores.length || query.sizes.length || query.length || query.hem || query.maxPrice !== null || query.colours.length || query.composition.length || query.fitWords.length || query.terms.some(understands));
+  query.clear = !!(category || any || used || unused || query.brands.length || query.stores.length || query.sizes.length || query.length || query.hem || query.maxPrice !== null || query.colours.length || query.composition.length || query.fitWords.length || query.terms.some(understands));
   return query;
 }
 
@@ -199,6 +199,6 @@ export function withFilters(q: ShoppingQuery, f: FilterInput, saved?: { maxPrice
     hem: hem ?? q.hem, ...(sized ? { sizes: [size.size], length: size.length, second: size.second, sizeSystem: size.system } : {}),
     ...(composition.length ? { pure: false } : {}),
     ...(capped ? { maxPrice: price, currency: /^[A-Z]{3}$/.test(f.currency) ? f.currency : q.currency } : q.maxPrice === null && saved?.maxPrice ? { maxPrice: saved.maxPrice, currency: saved.currency } : {}),
-    inStockOnly: f.inStockOnly || q.inStockOnly, condition: f.condition && f.condition !== 'new' ? f.condition : q.condition, stores: f.stores?.length ? f.stores : q.stores,
+    inStockOnly: f.inStockOnly || q.inStockOnly, condition: f.condition && f.condition !== 'any' ? f.condition : q.condition, stores: f.stores?.length ? f.stores : q.stores,
   };
 }

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { z } from 'zod';
-import { searchFilters, type Job, type SearchHit, type SearchState } from '@/contract/v1';
+import { searchFilters, searchView, type Job, type SearchHit, type SearchState } from '@/contract/v1';
 import { closestIn, labelSize } from '@/domain/labelSize';
 import { list } from '@/domain/words';
 import { STORE_MANIFESTS, storeById } from '@/retailers';
@@ -8,9 +8,11 @@ import type { StoreManifest } from '@/retailers/contract';
 import type { Db } from '../db/db';
 import { camel, insert, lock } from '../db/rows';
 import type { ParsedProduct } from '../import/types';
-import { MOST, askedWords, byWords, dueLists, fromCatalog, missingIn, wordsOf } from '../search/catalog';
+import { askedWords, byWords, dueLists, fromCatalog, missingIn, sizesOffered, spelled, windowReads, wordsOf } from '../search/catalog';
 import { readEntry, understood } from '../search/entry';
 import { matchFilters, type Match } from '../search/filters';
+import { storeNames } from '../search/names';
+import { narrow, type Rated } from '../search/narrow';
 import { planSearch, type SearchPlan } from '../search/plan';
 import { forStores, requestMessages, withFilters, type ShoppingQuery } from '../search/query';
 import { factsOf, hitFrom, oncePerPiece, rankHits, searchHits } from '../search/rank';
@@ -26,6 +28,12 @@ import { getPreferences } from './settings';
 /** What a web search found, already matched and scored. Pieces from the stores' lists are not kept here: they are looked up again, so their price and stock are today's. */
 type Live = Pick<SearchState, 'messages'> & { hits: SearchHit[]; unverified: { url: string; title: string; reason: string }[]; /** Nobody was asked, so only the person's own products count. */ ownOnly?: boolean };
 interface Row { id: string; text: string; filters: z.output<typeof searchFilters>; query: ShoppingQuery; live: Live | null; createdAt: string; updatedAt: string }
+
+type View = z.output<typeof searchView>;
+const USUAL_VIEW: View = searchView.parse({});
+const picked = (text: string): string[] => text.split('|').map((x) => x.trim()).filter(Boolean);
+/** In stock in the size that fits best, or else in the one that the person usually takes. */
+const inMySize = (h: SearchHit, ctx: Scoring): boolean => h.sizesInStock.some((s) => s === h.closestSize || (!h.closestSize && spelled(s).toLowerCase() === spelled(ctx.usualSize).toLowerCase()));
 
 /** A stored product in the shape that every page reader produces, so search, matching and scoring see one kind of thing. */
 export const asParsed = (p: Product): ParsedProduct => ({
@@ -46,8 +54,9 @@ const verdictOf = (e: Evaluated): { verdict: SearchHit['verdict']; closestSize: 
   return { verdict: about?.calibrated ? about.verdict : null, closestSize: closestOf(e) };
 };
 
-function savedHits(products: Product[], query: ShoppingQuery, ctx: Scoring, likedBrands: string[]): SearchHit[] {
-  return rankHits(products.flatMap((p) => {
+function savedHits(products: Product[], query: ShoppingQuery, ctx: Scoring, likedBrands: string[]): Rated[] {
+  const sizes = new Map(products.map((p) => [p.id, sizesOffered(asParsed(p))]));
+  const hits = rankHits(products.flatMap((p) => {
     const parsed = asParsed(p);
     const match = matchFilters({ ...factsOf(parsed), category: p.category }, query);
     if (match.status === 'excluded') return [];
@@ -57,9 +66,11 @@ function savedHits(products: Product[], query: ShoppingQuery, ctx: Scoring, like
       sizesInStock: [...new Set(p.variants.filter((v) => v.availability === 'in_stock').map(sizeName).filter(Boolean))], ...verdictOf(e),
     }];
   }), { likedBrands });
+  return hits.map((hit) => ({ hit, sizes: sizes.get(hit.productId!) ?? [], mine: inMySize(hit, ctx), behind: 0 }));
 }
 
-const MOST_SHOWN = 60;
+/** The best of them are worth a closer look at their own pages. */
+const CLOSER_LOOK = 60;
 const MOST_OPENED = 12;
 const MOST_OPENED_PER_STORE = 3;
 const measured = (m: StoreManifest | undefined) => !!m && ['verified', 'partial'].includes(m.capabilities.measurements.status) && m.retrieval.includes('http');
@@ -73,10 +84,20 @@ function beyond(query: ShoppingQuery, hit: SearchHit): number {
   return query.currency === 'USD' && ['EUR', 'GBP'].includes(hit.currency) && hit.priceFrom > query.maxPrice ? 100 : 5;
 }
 
+/** Stores that were named, open only in a browser window at home, and were never read there. Silence would look as if they sold nothing. */
+async function neverRead(db: Db, query: ShoppingQuery): Promise<string[]> {
+  const brandOf = new Map(storeNames(STORE_MANIFESTS).map((n) => [n.id, n.brand]));
+  const named = STORE_MANIFESTS.filter((m) => (query.stores.includes(m.id) || query.brands.includes(brandOf.get(m.id)!)) && windowReads(m, query.category));
+  if (!named.length) return [];
+  const read = (await db.query<{ store: string }>('select store from shops.lists where garment = $1 and store = any($2) and read_at is not null', [query.category, named.map((m) => m.id)])).map((r) => r.store);
+  return named.filter((m) => !read.includes(m.id)).map((m) => m.name);
+}
+
 /** Everything the stores' lists hold for this request, matched, scored and in order. `toOpen` are pages that would tell how the best of them fit. */
-async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: string[], stores: string[]): Promise<{ hits: SearchHit[]; messages: string[]; toOpen: string[]; behind: Map<string, number> }> {
-  if (!query.clear || !stores.length) return { hits: [], messages: [], toOpen: [], behind: new Map() };
-  const looked = await fromCatalog(db, query, stores);
+async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: string[], stores: string[], colours: string[] = []): Promise<{ rated: Rated[]; messages: string[]; toOpen: string[] }> {
+  if (!query.clear || !stores.length) return { rated: [], messages: [], toOpen: [] };
+  const looked = await fromCatalog(db, query, stores, colours);
+  const waiting = await neverRead(db, query);
   const { pieces, few, heard, unheard, missing, lacks, mentions } = byWords(looked.flatMap((p) => {
     const match = matchFilters(factsOf(p.product), query);
     return match.status === 'excluded' ? [] : [{ ...p, match }];
@@ -91,27 +112,29 @@ async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: st
     const hit = { ...hitFrom(product, match), ...(product.measurements.length ? score(product, ctx) : { verdict: null, closestSize: closestIn(advice) }) };
     const yours = advice?.sizes ?? product.variants.map(sizeName).filter((s) => s.toLowerCase() === ctx.usualSize.trim().toLowerCase());
     const soldOut = hit.sizesInStock.length > 0 && yours.length > 0 && !yours.some((s) => hit.sizesInStock.includes(s));
-    return { ...p, hit: { ...hit, start: advice && hit.availability !== 'out_of_stock' ? { size: advice.spoken, soldOut } : null }, gone: hit.availability === 'out_of_stock' ? 5 : soldOut ? 3 : 0 };
+    const mine = yours.length > 0 ? yours.some((s) => hit.sizesInStock.includes(s)) : inMySize(hit, ctx);
+    return { ...p, mine, hit: { ...hit, start: advice && hit.availability !== 'out_of_stock' ? { size: advice.spoken, soldOut } : null }, gone: hit.availability === 'out_of_stock' ? 5 : soldOut ? 3 : 0 };
   });
   // A word that tells kinds apart counts 20, one that only describes counts 2. What nobody can buy goes behind a piece that lacks a description.
   const behind = new Map(rated.map((p) => [p.product.url, missing(p) * 2 + p.gone + beyond(query, p.hit)]));
-  const hits = oncePerPiece(rankHits(rated.map((p) => p.hit), { likedBrands, behind }));
+  const ranked = rankHits(rated.map((p) => p.hit), { likedBrands, behind });
+  const hits = oncePerPiece(ranked);
 
   const byUrl = new Map(rated.map((p) => [p.product.url, p]));
   const opened = new Map<string, number>();
-  const toOpen = (query.category === 'tshirt' ? hits.slice(0, MOST_SHOWN) : []).filter((h) => {
+  const toOpen = (query.category === 'tshirt' ? hits.slice(0, CLOSER_LOOK) : []).filter((h) => {
     const n = opened.get(h.store?.id ?? '') ?? 0;
     if (byUrl.get(h.url)!.opened || n >= MOST_OPENED_PER_STORE || h.availability === 'out_of_stock' || !measured(storeById(h.store?.id ?? ''))) return false;
     opened.set(h.store!.id, n + 1);
     return true;
   }).slice(0, MOST_OPENED).map((h) => h.url);
-  const said = few ? hits.slice(0, MOST_SHOWN).filter((h) => mentions(byUrl.get(h.url)!)).length : 0;
+  const said = few ? hits.filter((h) => mentions(byUrl.get(h.url)!)).length : 0;
   const messages = [
+    ...(waiting.length ? [`${list(waiting)} ${waiting.length === 1 ? 'opens' : 'open'} only in a browser window, and ${waiting.length === 1 ? 'its list is' : 'their lists are'} not here yet.`] : []),
     ...(unheard.length && hits.length ? [`No piece mentions ${list(unheard)}${unheard.length === askedWords(query).telling.length ? ', so these are the nearest there are' : ''}.`] : []),
     ...(said ? [`Only ${said} ${said === 1 ? 'piece mentions' : 'pieces mention'} ${heard.join(' or ')}. The others are the nearest there are.`] : []),
-    ...(hits.length > MOST_SHOWN ? [`These are the best ${MOST_SHOWN} of ${looked.length < MOST ? hits.length : 'many'}. Add a color, a price or a store to see others.`] : []),
   ];
-  return { hits: hits.slice(0, MOST_SHOWN), messages, toOpen, behind };
+  return { rated: ranked.map((hit) => ({ hit, sizes: byUrl.get(hit.url)!.sizes, mine: byUrl.get(hit.url)!.mine, behind: behind.get(hit.url)! })), messages, toOpen };
 }
 
 /** Answers from what is known. Lists that are missing or old are read again in the background, and so are pages that tell how the best pieces fit. */
@@ -159,30 +182,43 @@ export async function applySearch(db: Db, id: string, raw: unknown): Promise<Par
   return { status: 'done', message: 'Search finished' };
 }
 
-export async function getSearch(db: Db, id: string): Promise<SearchState> {
+export async function getSearch(db: Db, id: string, view: View = USUAL_VIEW): Promise<SearchState> {
   const [row] = (await db.query('select * from searches where id = $1', [id])).map((r) => camel<Row>(r));
   const [job] = (await db.query('select * from jobs where id = $1', [id])).map((r) => camel<JobRow>(r));
   if (!row && !job) throw gone('search');
   if (!row) return viewOf(db, await getJob(db, id), null);
   // The job is cleared away after a month. What it found is still here.
-  const view: Job = job ? jobView(job) : { id, kind: 'search', status: 'done', message: 'Search finished', code: 'ok', url: null, store: null, productId: null, attempts: 0, retryAt: null, createdAt: row.createdAt, updatedAt: row.updatedAt };
-  return viewOf(db, view, row, job && (job.status === 'running' || untaken(job)) ? job.result : null);
+  const state: Job = job ? jobView(job) : { id, kind: 'search', status: 'done', message: 'Search finished', code: 'ok', atHome: false, url: null, store: null, productId: null, attempts: 0, retryAt: null, createdAt: row.createdAt, updatedAt: row.updatedAt };
+  return viewOf(db, state, row, job && (job.status === 'running' || untaken(job)) ? job.result : null, view);
 }
 
-async function viewOf(db: Db, job: Job, row: Row | null, partial: unknown = null): Promise<SearchState> {
-  if (!row) return { job, understood: { ...searchFilters.parse({}), category: 'tshirt', fitWords: [] }, saved: [], live: [], unverified: [], openAtStore: [], messages: [] };
+async function viewOf(db: Db, job: Job, row: Row | null, partial: unknown = null, view: View = USUAL_VIEW): Promise<SearchState> {
+  if (!row) return { job, understood: { ...searchFilters.parse({}), category: 'tshirt', fitWords: [] }, saved: [], live: [], unverified: [], openAtStore: [], messages: [], ...without(narrow([], view, 'USD')) };
   const [ctx, products, { brands: likedBrands }] = [await scoring(db), await listProducts(db), await getPreferences(db)];
   const plan: SearchPlan = planSearch(row.query, STORE_MANIFESTS, { likedBrands });
   const web: Live = row.live ?? (partial ? await liveFrom(db, row.query, partial, ctx).catch(() => null) : null) ?? { hits: [], unverified: [], messages: [] };
-  const known = web.ownOnly ? { hits: [], messages: [], behind: new Map<string, number>() } : await shelf(db, row.query, ctx, likedBrands, plan.ask);
-  const behind = new Map([...web.hits.map((h) => [h.url, missingIn(wordsOf(h), row.query) * 2 + (h.availability === 'out_of_stock' ? 5 : 0)] as const), ...known.behind]);
-  const live = web.hits.length ? oncePerPiece(rankHits([...known.hits, ...web.hits], { likedBrands, behind })).slice(0, MOST_SHOWN) : known.hits;
+  const known = web.ownOnly ? { rated: [], messages: [] } : await shelf(db, row.query, ctx, likedBrands, plan.ask, picked(view.colours));
   // Something found earlier may have been saved, or deleted, since then.
-  const saved = new Map(products.flatMap((p) => (p.canonicalUrl ? [[p.canonicalUrl, p.id] as const] : [])));
+  const ids = new Map(products.flatMap((p) => (p.canonicalUrl ? [[p.canonicalUrl, p.id] as const] : [])));
+  const mine = savedHits(products, row.query, ctx, likedBrands);
+  const own = new Set(mine.flatMap((p) => (p.hit.url ? [p.hit.url] : [])));
+  const found = withWeb(known.rated, web.hits, row.query, ctx, likedBrands).filter((p) => !own.has(p.hit.url));
+  const { hits, ...rest } = narrow([...mine, ...found], view, row.query.currency);
+  const savedOnes = new Set(mine.map((p) => p.hit.productId));
+  const isSaved = (h: SearchHit) => !!h.productId && savedOnes.has(h.productId);
   return {
-    job, understood: understood(row.query), saved: savedHits(products, row.query, ctx, likedBrands), live: live.map((h) => ({ ...h, store: h.store ?? storeOf('', h.url), productId: saved.get(h.url) ?? null, start: h.start ?? null })),
-    unverified: web.unverified.map((u) => ({ ...u, store: storeOf('', u.url) })), openAtStore: plan.openAtStore, messages: [...new Set([...requestMessages(row.query), ...plan.messages, ...known.messages, ...web.messages])],
+    job, understood: understood(row.query), saved: hits.filter(isSaved),
+    live: (view.sort === 'best' ? hits.filter((h) => !isSaved(h)) : hits).map((h) => ({ ...h, store: h.store ?? storeOf('', h.url), productId: h.productId ?? ids.get(h.url) ?? null, start: h.start ?? null })),
+    unverified: web.unverified.map((u) => ({ ...u, store: storeOf('', u.url) })), openAtStore: plan.openAtStore, messages: [...new Set([...requestMessages(row.query), ...plan.messages, ...known.messages, ...web.messages])], ...rest,
   };
+}
+const without = ({ hits: _hits, ...rest }: ReturnType<typeof narrow>) => rest;
+/** Pages that a web search found, put in their place among the pieces from the lists. */
+function withWeb(known: Rated[], hits: SearchHit[], query: ShoppingQuery, ctx: Scoring, likedBrands: string[]): Rated[] {
+  if (!hits.length) return known;
+  const web = hits.map((hit): Rated => ({ hit, sizes: [...new Set(hit.sizesInStock.map(spelled))], mine: inMySize(hit, ctx), behind: missingIn(wordsOf(hit), query) * 2 + (hit.availability === 'out_of_stock' ? 5 : 0) }));
+  const all = new Map([...web, ...known].map((p) => [p.hit.url, p]));
+  return rankHits([...all.values()].map((p) => p.hit), { likedBrands, behind: new Map([...all].map(([url, p]) => [url, p.behind])) }).map((hit) => ({ ...all.get(hit.url)!, hit }));
 }
 
 export const listSearches = async (db: Db): Promise<{ id: string; text: string; createdAt: string }[]> =>

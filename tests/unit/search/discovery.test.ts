@@ -87,10 +87,13 @@ describe('choosing stores', () => {
     expect(new URL(plan.openAtStore[0]!.url).searchParams.get('q')).not.toMatch(/\bB\b/);
     expect(new URL(plan.openAtStore[1]!.url).searchParams.get('q')).toMatch(/^B /);
   });
-  test('used means shops that sell used', () => {
+  test('used means shops that sell used, and without a word about it both kinds count', () => {
     const stores = [store('a'), store('b', { condition: 'used', group: 'resale' }), store('c', { condition: 'mixed', group: 'resale' })];
     expect(planSearch(ask('used navy tee'), stores).openAtStore.map((o) => o.store.id).sort()).toEqual(['b', 'c']);
-    expect(planSearch(ask('navy tee'), stores).openAtStore.map((o) => o.store.id)).toEqual(['a']);
+    expect(planSearch(ask('navy tee'), stores).openAtStore.map((o) => o.store.id).sort()).toEqual(['a', 'b', 'c']);
+    expect(planSearch(ask('brand new navy tee'), stores).openAtStore.map((o) => o.store.id)).toEqual(['a']);
+    // Its list says of each piece whether it is new, so it can be asked. Its search page cannot.
+    expect(planSearch(ask('brand new navy tee'), stores, { lists: (m) => m.id === 'c' }).ask).toEqual(['c']);
   });
   test('liked brands come first, and stay here', () => {
     const plan = planSearch(ask('navy tee'), [store('a'), store('b')], { likedBrands: ['B'] });
@@ -116,8 +119,9 @@ describe('choosing stores', () => {
     const everyone = STORE_MANIFESTS.filter((m) => planSearch({ ...ask('tee in any condition'), stores: [m.id] }, STORE_MANIFESTS).ask.length);
     expect(everyone.length).toBeGreaterThan(0);
     for (const m of everyone) {
-      expect(m.retrieval).toContain('http');
-      expect(adapterFor(new URL(m.home)).lists?.categories).toContain('tshirt');
+      const { lists, windowLists } = adapterFor(new URL(m.home));
+      if (m.retrieval.includes('http')) expect(lists?.categories, m.id).toContain('tshirt');
+      else expect(m.retrieval.includes('browser') && windowLists?.sections.tshirt?.length, m.id).toBeGreaterThan(0);
     }
   });
 });

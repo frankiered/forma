@@ -214,3 +214,134 @@
 .best-first {
   margin-top: 8px;
 }
+
+/* Order and choices, in one line between the count and the pictures. */
+.order {
+  margin-top: 20px;
+}
+
+.order-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--t15);
+  white-space: nowrap;
+}
+
+.sort select {
+  width: auto;
+  font-size: var(--t15);
+}
+
+.order-line .button {
+  min-width: 96px;
+}
+
+.chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin-top: 8px;
+}
+
+.chosen button:not(.plain) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t15);
+}
+
+.chosen button:not(.plain):hover {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.chosen button span {
+  color: var(--soft);
+  font-size: var(--t17);
+}
+
+.filter-parts > * + * {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+/* A legend normally sits on the line above its fields. Here it belongs under it. */
+.filter-parts legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.filter-parts legend + * {
+  clear: both;
+}
+
+.filter-parts fieldset > * + .plain,
+.filter-parts .choices + .small {
+  margin-top: 8px;
+}
+
+.price-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.ticks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 0 20px;
+}
+
+.ticks .check {
+  overflow-wrap: anywhere;
+}
+
+/* Stays in reach at the foot of the sheet, however long the lists are. */
+.filter-end {
+  position: sticky;
+  bottom: calc(-28px - env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 28px calc(-1 * var(--gutter)) calc(-28px - env(safe-area-inset-bottom));
+  padding: 16px var(--gutter) calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.filter-end .button {
+  flex: 1;
+}
+
+@media (min-width: 700px) {
+  .filter-end {
+    bottom: -36px;
+    margin: 28px -44px -36px;
+    padding: 20px 44px;
+  }
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  max-width: none;
+  margin-top: 48px;
+}

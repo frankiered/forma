@@ -54,6 +54,9 @@ private struct JobRow: View {
                 Quiet("Or open it in Safari and share it to \(AppInfo.name).")
             }
             Wrap(spacing: 24) {
+                if job.atHome {
+                    Button("See if it is here") { Task { await runner.run { try await model.jobs.look(job) } } }.buttonStyle(.quietButton)
+                }
                 if !job.wantsPage {
                     Button("Try again") { Task { await runner.run { try await model.jobs.retry(job) } } }.buttonStyle(.quietButton)
                 }

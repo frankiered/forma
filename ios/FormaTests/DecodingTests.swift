@@ -14,6 +14,7 @@ final class DecodingTests: XCTestCase {
         XCTAssertTrue(try Fixture.record(Job.self, "job").isActive)
         XCTAssertEqual(try Fixture.record(SearchState.self, "search").understood.colour, "navy")
         XCTAssertEqual(try Fixture.record(SearchState.self, "search-done").live.count, 2)
+        XCTAssertEqual(try Fixture.record(SearchState.self, "search-done").facets.price.max, 95)
         XCTAssertEqual(try Fixture.record(Items<PastSearch>.self, "searches").items.count, 2)
         XCTAssertEqual(try Fixture.record(StoreList.self, "stores").items[1].capabilities.reading.status, .blocked)
         XCTAssertEqual(try Fixture.record(Comparison.self, "compare").rows.count, 6)

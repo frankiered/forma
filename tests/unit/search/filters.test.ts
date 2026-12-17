@@ -43,7 +43,8 @@ describe('length options', () => {
 });
 
 describe('condition and store', () => {
-  test('a used piece does not answer a request for new', () => expect(matchFilters({ ...base, condition: 'used' }, want).failed).toEqual(['condition']));
+  test('a used piece does not answer a request for new', () => expect(matchFilters({ ...base, condition: 'used' }, { ...want, condition: 'new' }).failed).toEqual(['condition']));
+  test('a piece whose condition nobody states is not called new', () => expect(matchFilters({ ...base, condition: 'unknown' }, { ...want, condition: 'new' }).unknown).toContain('condition'));
   test('a request for used needs a used piece', () => {
     const used = parseRequest('used navy tee');
     expect(matchFilters({ ...base, condition: 'used' }, used).status).toBe('confirmed');

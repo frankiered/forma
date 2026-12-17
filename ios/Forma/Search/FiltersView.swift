@@ -6,7 +6,7 @@ struct FiltersView: View {
 
     var body: some View {
         @Bindable var search = model.search
-        Fold("Filters") {
+        Fold("What you asked for") {
             Quiet(summary)
             TextLine("Brand", text: $search.filters.brand)
             TextLine("Color", text: $search.filters.colour)
@@ -14,7 +14,7 @@ struct FiltersView: View {
             Choice(label: "Hem", value: $search.filters.hem, options: [(value: "", words: "Any"), (value: "straight", words: "Straight"), (value: "curved", words: "Curved"), (value: "split", words: "Split")])
             TextLine("Size", text: $search.filters.size)
             TextLine("Highest price, \(search.filters.currency)", text: $search.filters.maxPrice, keyboard: .decimalPad)
-            Choice(label: "Condition", value: $search.filters.condition, options: [(value: "new", words: "New"), (value: "used", words: "Secondhand"), (value: "any", words: "Either")])
+            Choice(label: "Condition", value: $search.filters.condition, options: [(value: "any", words: "New and used"), (value: "new", words: "New"), (value: "used", words: "Used")])
             Switch(label: "Only what is in stock", isOn: $search.filters.inStockOnly)
             Button("Search with these filters") { Task { await model.search.run() } }
                 .buttonStyle(.inkButton)

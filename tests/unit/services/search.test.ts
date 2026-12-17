@@ -119,9 +119,9 @@ describe('what was found', () => {
     await answer(s, [found('Good tee')]);
     await look(s.job.id);
     const id = await me.run((db) => saveImported(db, found('Good tee')));
-    expect((await look(s.job.id)).live[0]!.productId).toBe(id);
+    expect(await look(s.job.id)).toMatchObject({ saved: [{ title: 'Good tee', productId: id }], live: [] });
     await me.run((db) => removeProduct(db, id));
-    expect((await look(s.job.id)).live[0]!.productId).toBeNull();
+    expect(await look(s.job.id)).toMatchObject({ saved: [], live: [{ title: 'Good tee', productId: null }] });
   });
   test('that makes no sense ends the search and keeps what was saved', async () => {
     await me.run((db) => saveImported(db, found('Saved navy tee')));

@@ -1,14 +1,17 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
+import type { z } from 'zod';
 import type { CategoryId } from '@/domain/categories';
+import { STORE_MANIFESTS } from '@/retailers';
 import type { ListedPiece } from '@/retailers/contract';
 import type { Db } from '@/server/db/db';
 import { toRow } from '@/server/search/catalog';
 import { createBody } from '@/server/services/body';
 import { finishJobs, jobsToAsk } from '@/server/services/jobs';
 import { getSearch, startSearch } from '@/server/services/search';
+import { saveImported } from '@/server/services/products';
 import { importSeed } from '@/server/services/seed';
 import { getPreferences, updatePreferences } from '@/server/services/settings';
-import { searchFilters } from '@/contract/v1';
+import { searchFilters, searchView } from '@/contract/v1';
 import example from '../../../seed/example-seed.json';
 import { openTestDatabase, type Person, type TestDatabase } from './support/database';
 import { IDEAL, measured, page } from './support/things';
@@ -32,8 +35,9 @@ const colour = (name: string, price = 120): Partial<ListedPiece> => ({ variants:
 const keep = (store: string, garment: CategoryId, pieces: ListedPiece[] | null, message = '') => reader<number>('public.save_list($1, $2, $3::jsonb, $4)', [store, garment, pieces && JSON.stringify(pieces.map((p, i) => toRow(p, i))), message]);
 /** Every store that can be searched for this garment was read just now. */
 const allFresh = (garment: CategoryId) => database.admin.query("insert into shops.lists (store, garment, pieces, read_at) select s, $1, 1, now() from unnest($2::text[]) s on conflict (store, garment) do update set read_at = now()", [garment, STORES]);
-const STORES = ['jamesperse', 'buckmason', 'alo', 'apc', 'bananarepublic', 'boggi', 'clubmonaco', 'cuts', 'endclothing', 'everlane', 'jcrew', 'lucafaloni', 'nn07', 'orlebarbrown', 'piniparma', 'ragandbone', 'shopbop', 'ssense', 'sunspel', 'theoutnet', 'tomford', 'trueclassic', 'uniqlo', 'vince', 'vuori', 'zegna'];
-const search = (text: string) => me.run((db) => startSearch(db, text, searchFilters.parse({})));
+const STORES = STORE_MANIFESTS.filter((m) => m.retrieval.includes('http')).map((m) => m.id);
+const search = (text: string, filters: Partial<z.input<typeof searchFilters>> = {}) => me.run((db) => startSearch(db, text, searchFilters.parse(filters)));
+const look = (s: { job: { id: string } }, view: Partial<z.input<typeof searchView>> = {}) => me.run((db) => getSearch(db, s.job.id, searchView.parse(view)));
 const titles = (s: { live: { title: string }[] }) => s.live.map((h) => h.title);
 
 describe('the shared shelf', () => {
@@ -260,14 +264,23 @@ describe('a search', () => {
     // Without a limit the currency changes nothing.
     expect(titles(await search('slim pants')).at(-1)).toBe('Field Pant');
   });
-  test('does not call its own limit a count', async () => {
+  test('a piece keeps the condition that its list gives', async () => {
+    await keep('jamesperse', 'trousers', [piece('Old Pant', { condition: 'used' }), piece('New Pant')]);
+    await allFresh('trousers');
+    const of = async (condition: 'new' | 'used' | 'any') => (await search('pants', { condition })).live.map((h) => [h.title, h.condition]);
+    expect(await of('new')).toEqual([['New Pant', 'new']]);
+    expect((await of('any')).sort()).toEqual([['New Pant', 'new'], ['Old Pant', 'used']]);
+  });
+  test('counts everything, also what was not sent, and gives more when asked', async () => {
     const many = (from: number) => Array.from({ length: 210 }, (_, i) => piece(`Pant ${from + i}`));
     await keep('jamesperse', 'trousers', many(0));
     await keep('sunspel', 'trousers', many(1000).map((p) => ({ ...p, url: p.url.replace('jamesperse', 'sunspel') })));
     await allFresh('trousers');
     const s = await search('pants');
     expect(s.live).toHaveLength(60);
-    expect(s.messages).toContain('These are the best 60 of many. Add a color, a price or a store to see others.');
+    expect(s).toMatchObject({ total: 420, found: 420 });
+    const more = await look(s, { limit: '120', sort: 'brand' });
+    expect(more.live).toHaveLength(120);
   });
   test('offline mode asks nobody and shows only your own', async () => {
     await keep('jamesperse', 'trousers', [piece('Navy Pant')]);
@@ -335,5 +348,85 @@ describe('the fit', () => {
     const s = await search('navy tee for my 96 cm chest, size M, under $80');
     const [job] = await database.admin.query<{ payload: object }>('select payload from app.jobs where id = $1', [s.job.id]);
     for (const word of ['96', 'chest', '"M"', 'navy', me.claims.userId, me.claims.email]) expect(JSON.stringify(job!.payload), word).not.toContain(word);
+  });
+});
+
+describe('a store that only opens in a real browser', () => {
+  const tee = (over: Partial<ListedPiece> = {}): ListedPiece => piece('Cotton T-shirt', {
+    url: 'https://www.massimodutti.com/us/cotton-t-shirt-l00123456', brand: 'Massimo Dutti', category: 'tshirt', condition: 'new', composition: '100% cotton',
+    variants: [{ colour: 'White', size: 'M', price: 60, availability: 'in_stock' }], ...over,
+  });
+  test('is found like any other once its list is here, and nobody on the server is sent to it', async () => {
+    await allFresh('tshirt');
+    await keep('massimodutti', 'tshirt', [tee()]);
+    const s = await search('massimo dutti tee');
+    expect(titles(s)).toEqual(['Cotton T-shirt']);
+    expect(s.live[0]).toMatchObject({ store: { id: 'massimodutti', name: 'Massimo Dutti' }, priceFrom: 60, sizesInStock: ['M'], condition: 'new' });
+    expect(s.job.status).toBe('done');
+    expect(s.messages.join(' ')).not.toMatch(/cannot search/);
+  });
+  test('says so while its list was never read', async () => {
+    await allFresh('tshirt');
+    expect((await search('zara tee')).messages.join(' ')).toMatch(/Zara opens only in a browser window, and its list is not here yet/);
+  });
+  test('is scored at once when its list carries the numbers of the size guide', async () => {
+    await me.run(async (db) => { await importSeed(db, example); });
+    await allFresh('tshirt');
+    const about = 'Garment measurements. The contours have been calculated by measuring the garment flat and multiplying each measurement by two.';
+    await keep('massimodutti', 'tshirt', [tee({ chart: { about, rows: [['Size', 'Chest/bust', 'Back length', 'Shoulder width', 'Sleeve length'], ['M', `${IDEAL.chest * 2} cm`, '67 cm', `${IDEAL.shoulder} cm`, `${IDEAL.sleeveLength} cm`]] } })]);
+    const [hit] = (await search('massimo dutti tee')).live;
+    expect(hit!.verdict).not.toBeNull();
+    expect(hit!.closestSize).toBe('M');
+  });
+});
+
+describe('sorting and narrowing what was found', () => {
+  const at = (store: string, title: string, price: number, over: Partial<ListedPiece> = {}) => piece(title, { url: `https://www.${store}.com/products/${title.toLowerCase().replace(/\W+/g, '-')}`, brand: store === 'vince' ? 'Vince' : 'James Perse', ...colour('Navy', price), ...over });
+  const shelf = async () => {
+    await keep('jamesperse', 'trousers', [at('jamesperse', 'Field Pant', 180), at('jamesperse', 'Twill Pant', 90, { ...colour('Black', 90) })]);
+    await keep('vince', 'trousers', [at('vince', 'Wool Pant', 300), at('vince', 'Worn Pant', 40, { condition: 'used' })]);
+    await allFresh('trousers');
+    return search('pants');
+  };
+  test('looks at every piece on the shelf, and nobody is asked again', async () => {
+    const s = await shelf();
+    const jobs = () => database.admin.query('select id from app.jobs');
+    const before = (await jobs()).length;
+    expect(titles(await look(s, { sort: 'price_up' }))).toEqual(['Worn Pant', 'Twill Pant', 'Field Pant', 'Wool Pant']);
+    expect(titles(await look(s, { sort: 'price_down', condition: 'new' }))).toEqual(['Wool Pant', 'Field Pant', 'Twill Pant']);
+    expect(titles(await look(s, { stores: 'vince', max: '100' }))).toEqual(['Worn Pant']);
+    expect(await jobs()).toHaveLength(before);
+  });
+  test('used pieces are there without being asked for, and say what they are', async () => {
+    const s = await shelf();
+    expect(s.live.find((h) => h.title === 'Worn Pant')!.condition).toBe('used');
+    expect(s.facets.conditions).toEqual([{ value: 'new', label: 'New', count: 3 }, { value: 'used', label: 'Used', count: 1 }]);
+    expect(titles(await search('brand new pants'))).not.toContain('Worn Pant');
+  });
+  test('a piece the person has saved takes its place in the order', async () => {
+    const s = await shelf();
+    await me.run((db) => saveImported(db, page({ title: 'My Pant', category: 'trousers', url: 'https://shop.example/mine', variants: [{ colour: 'Navy', size: '32', price: 100, currency: 'USD', availability: 'in_stock', note: '', url: 'https://shop.example/mine' }] })));
+    expect((await look(s)).saved.map((h) => h.title)).toEqual(['My Pant']);
+    expect(titles(await look(s))).not.toContain('My Pant');
+    expect(titles(await look(s, { sort: 'price_up' }))).toEqual(['Worn Pant', 'Twill Pant', 'My Pant', 'Field Pant', 'Wool Pant']);
+  });
+  test('what the shelf keeps in memory is renewed with every write', async () => {
+    await shelf();
+    await keep('vince', 'trousers', [at('vince', 'Newer Pant', 20)]);
+    expect(titles(await look(await search('vince pants'), { sort: 'price_up' }))).toEqual(['Newer Pant']);
+  });
+  test('and is not given to someone whose session has ended', async () => {
+    await shelf();
+    await database.admin.query('delete from auth.sessions where id = $1', [me.claims.sessionId]);
+    await expect(search('pants')).rejects.toThrow();
+  });
+});
+
+describe('a long list that was read at home', () => {
+  const many = (n: number) => Array.from({ length: n }, (_, i) => piece(`Long Pant ${i}`));
+  test('is kept whole, up to a thousand pieces', async () => {
+    await keep('jamesperse', 'trousers', many(640));
+    expect((await database.admin.query<{ n: number }>("select count(*)::int as n from shops.pieces where store = 'jamesperse'"))[0]!.n).toBe(640);
+    await expect(keep('jamesperse', 'trousers', many(1001))).rejects.toThrow(/too large/);
   });
 });

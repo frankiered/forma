@@ -4,6 +4,7 @@
  "status": "queued",
  "message": "Waiting to read the page at samplehouse.example",
  "code": "ok",
+ "atHome": false,
  "url": "https://www.samplehouse.example/us/heavy-cotton-tee-p1001.html",
  "store": {
   "id": "samplehouse",

@@ -63,7 +63,7 @@ enum API {
 
     // Search
     static func search(_ text: String, filters: JSONValue) -> Call<SearchState> { .post("/search", ["text": .string(text), "filters": filters]) }
-    static func search(id: String) -> Call<SearchState> { .get("/search/\(id)") }
+    static func search(id: String, _ narrowing: Narrowing) -> Call<SearchState> { .get("/search/\(id)", narrowing.query) }
     static func pastSearches() -> Call<Items<PastSearch>> { .get("/searches") }
     static func forgetSearches() -> Call<Done> { .delete("/searches") }
     static func stores() -> Call<StoreList> { .get("/stores") }

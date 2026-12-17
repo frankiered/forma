@@ -39,7 +39,8 @@ export function planSearch(q: ShoppingQuery, stores: StoreManifest[], { lists = 
   const brandOf = new Map(storeNames(stores).map((n) => [n.id, n]));
   const isBrand = (m: StoreManifest, brands: string[]) => !brandOf.get(m.id)!.many && brands.some((b) => b.toLowerCase() === brandOf.get(m.id)!.brand.toLowerCase());
   const mayAsk = (m: StoreManifest) => lists(m, q.category);
-  const sells = (m: StoreManifest) => q.condition === 'any' || m.condition === 'mixed' ? q.condition !== 'new' : m.condition === q.condition;
+  // A list says of each piece whether it is new. The search page of a store that sells both does not.
+  const sells = (m: StoreManifest) => q.condition === 'any' || m.condition === q.condition || (m.condition === 'mixed' && (q.condition === 'used' || mayAsk(m)));
 
   const named = stores.filter((m) => q.stores.includes(m.id));
   const open = stores.filter((m) => sells(m) && (!q.brands.length || isBrand(m, q.brands) || brandOf.get(m.id)!.many));
