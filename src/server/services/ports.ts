@@ -46,6 +46,8 @@ export interface AiPort {
   acceptClaims(text: string, products: AnswerProduct[], keys: string[]): AcceptableClaim[];
 }
 
+/** What the page reader has to do for a search. It gets the garment, the stores and public addresses. The words go along only for a web search service, when one is set up. */
+export interface SearchWork { garment: CategoryId; lists: string[]; pages: string[]; words?: { query: ShoppingQuery; domains: string[] } }
 /** What a finished job carries. `complete_job` takes one of these. */
 export interface PageResult { product: ParsedProduct; chosen: { colour: string; size: string } | null }
 export interface SearchJobResult { products: ParsedProduct[]; unverified: { url: string; title: string; reason: string }[]; messages: string[] }

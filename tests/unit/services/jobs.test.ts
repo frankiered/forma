@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
-import { STORE_MANIFESTS, adapterFor } from '@/retailers';
+import { STORE_MANIFESTS } from '@/retailers';
 import type { Db } from '@/server/db/db';
 import type { ParsedProduct } from '@/server/import/types';
 import { cancelJob, finishJobs, getJob, importPage, jobsToAsk, listJobs, queueImport, queueRefresh, retryJob, tidy } from '@/server/services/jobs';
@@ -304,7 +304,8 @@ describe('a page the person has open', () => {
     expect(await me.run((db) => getProduct(db, job.productId!))).toMatchObject({ title: 'Open tee', brand: 'Shop' });
   });
   test('answers the job that was waiting for it', async () => {
-    const store = STORE_MANIFESTS.find((m) => !m.retrieval.includes('http') && adapterFor(new URL(m.home)).canonical(new URL(`https://${m.hosts[0]}/p/invented-tee`)))!;
+    // A store that refuses tools and whose pages are read in the ordinary way.
+    const store = STORE_MANIFESTS.find((m) => m.id === 'bloomingdales')!;
     const url = `https://${store.hosts[0]}/p/invented-tee`;
     const waiting = await add(url);
     expect(await send({ url })).toMatchObject({ id: waiting.id, status: 'done' });

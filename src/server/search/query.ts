@@ -34,6 +34,8 @@ const COLOURS: [string, RegExp][] = [
   ['blue', /\bblue\b/i], ['brown', /\b(brown|chocolate)\b/i], ['olive', /\bolive\b/i], ['green', /\bgreen\b/i], ['beige', /\b(beige|stone|sand|tan)\b/i], ['burgundy', /\b(burgundy|wine)\b/i], ['red', /\bred\b/i],
   ['khaki', /\bkhaki\b/i], ['pink', /\bpink\b/i], ['purple', /\bpurple\b/i], ['yellow', /\byellow\b/i], ['orange', /\borange\b/i],
 ];
+/** The same names for the database, which writes the edge of a word differently. */
+export const patternOf = (colour: string): string => (COLOURS.find(([name]) => name === colour.toLowerCase())?.[1].source ?? colour.replace(/[^\p{L}\d]+/gu, '.')).replaceAll('\\b', '\\y');
 /** Every colour a text names, in our words. */
 export const coloursIn = (text: string): string[] => COLOURS.filter(([, re]) => re.test(text)).map(([name]) => name);
 /** The same names applied to what a shop calls its colour. */
@@ -52,6 +54,8 @@ const BARE = /^(t-?shirts?|tees?|shirts?|polos?|knitwear|knits?|sweaters?|jacket
 const singular = (w: string): string => (/[^s]s$/i.test(w) && w.length > 4 && !/^(slacks|khakis)$/i.test(w) ? w.slice(0, -1) : w);
 const BODY = new RegExp(`^(${BODY_WORD}|size|cm|mm|lb|lbs|kg|ft|feet|foot|inch|inches|pounds?|years?|old)$`, 'i');
 
+/** True for a word that describes many pieces without being written on them. */
+export const isDescription = (w: string): boolean => KNOWN.test(w);
 const understands = (w: string): boolean => KNOWN.test(w) || KIND_OF.test(w) || !!categoryFrom(w);
 
 const USED = /\b(?:pre[- ]?(?:owned|loved|worn)|second[- ]?hand|used|thrift(?:ed)?|resale|vintage(?![- ](?:wash|washed|fit|style|inspired|look|feel)))\b/i;

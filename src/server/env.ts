@@ -11,6 +11,8 @@ const schema = z.object({
   DATABASE_CA: z.string().default('').transform((s) => s.replaceAll('\\n', '\n').trim()),
   FORMA_RETRIEVE_SECRET: z.string().min(32),
   FORMA_SITE_URL: address,
+  /** Sent by Vercel with the daily call that renews the stores' lists. Without it nobody can start that round. */
+  CRON_SECRET: z.string().min(32).optional(),
   /** Only for a project that still signs its tokens with a shared secret. */
   SUPABASE_JWT_SECRET: z.string().min(32).optional(),
 }).refine((e) => !!e.DATABASE_CA || isLocal(e.DATABASE_URL), { path: ['DATABASE_CA'], message: 'Needed to check the certificate of a database on another computer', when: () => true });

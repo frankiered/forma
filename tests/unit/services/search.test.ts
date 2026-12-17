@@ -59,7 +59,9 @@ describe('what the page reader is told', () => {
   test('is nothing about your body, your size, your wardrobe or your account', async () => {
     const s = await search('navy tee for my 96 cm chest and 79 cm waist, size M, under $80, write to someone@example.test');
     const sent = JSON.stringify((await job(s.job.id))!.payload);
-    expect(sent).toMatch(/navy/);
+    // Not even the words: the lists of the garment are read whole.
+    expect(JSON.parse(sent)).toEqual({ garment: 'tshirt', lists: expect.any(Array), pages: [] });
+    expect(sent).not.toMatch(/navy/);
     const garments = (example as { garments: { name: string; brand: string }[] }).garments.flatMap((g) => [g.name, g.brand]);
     for (const word of ['96', '79', 'chest', 'waist', '"M"', 'someone@', me.claims.userId, me.claims.email, ...garments]) expect(sent, word).not.toContain(word);
     // The same goes for the words that are kept.

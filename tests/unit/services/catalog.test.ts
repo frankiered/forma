@@ -1,0 +1,155 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
+import type { CategoryId } from '@/domain/categories';
+import type { ListedPiece } from '@/retailers/contract';
+import type { Db } from '@/server/db/db';
+import { toRow } from '@/server/search/catalog';
+import { finishJobs, jobsToAsk } from '@/server/services/jobs';
+import { getSearch, startSearch } from '@/server/services/search';
+import { importSeed } from '@/server/services/seed';
+import { getPreferences, updatePreferences } from '@/server/services/settings';
+import { searchFilters } from '@/contract/v1';
+import example from '../../../seed/example-seed.json';
+import { openTestDatabase, type Person, type TestDatabase } from './support/database';
+import { IDEAL, measured, page } from './support/things';
+
+let database: TestDatabase;
+let me: Person;
+beforeAll(async () => { database = await openTestDatabase(); }, 60_000);
+afterAll(() => database.close());
+beforeEach(async () => {
+  me = await database.person();
+  await database.admin.query('delete from shops.pieces');
+  await database.admin.query('delete from shops.lists');
+});
+
+const reader = <T>(text: string, params: unknown[]) => database.as('service_role', null, async (db: Db) => (await db.query<{ r: T }>(`select ${text} as r`, params))[0]!.r);
+const piece = (title: string, over: Partial<ListedPiece> = {}): ListedPiece => ({
+  url: `https://www.jamesperse.com/products/${title.toLowerCase().replace(/\W+/g, '-')}`, title, brand: 'James Perse', category: 'trousers', imageUrl: 'https://cdn.example/a.jpg', currency: 'USD', text: '',
+  variants: ['30', '32'].map((size) => ({ colour: 'Navy', size, price: 120, availability: 'in_stock' })), ...over,
+});
+const colour = (name: string, price = 120): Partial<ListedPiece> => ({ variants: [{ colour: name, size: '32', price, availability: 'in_stock' }] });
+const keep = (store: string, garment: CategoryId, pieces: ListedPiece[] | null, message = '') => reader<number>('public.save_list($1, $2, $3::jsonb, $4)', [store, garment, pieces && JSON.stringify(pieces.map((p, i) => toRow(p, i))), message]);
+/** Every store that can be searched for this garment was read just now. */
+const allFresh = (garment: CategoryId) => database.admin.query("insert into shops.lists (store, garment, pieces, read_at) select s, $1, 1, now() from unnest($2::text[]) s on conflict (store, garment) do update set read_at = now()", [garment, STORES]);
+const STORES = ['jamesperse', 'buckmason', 'alo', 'apc', 'bananarepublic', 'boggi', 'clubmonaco', 'cuts', 'endclothing', 'everlane', 'jcrew', 'lucafaloni', 'nn07', 'orlebarbrown', 'piniparma', 'ragandbone', 'shopbop', 'ssense', 'sunspel', 'theoutnet', 'tomford', 'trueclassic', 'uniqlo', 'vince', 'vuori', 'zegna'];
+const search = (text: string) => me.run((db) => startSearch(db, text, searchFilters.parse({})));
+const titles = (s: { live: { title: string }[] }) => s.live.map((h) => h.title);
+
+describe('the shared shelf', () => {
+  test('is read by people who are signed in, and written by the page reader only', async () => {
+    await keep('jamesperse', 'trousers', [piece('Field Pant')]);
+    expect(await me.run((db) => db.query('select url from shops.pieces'))).toHaveLength(1);
+    for (const sql of ["insert into shops.lists (store, garment) values ('x', 'y')", 'delete from shops.pieces', "update shops.pieces set words = ''", "select public.save_list('jamesperse', 'trousers', '[]')", "select public.save_page('https://x.example/', '{}')", "select public.recent_lists('trousers', 1)"]) {
+      await expect(me.run((db) => db.query(sql)), sql).rejects.toThrow(/permission denied/);
+    }
+    await expect(database.as('anon', null, (db) => db.query('select * from shops.pieces'))).rejects.toThrow(/permission denied/);
+    await database.admin.query('delete from auth.sessions where id = $1', [me.claims.sessionId]);
+    await expect(me.run((db) => db.query('select url from shops.pieces'))).rejects.toThrow();
+  });
+  test('has no column that could name a person', async () => {
+    const columns = await database.admin.query<{ name: string }>("select column_name as name from information_schema.columns where table_schema = 'shops'");
+    expect(columns.map((c) => c.name).filter((n) => /owner|user|email|search|job/.test(n))).toEqual([]);
+  });
+  test('a new list replaces the old one, and a failure or an empty answer takes nothing away', async () => {
+    const left = async () => (await database.admin.query<{ t: string }>("select piece->>'title' as t from shops.pieces order by place")).map((r) => r.t);
+    await keep('jamesperse', 'trousers', [piece('One'), piece('Two')]);
+    await keep('jamesperse', 'trousers', [piece('Two'), piece('Three')]);
+    expect(await left()).toEqual(['Two', 'Three']);
+    await keep('jamesperse', 'trousers', null, 'The shop took too long to answer.');
+    await keep('jamesperse', 'trousers', []);
+    expect(await left()).toEqual(['Two', 'Three']);
+    expect(await database.admin.query('select pieces from shops.lists')).toEqual([{ pieces: 2 }]);
+    await keep('buckmason', 'trousers', [piece('Four', { url: 'https://www.buckmason.com/products/four' })]);
+    expect(await left()).toHaveLength(3);
+  });
+});
+
+describe('a search', () => {
+  test('answers at once from what is known, with price, sizes and stock, and asks nobody', async () => {
+    await keep('jamesperse', 'trousers', [piece('Navy Field Pant'), piece('Olive Field Pant', colour('Olive')), piece('Cotton Jacket', { category: 'jacket' })]);
+    await allFresh('trousers');
+    const s = await search('navy pants under $200');
+    expect(s.job).toMatchObject({ status: 'done', kind: 'search' });
+    expect(s.live).toMatchObject([{ title: 'Navy Field Pant', store: { id: 'jamesperse', name: 'James Perse' }, priceFrom: 120, currency: 'USD', sizesInStock: ['30', '32'], availability: 'in_stock', match: 'confirmed', checkedAt: expect.any(String) }]);
+    expect(await me.run(jobsToAsk)).toEqual([]);
+  });
+  test('shows what is known and has only the missing or old lists read again', async () => {
+    await allFresh('jacket');
+    await keep('jamesperse', 'jacket', [piece('Suede Jacket', { category: 'jacket' })]);
+    await database.admin.query("update shops.lists set read_at = now() - interval '3 days', tried_at = now() - interval '3 days' where store = 'jamesperse'");
+    await database.admin.query("update shops.lists set read_at = null, tried_at = now() where store = 'sunspel'");
+    const s = await search('jacket');
+    expect([s.job.status, titles(s)]).toEqual(['queued', ['Suede Jacket']]);
+    const [job] = await database.admin.query<{ payload: { garment: string; lists: string[] } }>('select payload from app.jobs where id = $1', [s.job.id]);
+    // Sunspel was tried a moment ago without success, so it is left in peace.
+    expect(job!.payload).toMatchObject({ garment: 'jacket', lists: ['jamesperse'] });
+  });
+  test('shows new pieces while the reader is still at work, and is finished when the reader is', async () => {
+    const s = await search('jacket');
+    const { lease } = await reader<{ lease: string }>("public.claim_job($1, 'edge')", [s.job.id]);
+    expect(titles(await me.run((db) => getSearch(db, s.job.id)))).toEqual([]);
+    await keep('jamesperse', 'jacket', [piece('Suede Jacket', { category: 'jacket' })]);
+    const during = await me.run((db) => getSearch(db, s.job.id));
+    expect([during.job.status, titles(during)]).toEqual(['running', ['Suede Jacket']]);
+    await reader('public.complete_job($1, $2, $3::jsonb)', [s.job.id, lease, JSON.stringify({ products: [], unverified: [], messages: ['Sunspel could not be read.'] })]);
+    const after = await me.run(async (db) => { await finishJobs(db); return getSearch(db, s.job.id); });
+    expect([after.job.status, titles(after)]).toEqual(['done', ['Suede Jacket']]);
+    expect(after.messages).toContain('Sunspel could not be read.');
+  });
+  test('puts the pieces that carry the words first, and leaves out those that have none of them', async () => {
+    const jacket = (title: string, text = '') => piece(title, { category: 'jacket', text });
+    await keep('jamesperse', 'jacket', [jacket('Cotton Jacket'), jacket('Cafe Racer', 'Made of soft leather.'), jacket('Leather Biker Jacket'), jacket('Wool Coat')]);
+    await allFresh('jacket');
+    expect(titles(await search('leather biker jacket'))).toEqual(['Leather Biker Jacket', 'Cafe Racer']);
+    // Nobody sells it, so the nearest there is, and the screen says what was asked.
+    expect(titles(await search('velvet jacket'))).toHaveLength(4);
+    expect((await search('velvet jacket')).messages.join(' ')).toContain('No piece mentions velvet');
+  });
+  test('mixes the stores, in the order each store gives', async () => {
+    await keep('jamesperse', 'trousers', ['A', 'B', 'C'].map((t) => piece(`${t} Pant`)));
+    await keep('buckmason', 'trousers', ['D', 'E'].map((t) => piece(`${t} Pant`, { url: `https://www.buckmason.com/products/${t}` })));
+    await allFresh('trousers');
+    expect(titles(await search('pants')).map((t) => t[0])).toEqual(['D', 'A', 'E', 'B', 'C']);
+  });
+  test('a store that was named is the only one, and a color is understood in the store’s words', async () => {
+    await keep('jamesperse', 'trousers', [piece('Black Pant', colour('Black')), piece('Ecru Pant', colour('Ecru'))]);
+    await keep('buckmason', 'trousers', [piece('Ivory Pant', { url: 'https://www.buckmason.com/products/i', ...colour('Ivory') })]);
+    await allFresh('trousers');
+    expect(titles(await search('cream pants')).sort()).toEqual(['Ecru Pant', 'Ivory Pant']);
+    expect(titles(await search('cream pants from Buck Mason'))).toEqual(['Ivory Pant']);
+  });
+  test('offline mode asks nobody and shows only your own', async () => {
+    await keep('jamesperse', 'trousers', [piece('Navy Pant')]);
+    await me.run(async (db) => updatePreferences(db, { version: (await getPreferences(db)).version, offline: true }));
+    const s = await search('pants');
+    expect([s.job.status, s.live]).toEqual(['done', []]);
+  });
+});
+
+describe('the fit', () => {
+  const tee = (title: string) => piece(title, { category: 'tshirt', ...{ variants: [{ colour: 'Navy', size: 'M', price: 60, availability: 'in_stock' }] } });
+  const full = Object.entries(IDEAL).map(([f, cm]) => measured(f, cm));
+  const everlane = (title: string) => ({ ...tee(title), url: `https://www.everlane.com/products/${title.toLowerCase().replace(/\W+/g, '-')}`, brand: 'Everlane' });
+  beforeEach(() => me.run((db) => importSeed(db, example)));
+
+  test('is worked out from the piece’s own page once it was read, for everybody after that', async () => {
+    await keep('everlane', 'tshirt', [everlane('Plain Tee'), everlane('Good Tee')]);
+    await allFresh('tshirt');
+    const s = await search('navy tee');
+    // Everlane publishes measurements, and only on the page of each piece. So these two pages are read next.
+    const [job] = await database.admin.query<{ payload: { lists: string[]; pages: string[] } }>('select payload from app.jobs where id = $1', [s.job.id]);
+    expect([s.job.status, job!.payload.lists, job!.payload.pages.length]).toEqual(['queued', [], 2]);
+    const good = page({ retailer: 'everlane', url: everlane('Good Tee').url, title: 'Good Tee', brand: 'Everlane', measurements: full, fetchedAt: new Date().toISOString() });
+    expect(await reader<boolean>('public.save_page($1, $2::jsonb)', [good.url, JSON.stringify(good)])).toBe(true);
+    await reader('public.save_page($1, null)', [everlane('Plain Tee').url]);
+    const again = await search('navy tee under $90');
+    expect(again.job.status).toBe('done');
+    expect(again.live[0]).toMatchObject({ title: 'Good Tee', closestSize: 'M', priceFrom: 60 });
+    expect(again.live[0]!.verdict).not.toBe('insufficient');
+  });
+  test('the page reader is told addresses and a garment, and no word of the request', async () => {
+    const s = await search('navy tee for my 96 cm chest, size M, under $80');
+    const [job] = await database.admin.query<{ payload: object }>('select payload from app.jobs where id = $1', [s.job.id]);
+    for (const word of ['96', 'chest', '"M"', 'navy', me.claims.userId, me.claims.email]) expect(JSON.stringify(job!.payload), word).not.toContain(word);
+  });
+});

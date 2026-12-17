@@ -1,10 +1,13 @@
 import { createHash } from 'node:crypto';
 import type { z } from 'zod';
 import { searchFilters, type Job, type SearchHit, type SearchState } from '@/contract/v1';
-import { STORE_MANIFESTS } from '@/retailers';
+import { list } from '@/domain/words';
+import { STORE_MANIFESTS, storeById } from '@/retailers';
+import type { StoreManifest } from '@/retailers/contract';
 import type { Db } from '../db/db';
 import { camel, insert, lock } from '../db/rows';
 import type { ParsedProduct } from '../import/types';
+import { askedWords, byWords, dueLists, fromCatalog } from '../search/catalog';
 import { readEntry, understood } from '../search/entry';
 import { matchFilters } from '../search/filters';
 import { planSearch, type SearchPlan } from '../search/plan';
@@ -13,12 +16,14 @@ import { factsOf, hitFrom, rankHits, searchHits } from '../search/rank';
 import { evaluateProduct, storeOf } from './analysis';
 import { checkLimits, getJob, jobView, queueImport, untaken, type JobRow } from './jobs';
 import { scoring, type Scoring } from './predictions';
+import type { SearchWork } from './ports';
 import { gone } from './problem';
 import { listProducts, resolveSizes, sizeName, type Product } from './products';
 import { searchResult } from './results';
 import { getPreferences } from './settings';
 
-type Live = Pick<SearchState, 'messages'> & { hits: SearchHit[]; unverified: { url: string; title: string; reason: string }[] };
+/** What a web search found, already matched and scored. Pieces from the stores' lists are not kept here: they are looked up again, so their price and stock are today's. */
+type Live = Pick<SearchState, 'messages'> & { hits: SearchHit[]; unverified: { url: string; title: string; reason: string }[]; /** Nobody was asked, so only the person's own products count. */ ownOnly?: boolean };
 interface Row { id: string; text: string; filters: z.output<typeof searchFilters>; query: ShoppingQuery; live: Live | null; createdAt: string; updatedAt: string }
 
 /** A stored product in the shape that every page reader produces, so search, matching and scoring see one kind of thing. */
@@ -48,7 +53,40 @@ function savedHits(products: Product[], query: ShoppingQuery, ctx: Scoring, like
   }), { likedBrands });
 }
 
-/** Saved matches come back at once. The job then looks at the stores, and knows nothing about the person who asked. */
+const MOST_SHOWN = 60;
+const MOST_OPENED = 12;
+const MOST_OPENED_PER_STORE = 3;
+const measured = (m: StoreManifest | undefined) => !!m && ['verified', 'partial'].includes(m.capabilities.measurements.status) && m.retrieval.includes('http');
+
+/** Everything the stores' lists hold for this request, matched, scored and in order. `toOpen` are pages that would tell how the best of them fit. */
+async function shelf(db: Db, query: ShoppingQuery, ctx: Scoring, likedBrands: string[], stores: string[]): Promise<{ hits: SearchHit[]; messages: string[]; toOpen: string[] }> {
+  if (!query.clear || !stores.length) return { hits: [], messages: [], toOpen: [] };
+  const { pieces, missing, unheard } = byWords(await fromCatalog(db, query, stores), query);
+  const fitting = pieces.flatMap((p) => {
+    const match = matchFilters(factsOf(p.product), query);
+    return match.status === 'excluded' ? [] : [{ ...p, match }];
+  });
+  // Without measurements there is nothing to work out, and most pieces have none yet.
+  const rated = fitting.map((p) => ({ ...p, hit: { ...hitFrom(p.product, p.match), ...(p.product.measurements.length || p.product.bodyRanges.length ? score(p.product, ctx) : { verdict: 'insufficient' as const, closestSize: null }) } }));
+  const behind = new Map(rated.map((p) => [p.product.url, missing(p)]));
+  const hits = rankHits(rated.map((p) => p.hit), { likedBrands, behind });
+
+  const byUrl = new Map(rated.map((p) => [p.product.url, p]));
+  const opened = new Map<string, number>();
+  const toOpen = (query.category === 'tshirt' ? hits.slice(0, MOST_SHOWN) : []).filter((h) => {
+    const n = opened.get(h.store?.id ?? '') ?? 0;
+    if (byUrl.get(h.url)!.opened || n >= MOST_OPENED_PER_STORE || h.availability === 'out_of_stock' || !measured(storeById(h.store?.id ?? ''))) return false;
+    opened.set(h.store!.id, n + 1);
+    return true;
+  }).slice(0, MOST_OPENED).map((h) => h.url);
+  const messages = [
+    ...(unheard.length && hits.length ? [`No piece mentions ${list(unheard)}${unheard.length === askedWords(query).telling.length ? ', so these are the nearest there are' : ''}.`] : []),
+    ...(hits.length > MOST_SHOWN ? [`${hits.length} pieces fit. These are the ${MOST_SHOWN} that fit best, so add a color, a price or a store to see others.`] : []),
+  ];
+  return { hits: hits.slice(0, MOST_SHOWN), messages, toOpen };
+}
+
+/** Answers from what is known. Lists that are missing or old are read again in the background, and so are pages that tell how the best pieces fit. */
 export async function startSearch(db: Db, text: string, filters: z.output<typeof searchFilters>): Promise<SearchState> {
   const found = readEntry(text);
   if (found.kind === 'url') return viewOf(db, await queueImport(db, { url: found.url, via: 'search', fresh: false }), null);
@@ -60,16 +98,23 @@ export async function startSearch(db: Db, text: string, filters: z.output<typeof
   const dedupeKey = `search:${createHash('sha256').update(JSON.stringify(query)).digest('hex')}`;
   const [open] = (await db.query("select * from jobs where dedupe_key = $1 and status in ('queued', 'running', 'waiting')", [dedupeKey])).map((r) => camel<JobRow>(r));
   if (open) return getSearch(db, open.id);
-  const idle = !query.clear ? 'Nothing was searched' : preferences.offline ? 'Offline mode is on, so only your own products were searched' : null;
-  if (!idle) await checkLimits(db);
+
+  const ownOnly = !query.clear ? 'Nothing was searched' : preferences.offline ? 'Offline mode is on, so only your own products were searched' : null;
+  const lists = ownOnly ? [] : await dueLists(db, query.category, plan.ask);
+  const pages = ownOnly ? [] : (await shelf(db, query, await scoring(db), preferences.brands, plan.ask)).toOpen;
+  const words = !ownOnly && webSearchIsOn() ? { query: forStores(query), domains: plan.domains } : undefined;
+  const work: SearchWork | null = lists.length || pages.length || words ? { garment: query.category, lists, pages, ...(words ? { words } : {}) } : null;
+  if (work) await checkLimits(db);
   const [job] = await insert<JobRow>(db, 'jobs', [{
     kind: 'search', via: 'search', dedupeKey,
-    ...(idle ? { status: 'done', message: idle, appliedAt: new Date().toISOString() } : { status: 'queued', message: 'Waiting to search the stores', payload: { query: forStores(query), plan } }),
+    ...(work ? { status: 'queued', message: lists.length ? `Looking at ${lists.length} ${lists.length === 1 ? 'store' : 'stores'}` : 'Looking closer at the best pieces', payload: work } : { status: 'done', message: ownOnly ?? 'Search finished', appliedAt: new Date().toISOString() }),
   }]);
   // The words are kept without the personal details that were taken out of them.
-  await insert(db, 'searches', [{ id: job!.id, text: query.removed.length ? describe(query) : text, filters, query, live: idle ? { hits: [], unverified: [], messages: [] } : null }]);
+  await insert(db, 'searches', [{ id: job!.id, text: query.removed.length ? describe(query) : text, filters, query, live: work ? null : { hits: [], unverified: [], messages: [], ownOnly: !!ownOnly } }]);
   return getSearch(db, job!.id);
 }
+/** The service itself is set up with its key on the page reader. This says that it is there, so that a search waits for it. */
+const webSearchIsOn = (): boolean => process.env.FORMA_WEB_SEARCH === 'on';
 const describe = (q: ShoppingQuery): string => [...q.colours, ...q.composition, ...q.fitWords, ...q.terms, q.category, ...q.brands, ...q.sizes].join(' ').slice(0, 200) || 'A search';
 
 /** Matches, scores and orders what a job has found. Only the API can, because the job never had the size or the garments. */
@@ -100,12 +145,14 @@ async function viewOf(db: Db, job: Job, row: Row | null, partial: unknown = null
   if (!row) return { job, understood: { ...searchFilters.parse({}), category: 'tshirt', fitWords: [] }, saved: [], live: [], unverified: [], openAtStore: [], messages: [] };
   const [ctx, products, { brands: likedBrands }] = [await scoring(db), await listProducts(db), await getPreferences(db)];
   const plan: SearchPlan = planSearch(row.query, STORE_MANIFESTS, { likedBrands });
-  const live: Live = row.live ?? (partial ? await liveFrom(db, row.query, partial, ctx).catch(() => null) : null) ?? { hits: [], unverified: [], messages: [] };
+  const web: Live = row.live ?? (partial ? await liveFrom(db, row.query, partial, ctx).catch(() => null) : null) ?? { hits: [], unverified: [], messages: [] };
+  const known = web.ownOnly ? { hits: [], messages: [] } : await shelf(db, row.query, ctx, likedBrands, plan.ask);
+  const live = web.hits.length ? rankHits([...known.hits, ...web.hits], { likedBrands }).slice(0, MOST_SHOWN) : known.hits;
   // Something found earlier may have been saved, or deleted, since then.
   const saved = new Map(products.flatMap((p) => (p.canonicalUrl ? [[p.canonicalUrl, p.id] as const] : [])));
   return {
-    job, understood: understood(row.query), saved: savedHits(products, row.query, ctx, likedBrands), live: live.hits.map((h) => ({ ...h, store: h.store ?? storeOf('', h.url), productId: saved.get(h.url) ?? null })),
-    unverified: live.unverified.map((u) => ({ ...u, store: storeOf('', u.url) })), openAtStore: plan.openAtStore, messages: [...new Set([...requestMessages(row.query), ...plan.messages, ...live.messages])],
+    job, understood: understood(row.query), saved: savedHits(products, row.query, ctx, likedBrands), live: live.map((h) => ({ ...h, store: h.store ?? storeOf('', h.url), productId: saved.get(h.url) ?? null })),
+    unverified: web.unverified.map((u) => ({ ...u, store: storeOf('', u.url) })), openAtStore: plan.openAtStore, messages: [...new Set([...requestMessages(row.query), ...plan.messages, ...known.messages, ...web.messages])],
   };
 }
 

@@ -1,13 +1,18 @@
+import type { CategoryId } from '@/domain/categories';
+import { storesWithLists } from '@/server/search/catalog';
 import { webSearch, type SearchProvider } from '@/server/search/providers';
 import type { SearchJobResult } from '@/server/services/ports';
-import type { Job, Queue } from './jobs';
+import type { Catalog, Job, Queue } from './jobs';
 import { createEdgeNet, type EdgeNet, type EdgeOptions } from './net';
 import { readPage } from './read';
-import { search, searchPart, type Part, type PartResult } from './search';
+import { doPart, search, type Part, type PartResult } from './search';
 
 const BEAT_MS = 20_000;
 /** Longer than a slow shop needs, and well within the time the platform gives a request. */
 const PART_MS = 45_000;
+/** The round comes once a day, at a time that may shift by an hour. */
+const REFRESH_HOURS = 20;
+const REFRESHED_AT_ONCE = 6;
 /** Reading takes up to a third of a second and 70 MB of memory for each megabyte, and a function has 2 s and 256 MB. A page of 3 MB fits, one of 6 MB does not. See docs/operations/limits.md. */
 const PAGE_BYTES = 4_000_000;
 const SEARCH_BYTES = 4_000_000;
@@ -22,15 +27,15 @@ export interface RunOptions extends PartOptions {
 export type Running = Map<Job, SearchJobResult>;
 const NOTHING: SearchJobResult = { products: [], unverified: [], messages: [] };
 
-/** One store of a search. It knows no job, so it can be done by any copy of this function. */
-export async function runPart(part: Part, signal: AbortSignal, o: PartOptions = {}, found?: (soFar: PartResult, message: string) => Promise<void>): Promise<PartResult> {
+/** One part of a search. It knows no job, so any copy of this function can do it. */
+export async function runPart(part: Part, catalog: Catalog, signal: AbortSignal, o: PartOptions = {}): Promise<PartResult> {
   const net = (o.makeNet ?? createEdgeNet)({ signal, budgetBytes: SEARCH_BYTES });
-  const { providers } = part.services && o.tavilyKey ? await webSearch({ tavilyKey: o.tavilyKey }, o.request ?? fetch) : { providers: [] as SearchProvider[] };
-  return searchPart(part, { net, providers, signal, found });
+  const { providers } = 'words' in part && o.tavilyKey ? await webSearch({ tavilyKey: o.tavilyKey }, o.request ?? fetch) : { providers: [] as SearchProvider[] };
+  return doPart(part, { net, catalog, providers, signal });
 }
 
 /** Takes one job from the queue to its end. Returns a line for the log: never an address, and the shop's name only when its page had no product. */
-export async function run(id: string, queue: Queue, o: RunOptions = {}): Promise<string> {
+export async function run(id: string, queue: Queue & Catalog, o: RunOptions = {}): Promise<string> {
   const job = await queue.claim(id);
   if (!job) return 'nothing to do';
   const stop = new AbortController();
@@ -39,11 +44,12 @@ export async function run(id: string, queue: Queue, o: RunOptions = {}): Promise
   const beat = setInterval(() => void queue.beat(job).then((ours) => ours || stop.abort(), () => undefined), o.beatMs ?? BEAT_MS);
   try {
     if (job.kind === 'search') {
-      const { query, plan } = job.payload;
-      const result = await search(query, plan ?? { ask: job.payload.stores ?? [], openAtStore: [], domains: [], messages: [] }, {
-        services: !!o.tavilyKey, signal: stop.signal,
-        // A single part has progress to show, so it stays here. With several, each gets its own time and memory.
-        part: (p, found) => (found || !o.elsewhere ? runPart(p, stop.signal, o, found) : o.elsewhere(p, AbortSignal.any([stop.signal, AbortSignal.timeout(PART_MS)]))),
+      const result = await search(job.payload, {
+        signal: stop.signal,
+        part: (p) => {
+          const signal = AbortSignal.any([stop.signal, AbortSignal.timeout(PART_MS)]);
+          return (o.elsewhere ?? ((part, until) => runPart(part, queue, until, o)))(p, signal);
+        },
         found: async (soFar, message) => {
           o.running?.set(job, soFar);
           if (!(await queue.progress(job, soFar, message).catch(() => true))) stop.abort();
@@ -71,13 +77,31 @@ export async function run(id: string, queue: Queue, o: RunOptions = {}): Promise
 
 /**
  * The platform warns before it ends a worker that used up its time. One worker does several jobs, so the page in hand need not be the heavy one:
- * the queue gives it one more try in a fresh worker. A search keeps what it found.
+ * the queue gives it one more try in a fresh worker. What a search has read is on the shelf already, so it ends there.
  */
 export async function leave(queue: Queue, running: Running): Promise<void> {
   await Promise.allSettled([...running].map(([job, soFar]) => {
-    const found = soFar.products.length + soFar.unverified.length > 0;
-    if (job.kind === 'search' && (found || job.attempt > 1)) return queue.complete(job, { ...soFar, messages: [...soFar.messages, 'The search ran out of time, so some pages were not read.'] });
+    if (job.kind === 'search') return queue.complete(job, { ...soFar, messages: [...soFar.messages, 'The search ran out of time, so some stores were not read. Search again to go on.'] });
     if (job.attempt > 1) return queue.fail(job, 'needs_page', 'This page is too heavy to read automatically. Open the page yourself and share it.');
     return queue.fail(job, 'network', 'Reading was cut off, so it is tried once more.');
   }));
+}
+
+/**
+ * The daily round: reads the lists of one garment that are getting old, then hands the next garment on. One after the other, so that no store
+ * ever gets two requests at once. Nobody waits for it.
+ */
+export async function refresh(garments: CategoryId[], catalog: Catalog, o: { part(p: Part): Promise<PartResult>; next(garments: CategoryId[]): Promise<void> }): Promise<string> {
+  const [garment, ...rest] = garments;
+  if (!garment) return 'nothing to refresh';
+  const recent = await catalog.recent(garment, REFRESH_HOURS);
+  const waiting = storesWithLists(garment).filter((s) => !recent.includes(s));
+  const total = waiting.length;
+  let read = 0;
+  const work = async (): Promise<void> => {
+    for (let store = waiting.shift(); store; store = waiting.shift()) await o.part({ list: { store, garment } }).then((r) => void (r.kept && read++), () => undefined);
+  };
+  await Promise.all(Array.from({ length: REFRESHED_AT_ONCE }, work));
+  if (rest.length) await o.next(rest);
+  return `${garment}: ${read} of ${total} lists`;
 }

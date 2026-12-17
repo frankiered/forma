@@ -1,11 +1,12 @@
 import { list } from '@/domain/words';
-import { adapterFor, storeById } from '@/retailers';
-import type { StoreAdapter, StoreManifest } from '@/retailers/contract';
+import type { CategoryId } from '@/domain/categories';
+import type { StoreManifest } from '@/retailers/contract';
+import { listsGarment } from './catalog';
 import { storeNames } from './names';
 import type { ShoppingQuery } from './query';
 
 export interface SearchPlan {
-  /** Ids of the stores that are asked for links. */
+  /** Ids of the stores whose own lists can answer this. */
   ask: string[];
   /** The stores' own search pages, for the person to open. */
   openAtStore: { store: { id: string; name: string }; url: string }[];
@@ -13,18 +14,8 @@ export interface SearchPlan {
   domains: string[];
   messages: string[];
 }
-/** Each of these gets a small request of its own, a few at a time. */
-const MOST_ASKED = 20;
 const MOST_LINKS = 8;
 const GROUPS: StoreManifest['group'][] = ['core', 'everyday', 'premium', 'multibrand', 'resale'];
-
-export type AdapterOf = (id: string) => StoreAdapter | undefined;
-/** A store whose record does not allow requests has no `discover` here, whatever code exists for it. */
-export const registryAdapter: AdapterOf = (id) => {
-  const store = storeById(id);
-  return store && adapterFor(new URL(store.home));
-};
-
 
 /** Short, because a shop's own search finds little with many words. */
 function wordsFor(q: ShoppingQuery, ownBrandOnly: boolean): string {
@@ -40,14 +31,14 @@ function searchLink(m: StoreManifest, text: string): string | null {
   return url.protocol === 'https:' && m.hosts.some((h) => url.hostname === h || url.hostname.endsWith(`.${h}`)) ? url.href : null;
 }
 
-/** Picks a few stores for one request: some that may be asked, and links to their own search for the rest. Liked brands only change the order here. */
-export function planSearch(q: ShoppingQuery, stores: StoreManifest[], { adapterOf = registryAdapter, likedBrands = [] }: { adapterOf?: AdapterOf; likedBrands?: string[] } = {}): SearchPlan {
+/** Picks the stores for one request: those whose lists are known here, and links to their own search for others. Liked brands only change the order here. */
+export function planSearch(q: ShoppingQuery, stores: StoreManifest[], { lists = listsGarment, likedBrands = [] }: { lists?: (m: StoreManifest, garment: CategoryId) => boolean; likedBrands?: string[] } = {}): SearchPlan {
   const plan: SearchPlan = { ask: [], openAtStore: [], domains: [], messages: [] };
   if (!q.clear) return plan;
 
   const brandOf = new Map(storeNames(stores).map((n) => [n.id, n]));
   const isBrand = (m: StoreManifest, brands: string[]) => !brandOf.get(m.id)!.many && brands.some((b) => b.toLowerCase() === brandOf.get(m.id)!.brand.toLowerCase());
-  const mayAsk = (m: StoreManifest) => ['verified', 'partial'].includes(m.capabilities.discovery.status) && !!adapterOf(m.id)?.discover;
+  const mayAsk = (m: StoreManifest) => lists(m, q.category);
   const sells = (m: StoreManifest) => q.condition === 'any' || m.condition === 'mixed' ? q.condition !== 'new' : m.condition === q.condition;
 
   const named = stores.filter((m) => q.stores.includes(m.id));
@@ -55,9 +46,7 @@ export function planSearch(q: ShoppingQuery, stores: StoreManifest[], { adapterO
   const score = (m: StoreManifest) => (isBrand(m, q.brands) ? 0 : 100) + (isBrand(m, likedBrands) ? 0 : 50) + (mayAsk(m) ? 0 : 20) + (m.searchUrl ? 0 : 10) + GROUPS.indexOf(m.group);
   const pool = (q.stores.length ? named : open).map((m) => ({ m, s: score(m) })).sort((a, b) => a.s - b.s).map((x) => x.m);
 
-  // The lists that the stores publish, and that Forma can read, are their tees.
-  const tees = q.category === 'tshirt';
-  if (tees) plan.ask = pool.filter(mayAsk).slice(0, MOST_ASKED).map((m) => m.id);
+  plan.ask = pool.filter(mayAsk).map((m) => m.id);
   for (const m of pool) {
     const url = searchLink(m, wordsFor(q, !brandOf.get(m.id)!.many));
     if (url && plan.openAtStore.length < MOST_LINKS) plan.openAtStore.push({ store: { id: m.id, name: m.name }, url });
@@ -67,10 +56,6 @@ export function planSearch(q: ShoppingQuery, stores: StoreManifest[], { adapterO
 
   const unknown = q.stores.filter((id) => !named.some((m) => m.id === id));
   if (unknown.length) plan.messages.push('One of the stores you picked is not in Forma’s list.');
-  if (!tees) {
-    plan.messages.push(`Forma looks for tees by itself, and for nothing else yet. ${plan.openAtStore.length ? 'Use the links to search at the stores, then share' : 'Open a store yourself, and share'} the piece you like.`);
-    return plan;
-  }
   const closed = named.filter((m) => !mayAsk(m));
   // Only where nothing else is left to do. A store that was asked needs no link.
   const missing = closed.filter((m) => !searchLink(m, ''));

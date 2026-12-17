@@ -34,6 +34,8 @@ export interface ShopifyLists {
   sizes?: Record<string, string>;
   /** Leaves out what does not belong, such as clothes for women in a mixed collection. */
   only?: (product: ListedProduct) => boolean;
+  /** The garment by the shop's own types or tags, where words in a title mislead. Null leaves it to the words. */
+  kind?: (product: ListedProduct) => CategoryId | null;
 }
 /** A product in a collection's public file. It differs from the file of a single product: prices are text, and pictures are objects. */
 export interface ListedProduct {
@@ -62,7 +64,7 @@ function shopifyLists(o: Options, l: ShopifyLists): StoreLists {
   function piece(p: ListedProduct, wanted: CategoryId): ListedPiece | null {
     if (!p.handle || !/^[\p{L}\d_-]+$/u.test(p.handle) || o.lists?.only?.(p) === false) return null;
     const [title, type] = [plain(p.title), plain(p.product_type)];
-    const kind = categoryFrom(title) ?? categoryFrom(type);
+    const kind = l.kind?.(p) ?? categoryFrom(title) ?? categoryFrom(type);
     if (!title || (kind ? kind !== wanted : NOT_A_GARMENT.test(`${title} ${type}`))) return null;
     const names = (p.options ?? []).map((x) => (x.name ?? '').toLowerCase());
     const description = plain(p.body_html, 4000);

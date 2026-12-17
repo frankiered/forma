@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from 'vitest';
 import type { SearchHit } from '@/contract/v1';
 import { searchHit } from '@/contract/v1';
 import { STORE_MANIFESTS, adapterFor } from '@/retailers';
-import type { CapabilityStatus, StoreAdapter, StoreManifest } from '@/retailers/contract';
+import type { StoreManifest } from '@/retailers/contract';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import { discover, readCandidates } from '@/server/search/discover';
 import { readEntry } from '@/server/search/entry';
@@ -23,16 +23,10 @@ const ask = (text: string): ShoppingQuery => {
   if (e.kind !== 'request') throw new Error('expected a request');
   return e.query;
 };
-const store = (id: string, over: Partial<StoreManifest> & { discovery?: CapabilityStatus } = {}): StoreManifest => {
-  const { discovery = 'untested', ...rest } = over;
+const store = (id: string, over: Partial<StoreManifest> = {}): StoreManifest => {
   const base = STORE_MANIFESTS[0]!;
-  return { ...base, id, name: id.toUpperCase(), group: 'core', hosts: [`${id}.example`], home: `https://www.${id}.example`, condition: 'new', retrieval: ['http'], searchUrl: `https://www.${id}.example/search?q={q}`, capabilities: { ...base.capabilities, discovery: { status: discovery, note: '', checkedAt: null } }, ...rest };
+  return { ...base, id, name: id.toUpperCase(), group: 'core', hosts: [`${id}.example`], home: `https://www.${id}.example`, condition: 'new', retrieval: ['http'], searchUrl: `https://www.${id}.example/search?q={q}`, ...over };
 };
-const adapter = (id: string, found: StoreAdapter['discover'] = async () => [{ url: `https://www.${id}.example/tee`, title: `${id} tee` }]): StoreAdapter => ({
-  id, label: id.toUpperCase(), matches: (u) => u.hostname.endsWith(`${id}.example`), canonical: (u) => `https://${u.host}${u.pathname}`, parse: () => { throw new Error('not used'); }, discover: found,
-});
-/** Stands in for the registry: an adapter by store id. */
-const by = (...list: StoreAdapter[]) => (id: string) => list.find((a) => a.id === id);
 const net = (pages: Record<string, string | Error>) => {
   const calls: string[] = [];
   const n: Net = {
@@ -49,38 +43,34 @@ const net = (pages: Record<string, string | Error>) => {
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 describe('choosing stores', () => {
-  const many = Array.from({ length: 30 }, (_, i) => store(`shop${i}`, { discovery: 'verified' }));
-  test('a small set, never all of them', () => {
-    const plan = planSearch(ask('navy cotton tee'), many, { adapterOf: (id) => adapter(id) });
-    expect(plan.ask.length).toBe(20);
+  /** Says which stores have a list of the garment. */
+  const having = (...ids: string[]) => ({ lists: (m: StoreManifest) => ids.includes(m.id) });
+  test('every store with a list of the garment counts, and the links stay few', () => {
+    const many = Array.from({ length: 30 }, (_, i) => store(`shop${i}`));
+    const plan = planSearch(ask('navy cotton tee'), many, { lists: () => true });
+    expect(plan.ask).toHaveLength(30);
     expect(plan.openAtStore.length).toBe(8);
     expect(plan.domains.length).toBeLessThanOrEqual(8);
   });
-  test('only stores that allow it, and have code for it, are asked', () => {
-    const stores = [store('a', { discovery: 'verified' }), store('b', { discovery: 'blocked' }), store('c', { discovery: 'verified' }), store('d', { discovery: 'partial' }), store('e', { discovery: 'untested' }), store('f', { discovery: 'verified' })];
-    const plan = planSearch(ask('navy tee'), stores, { adapterOf: by(adapter('a'), adapter('b'), { ...adapter('c'), discover: undefined }, adapter('d'), adapter('e')) });
-    expect(plan.ask).toEqual(['a', 'd']);
+  test('the garment decides', () => {
+    const lists = (m: StoreManifest, garment: string) => (m.id === 'a' ? garment === 'tshirt' : true);
+    expect(planSearch(ask('navy tee'), [store('a'), store('b')], { lists }).ask).toEqual(['a', 'b']);
+    expect(planSearch(ask('black pants'), [store('a'), store('b')], { lists }).ask).toEqual(['b']);
   });
   test('a named store is the only one', () => {
-    const plan = planSearch({ ...ask('navy tee'), stores: ['b'] }, [store('a', { discovery: 'verified' }), store('b', { discovery: 'blocked' })], { adapterOf: by(adapter('a'), adapter('b')) });
+    const plan = planSearch({ ...ask('navy tee'), stores: ['b'] }, [store('a'), store('b')], having('a'));
     expect(plan.ask).toEqual([]);
     expect(plan.openAtStore.map((o) => o.store.id)).toEqual(['b']);
     expect(plan.messages.join(' ')).toMatch(/cannot search B/);
   });
   test('a store without a search address is named, not guessed', () => {
-    const plan = planSearch({ ...ask('navy tee'), stores: ['b'] }, [store('b', { searchUrl: null })]);
+    const plan = planSearch({ ...ask('navy tee'), stores: ['b'] }, [store('b', { searchUrl: null })], having());
     expect(plan.openAtStore).toEqual([]);
     expect(plan.messages.join(' ')).toBe('Forma cannot search B by itself. Open it yourself and share the product page.');
   });
-  test('only tees are looked for, and any other garment says so at once', () => {
-    const plan = planSearch(ask('white linen shirt'), [store('a', { discovery: 'verified' })], { adapterOf: by(adapter('a')) });
-    expect(plan.ask).toEqual([]);
-    expect(plan.openAtStore).toHaveLength(1);
-    expect(plan.messages).toEqual(['Forma looks for tees by itself, and for nothing else yet. Use the links to search at the stores, then share the piece you like.']);
-  });
-  test('a store that is asked is never called impossible to search', () => {
-    const picked = ['a', 'b', 'c'].map((id) => store(id, { discovery: id === 'a' ? 'verified' : 'blocked', ...(id === 'b' ? {} : { searchUrl: null }) }));
-    const plan = planSearch({ ...ask('navy tee'), stores: ['a', 'b', 'c'] }, picked, { adapterOf: by(adapter('a')) });
+  test('a store that can be searched is never called impossible to search', () => {
+    const picked = ['a', 'b', 'c'].map((id) => store(id, id === 'b' ? {} : { searchUrl: null }));
+    const plan = planSearch({ ...ask('navy tee'), stores: ['a', 'b', 'c'] }, picked, having('a'));
     expect(plan.messages).toEqual(['Forma cannot search B and C by itself. Open the search at the store instead. Open C yourself and share the product page.']);
   });
   test('the link carries the shopping words, escaped, and stays at the store', () => {
@@ -107,19 +97,18 @@ describe('choosing stores', () => {
     expect(plan.openAtStore.map((o) => o.store.id)).toEqual(['b', 'a']);
     expect(JSON.stringify(plan)).not.toMatch(/liked/i);
   });
-  test('when nothing can be read automatically it says so', () => expect(planSearch(ask('navy tee'), [store('a')]).messages.join(' ')).toMatch(/No store .* searched automatically/));
-  test('a request nobody understands opens nothing', () => expect(planSearch(ask('asdf qwer'), [store('a', { discovery: 'verified' })], { adapterOf: by(adapter('a')) })).toMatchObject({ ask: [], openAtStore: [], domains: [] }));
+  test('when nothing can be read automatically it says so', () => expect(planSearch(ask('navy tee'), [store('a')], having()).messages.join(' ')).toMatch(/No store .* searched automatically/));
+  test('a request nobody understands opens nothing', () => expect(planSearch(ask('asdf qwer'), [store('a')], having('a'))).toMatchObject({ ask: [], openAtStore: [], domains: [] }));
   test('without a link it does not point at links', () => {
-    const bare = planSearch(ask('navy tee'), [{ ...store('z', { discovery: 'blocked' }), searchUrl: null }], { adapterOf: () => undefined });
+    const bare = planSearch(ask('navy tee'), [store('z', { searchUrl: null })], having());
     expect(bare.messages.join(' ')).toMatch(/paste the address/i);
     expect(bare.messages.join(' ')).not.toMatch(/use the links/i);
   });
   test('the real list gives a valid plan', () => {
     const plan = planSearch(ask('navy cotton tee under $80'), STORE_MANIFESTS);
-    expect(plan.ask.length).toBe(18);
-    // Their records say that the online reader cannot use their lists.
+    // The shop refuses the online reader, so its list is never used.
     expect(plan.ask).not.toContain('abercrombie');
-    expect(plan.ask).not.toContain('zegna');
+    expect(plan.ask).toContain('jamesperse');
     expect(plan.openAtStore.length).toBeLessThanOrEqual(8);
     for (const o of plan.openAtStore) expect(new URL(o.url).protocol).toBe('https:');
   });
@@ -128,67 +117,58 @@ describe('choosing stores', () => {
     expect(everyone.length).toBeGreaterThan(0);
     for (const m of everyone) {
       expect(m.retrieval).toContain('http');
-      expect(adapterFor(new URL(m.home)).discover).toBeTypeOf('function');
+      expect(adapterFor(new URL(m.home)).lists?.categories).toContain('tshirt');
     }
   });
 });
 
-describe('finding links', () => {
-  const stores = ['a', 'b'].map((id) => store(id, { discovery: 'verified' }));
+describe('finding links with a search service', () => {
   const q = ask('navy tee');
   const { n } = net({});
+  const service = (id: string, search: SearchProvider['search'] = async () => [{ url: `https://www.${id}.example/tee`, title: `${id} tee` }]): SearchProvider => ({ id, label: id.toUpperCase(), supports: () => true, search });
+  const find = (providers: SearchProvider[], o: { net?: Net; signal?: AbortSignal } = {}) => discover(q, [], { net: n, providers, ...o });
   test('several sources, each address once', async () => {
-    const extra: SearchProvider = { id: 'x', label: 'X search', supports: () => true, search: async () => [{ url: 'https://www.a.example/tee?utm_source=x', title: 'again' }, { url: 'https://other.example/tee', title: 'Other' }] };
-    const adapters = [adapter('a'), adapter('b')];
-    const r = await discover(q, planSearch(q, stores, { adapterOf: by(...adapters) }), { net: n, adapterOf: by(...adapters), providers: [extra] });
+    const r = await find([service('a'), service('b'), service('x', async () => [{ url: 'https://www.a.example/tee?utm_source=x', title: 'again' }, { url: 'https://other.example/tee', title: 'Other' }])]);
     expect(r.candidates.map((c) => c.url)).toEqual(['https://www.a.example/tee', 'https://www.b.example/tee', 'https://other.example/tee']);
     expect(r).toMatchObject({ partial: false, cancelled: false, messages: [] });
   });
-  test('one store that fails does not lose the others', async () => {
+  test('one that fails does not lose the others', async () => {
     for (const error of [new FetchProblem('timeout', 'The shop took too long to answer.'), new TypeError('secret detail')]) {
-      const adapters = [adapter('a', async () => { throw error; }), adapter('b')];
-      const r = await discover(q, planSearch(q, stores, { adapterOf: by(...adapters) }), { net: n, adapterOf: by(...adapters) });
+      const r = await find([service('a', async () => { throw error; }), service('b')]);
       expect(r.candidates).toHaveLength(1);
       expect(r.partial).toBe(true);
       expect(r.messages[0]).toMatch(/^A could not be searched/);
       expect(r.messages.join(' ')).not.toContain('secret detail');
     }
   });
-  test('a store can only offer its own pages, and no private address', async () => {
-    const adapters = [adapter('a', async () => [{ url: 'https://evil.example/x', title: '' }, { url: 'http://127.0.0.1/admin', title: '' }, { url: 'javascript:alert(1)', title: '' }, { url: 'https://www.a.example/ok', title: 'ok' }])];
-    const r = await discover(q, planSearch(q, [stores[0]!], { adapterOf: by(...adapters) }), { net: n, adapterOf: by(...adapters) });
+  test('no private address is offered', async () => {
+    const r = await find([service('a', async () => [{ url: 'http://127.0.0.1/admin', title: '' }, { url: 'javascript:alert(1)', title: '' }, { url: 'https://www.a.example/ok', title: 'ok' }])]);
     expect(r.candidates.map((c) => c.url)).toEqual(['https://www.a.example/ok']);
   });
   test('a title keeps no price or stock claim', async () => {
-    const adapters = [adapter('a', async () => [{ url: 'https://www.a.example/x', title: 'Navy Tee - $45.00 USD | In Stock, 30% off' }])];
-    const r = await discover(q, planSearch(q, [stores[0]!], { adapterOf: by(...adapters) }), { net: n, adapterOf: by(...adapters) });
-    expect(r.candidates[0]!.title).toBe('Navy Tee');
+    expect((await find([service('a', async () => [{ url: 'https://www.a.example/x', title: 'Navy Tee - $45.00 USD | In Stock, 30% off' }])])).candidates[0]!.title).toBe('Navy Tee');
   });
   test('a hostile title is cleaned quickly', async () => {
     const at = Date.now();
-    const adapters = [adapter('a', async () => ['-'.repeat(190) + 'x', `${'- '.repeat(95)}x`, '$'.repeat(5000), '1'.repeat(5000), '<b>'.repeat(3000)].map((title, i) => ({ url: `https://www.a.example/${i}`, title })))];
-    expect((await discover(q, planSearch(q, [stores[0]!], { adapterOf: by(...adapters) }), { net: n, adapterOf: by(...adapters) })).candidates).toHaveLength(5);
+    const titles = ['-'.repeat(190) + 'x', `${'- '.repeat(95)}x`, '$'.repeat(5000), '1'.repeat(5000), '<b>'.repeat(3000)];
+    expect((await find([service('a', async () => titles.map((title, i) => ({ url: `https://www.a.example/${i}`, title })))])).candidates).toHaveLength(5);
     expect(Date.now() - at).toBeLessThan(1500);
   });
-  test('stores and services get the shopping words only', async () => {
+  test('services get the shopping words only', async () => {
     const seen: ShoppingQuery[] = [];
     const extra = { body: { chest: 'planted-body' }, wardrobe: ['planted-tee'], notes: 'planted-note', photos: ['planted-photo'] };
-    const personal: ShoppingQuery = { ...ask('navy tee size M for a 96 cm chest 77'), ...extra };
-    const keep = async (_: Net, query: ShoppingQuery) => { seen.push(query); return []; };
-    const provider: SearchProvider = { id: 'x', label: 'X', supports: () => true, search: async (query) => { seen.push(query); return []; } };
-    const adapters = [adapter('a', keep)];
-    await discover(personal, planSearch(personal, [stores[0]!], { adapterOf: by(...adapters) }), { net: n, adapterOf: by(...adapters), providers: [provider] });
-    expect(seen).toHaveLength(2);
+    await discover({ ...ask('navy tee size M for a 96 cm chest 77'), ...extra }, [], { net: n, providers: [service('x', async (query) => { seen.push(query); return []; })] });
+    expect(seen).toHaveLength(1);
     expect(JSON.stringify(seen)).not.toMatch(/96|77|chest|"M"|planted/);
   });
   test('cancelling returns what is there and asks for nothing more', async () => {
     const stop = new AbortController();
-    const adapters = [adapter('a'), adapter('b', (m) => { setTimeout(() => stop.abort(), 5); return new Promise((done) => setTimeout(() => done(m.get('https://www.b.example/late').then(() => [])), 60_000)); })];
-    const r = await discover(q, planSearch(q, stores, { adapterOf: by(...adapters) }), { net: n, adapterOf: by(...adapters), signal: stop.signal });
+    const slow = service('b', (_, m) => { setTimeout(() => stop.abort(), 5); return new Promise((done) => setTimeout(() => done(m.get('https://www.b.example/late').then(() => [])), 60_000)); });
+    const r = await find([service('a'), slow], { signal: stop.signal });
     expect(r.cancelled).toBe(true);
     expect(r.candidates.map((c) => c.url)).toEqual(['https://www.a.example/tee']);
     const { n: quiet, calls } = net({});
-    await discover(q, planSearch(q, stores, { adapterOf: by(...adapters) }), { net: quiet, adapterOf: by(...adapters), signal: AbortSignal.abort() });
+    await find([service('a'), slow], { net: quiet, signal: AbortSignal.abort() });
     expect(calls).toEqual([]);
   });
 });

@@ -4,7 +4,6 @@ import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
-import { parseRequest } from '@/server/search/query';
 import type { PageResult, SearchJobResult } from '@/server/services/ports';
 import { BOT_CHECK, genericPage } from '../../fixtures/retailers';
 import { openTestDatabase, type Person, type TestDatabase } from '../services/support/database';
@@ -30,14 +29,14 @@ let progress: SearchJobResult[] = [];
 let keepsProgress = true;
 let said: string[] = [];
 /** What the function sent to itself. */
-let parts: { part: { ask: string[]; pages: number } }[] = [];
+let parts: { part: { list?: { store: string; garment: string }; pages?: string[] } }[] = [];
 /** How many of those requests end because the platform stopped their worker. */
 let cutOff = 0;
 const pages = new Map<string, Page>();
 const html = (body: string, status = 200, headers = {}): Page => (r) => r.writeHead(status, { 'content-type': 'text/html', ...headers }).end(body);
 const json = (body: unknown) => html(JSON.stringify(body), 200, { 'content-type': 'application/json' });
 
-const CASTS: Record<string, string> = { p_job: 'uuid', p_lease: 'uuid', p_result: 'jsonb', p_lease_seconds: 'integer', p_retry_after_seconds: 'integer' };
+const CASTS: Record<string, string> = { p_pieces: 'jsonb', p_page: 'jsonb', p_hours: 'integer', p_job: 'uuid', p_lease: 'uuid', p_result: 'jsonb', p_lease_seconds: 'integer', p_retry_after_seconds: 'integer' };
 /** Answers like Supabase's data API: named arguments in, one JSON value out, only for the key it knows. */
 async function rpc(name: string, request: RequestInit): Promise<Response> {
   if (new Headers(request.headers).get('apikey') !== KEY) return Response.json({}, { status: 401 });
@@ -49,7 +48,7 @@ async function rpc(name: string, request: RequestInit): Promise<Response> {
   }
   const keys = Object.keys(args);
   const sql = `select to_jsonb(public.${name}(${keys.map((k, i) => `${k} => $${i + 1}::${CASTS[k] ?? 'text'}`).join(', ')})) as out`;
-  const rows = await db.as('service_role', null, (d) => d.query<{ out: unknown }>(sql, keys.map((k) => (k === 'p_result' ? JSON.stringify(args[k]) : args[k]))));
+  const rows = await db.as('service_role', null, (d) => d.query<{ out: unknown }>(sql, keys.map((k) => (CASTS[k] === 'jsonb' && args[k] !== null ? JSON.stringify(args[k]) : args[k]))));
   return Response.json(rows[0]?.out ?? null);
 }
 
@@ -72,6 +71,7 @@ beforeAll(async () => {
       if (cutOff-- > 0) return Promise.resolve(Response.json({ code: 'WORKER_LIMIT' }, { status: 546 }));
       return handler(new Request(url, init));
     }
+    if (url.href === `${PROJECT}/functions/v1/retrieve`) return handler(new Request(url, init));
     if (url.origin === PROJECT) return rpc(url.pathname.split('/').at(-1)!, init);
     return real(`http://127.0.0.1:${port}${url.pathname}${url.search}`, { ...init, headers: { ...(init.headers as Record<string, string>), 'x-test-host': url.host } });
   });
@@ -123,6 +123,7 @@ async function queue(kind: string, url: string | null, payload: object = {}): Pr
   const [row] = await db.admin.query<{ id: string }>('insert into app.jobs (owner_id, kind, url, payload) values ($1, $2, $3, $4) returning id', [owner.claims.userId, kind, url, JSON.stringify(payload)]);
   return row!.id;
 }
+const pending = () => work;
 const look = async (id: string) => (await db.admin.query<Row>('select status, code, message, result, retry_at, attempts from app.jobs where id = $1', [id]))[0]!;
 async function finish(id: string): Promise<Row> {
   expect((await ask({ jobId: id })).status).toBe(202);
@@ -136,7 +137,7 @@ describe('who may call it', () => {
   test.each([[''], [SECRET.slice(0, -1)], [`${SECRET}x`], [SECRET.toUpperCase()]])('a wrong secret', async (secret) => expect((await ask({ jobId: crypto.randomUUID() }, secret)).status).toBe(401));
   test('other methods and bodies', async () => {
     expect((await ask(null, SECRET, 'GET')).status).toBe(405);
-    for (const body of [null, {}, { jobId: 'x' }, { jobId: "1' or 1=1" }, [], 'text', { jobId: 'x'.repeat(3000) }, { part: {} }, { part: { query: {}, ask: ['a', 'b'], domains: [], services: false, pages: 3 } }]) expect((await ask(body)).status).toBe(400);
+    for (const body of [null, {}, { jobId: 'x' }, { jobId: "1' or 1=1" }, [], 'text', { jobId: 'x'.repeat(3000) }, { part: {} }, { part: { list: { store: 'jamesperse', garment: 'hats' } } }, { part: { pages: ['http://127.0.0.1/'] } }, { part: { pages: [] } }, { part: { list: { store: 'a', garment: 'polo' }, pages: ['https://a.example/'] } }]) expect((await ask(body)).status).toBe(400);
     expect((await ask({ jobId: 'x'.repeat(30_000) })).status).toBe(400);
     expect(work).toEqual([]);
   });
@@ -258,130 +259,116 @@ describe('importing a page', () => {
 });
 
 describe('searching', () => {
-  const query = { ...parseRequest('navy cotton tee'), clear: true };
-  const plan = { ask: ['jamesperse'], openAtStore: [], domains: [], messages: [] };
-
-  test('a store that refuses requests is not asked', async () => {
-    const row = await finish(await queue('search', null, { query, plan: { ...plan, ask: ['zara'] } }));
-    expect([row.status, row.result, hits]).toEqual(['done', { products: [], unverified: [], messages: [] }, []]);
+  const shop = 'www.jamesperse.com';
+  const product = (title: string, over = {}) => ({ title, handle: title.toLowerCase().replaceAll(' ', '-'), product_type: 'Pants', body_html: '<p>100% cotton</p>', images: [{ src: 'https://cdn.example/a.jpg' }], options: [{ name: 'Color' }, { name: 'Size' }], variants: [{ option1: 'Navy', option2: '32', price: '120.00', available: true }], ...over });
+  const collections = { trousers: ['mens-pants-denim', 'mens-pants-track-pants-joggers'], jacket: ['mens-jackets-outerwear'] };
+  const sells = (garment: keyof typeof collections, ...products: object[]) => { for (const c of collections[garment]) pages.set(`${shop}/collections/${c}/products.json?limit=150`, json({ products })); };
+  const work = (over: object = {}) => ({ garment: 'trousers', lists: ['jamesperse'], pages: [], ...over });
+  const shelf = async () => (await db.admin.query<{ url: string; garment: string; price: string; piece: { title: string }; page: { title: string } | null; page_at: unknown }>('select * from shops.pieces order by place')).map((r) => ({ ...r, title: r.piece.title }));
+  beforeEach(async () => {
+    await db.admin.query('delete from shops.pieces');
+    await db.admin.query('delete from shops.lists');
   });
 
-  const shop = 'www.jamesperse.com';
-  const tees = (...names: string[]) => {
-    pages.set(`${shop}/collections/mens-t-shirts/products.json?limit=30`, json({ products: names.map((n) => ({ handle: n, title: n })) }));
-    for (const n of names) pages.set(`${shop}/products/${n}.js`, json({ title: `${n} Tee`, type: 'T-Shirt', description: '100% cotton', options: [{ name: 'Color' }, { name: 'Size' }], variants: [{ id: 1, option1: n.split('-')[0], option2: 'M', price: 9500, available: true }] }));
-  };
-  const titles = (r: unknown) => (r as SearchJobResult).products.map((p) => p.title);
-
-  test('reads the pages, hands over what it has after each one, and scores nothing', async () => {
-    tees('navy-one', 'red-two', 'navy-three', 'navy-four');
-    pages.set(`${shop}/products/navy-three.js`, html('no', 403));
-    const row = await finish(await queue('search', null, { query, plan }));
-    const result = row.result as SearchJobResult;
-    expect([row.status, titles(result).sort()]).toEqual(['done', ['navy-four Tee', 'navy-one Tee']]);
-    expect(result.unverified).toEqual([{ url: `https://${shop}/products/navy-three`, title: 'navy-three', reason: expect.stringContaining('does not let this tool read') }]);
-    expect(result.messages).toEqual(['1 page was read and did not match your filters.']);
-    expect(Object.keys(result).sort()).toEqual(['messages', 'products', 'unverified']);
-    expect(progress).toHaveLength(4);
-    expect(progress.map((p) => p.products.length + p.unverified.length).at(-1)).toBe(3);
+  test('puts a store’s whole list on the shelf with one request for each collection', async () => {
+    sells('trousers', product('Field Pant'), product('Golf Pant'), product('Field Jacket', { product_type: 'Outerwear' }));
+    const row = await finish(await queue('search', null, work()));
+    expect([row.status, row.result]).toEqual(['done', { products: [], unverified: [], messages: [] }]);
+    expect(await shelf()).toMatchObject([{ title: 'Field Pant', garment: 'trousers', price: '120', url: `https://${shop}/products/field-pant` }, { title: 'Golf Pant' }]);
+    expect(hits.filter((h) => h.includes('/collections/'))).toHaveLength(2);
+    expect(parts).toEqual([{ part: { list: { store: 'jamesperse', garment: 'trousers' } } }]);
   }, 15_000);
-
-  test('reads no more than eight pages, and works without the function that keeps progress', async () => {
-    keepsProgress = false;
-    tees(...Array.from({ length: 11 }, (_, i) => `navy-${i}`));
-    const row = await finish(await queue('search', null, { query, plan }));
-    expect(hits.filter((h) => h.endsWith('.js'))).toHaveLength(8);
-    expect(titles(row.result)).toHaveLength(8);
-    expect((row.result as SearchJobResult).messages).toEqual([]);
-    expect(calls.filter((c) => c === 'progress_job')).toHaveLength(1);
-    expect(row.message).not.toContain('went wrong');
-  }, 30_000);
-
-  test('several stores are asked in separate requests, and one that breaks costs only its own results', async () => {
-    tees('navy-one', 'red-two', 'navy-three', 'navy-four', 'grey-five');
-    const row = await finish(await queue('search', null, { query, plan: { ...plan, ask: ['jamesperse', 'buckmason'] } }));
-    const result = row.result as SearchJobResult;
-    expect(parts.map((p) => p.part.ask)).toEqual([['jamesperse'], ['buckmason']]);
-    expect([row.status, titles(result).sort()]).toEqual(['done', ['navy-four Tee', 'navy-one Tee', 'navy-three Tee']]);
-    expect(result.messages).toEqual([expect.stringContaining('Buck Mason could not be searched'), '2 pages were read and did not match your filters.']);
-    expect(progress).toHaveLength(2);
-  }, 20_000);
-  test('a piece comes with its price and measurements, because its own page is read too', async () => {
-    tees('navy-one');
-    pages.set(`${shop}/products/navy-one`, html('<script>Shopify.currency = {"active":"USD","rate":"1.0"}; Shopify.country = "US";</script><h1>navy-one Tee</h1>'));
-    const row = await finish(await queue('search', null, { query, plan }));
-    expect((row.result as SearchJobResult).products[0]!.variants[0]).toMatchObject({ price: 95, currency: 'USD' });
+  test('a store that fails is named, and what was known before stays', async () => {
+    sells('trousers', product('Field Pant'));
+    await finish(await queue('search', null, work()));
+    for (const c of collections.trousers) pages.set(`${shop}/collections/${c}/products.json?limit=150`, html('no', 403));
+    const row = await finish(await queue('search', null, work()));
+    expect((row.result as SearchJobResult).messages).toEqual(['James Perse could not be read this time. What was known before is still shown.']);
+    expect(await shelf()).toHaveLength(1);
+    expect(await db.admin.query('select message from shops.lists')).toEqual([{ message: expect.stringContaining('does not let this tool read') }]);
   }, 15_000);
   test('a store whose worker was stopped gets one more try, and no third', async () => {
-    tees('navy-one');
-    const two = { query, plan: { ...plan, ask: ['jamesperse', 'buckmason'] } };
+    sells('trousers', product('Field Pant'));
     cutOff = 1;
-    const row = await finish(await queue('search', null, two));
-    expect(titles(row.result)).toEqual(['navy-one Tee']);
-    expect(parts.map((p) => p.part.ask[0]).sort()).toEqual(['buckmason', 'jamesperse', 'jamesperse']);
+    await finish(await queue('search', null, work()));
+    expect([parts.length, (await shelf()).length]).toEqual([2, 1]);
     parts = [];
     cutOff = 9;
-    const none = (await finish(await queue('search', null, two))).result as SearchJobResult;
-    expect([none.products, none.messages.sort()]).toEqual([[], ['Buck Mason could not be searched this time.', 'James Perse could not be searched this time.']]);
-    expect(parts).toHaveLength(4);
-  }, 20_000);
-  test('the navy pieces are opened before the others', async () => {
-    tees('red-one', 'grey-two', 'olive-three', 'navy-four');
-    await finish(await queue('search', null, { query, plan }));
-    expect(hits.filter((h) => h.includes('/products/'))[0]).toContain('navy-four');
+    const row = await finish(await queue('search', null, work()));
+    expect([row.status, parts.length]).toEqual(['done', 2]);
+    expect((row.result as SearchJobResult).messages[0]).toContain('James Perse could not be read this time');
   }, 15_000);
-
-  test('stops asking the shop once the person cancels', async () => {
-    tees('navy-one', 'navy-two', 'navy-three', 'navy-four', 'navy-five', 'navy-six');
-    const id = await queue('search', null, { query, plan });
-    const first = pages.get(`${shop}/products/navy-one.js`)!;
-    pages.set(`${shop}/products/navy-one.js`, async (r) => {
+  test('a store that does not let tools read, an unknown one, and a garment without a list cost nothing', async () => {
+    const row = await finish(await queue('search', null, work({ lists: ['zara', 'nobody'] })));
+    expect([row.status, hits, await shelf()]).toEqual(['done', [], []]);
+  });
+  test('an address that leads away from the store, or is no address, never gets on the shelf', async () => {
+    sells('trousers', product('Good Pant'), product('Bad Pant', { handle: '../../evil' }), product('Odd Pant', { handle: 'x"onerror=1' }), product('Dear Pant', { images: [{ src: 'javascript:alert(1)' }], variants: [{ option1: '<b>Navy</b>', option2: '32', price: '-5', available: true }] }));
+    await finish(await queue('search', null, work()));
+    const kept = await shelf();
+    expect(kept.map((p) => p.title)).toEqual(['Good Pant', 'Dear Pant']);
+    expect(kept[1]!.piece).toMatchObject({ imageUrl: null, variants: [{ colour: 'Navy', price: null }] });
+  }, 15_000);
+  test('opens the pages it was given, and keeps the whole product beside its line in the list', async () => {
+    sells('trousers', product('Field Pant'), product('Gone Pant'));
+    await finish(await queue('search', null, work()));
+    pages.set(`${shop}/products/field-pant.js`, json({ title: 'Field Pant', type: 'Pants', description: '100% cotton', options: [{ name: 'Size' }], variants: [{ id: 1, option1: '32', price: 12000, available: true }] }));
+    pages.set(`${shop}/products/field-pant`, html('<script>Shopify.currency = {"active":"USD","rate":"1.0"};</script><h1>Field Pant</h1>'));
+    parts = [];
+    await finish(await queue('search', null, work({ lists: [], pages: [`https://${shop}/products/field-pant`, `https://${shop}/products/gone-pant`] })));
+    const kept = await shelf();
+    expect(kept.map((p) => [p.page?.title ?? null, p.page_at !== null])).toEqual([['Field Pant', true], [null, true]]);
+    // Two pages of one store are one part, so the store never gets two requests at once.
+    expect(parts).toHaveLength(1);
+  }, 20_000);
+  test('stops asking once the person cancels', async () => {
+    sells('trousers', product('Field Pant'));
+    const id = await queue('search', null, work({ lists: ['jamesperse', 'sunspel', 'vince', 'boggi', 'cuts', 'nn07', 'jcrew', 'alo', 'apc', 'uniqlo'] }));
+    const first = pages.get(`${shop}/collections/mens-pants-denim/products.json?limit=150`)!;
+    pages.set(`${shop}/collections/mens-pants-denim/products.json?limit=150`, async (r) => {
       await db.admin.query("update app.jobs set status = 'cancelled', code = 'cancelled', lease = null, lease_until = null where id = $1", [id]);
       first(r);
     });
     const row = await finish(id);
-    expect([row.status, row.result]).toEqual(['cancelled', null]);
-    expect(hits.filter((h) => h.endsWith('.js')).length).toBeLessThan(6);
-  }, 15_000);
-
-  test('a search cut off before it found anything is tried once more', async () => {
+    // The work that was under way ends quietly, and does not call itself finished.
+    expect(row.status).toBe('cancelled');
+  }, 30_000);
+  test('a search that uses up its time ends with what is on the shelf', async () => {
     let answer: (() => void) | undefined;
-    pages.set(`${shop}/collections/mens-t-shirts/products.json?limit=30`, (r) => {
-      answer = () => html('late')(r);
-    });
-    const id = await queue('search', null, { query, plan });
+    pages.set(`${shop}/collections/mens-pants-denim/products.json?limit=150`, (r) => { answer = () => html('late')(r); });
+    const id = await queue('search', null, work());
     await ask({ jobId: id });
-    await vi.waitFor(() => expect(answer).toBeDefined(), 8000);
-    leave!();
-    await vi.waitFor(async () => expect((await look(id)).status).toBe('queued'));
-    answer!();
-    await Promise.all(work);
-    expect((await look(id)).result).toBeNull();
-  }, 15_000);
-
-  test('a search that uses up its time keeps what it found', async () => {
-    tees('navy-one', 'navy-two');
-    let answer: (() => void) | undefined;
-    pages.set(`${shop}/products/navy-two.js`, (r) => {
-      answer = () => html('late')(r);
-    });
-    const id = await queue('search', null, { query, plan });
-    await ask({ jobId: id });
-    await vi.waitFor(() => expect(progress).toHaveLength(1), 8000);
     await vi.waitFor(() => expect(answer).toBeDefined(), 8000);
     leave!();
     await vi.waitFor(async () => expect((await look(id)).status).toBe('done'));
     answer!();
-    await Promise.all(work);
-    const row = await look(id);
-    expect(titles(row.result)).toEqual(['navy-one Tee']);
-    expect((row.result as SearchJobResult).messages).toContain('The search ran out of time, so some pages were not read.');
-  }, 20_000);
+    await Promise.all(pending());
+    expect(((await look(id)).result as SearchJobResult).messages.join(' ')).toContain('ran out of time');
+  }, 15_000);
 
-  test('a store that cannot be searched is named, and the search still ends', async () => {
-    const row = await finish(await queue('search', null, { query, plan }));
-    expect(row.status).toBe('done');
-    expect((row.result as SearchJobResult).messages.join(' ')).toContain('James Perse could not be searched.');
-    expect(hits.length).toBeGreaterThan(0);
+  describe('the daily round', () => {
+    const round = async (garments: unknown) => {
+      const r = await ask({ refresh: garments });
+      // Each garment hands on to the next, so more work may appear while the first is awaited.
+      for (let n = -1; n !== pending().length;) {
+        n = pending().length;
+        await Promise.all(pending());
+      }
+      return r.status;
+    };
+    test('reads every list that is getting old, one garment after the other, and leaves fresh ones alone', async () => {
+      sells('trousers', product('Field Pant'));
+      sells('jacket', product('Field Jacket', { product_type: 'Outerwear' }));
+      expect(await round(['trousers', 'jacket'])).toBe(202);
+      expect((await shelf()).map((p) => p.title).sort()).toEqual(['Field Jacket', 'Field Pant']);
+      const asked = parts.filter((p) => p.part.list?.store === 'jamesperse').map((p) => p.part.list!.garment);
+      expect(asked).toEqual(['trousers', 'jacket']);
+      parts = [];
+      await round(['trousers', 'jacket']);
+      expect(parts.filter((p) => p.part.list?.store === 'jamesperse')).toEqual([]);
+    }, 60_000);
+    test('refuses anything that is not a garment', async () => {
+      for (const refresh of [[], ['hats'], 'tshirt', { a: 1 }, Array(20).fill('tshirt')]) expect((await ask({ refresh })).status).toBe(400);
+    });
   });
 });

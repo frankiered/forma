@@ -6,7 +6,6 @@ import { checkAddress } from '../net/check';
 import { FetchProblem, type Net } from '../net/problem';
 import { matchFilters } from './filters';
 import { promising } from './promising';
-import { registryAdapter, type AdapterOf, type SearchPlan } from './plan';
 import type { Candidate, SearchProvider } from './providers';
 import { forStores, type ShoppingQuery } from './query';
 import { factsOf, notMatched } from './rank';
@@ -34,18 +33,15 @@ const nameOnly = (title: string): string => plain(title.slice(0, 300))
 
 export interface Discovery { candidates: Candidate[]; messages: string[]; partial: boolean; cancelled: boolean }
 
-/** Collects links from the planned stores and search services. One that fails is named, and the others still count. */
-export async function discover(query: ShoppingQuery, plan: SearchPlan, o: { net: Net; adapterOf?: AdapterOf; providers?: SearchProvider[]; signal?: AbortSignal }): Promise<Discovery> {
+/** Collects links from the web search services that are set up. One that fails is named, and the others still count. */
+export async function discover(query: ShoppingQuery, domains: string[], o: { net: Net; providers: SearchProvider[]; signal?: AbortSignal }): Promise<Discovery> {
   const q = forStores(query);
   const net = guarded(o.net, o.signal);
-  const sources = [
-    ...plan.ask.flatMap((id) => (o.adapterOf ?? registryAdapter)(id) ?? []).filter((a) => a.discover).map((a) => ({ label: a.label, run: () => a.discover!(net, q), owns: (url: URL) => a.matches(url) })),
-    ...(query.clear ? (o.providers ?? []) : []).filter((p) => p.supports(q)).map((p) => ({ label: p.label, run: () => p.search(q, net, { domains: plan.domains, signal: o.signal }), owns: () => true })),
-  ];
+  const sources = (query.clear ? o.providers : []).filter((p) => p.supports(q)).map((p) => ({ label: p.label, run: () => p.search(q, net, { domains, signal: o.signal }) }));
   const out: Discovery = { candidates: [], messages: [], partial: false, cancelled: false };
   const found = await Promise.all(sources.map(async (s) => {
     try {
-      return (await stoppable(o.signal, s.run)).map((c) => ({ ...c, owns: s.owns }));
+      return await stoppable(o.signal, s.run);
     } catch (error) {
       if (error instanceof Cancelled || o.signal?.aborted) out.cancelled = true;
       else {
@@ -60,7 +56,6 @@ export async function discover(query: ShoppingQuery, plan: SearchPlan, o: { net:
   for (const c of found.flat()) {
     try {
       const address = checkAddress(c.url);
-      if (!c.owns(address)) continue;
       const url = adapterFor(address).canonical(address);
       if (!kept.has(url)) kept.set(url, { url, title: nameOnly(c.title) });
     } catch { /* not a public page, so it is not offered at all */ }

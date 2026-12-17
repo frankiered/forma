@@ -1,99 +1,131 @@
-import type { ParsedProduct } from '@/server/import/types';
-import type { FetchResult, Net } from '@/server/net/problem';
+import { z } from 'zod';
+import { CATEGORY_IDS, type CategoryId } from '@/domain/categories';
 import { list } from '@/domain/words';
-import { storeById } from '@/retailers';
+import { adapterFor, storeById, storeFor } from '@/retailers';
+import type { ListedPiece } from '@/retailers/contract';
+import { toRow } from '@/server/search/catalog';
 import { discover, readCandidates } from '@/server/search/discover';
-import type { SearchPlan } from '@/server/search/plan';
 import type { SearchProvider } from '@/server/search/providers';
-import type { ShoppingQuery } from '@/server/search/query';
 import { notMatched } from '@/server/search/rank';
-import type { SearchJobResult } from '@/server/services/ports';
-import { describePage } from './read';
+import { FetchProblem, type FetchResult, type Net } from '@/server/net/problem';
+import type { PageResult, SearchJobResult, SearchWork } from '@/server/services/ports';
+import type { Catalog } from './jobs';
+import { describePage, readPage } from './read';
 
-const STORES_AT_ONCE = 6;
+const PARTS_AT_ONCE = 6;
 const PAGES_AT_ONCE = 3;
-/** About how many pages one search opens in all, shared between the stores. */
-const PAGES = 24;
 const MOST_PAGES = 8;
-const FEWEST_PAGES = 3;
-const MOST_PRODUCTS = 40;
 
-/** One store, or the search services. Small enough for one request: the platform gives each request 2 s of processor time and 256 MB. */
-export interface Part { query: ShoppingQuery; ask: string[]; domains: string[]; services: boolean; pages: number }
-/** `links` is how many pieces the store offered, and `dropped` how many pages were read and did not match. Both are added up over the stores before anything is said. */
-export type PartResult = SearchJobResult & { dropped: number; links: number; /** When a store offered nothing: what it sent, for the person who looks after Forma. */ about?: string };
-type Found = (soFar: SearchJobResult, message: string) => Promise<void>;
+/** One small piece of work. Each gets a request of its own, because the platform gives a request 2 s of processor time and 256 MB. */
+export type Part = { list: { store: string; garment: CategoryId } } | { pages: string[] } | { words: NonNullable<SearchWork['words']> };
+/** `about` says in a few words what a store sent when nothing could be read. It is for the person who looks after Forma. */
+export type PartResult = SearchJobResult & { kept: number; about?: string };
+const nothing = (): PartResult => ({ products: [], unverified: [], messages: [], kept: 0 });
 
-/** Finds the links of one store, then reads those that promise most, a few at a time. Whole pages, because the price, its currency and the measurements are often only there. */
-export async function searchPart(part: Part, o: { net: Net; providers: SearchProvider[]; signal: AbortSignal; found?(soFar: PartResult, message: string): Promise<void> }): Promise<PartResult> {
-  const { net, signal } = o;
-  const plan: SearchPlan = { ask: part.ask, openAtStore: [], domains: part.domains, messages: [] };
+const word = (max: number) => z.string().transform((s) => s.slice(0, max));
+const listed = z.object({
+  url: z.url({ protocol: /^https$/ }).max(2000), title: word(200).refine((t) => !!t.trim()), brand: word(80), category: z.enum(CATEGORY_IDS), imageUrl: z.url({ protocol: /^https$/ }).max(2000).nullable().catch(null), currency: z.string().regex(/^([A-Z]{3})?$/).catch(''),
+  composition: word(400).optional(), text: word(600).optional(),
+  variants: z.array(z.object({ colour: word(80), size: word(20), length: word(20).optional(), price: z.number().positive().max(1_000_000).nullable(), availability: z.enum(['in_stock', 'out_of_stock', 'unknown']) })).max(200),
+});
+/** Pages are written by strangers. A piece that makes no sense, or that points away from its store, is dropped and the others stay. */
+export const checked = (store: string, garment: CategoryId, pieces: ListedPiece[]): ListedPiece[] =>
+  pieces.slice(0, 300).flatMap((p) => {
+    const r = listed.safeParse(p);
+    return r.success && r.data.category === garment && storeFor(new URL(r.data.url))?.id === store ? [r.data] : [];
+  });
+
+async function readList(store: string, garment: CategoryId, net: Net, catalog: Catalog): Promise<PartResult> {
+  const out = nothing();
+  const home = storeById(store)?.home;
+  const lists = home ? adapterFor(new URL(home)).lists : undefined;
+  if (!lists?.categories.includes(garment)) return out;
   let last: FetchResult | undefined;
-  const watched: Net = { get: async (url, options) => (last = await net.get(url, options)) };
-  const links = await discover(part.query, plan, { net: watched, providers: o.providers, signal });
-  const out: PartResult = { products: [], unverified: [], messages: links.messages, dropped: 0, links: links.candidates.length };
-  if (!out.links && last) out.about = describePage(last).about;
-  // A page that did not fit beside the others may well fit alone, so this says what to do.
-  const heavy = (u: SearchJobResult['unverified'][number]) => (u.reason.startsWith('This was too much to read at once') ? { ...u, reason: 'Too heavy to read during a search. Paste its link to have it read on its own.' } : u);
-  const waiting = links.candidates.slice(0, Math.min(part.pages, MOST_PAGES));
-  const total = waiting.length;
-  let done = 0;
-
-  async function work(): Promise<void> {
-    for (let c = waiting.shift(); c && !signal.aborted; c = waiting.shift()) {
-      const r = await readCandidates(part.query, [c], { net, signal, limit: 1, light: false });
-      if (signal.aborted) return;
-      for (const p of r.products) if (!out.products.some((x) => x.url === p.url)) out.products.push(p);
-      out.unverified.push(...r.unverified.map(heavy));
-      if (r.messages.includes(notMatched(1))) out.dropped++;
-      done++;
-      await o.found?.({ ...out, products: [...out.products], unverified: [...out.unverified] }, `Looked at ${done} of ${total} pages`);
-    }
+  try {
+    const pieces = checked(store, garment, await lists.read({ get: async (url, options) => (last = await net.get(url, options)) }, garment));
+    out.kept = await catalog.saveList(store, garment, pieces.map(toRow));
+    if (!pieces.length && last) out.about = describePage(last).about;
+  } catch (error) {
+    const reason = error instanceof FetchProblem ? error.message : 'The list could not be understood.';
+    await catalog.saveList(store, garment, null, reason);
+    out.messages.push(reason);
   }
-  await Promise.all(Array.from({ length: PAGES_AT_ONCE }, work));
   return out;
 }
 
-const nameOf = (p: Part): string => (p.services ? 'The web search' : storeById(p.ask[0]!)?.name ?? p.ask[0]!);
-const worded = (r: PartResult): SearchJobResult => ({ products: r.products, unverified: r.unverified, messages: [...r.messages, ...(r.dropped ? [notMatched(r.dropped)] : [])] });
+/** Whole products from their own pages. They are kept for everyone, so the next search knows how they fit. */
+async function readPages(urls: string[], net: Net, catalog: Catalog): Promise<PartResult> {
+  const out = nothing();
+  for (const url of urls) {
+    if (!storeFor(new URL(url))) continue;
+    const r = await readPage(net, url, {});
+    const product: PageResult['product'] | null = r.ok ? { ...r.result.product, evidence: [], rejected: [] } : null;
+    await catalog.savePage(url, product);
+    if (product) out.kept++;
+  }
+  return out;
+}
 
-/**
- * Asks every planned store in a request of its own, a few at a time, and hands over what it has after each one. `part` does one of them.
- * A store that breaks costs only its own results. The API scores and orders everything.
- */
-export async function search(query: ShoppingQuery, plan: SearchPlan, o: { services: boolean; signal: AbortSignal; part(p: Part, found?: (soFar: PartResult, message: string) => Promise<void>): Promise<PartResult>; found: Found }): Promise<SearchJobResult> {
-  const sources = [...plan.ask.map((id) => ({ ask: [id], services: false })), ...(o.services ? [{ ask: [], services: true }] : [])];
-  const pages = Math.min(MOST_PAGES, Math.max(FEWEST_PAGES, Math.floor(PAGES / Math.max(1, sources.length))));
-  const parts: Part[] = sources.map((s) => ({ query, ...s, domains: s.services ? plan.domains : [], pages }));
-  // A single store shows its pages as they come in.
-  if (parts.length === 1) return worded(await o.part(parts[0]!, (soFar, message) => o.found(worded(soFar), message)));
+/** Links from a web search service, read a few at a time. Off unless somebody has set one up. */
+async function searchWeb({ query, domains }: NonNullable<SearchWork['words']>, net: Net, providers: SearchProvider[], signal: AbortSignal): Promise<PartResult> {
+  const links = await discover(query, domains, { net, providers, signal });
+  const out: PartResult = { ...nothing(), messages: links.messages };
+  const waiting = links.candidates.slice(0, MOST_PAGES);
+  let dropped = 0;
+  const work = async (): Promise<void> => {
+    for (let c = waiting.shift(); c && !signal.aborted; c = waiting.shift()) {
+      const r = await readCandidates(query, [c], { net, signal, limit: 1, light: false });
+      for (const p of r.products) if (!out.products.some((x) => x.url === p.url)) out.products.push(p);
+      out.unverified.push(...r.unverified);
+      if (r.messages.includes(notMatched(1))) dropped++;
+    }
+  };
+  await Promise.all(Array.from({ length: PAGES_AT_ONCE }, work));
+  if (dropped) out.messages.push(notMatched(dropped));
+  return out;
+}
 
-  const products = new Map<string, ParsedProduct>();
-  const all: PartResult = { products: [], unverified: [], messages: [], dropped: 0, links: 0 };
-  /** Stores that answered and offered nothing. Named at the end, because a store that is silent looks like one that was never asked. */
-  const empty: string[] = [];
-  let next = 0;
-  let done = 0;
-  async function work(): Promise<void> {
-    while (next < parts.length && !o.signal.aborted) {
-      const p = parts[next++]!;
+export const doPart = (part: Part, o: { net: Net; catalog: Catalog; providers: SearchProvider[]; signal: AbortSignal }): Promise<PartResult> =>
+  'list' in part ? readList(part.list.store, part.list.garment, o.net, o.catalog) : 'pages' in part ? readPages(part.pages, o.net, o.catalog) : searchWeb(part.words, o.net, o.providers, o.signal);
+
+const nameOf = (id: string): string => storeById(id)?.name ?? id;
+/** Pages of one store go together, so that no two requests visit it at the same time. */
+function byStore(urls: string[]): string[][] {
+  const groups = new Map<string, string[]>();
+  for (const url of urls) {
+    const id = URL.canParse(url) ? storeFor(new URL(url))?.id : undefined;
+    if (id) groups.set(id, [...(groups.get(id) ?? []), url]);
+  }
+  return [...groups.values()];
+}
+
+/** Does the parts a few at a time and says after each one how far it is. A part that breaks costs only its own results. The API matches, scores and orders everything. */
+export async function search(work: SearchWork, o: { signal: AbortSignal; part(p: Part): Promise<PartResult>; found(soFar: SearchJobResult, message: string): Promise<void> }): Promise<SearchJobResult> {
+  const out: SearchJobResult = { products: [], unverified: [], messages: [] };
+  const silent: string[] = [];
+  // Where a list is read anyway, the store's single pages wait for a later search.
+  const pages = byStore(work.pages).filter((urls) => !work.lists.includes(storeFor(new URL(urls[0]!))!.id));
+  const waiting: Part[] = [...work.lists.map((store) => ({ list: { store, garment: work.garment } })), ...pages.map((urls) => ({ pages: urls })), ...(work.words ? [{ words: work.words }] : [])];
+  let stores = 0;
+
+  async function next(): Promise<void> {
+    for (let p = waiting.shift(); p && !o.signal.aborted; p = waiting.shift()) {
       try {
         const r = await o.part(p);
-        for (const x of r.products) if (products.size < MOST_PRODUCTS && !products.has(x.url)) products.set(x.url, x);
-        all.unverified.push(...r.unverified);
-        all.messages.push(...r.messages);
-        all.dropped += r.dropped;
-        if (!r.links && !r.messages.length && !p.services) empty.push(nameOf(p));
+        out.products.push(...r.products);
+        out.unverified.push(...r.unverified);
+        if ('list' in p && r.messages.length) silent.push(nameOf(p.list.store));
+        else out.messages.push(...r.messages);
       } catch {
         if (o.signal.aborted) return;
-        all.messages.push(`${nameOf(p)} could not be searched this time.`);
+        if ('list' in p) silent.push(nameOf(p.list.store));
+        else if ('words' in p) out.messages.push('The web search did not work this time.');
       }
-      all.products = [...products.values()];
-      done++;
-      await o.found(worded(all), `Looked at ${done} of ${parts.length} stores`);
+      if ('list' in p) stores++;
+      await o.found(out, stores < work.lists.length ? `Looked at ${stores} of ${work.lists.length} stores` : 'Looking closer at the best pieces');
     }
   }
-  await Promise.all(Array.from({ length: STORES_AT_ONCE }, work));
-  if (empty.length) all.messages.push(`${list(empty.sort())} had no tee to offer for these words.`);
-  return worded(all);
+  await Promise.all(Array.from({ length: PARTS_AT_ONCE }, next));
+  if (silent.length) out.messages.push(`${list(silent.sort())} could not be read this time. What was known before is still shown.`);
+  return out;
 }

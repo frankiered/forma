@@ -10,11 +10,14 @@ const FIT: Record<string, number> = { strong: 0, try_first: 1, insufficient: 2, 
 /** A page nobody read says nothing about price or stock. */
 const honest = (h: SearchHit): SearchHit => (h.checkedAt || h.productId ? h : { ...h, priceFrom: null, availability: 'unknown', sizesInStock: [], match: 'possible', notConfirmed: [...new Set([...h.notConfirmed, 'price', 'stock'])] });
 
-/** Best match first, then the local fit verdict, then liked brands. A liked brand never passes a better match or a better fit. */
-export function rankHits(hits: SearchHit[], { likedBrands = [] }: { likedBrands?: string[] } = {}): SearchHit[] {
+/**
+ * Pieces that carry more of the words first, then the best match, the local fit verdict and liked brands. A liked brand never passes a better match or a better fit.
+ * Otherwise they stay in the order they came in. `behind` counts the words that a piece lacks.
+ */
+export function rankHits(hits: SearchHit[], { likedBrands = [], behind }: { likedBrands?: string[]; behind?: Map<string, number> } = {}): SearchHit[] {
   const liked = new Set(likedBrands.map((b) => b.toLowerCase()));
-  const order = (h: SearchHit) => [h.match === 'confirmed' ? 0 : 1 + h.notConfirmed.length, FIT[h.verdict ?? 'insufficient']!, liked.has(h.brand.toLowerCase()) ? 0 : 1];
-  const sorted = hits.map(honest).map((h) => ({ h, by: order(h) })).sort((a, b) => a.by[0]! - b.by[0]! || a.by[1]! - b.by[1]! || a.by[2]! - b.by[2]! || a.h.title.localeCompare(b.h.title)).map((x) => x.h);
+  const order = (h: SearchHit) => [behind?.get(h.url) ?? 0, h.match === 'confirmed' ? 0 : 1 + h.notConfirmed.length, FIT[h.verdict ?? 'insufficient']!, liked.has(h.brand.toLowerCase()) ? 0 : 1];
+  const sorted = hits.map(honest).map((h) => ({ h, by: order(h) })).sort((a, b) => a.by[0]! - b.by[0]! || a.by[1]! - b.by[1]! || a.by[2]! - b.by[2]! || a.by[3]! - b.by[3]!).map((x) => x.h);
   const seen = new Set<string>();
   return sorted.filter((h) => !seen.has(h.url) && seen.add(h.url));
 }

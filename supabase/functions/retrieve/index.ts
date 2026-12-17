@@ -1,6 +1,6 @@
 import { createHandler } from './handler';
 import { createQueue } from './jobs';
-import { leave, run, runPart, type PartOptions, type Running } from './run';
+import { leave, refresh, run, runPart, type PartOptions, type Running } from './run';
 import type { Part, PartResult } from './search';
 
 /** Supabase gives every function its own address and keys. The newer keys arrive as a list by name. */
@@ -17,13 +17,14 @@ const secret = Deno.env.get('FORMA_RETRIEVE_SECRET') ?? '';
 const queue = createQueue(project, databaseKey());
 const options: PartOptions = { tavilyKey: Deno.env.get('TAVILY_API_KEY') };
 
+const ask = (name: string, body: object, signal: AbortSignal) => fetch(`${project}/functions/v1/${name}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forma-secret': secret }, body: JSON.stringify(body), signal });
 /**
  * Sends one part of a search to `read-part`, which is this same code under another name. The platform lets one worker answer several requests,
- * and stops it when they have used up its time. Under their own name, the pages of twelve stores can never take the search itself down with them.
+ * and stops it when they have used up its time. Under their own name, the pages of many stores can never take the search itself down with them.
  */
 async function elsewhere(part: Part, signal: AbortSignal): Promise<PartResult> {
   for (let last = false; ; last = true) {
-    const r = await fetch(`${project}/functions/v1/read-part`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forma-secret': secret }, body: JSON.stringify({ part }), signal });
+    const r = await ask('read-part', { part }, signal);
     if (r.ok) return (await r.json()) as PartResult;
     await r.body?.cancel();
     // A stopped worker answers with 5xx. The next request gets a fresh one.
@@ -36,13 +37,20 @@ const worker = crypto.randomUUID().slice(0, 8);
 
 addEventListener('beforeunload', () => void leave(queue, running));
 
+/** Goes on after the answer has been sent, and leaves one line in the log. */
+function later(name: string, work: Promise<string>): void {
+  const logged = work.then((end) => console.log(`${name} ${end}`), () => console.error(`${name} the database could not be reached`));
+  if (typeof EdgeRuntime !== 'undefined') EdgeRuntime.waitUntil(logged);
+}
+
 Deno.serve(createHandler({
   secret, worker,
-  part: (part) => runPart(part, new AbortController().signal, options),
-  start(jobId) {
-    const work = run(jobId, queue, { ...options, running, elsewhere }).then((end) => console.log(`${jobId.slice(0, 8)} ${end}`), () => console.error(`${jobId.slice(0, 8)} the queue could not be reached`));
-    if (typeof EdgeRuntime !== 'undefined') EdgeRuntime.waitUntil(work);
-  },
+  part: (part) => runPart(part, queue, new AbortController().signal, options),
+  start: (jobId) => later(jobId.slice(0, 8), run(jobId, queue, { ...options, running, elsewhere })),
+  refresh: (garments) => later('round', refresh(garments, queue, {
+    part: (part) => elsewhere(part, AbortSignal.timeout(60_000)),
+    next: async (rest) => void (await ask('retrieve', { refresh: rest }, AbortSignal.timeout(20_000))).body?.cancel(),
+  })),
   async check() {
     const works = (p: Promise<unknown>) => p.then(() => true, () => false);
     const [names, database] = await Promise.all([works(Deno.resolveDns('example.com', 'A')), works(queue.claim('00000000-0000-0000-0000-000000000000'))]);

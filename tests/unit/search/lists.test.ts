@@ -59,6 +59,11 @@ describe('what a Shopify shop sells', () => {
     expect(shop.lists!.categories).toEqual(['trousers']);
     expect(await shop.lists!.read(net({}), 'jacket')).toEqual([]);
   });
+  test('the shop’s own type wins where the words of a name mislead', async () => {
+    const typed = shopifyStore({ id: 'invented', label: 'Invented', host: 'shop.example', lists: { at: 'www.shop.example', currency: 'USD', collections: { trousers: ['mens-pants'] }, kind: (p) => (p.product_type === 'Bottoms' ? 'trousers' : null) } });
+    const pieces = await typed.lists!.read(net({ 'mens-pants': [product('chino', { title: 'The Chino - Trench Coat Khaki', product_type: 'Bottoms' }), product('coat', { title: 'Trench Coat', product_type: 'Outerwear' })] }), 'trousers');
+    expect(pieces.map((p) => p.title)).toEqual(['The Chino - Trench Coat Khaki']);
+  });
   test('a strange handle never becomes an address', async () => {
     expect(await shop.lists!.read(net({ 'mens-pants': [product('../../cart'), product('a?b')], 'mens-chinos': [] }), 'trousers')).toEqual([]);
   });

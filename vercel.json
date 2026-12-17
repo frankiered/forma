@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "regions": ["iad1"],
-  "installCommand": "npm ci --no-audit --no-fund"
+  "regions": [
+    "iad1"
+  ],
+  "installCommand": "npm ci --no-audit --no-fund",
+  "crons": [
+    {
+      "path": "/api/cron/lists",
+      "schedule": "0 8 * * *"
+    }
+  ]
 }

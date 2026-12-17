@@ -1,15 +1,22 @@
-import type { SearchPlan } from '@/server/search/plan';
-import type { ShoppingQuery } from '@/server/search/query';
-import type { PageResult, SearchJobResult } from '@/server/services/ports';
+import type { CatalogRow } from '@/server/search/catalog';
+import type { PageResult, SearchJobResult, SearchWork } from '@/server/services/ports';
 
 /** The codes of the contract that a reader may end a job with. `network` and `failed` are tried once more by the queue. */
 export type JobCode = 'needs_page' | 'blocked' | 'robots' | 'not_a_product' | 'not_found' | 'rate_limited' | 'network' | 'failed';
 interface Taken { id: string; lease: string; url: string | null; attempt: number }
 export type Job =
   | (Taken & { kind: 'import' | 'refresh'; payload: { fresh?: boolean; light?: boolean; sharedUrl?: string | null } })
-  | (Taken & { kind: 'search'; payload: { query: ShoppingQuery; plan?: SearchPlan; stores?: string[] } });
+  | (Taken & { kind: 'search'; payload: SearchWork });
 
-/** The functions in supabase/migrations/20261216000300_jobs.sql, and nothing else of the database. */
+/** The shelf of shop pieces that everyone shares, in supabase/migrations/20261217000600_shop_catalog.sql. */
+export interface Catalog {
+  /** Null when the store could not be read. What was known stays. */
+  saveList(store: string, garment: string, rows: CatalogRow[] | null, message?: string): Promise<number>;
+  savePage(url: string, product: PageResult['product'] | null): Promise<boolean>;
+  /** Stores whose list of this garment was read in the last hours, or tried just now. */
+  recent(garment: string, hours: number): Promise<string[]>;
+}
+/** The functions in supabase/migrations/20261216000300_jobs.sql. Nothing else of the database can be reached from here. */
 export interface Queue {
   claim(id: string): Promise<Job | null>;
   /** False when the work should stop. */
@@ -28,7 +35,7 @@ class QueueProblem extends Error {
   }
 }
 
-export function createQueue(base: string, key: string, request: typeof fetch = (...a) => fetch(...a)): Queue {
+export function createQueue(base: string, key: string, request: typeof fetch = (...a) => fetch(...a)): Queue & Catalog {
   async function once<T>(name: string, body: Record<string, unknown>): Promise<T> {
     let r: Response;
     try {
@@ -54,7 +61,7 @@ export function createQueue(base: string, key: string, request: typeof fetch = (
   /** Jobs whose progress the database cannot keep, so it is asked once for each job and not for each page. */
   const without = new WeakSet<Job>();
 
-  const queue: Queue = {
+  const queue: Queue & Catalog = {
     claim: (id) => once('claim_job', { p_job: id, p_worker: WORKER, p_lease_seconds: LEASE_SECONDS }),
     beat: (job, message) => once('heartbeat_job', { ...held(job), p_message: message ?? null, p_lease_seconds: LEASE_SECONDS }),
     async progress(job, result, message) {
@@ -70,6 +77,9 @@ export function createQueue(base: string, key: string, request: typeof fetch = (
     },
     complete: (job, result) => twice('complete_job', { ...held(job), p_result: result }),
     fail: (job, code, message, retryAfterSeconds) => twice('fail_job', { ...held(job), p_code: code, p_message: message, p_retry_after_seconds: retryAfterSeconds ?? null }),
+    saveList: (store, garment, rows, message = '') => twice('save_list', { p_store: store, p_garment: garment, p_pieces: rows, p_message: message }),
+    savePage: (url, product) => twice('save_page', { p_url: url, p_page: product }),
+    recent: (garment, hours) => once('recent_lists', { p_garment: garment, p_hours: hours }),
   };
   return queue;
 }
