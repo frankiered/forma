@@ -1,0 +1,48 @@
+{
+  "id": "justinreed",
+  "name": "Justin Reed",
+  "group": "resale",
+  "worker": "USED",
+  "hosts": [
+    "justinreed.com"
+  ],
+  "home": "https://justinreed.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "mixed",
+  "retrieval": [
+    "http"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "verified",
+      "note": "Public collection files, 1 to 2 requests for each garment: 140 tees, 4 polos, 81 shirts, 223 knitwear, 152 jackets, 119 trousers, 104 jeans, 77 shorts on 2026-12-16. Price in USD, size, stock and picture on every piece. 3 prices were compared with the shop's home page and all agree. The condition is never stated.",
+      "checkedAt": "2026-12-16"
+    },
+    "import": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. The shop writes pit to pit, shoulder and waist. Rise, inseam and leg opening are not read.",
+      "checkedAt": null
+    }
+  },
+  "notes": [
+    "Consigned and archive designer clothes at high prices. The shop never says whether a piece was worn, so no condition is given.",
+    "Only pieces tagged for men and not also for women are listed. Children's sizes, overalls and leggings are left out."
+  ]
+}

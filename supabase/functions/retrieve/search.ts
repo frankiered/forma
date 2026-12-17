@@ -1,10 +1,9 @@
-import { z } from 'zod';
-import { CATEGORY_IDS, type CategoryId } from '@/domain/categories';
+import type { CategoryId } from '@/domain/categories';
 import { list } from '@/domain/words';
 import { adapterFor, storeById, storeFor } from '@/retailers';
-import type { ListedPiece } from '@/retailers/contract';
 import { toRow } from '@/server/search/catalog';
 import { discover, readCandidates } from '@/server/search/discover';
+import { checked } from '@/server/search/listed';
 import type { SearchProvider } from '@/server/search/providers';
 import { notMatched } from '@/server/search/rank';
 import { FetchProblem, type FetchResult, type Net } from '@/server/net/problem';
@@ -23,19 +22,6 @@ export type Part = { list: { store: string; garment: CategoryId } } | { pages: s
 /** `about` says in a few words what a store sent when nothing could be read. It is for the person who looks after Forma. */
 export type PartResult = SearchJobResult & { kept: number; about?: string };
 const nothing = (): PartResult => ({ products: [], unverified: [], messages: [], kept: 0 });
-
-const word = (max: number) => z.string().transform((s) => s.slice(0, max));
-const listed = z.object({
-  url: z.url({ protocol: /^https$/ }).max(2000), title: word(200).refine((t) => !!t.trim()), brand: word(80), category: z.enum(CATEGORY_IDS), imageUrl: z.url({ protocol: /^https$/ }).max(2000).nullable().catch(null), currency: z.string().regex(/^([A-Z]{3})?$/).catch(''),
-  pictures: z.array(z.object({ colour: word(80), imageUrl: z.url({ protocol: /^https$/ }).max(2000) })).max(30).optional().catch(undefined), composition: word(400).optional(), text: word(600).optional(),
-  variants: z.array(z.object({ colour: word(80), size: word(20), length: word(20).optional(), price: z.number().positive().max(1_000_000).nullable(), availability: z.enum(['in_stock', 'out_of_stock', 'unknown']) })).max(200),
-});
-/** Pages are written by strangers. A piece that makes no sense, or that points away from its store, is dropped and the others stay. */
-export const checked = (store: string, garment: CategoryId, pieces: ListedPiece[]): ListedPiece[] =>
-  pieces.slice(0, 300).flatMap((p) => {
-    const r = listed.safeParse(p);
-    return r.success && r.data.category === garment && storeFor(new URL(r.data.url))?.id === store ? [r.data] : [];
-  });
 
 async function readList(store: string, garment: CategoryId, net: Net, catalog: Catalog): Promise<PartResult> {
   const out = nothing();

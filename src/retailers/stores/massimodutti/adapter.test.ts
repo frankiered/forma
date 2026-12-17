@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { adapterFor, storeById } from '@/retailers';
-import { massimoFixture, massimoGuide } from './fixture';
+import { parseChart } from '@/server/import/chart';
+import { massimoFixture, massimoGuide, massimoPiece, massimoSection } from './fixture';
 
 const url = 'https://www.massimodutti.com/us/demo-polo-l77?colorId=800';
 const adapter = adapterFor(new URL(url));
@@ -14,7 +15,7 @@ describe('massimodutti', () => {
     expect(adapter.id).toBe('massimodutti');
     expect(adapterFor(new URL('https://massimodutti.com.evil.example/us/a-l1')).id).toBe('generic');
     expect(adapter.read).toBeUndefined();
-    expect(storeById('massimodutti')!.retrieval).toEqual(['page']);
+    expect(storeById('massimodutti')!.retrieval).toEqual(['browser', 'page']);
   });
   test('without the guide: colour stock stays unknown per size, price kept, and it says the guide was not open', () => {
     const p = parse(massimoFixture());
@@ -40,5 +41,46 @@ describe('massimodutti', () => {
     const p = parse(massimoFixture('', 'OUT OF STOCK - SEE SIMILAR'));
     expect(p.variants.filter((v) => v.colour === 'Ecru').every((v) => v.availability === 'unknown')).toBe(true);
     expect(p.notes.join(' ')).toMatch(/disagree/i);
+  });
+});
+
+describe('the sections, as the window saw them', () => {
+  const lists = adapter.windowLists!;
+  const M = { 'CHEST/BUST ': 104, 'BACK LENGTH ': 68, 'SHOULDER WIDTH': 48 };
+  test('are the US pages for men', () => {
+    expect(Object.keys(lists.sections).sort()).toEqual(['jacket', 'jeans', 'knitwear', 'polo', 'shirt', 'shorts', 'trousers', 'tshirt']);
+    for (const s of Object.values(lists.sections).flat()) expect(s).toMatch(/^https:\/\/www\.massimodutti\.com\/us\/men\/[a-z/-]+-n\d+$/);
+    expect(lists.holds(new URL('https://www.massimodutti.com/itxrest/3/catalog/store/1/2/productsArray?productIds=1'))).toBe(true);
+    expect(lists.holds(new URL('https://www.massimodutti.com/itxrest/2/catalog/store/1/2/category/3'))).toBe(false);
+  });
+  test('give price, fabric, and stock for every color and size', () => {
+    const [p, ...rest] = lists.read(massimoSection([massimoPiece('100% COTTON T-SHIRT', [['WHITE', [['M', 'SHOW'], ['L', 'SOLD_OUT'], ['XL', 'COMING_SOON']]], ['NAVY BLUE', [['M', 'SOLD_OUT']]]])]), 'tshirt');
+    expect(rest).toEqual([]);
+    expect(p).toMatchObject({ url: 'https://www.massimodutti.com/us/100-cotton-t-shirt-l00123456', title: '100% COTTON T-SHIRT', brand: 'Massimo Dutti', currency: 'USD', composition: '95% cotton, 5% elastane', imageUrl: 'https://static.massimodutti.net/assets/00123456-0-o1.jpg?ts=1&w=800&f=auto' });
+    expect(p!.variants).toEqual([
+      { colour: 'White', size: 'M', price: 69.9, availability: 'in_stock' }, { colour: 'White', size: 'L', price: 69.9, availability: 'out_of_stock' }, { colour: 'White', size: 'XL', price: 69.9, availability: 'out_of_stock' },
+      { colour: 'Navy Blue', size: 'M', price: 69.9, availability: 'out_of_stock' },
+    ]);
+    expect(p!.pictures!.map((x) => x.colour)).toEqual(['White', 'Navy Blue']);
+  });
+  test('keep the numbers of the size guide, and what the store says about them', () => {
+    const [p] = lists.read(massimoSection([massimoPiece('Cotton T-shirt', [['WHITE', [['S', 'SHOW'], ['M', 'SHOW', M]]], ['BLACK', [['S', 'SHOW', { ...M, 'CHEST/BUST ': 98 }], ['M', 'SHOW', M]]]])]), 'tshirt');
+    expect(p!.chart!.rows).toEqual([['Size', 'Chest/bust', 'Back length', 'Shoulder width'], ['S', '98 cm', '68 cm', '48 cm'], ['M', '104 cm', '68 cm', '48 cm']]);
+    const read = parseChart(p!.chart!.rows, { context: p!.chart!.about, knownSizes: ['S', 'M'], reliability: 'retailer_product' });
+    expect(read.measurements.find((m) => m.size === 'M' && m.field === 'chest')).toMatchObject({ cm: 52, originalValue: 104, method: 'circumference_halved' });
+    expect(read.questions).toEqual([]);
+  });
+  test('two colors with other numbers for one size give none for that size', () => {
+    const [p] = lists.read(massimoSection([massimoPiece('Cotton T-shirt', [['WHITE', [['M', 'SHOW', M], ['L', 'SHOW', M]]], ['BLACK', [['M', 'SHOW', { ...M, 'CHEST/BUST ': 110 }]]]])]), 'tshirt');
+    expect(p!.chart!.rows.map((r) => r[0])).toEqual(['Size', 'L']);
+  });
+  test('one address is one piece, and what is not for men or not clothing stays out', () => {
+    const one = massimoPiece('Cotton T-shirt', [['WHITE', [['M', 'SHOW']]]]);
+    const all = [one, one, massimoPiece('Silk T-shirt', [['WHITE', [['M', 'SHOW']]]], { id: '2', section: 'WOMEN' }), massimoPiece('Boots', [['BLACK', [['42', 'SHOW']]]], { id: '3', type: 'Footwear' }), massimoPiece('Linen polo shirt', [['WHITE', [['M', 'SHOW']]]], { id: '4' })];
+    expect(lists.read(massimoSection(all), 'tshirt').map((p) => p.title)).toEqual(['Cotton T-shirt']);
+  });
+  test('a section in other money, or without a list, is an error and never a guess', () => {
+    expect(() => lists.read(massimoSection([], { currency: 'EUR' }), 'tshirt')).toThrow(/dollars/);
+    expect(() => lists.read({ ...massimoSection([]), answers: [] }, 'tshirt')).toThrow(/list/);
   });
 });

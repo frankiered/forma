@@ -1,0 +1,50 @@
+{
+  "id": "marrkt",
+  "name": "Marrkt",
+  "group": "resale",
+  "worker": "USED",
+  "hosts": [
+    "marrkt.com"
+  ],
+  "home": "https://www.marrkt.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "mixed",
+  "retrieval": [
+    "http"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "verified",
+      "note": "Public collection files, 2 to 3 requests for each garment: 147 tees, 147 polos, 139 shirts, 295 knitwear, 249 jackets (101 name leather), 145 trousers, 147 jeans, 148 shorts on 2026-12-16. Price, size, color, stock and picture on every piece. 10 prices were compared with the shop's home page and all agree. Each collection is read to its first 150 pieces.",
+      "checkedAt": "2026-12-16"
+    },
+    "import": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Numbers in the text are read only when the seller names the measurement and writes the unit.",
+      "checkedAt": null
+    }
+  },
+  "notes": [
+    "Pre-owned menswear from a shop in Britain. It shows each visitor their own money, and the lists do not say which, so the currency is read from its home page in the same run. It was USD here; another server may see another one.",
+    "The shop's tags hold the names of its sellers. Only the garment, the condition and the mark for women are read from the tags.",
+    "New With Tags counts as new, every other stated condition as used. A piece without one says nothing.",
+    "Waist and inseam come from the title, where the shop writes what it measured. The size on the label stands in the text."
+  ]
+}

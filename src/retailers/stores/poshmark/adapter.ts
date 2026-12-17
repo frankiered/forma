@@ -2,12 +2,14 @@ import * as cheerio from 'cheerio';
 import type { StoreAdapter } from '@/retailers/contract';
 import { onHost, withoutQuery } from '@/retailers/shared';
 import { resaleLinked } from '@/retailers/resale';
+import { poshmarkLists } from './lists';
 
 const ID = /-([0-9a-f]{24})$/;
 
 /** Reads the public listing page. Its schema.org data has no size, so the size, stock and seller come from the page's own state. */
 const poshmark: StoreAdapter = {
   id: 'poshmark', label: 'Poshmark', matches: onHost('poshmark.com'),
+  lists: poshmarkLists,
   canonical: (url) => `https://poshmark.com${withoutQuery(url).replace(/^https:\/\/[^/]+/, '')}`,
   async read(net, url, { fresh }) {
     const page = await net.get(url, { fresh });

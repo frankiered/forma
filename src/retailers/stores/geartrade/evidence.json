@@ -1,0 +1,20 @@
+{
+ "checks": [
+  {
+   "url": "https://www.geartrade.com/",
+   "at": "2026-12-17T04:17:14.807Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 148,
+    "polo": 148,
+    "shirt": 147,
+    "knitwear": 174,
+    "jacket": 126,
+    "trousers": 114,
+    "jeans": 115,
+    "shorts": 145
+   }
+  }
+ ]
+}

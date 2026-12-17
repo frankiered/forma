@@ -4,8 +4,10 @@ import type { ListedPiece, StoreManifest } from '@/retailers/contract';
 import { assemble } from '@/retailers/shared';
 import type { Db } from '../db/db';
 import type { ParsedProduct } from '../import/types';
+import { parseChart } from '../import/chart';
 import { garmentIn, plain } from '../import/facts';
-import { colourMatches, isDescription, patternOf, type ShoppingQuery } from './query';
+import { colourMatches, isDescription, type ShoppingQuery } from './query';
+import { readSize } from './size';
 
 /** The shelf that everyone shares: what the stores' own lists said, and when. Written by the page reader through `save_list` and `save_page`. */
 export interface CatalogRow { url: string; place: number; words: string; colours: string; price: number | null; currency: string; piece: ListedPiece }
@@ -22,7 +24,7 @@ interface Stored { url: string; store: string; words: string; piece: ListedPiece
 export interface Known { product: ParsedProduct; words: string; /** Its own page was read, or tried. */ opened: boolean }
 
 /** The picture in the color that was asked for, where the store has one. */
-const pictureFor = (p: ListedPiece, q: ShoppingQuery) => p.pictures?.find((x) => q.colours.some((c) => colourMatches(c, x.colour)))?.imageUrl;
+const pictureFor = (p: ListedPiece, colours: string[]) => (colours.length ? p.pictures?.find((x) => colours.some((c) => colourMatches(c, x.colour)))?.imageUrl : undefined);
 
 const DAY = 86_400_000;
 const daysSince = (moment: string) => (Date.now() - Date.parse(moment)) / DAY;
@@ -45,43 +47,83 @@ function renewed(page: ParsedProduct, page_at: string, p: ListedPiece, seen_at: 
   return { ...page, variants, fetchedAt: old ? seen_at : page_at };
 }
 
+/** One spelling for all stores: `Medium` is M, `XXL` is 2XL, and `W32 L30` counts as 32. */
+export const spelled = (size: string): string => { const s = readSize(size); return [s.system, s.size].filter(Boolean).join(' '); };
+export const sizesOffered = (p: Pick<ParsedProduct, 'variants'>): string[] => [...new Set(p.variants.filter((v) => v.availability !== 'out_of_stock' && v.size).map((v) => spelled(v.size)))];
+
 /** The list is newer and knows price, stock and the kind of garment. The page knows the measurements. */
-function known({ url, store, words, piece: p, seen_at, page, page_at }: Stored, q: ShoppingQuery): Known {
-  const imageUrl = pictureFor(p, q);
-  const opened = !!page_at && daysSince(page_at) < (page ? PAGE_DAYS : NOTHING_DAYS);
-  if (page && page_at) return { product: { ...renewed(page, page_at, p, seen_at, url), category: p.category, ...(imageUrl ? { imageUrl } : {}) }, words, opened };
+function known({ url, store, piece: p, seen_at, page, page_at }: Stored): ParsedProduct {
+  const condition = p.condition ? { condition: p.condition } : {};
+  const charts = p.chart ? [parseChart(p.chart.rows, { context: p.chart.about, knownSizes: [...new Set(p.variants.map((v) => v.size).filter(Boolean))], reliability: 'retailer_product' })] : [];
+  if (page && page_at) return { ...renewed(page, page_at, p, seen_at, url), category: p.category, ...(page.measurements.length ? {} : { measurements: charts.flatMap((c) => c.measurements) }), ...condition };
   const variants = p.variants.map((v) => ({ ...v, currency: p.currency, note: '', url }));
-  const product = assemble({ retailer: store, url, title: p.title, brand: p.brand, category: p.category, composition: p.composition, currency: p.currency, imageUrl: imageUrl ?? p.imageUrl, fitText: p.text ?? '', variants, fetchedAt: seen_at }, p.text ?? '', [], 'retailer_generic');
-  return { product, words, opened };
+  return { ...assemble({ retailer: store, url, title: p.title, brand: p.brand, category: p.category, composition: p.composition, currency: p.currency, imageUrl: p.imageUrl, fitText: p.text ?? '', variants, fetchedAt: seen_at }, p.text ?? '', charts, 'retailer_generic'), ...condition };
 }
 
-/** So many rows are looked at for one search. */
-export const MOST = 400;
+interface OnShelf extends Known { piece: ListedPiece; store: string; colours: string; price: number | null; currency: string; names: string; sizes: string[] }
+/** Shop data only, the same for everyone, so it may stay in memory between two requests. `version` changes with every write. */
+const shelves = new Map<CategoryId, { version: string; until: number; pieces: OnShelf[] }>();
+const KEEP_MS = 10 * 60_000;
+/** Reading and preparing two thousand pieces takes much longer than asking whether any of them changed. The question is put by the person, so whoever may not read the shelf gets none. */
+async function shelfOf(db: Db, garment: CategoryId): Promise<OnShelf[]> {
+  const version = (await db.query<{ v: string }>("select count(*) || ':' || coalesce(max(xmin::text::bigint), 0) as v from shops.pieces where garment = $1", [garment]))[0]!.v;
+  const kept = shelves.get(garment);
+  if (kept && kept.version === version && kept.until > Date.now()) return kept.pieces;
+  const rows = version.startsWith('0:') ? [] : await db.query<Stored & { colours: string; price: string | number | null; currency: string }>(
+    "select url, store, words, colours, price, currency, piece, seen_at, page, page_at from shops.pieces where garment = $1 and seen_at > now() - interval '14 days' order by place, store, url", [garment]);
+  const pieces = rows.map((r) => {
+    const product = known(r);
+    return {
+      product, words: r.words, opened: !!r.page_at && daysSince(r.page_at) < (r.page ? PAGE_DAYS : NOTHING_DAYS),
+      piece: r.piece, store: r.store, colours: r.colours, price: r.price === null ? null : Number(r.price), currency: r.currency, names: `${r.piece.brand} ${r.piece.title}`.toLowerCase(), sizes: sizesOffered(product),
+    };
+  });
+  shelves.set(garment, { version, until: Date.now() + KEEP_MS, pieces });
+  return pieces;
+}
+
 /** Everything on the shelf that may fit. Loose on purpose: the exact check follows where unknown and wrong are told apart. */
-export async function fromCatalog(db: Db, q: ShoppingQuery, stores: string[]): Promise<Known[]> {
-  const rows = await db.query<Stored>(
-    `select url, store, words, piece, seen_at, page, page_at from shops.pieces
-     where garment = $1 and store = any($2) and seen_at > now() - interval '14 days' and ($3::text is null or colours = '' or colours ~* $3) and ($4::numeric is null or price is null or currency <> $5 or price <= $4)
-       and (cardinality($7::text[]) = 0 or coalesce(piece->>'brand', '') = '' or exists (select from unnest($7::text[]) b where position(b in lower((piece->>'brand') || ' ' || (piece->>'title'))) > 0))
-     order by (select count(*) from unnest($6::text[]) w where position(' ' || w in ' ' || words) > 0) desc, place, store limit ${MOST}`,
-    [q.category, stores, q.colours.length ? q.colours.map(patternOf).join('|') : null, q.maxPrice, q.currency, [...askedWords(q).telling, ...askedWords(q).nice], q.brands.map((b) => b.toLowerCase())],
-  );
-  return rows.map((r) => known(r, q));
+export async function fromCatalog(db: Db, q: ShoppingQuery, stores: string[], colours: string[] = []): Promise<(Known & { sizes: string[] })[]> {
+  const asked = new Set(stores);
+  const brands = q.brands.map((b) => b.toLowerCase());
+  const wanted = colours.length ? colours : q.colours;
+  return (await shelfOf(db, q.category)).filter((p) => asked.has(p.store)
+    && (!q.colours.length || !p.colours || q.colours.some((c) => colourMatches(c, p.colours)))
+    && (q.maxPrice === null || p.price === null || p.currency !== q.currency || p.price <= q.maxPrice)
+    && (!brands.length || !p.piece.brand || brands.some((b) => p.names.includes(b))))
+    .map(({ product, words, opened, sizes, piece }) => {
+      const imageUrl = pictureFor(piece, wanted);
+      return { product: imageUrl ? { ...product, imageUrl } : product, words, opened, sizes };
+    });
+}
+/** One piece by its address, for a store whose pages the server may not open. `whole` says that the list had sizes, so that the page has little to add. */
+export async function pieceAt(db: Db, url: string): Promise<{ product: ParsedProduct; whole: boolean } | null> {
+  const [row] = await db.query<Stored>("select url, store, words, piece, seen_at, page, page_at from shops.pieces where url = $1 and seen_at > now() - interval '14 days'", [url]);
+  if (!row) return null;
+  const product = known(row);
+  return { product, whole: product.variants.some((v) => v.size) && (product.measurements.length > 0 || !!row.page) };
 }
 
 const FRESH_HOURS = 30;
 const LEAVE_IN_PEACE_MINUTES = 60;
 /** Lists that were never read, or too long ago. A store that just failed is not asked again at once. */
-export async function dueLists(db: Db, garment: CategoryId, stores: string[]): Promise<string[]> {
+export async function dueLists(db: Db, garment: CategoryId, asked: string[]): Promise<string[]> {
+  const readable = storesWithLists(garment);
+  const stores = asked.filter((s) => readable.includes(s));
   const rows = await db.query<{ store: string }>(
     `select s as store from unnest($2::text[]) with ordinality as x(s, n) left join shops.lists l on l.store = s and l.garment = $1
      where coalesce(l.read_at < now() - make_interval(hours => ${FRESH_HOURS}), true) and coalesce(l.tried_at < now() - make_interval(mins => ${LEAVE_IN_PEACE_MINUTES}), true) order by n`, [garment, stores]);
   return rows.map((r) => r.store);
 }
 
-/** Whether a store publishes a list of this garment that may be read. */
-export const listsGarment = (m: StoreManifest, garment: CategoryId): boolean => !!adapterFor(new URL(m.home)).lists?.categories.includes(garment);
-export const storesWithLists = (garment: CategoryId): string[] => STORE_MANIFESTS.filter((m) => listsGarment(m, garment)).map((m) => m.id);
+const readerFor = (m: StoreManifest) => adapterFor(new URL(m.home));
+/** Whether a store publishes a list of this garment that the server may read. */
+const serverReads = (m: StoreManifest, garment: CategoryId): boolean => !!readerFor(m).lists?.categories.includes(garment);
+/** Whether its list is read in a browser window at home. The server never goes there. */
+export const windowReads = (m: StoreManifest, garment: CategoryId): boolean => !!readerFor(m).windowLists?.sections[garment]?.length;
+/** Whether the shelf can hold this garment of a store. */
+export const listsGarment = (m: StoreManifest, garment: CategoryId): boolean => serverReads(m, garment) || windowReads(m, garment);
+export const storesWithLists = (garment: CategoryId): string[] => STORE_MANIFESTS.filter((m) => serverReads(m, garment)).map((m) => m.id);
 
 /** Fabrics that many stores do not bother to name. */
 const COMMON = ['cotton', 'polyester', 'elastane', 'viscose'];

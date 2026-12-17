@@ -5,10 +5,12 @@ import { CAPABILITIES } from '@/retailers/contract';
 
 const WORKERS: Record<string, number> = { W01: 5, W02: 6, W03: 6, W04: 6, W05: 5, W06: 5, W07: 6, W08: 6, W09: 5, W10: 5 };
 const STATUSES = ['verified', 'partial', 'blocked', 'unavailable', 'untested'];
-describe('the 55 stores', () => {
-  test('are 55 different stores, each with one owner', () => {
-    expect(STORE_MANIFESTS).toHaveLength(55);
-    expect(new Set(STORE_MANIFESTS.map((m) => m.id)).size).toBe(55);
+describe('the stores', () => {
+  test('are the 55 of the first plan, each with one owner, and used markets that were asked for later', () => {
+    const planned = STORE_MANIFESTS.filter((m) => m.worker !== 'USED');
+    expect(planned).toHaveLength(55);
+    expect(new Set(STORE_MANIFESTS.map((m) => m.id)).size).toBe(STORE_MANIFESTS.length);
+    for (const m of STORE_MANIFESTS) if (m.worker === 'USED') expect([m.group, m.condition === 'new'], m.id).toEqual(['resale', false]);
     for (const [w, n] of Object.entries(WORKERS)) expect(STORE_MANIFESTS.filter((m) => m.worker === w), w).toHaveLength(n);
   });
   test('never share a host', () => {

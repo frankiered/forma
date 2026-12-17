@@ -3,11 +3,13 @@ import type { StoreAdapter, StoreManifest } from './contract';
 import abercrombie from './stores/abercrombie/adapter';
 import alo from './stores/alo/adapter';
 import apc from './stores/apc/adapter';
+import arcteryxregear from './stores/arcteryxregear/adapter';
 import bananarepublic from './stores/bananarepublic/adapter';
 import bloomingdales from './stores/bloomingdales/adapter';
 import boggi from './stores/boggi/adapter';
 import brunellocucinelli from './stores/brunellocucinelli/adapter';
 import buckmason from './stores/buckmason/adapter';
+import carharttreworked from './stores/carharttreworked/adapter';
 import clubmonaco from './stores/clubmonaco/adapter';
 import cos from './stores/cos/adapter';
 import cuts from './stores/cuts/adapter';
@@ -16,14 +18,19 @@ import endclothing from './stores/endclothing/adapter';
 import everlane from './stores/everlane/adapter';
 import farfetch from './stores/farfetch/adapter';
 import fwrd from './stores/fwrd/adapter';
+import geartrade from './stores/geartrade/adapter';
 import grailed from './stores/grailed/adapter';
+import inanyc from './stores/inanyc/adapter';
 import jamesperse from './stores/jamesperse/adapter';
 import jcrew from './stores/jcrew/adapter';
 import johnsmedley from './stores/johnsmedley/adapter';
+import justinreed from './stores/justinreed/adapter';
+import levissecondhand from './stores/levissecondhand/adapter';
 import loropiana from './stores/loropiana/adapter';
 import lucafaloni from './stores/lucafaloni/adapter';
 import lululemon from './stores/lululemon/adapter';
 import mango from './stores/mango/adapter';
+import marrkt from './stores/marrkt/adapter';
 import massimodutti from './stores/massimodutti/adapter';
 import mrporter from './stores/mrporter/adapter';
 import mytheresa from './stores/mytheresa/adapter';
@@ -60,11 +67,13 @@ export const STORE_ADAPTERS: StoreAdapter[] = [
   abercrombie,
   alo,
   apc,
+  arcteryxregear,
   bananarepublic,
   bloomingdales,
   boggi,
   brunellocucinelli,
   buckmason,
+  carharttreworked,
   clubmonaco,
   cos,
   cuts,
@@ -73,14 +82,19 @@ export const STORE_ADAPTERS: StoreAdapter[] = [
   everlane,
   farfetch,
   fwrd,
+  geartrade,
   grailed,
+  inanyc,
   jamesperse,
   jcrew,
   johnsmedley,
+  justinreed,
+  levissecondhand,
   loropiana,
   lucafaloni,
   lululemon,
   mango,
+  marrkt,
   massimodutti,
   mrporter,
   mytheresa,
@@ -263,6 +277,54 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       "Color option reads like JAA - Khaki green: the code is stored as colourCode, the name as colour.",
       "Evidence: kyle-t-shirt-coeio-h26929_jaa.",
       "The garment comes from the shop's own type, because titles such as \"Trucker Sweater\" mislead. Overshirts count as shirts."
+    ]
+  },
+  {
+    "id": "arcteryxregear",
+    "name": "Arc'teryx ReGEAR",
+    "group": "resale",
+    "worker": "USED",
+    "hosts": [
+      "resale.arcteryx.com"
+    ],
+    "home": "https://www.resale.arcteryx.com",
+    "country": "US",
+    "currency": "USD",
+    "condition": "used",
+    "retrieval": [
+      "http"
+    ],
+    "searchUrl": null,
+    "capabilities": {
+      "discovery": {
+        "status": "partial",
+        "note": "Public collection files, 1 to 2 requests for each garment: 43 tees, 8 polos, 9 shirts, 29 knitwear, 95 jackets, 75 trousers, 47 shorts on 2026-12-16. Size, color and stock on every piece. The currency is taken to be USD and was not seen on any page of the shop. Insulated jackets have a collection that was not read.",
+        "checkedAt": "2026-12-16"
+      },
+      "import": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+        "checkedAt": null
+      },
+      "sizes": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "availability": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "measurements": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
+        "checkedAt": null
+      }
+    },
+    "notes": [
+      "Arc'teryx's own second-hand shop. The same size in two states is shown once, at its lower price.",
+      "The brand calls tees shirts. Tee or shirt is decided from the name and the description, and what neither settles is left out, as are tanks and bibs."
     ]
   },
   {
@@ -507,6 +569,55 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       "Shop publishes Markdown copies (.md) and Gatsby page-data for tools. robots.txt disallows only cart, account and query strings; no search address known.",
       "Evidence: black-field-spec-90s-boxy-heavy-tee (colour page) and field-spec-90s-boxy-heavy-tee (line page).",
       "Denim washes are called by a code such as D035; the shop's own color group is put in front (\"Blue (D035)\"). Suit sizes such as 40R are kept as size and length."
+    ]
+  },
+  {
+    "id": "carharttreworked",
+    "name": "Carhartt Reworked",
+    "group": "resale",
+    "worker": "USED",
+    "hosts": [
+      "reworked.carhartt.com"
+    ],
+    "home": "https://reworked.carhartt.com",
+    "country": "US",
+    "currency": "USD",
+    "condition": "mixed",
+    "retrieval": [
+      "http"
+    ],
+    "searchUrl": null,
+    "capabilities": {
+      "discovery": {
+        "status": "verified",
+        "note": "Public collection files, 1 to 3 requests for each garment: 160 shirts, 140 knitwear, 196 jackets, 89 trousers, 37 jeans, 24 shorts on 2026-12-16. No tees or polos: no collection for them was read. Price in USD, size, stock and picture on every piece; 28 have no color. 2 styles were compared with the shop's home page and their prices agree.",
+        "checkedAt": "2026-12-16"
+      },
+      "import": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+        "checkedAt": null
+      },
+      "sizes": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "availability": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "measurements": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
+        "checkedAt": null
+      }
+    },
+    "notes": [
+      "Carhartt's own second-hand shop. The same size in two states is shown once, at its lower price.",
+      "Factory Seconds are new pieces with a flaw, so no condition is given for them.",
+      "A dungaree is filed under trousers, and under jeans when it is made of denim. Bibs and coveralls are left out."
     ]
   },
   {
@@ -904,6 +1015,55 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     ]
   },
   {
+    "id": "geartrade",
+    "name": "Geartrade",
+    "group": "resale",
+    "worker": "USED",
+    "hosts": [
+      "geartrade.com"
+    ],
+    "home": "https://www.geartrade.com",
+    "country": "US",
+    "currency": "USD",
+    "condition": "mixed",
+    "retrieval": [
+      "http"
+    ],
+    "searchUrl": null,
+    "capabilities": {
+      "discovery": {
+        "status": "verified",
+        "note": "Public collection files, 1 to 2 requests for each garment: 148 tees, 148 polos, 147 shirts, 174 knitwear, 126 jackets, 114 trousers, 115 jeans, 145 shorts on 2026-12-16. Price in USD, color, stock and picture on every piece, and a size on all but 12. 3 prices were compared with the shop's home page and all agree. Each collection is read to its first 150 pieces.",
+        "checkedAt": "2026-12-16"
+      },
+      "import": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+        "checkedAt": null
+      },
+      "sizes": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "availability": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "measurements": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Numbers in the text are read only when the seller names the measurement and writes the unit.",
+        "checkedAt": null
+      }
+    },
+    "notes": [
+      "Used outdoor clothes. The vendor in the files is the shop, so the maker comes from its tag \"Brand:\" in the spelling of the title. A few of those tags are wrong at the shop itself.",
+      "The condition is read from the sentence \"is in Good condition\". New and New With Tags count as new. A sales sample is neither, so nothing is said about it.",
+      "Women's and boys' pieces that lie in the men's collections are left out."
+    ]
+  },
+  {
     "id": "grailed",
     "name": "Grailed",
     "group": "resale",
@@ -949,6 +1109,55 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "notes": [
       "Blocked on 2026-12-16; no other client was tried.",
       "Condition, seller and sold come from schema.org when the page carries them. Real page structure unknown."
+    ]
+  },
+  {
+    "id": "inanyc",
+    "name": "INA NYC",
+    "group": "resale",
+    "worker": "USED",
+    "hosts": [
+      "inanyc.com"
+    ],
+    "home": "https://inanyc.com",
+    "country": "US",
+    "currency": "USD",
+    "condition": "used",
+    "retrieval": [
+      "http"
+    ],
+    "searchUrl": null,
+    "capabilities": {
+      "discovery": {
+        "status": "partial",
+        "note": "One collection holds everything for men, 1 request for each garment: 26 jackets, 12 knitwear, 3 shirts, 3 trousers, 1 tee, 1 polo, and no jeans or shorts on 2026-12-16. A small shop. One price, size and currency was compared with its own page and agrees.",
+        "checkedAt": "2026-12-16"
+      },
+      "import": {
+        "status": "verified",
+        "note": "Product file and page read once: title, maker, price in USD, size, color, condition, two pictures. Checked on a leather jacket.",
+        "checkedAt": "2026-12-16"
+      },
+      "sizes": {
+        "status": "verified",
+        "note": "One size for each piece, from the option or from the text.",
+        "checkedAt": "2026-12-16"
+      },
+      "availability": {
+        "status": "verified",
+        "note": "In stock was read from the product file. No sold piece was opened.",
+        "checkedAt": "2026-12-16"
+      },
+      "measurements": {
+        "status": "untested",
+        "note": "The one page that was opened gives no measurements.",
+        "checkedAt": null
+      }
+    },
+    "notes": [
+      "The condition is the shop's own rating from 1 to 5, written in words. Its 1 means new or like new, so even that counts as used.",
+      "The garment comes from the title, because one tag covers shirts and sweaters. Suits are left out.",
+      "Where the text names no color, the plain color from the tags is taken."
     ]
   },
   {
@@ -1097,6 +1306,102 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "notes": [
       "This may be a limit and not a refusal. Until a page loads, the server does not contact the shop.",
       "Region and currency were not seen."
+    ]
+  },
+  {
+    "id": "justinreed",
+    "name": "Justin Reed",
+    "group": "resale",
+    "worker": "USED",
+    "hosts": [
+      "justinreed.com"
+    ],
+    "home": "https://justinreed.com",
+    "country": "US",
+    "currency": "USD",
+    "condition": "mixed",
+    "retrieval": [
+      "http"
+    ],
+    "searchUrl": null,
+    "capabilities": {
+      "discovery": {
+        "status": "verified",
+        "note": "Public collection files, 1 to 2 requests for each garment: 140 tees, 4 polos, 81 shirts, 223 knitwear, 152 jackets, 119 trousers, 104 jeans, 77 shorts on 2026-12-16. Price in USD, size, stock and picture on every piece. 3 prices were compared with the shop's home page and all agree. The condition is never stated.",
+        "checkedAt": "2026-12-16"
+      },
+      "import": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+        "checkedAt": null
+      },
+      "sizes": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "availability": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "measurements": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. The shop writes pit to pit, shoulder and waist. Rise, inseam and leg opening are not read.",
+        "checkedAt": null
+      }
+    },
+    "notes": [
+      "Consigned and archive designer clothes at high prices. The shop never says whether a piece was worn, so no condition is given.",
+      "Only pieces tagged for men and not also for women are listed. Children's sizes, overalls and leggings are left out."
+    ]
+  },
+  {
+    "id": "levissecondhand",
+    "name": "Levi's SecondHand",
+    "group": "resale",
+    "worker": "USED",
+    "hosts": [
+      "secondhand.levi.com"
+    ],
+    "home": "https://secondhand.levi.com",
+    "country": "US",
+    "currency": "USD",
+    "condition": "used",
+    "retrieval": [
+      "http"
+    ],
+    "searchUrl": null,
+    "capabilities": {
+      "discovery": {
+        "status": "verified",
+        "note": "Public collection files, 2 to 3 requests for each garment: 72 jeans, 22 jackets, 36 shorts on 2026-12-16. It sells no other garment of the eight that was found. The jeans are read to their first 300 products, and most of those are for women. Price in USD, size, stock and picture on every piece. 20 prices were compared with the shop's home page and all agree.",
+        "checkedAt": "2026-12-16"
+      },
+      "import": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+        "checkedAt": null
+      },
+      "sizes": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "availability": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "measurements": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
+        "checkedAt": null
+      }
+    },
+    "notes": [
+      "Levi's own second-hand shop. One product is a style in one color, with a size and a state for each piece that came back. The same size in two states is shown once, at its lower price.",
+      "Older pieces are tagged for men and women both. They are left out unless the title says men."
     ]
   },
   {
@@ -1294,6 +1599,56 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     ]
   },
   {
+    "id": "marrkt",
+    "name": "Marrkt",
+    "group": "resale",
+    "worker": "USED",
+    "hosts": [
+      "marrkt.com"
+    ],
+    "home": "https://www.marrkt.com",
+    "country": "US",
+    "currency": "USD",
+    "condition": "mixed",
+    "retrieval": [
+      "http"
+    ],
+    "searchUrl": null,
+    "capabilities": {
+      "discovery": {
+        "status": "verified",
+        "note": "Public collection files, 2 to 3 requests for each garment: 147 tees, 147 polos, 139 shirts, 295 knitwear, 249 jackets (101 name leather), 145 trousers, 147 jeans, 148 shorts on 2026-12-16. Price, size, color, stock and picture on every piece. 10 prices were compared with the shop's home page and all agree. Each collection is read to its first 150 pieces.",
+        "checkedAt": "2026-12-16"
+      },
+      "import": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+        "checkedAt": null
+      },
+      "sizes": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "availability": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+        "checkedAt": null
+      },
+      "measurements": {
+        "status": "untested",
+        "note": "No product page of this shop was opened, so this is proven with invented pages only. Numbers in the text are read only when the seller names the measurement and writes the unit.",
+        "checkedAt": null
+      }
+    },
+    "notes": [
+      "Pre-owned menswear from a shop in Britain. It shows each visitor their own money, and the lists do not say which, so the currency is read from its home page in the same run. It was USD here; another server may see another one.",
+      "The shop's tags hold the names of its sellers. Only the garment, the condition and the mark for women are read from the tags.",
+      "New With Tags counts as new, every other stated condition as used. A piece without one says nothing.",
+      "Waist and inseam come from the title, where the shop writes what it measured. The size on the label stands in the text."
+    ]
+  },
+  {
     "id": "massimodutti",
     "name": "Massimo Dutti",
     "group": "core",
@@ -1306,13 +1661,14 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "currency": "USD",
     "condition": "new",
     "retrieval": [
+      "browser",
       "page"
     ],
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "blocked",
-        "note": "The shop refuses ordinary requests, so no search or listing is read.",
+        "status": "partial",
+        "note": "The shop refuses ordinary requests. Its sections for men are read once a day in an ordinary Chrome window on the owner’s computer, from what the pages themselves load: colors, sizes, prices, stock and most garment measurements.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -1337,7 +1693,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       }
     },
     "notes": [
-      "Retrieval is the open page only. Do not contact the shop again from the server."
+      "The owner asked for this shop to be read in a real browser. A window that anyone can see opens the pages a person would, slowly. If the shop asks whether a person is there, the reading stops until the owner answers.",
+      "The server never contacts the shop."
     ]
   },
   {
@@ -1701,8 +2058,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "blocked",
-        "note": "robots.txt disallows /search, so search pages are not read. Brand pages (for example /brand/Todd_Snyder) are allowed and list listing links, but no discover function was written or tested.",
+        "status": "partial",
+        "note": "Men's category pages, which robots.txt allows (search is closed): 14 tees, 4 polos, 17 shirts, 52 knitwear, 42 jackets, 45 trousers, 46 jeans, 45 shorts on 2026-12-16 from one page each, two for knitwear. When a page holds few of a garment a second one is asked for; that was tested with invented pages only.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -1729,7 +2086,10 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "notes": [
       "Listings are one item each, though a seller may list several of one size; the page says so in a note.",
       "Seller is the public closet name only.",
-      "/listing/ pages are allowed by robots.txt; /search, /api and /listings are not."
+      "/listing/ pages are allowed by robots.txt; /search, /api and /listings are not.",
+      "The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut.",
+      "Lists come from the data inside the category pages. The seller's own choice of subcategory decides the garment, and a title that clearly names another one leaves the piece out.",
+      "The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut."
     ]
   },
   {
@@ -2719,13 +3079,14 @@ export const STORE_MANIFESTS: StoreManifest[] = [
     "currency": "USD",
     "condition": "new",
     "retrieval": [
+      "browser",
       "page"
     ],
     "searchUrl": null,
     "capabilities": {
       "discovery": {
-        "status": "blocked",
-        "note": "The shop refuses ordinary requests, so no search or listing is read.",
+        "status": "partial",
+        "note": "The shop refuses ordinary requests. Its sections for men are read once a day in an ordinary Chrome window on the owner’s computer, from what the pages themselves load: name, colors, price and stock by color. Sizes are not in them.",
         "checkedAt": "2026-12-16"
       },
       "import": {
@@ -2750,7 +3111,8 @@ export const STORE_MANIFESTS: StoreManifest[] = [
       }
     },
     "notes": [
-      "Retrieval is the open page only. Do not contact the shop again from the server."
+      "The owner asked for this shop to be read in a real browser. A window that anyone can see opens the pages a person would, slowly. If the shop asks whether a person is there, the reading stops until the owner answers.",
+      "The server never contacts the shop."
     ]
   },
   {

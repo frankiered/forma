@@ -1,0 +1,20 @@
+{
+ "checks": [
+  {
+   "url": "https://justinreed.com/",
+   "at": "2026-12-17T04:17:18.314Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 140,
+    "polo": 4,
+    "shirt": 81,
+    "knitwear": 223,
+    "jacket": 152,
+    "trousers": 119,
+    "jeans": 104,
+    "shorts": 77
+   }
+  }
+ ]
+}

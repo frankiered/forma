@@ -11,6 +11,7 @@
     "build": "npm run registry && next build",
     "start": "next start",
     "registry": "node scripts/build-registry.mjs",
+    "home": "tsx home/main.mts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

@@ -17,8 +17,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "blocked",
-      "note": "robots.txt disallows /search, so search pages are not read. Brand pages (for example /brand/Todd_Snyder) are allowed and list listing links, but no discover function was written or tested.",
+      "status": "partial",
+      "note": "Men's category pages, which robots.txt allows (search is closed): 14 tees, 4 polos, 17 shirts, 52 knitwear, 42 jackets, 45 trousers, 46 jeans, 45 shorts on 2026-12-16 from one page each, two for knitwear. When a page holds few of a garment a second one is asked for; that was tested with invented pages only.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -45,6 +45,9 @@
   "notes": [
     "Listings are one item each, though a seller may list several of one size; the page says so in a note.",
     "Seller is the public closet name only.",
-    "/listing/ pages are allowed by robots.txt; /search, /api and /listings are not."
+    "/listing/ pages are allowed by robots.txt; /search, /api and /listings are not.",
+    "The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut.",
+    "Lists come from the data inside the category pages. The seller's own choice of subcategory decides the garment, and a title that clearly names another one leaves the piece out.",
+    "The data also holds the names of the sellers. They are never taken into a list, and mail addresses and measurements in the description are cut."
   ]
 }

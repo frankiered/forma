@@ -1,0 +1,20 @@
+{
+ "checks": [
+  {
+   "url": "https://www.marrkt.com/",
+   "at": "2026-12-17T04:17:11.250Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 147,
+    "polo": 147,
+    "shirt": 139,
+    "knitwear": 295,
+    "jacket": 249,
+    "trousers": 145,
+    "jeans": 147,
+    "shorts": 148
+   }
+  }
+ ]
+}

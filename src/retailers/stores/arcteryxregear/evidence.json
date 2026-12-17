@@ -1,0 +1,19 @@
+{
+ "checks": [
+  {
+   "url": "https://www.resale.arcteryx.com/",
+   "at": "2026-12-17T04:17:28.661Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 43,
+    "polo": 8,
+    "shirt": 9,
+    "knitwear": 29,
+    "jacket": 95,
+    "trousers": 75,
+    "shorts": 47
+   }
+  }
+ ]
+}

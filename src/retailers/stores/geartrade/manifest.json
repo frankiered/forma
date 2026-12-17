@@ -1,0 +1,49 @@
+{
+  "id": "geartrade",
+  "name": "Geartrade",
+  "group": "resale",
+  "worker": "USED",
+  "hosts": [
+    "geartrade.com"
+  ],
+  "home": "https://www.geartrade.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "mixed",
+  "retrieval": [
+    "http"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "verified",
+      "note": "Public collection files, 1 to 2 requests for each garment: 148 tees, 148 polos, 147 shirts, 174 knitwear, 126 jackets, 114 trousers, 115 jeans, 145 shorts on 2026-12-16. Price in USD, color, stock and picture on every piece, and a size on all but 12. 3 prices were compared with the shop's home page and all agree. Each collection is read to its first 150 pieces.",
+      "checkedAt": "2026-12-16"
+    },
+    "import": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Numbers in the text are read only when the seller names the measurement and writes the unit.",
+      "checkedAt": null
+    }
+  },
+  "notes": [
+    "Used outdoor clothes. The vendor in the files is the shop, so the maker comes from its tag \"Brand:\" in the spelling of the title. A few of those tags are wrong at the shop itself.",
+    "The condition is read from the sentence \"is in Good condition\". New and New With Tags count as new. A sales sample is neither, so nothing is said about it.",
+    "Women's and boys' pieces that lie in the men's collections are left out."
+  ]
+}

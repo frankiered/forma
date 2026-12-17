@@ -1,6 +1,22 @@
 {
  "checks": [
   {
+   "url": "https://www.poshmark.com/",
+   "at": "2026-12-17T04:17:08.158Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 14,
+    "polo": 4,
+    "shirt": 17,
+    "knitwear": 52,
+    "jacket": 42,
+    "trousers": 45,
+    "jeans": 46,
+    "shorts": 45
+   }
+  },
+  {
    "url": "https://poshmark.com/listing/TODD-SNYDER-Pocket-Tee-XL-6b1c9f2b8925d3077896206a",
    "at": "2026-12-16T20:22:43.639Z",
    "method": "http",

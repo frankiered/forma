@@ -1,0 +1,48 @@
+{
+  "id": "arcteryxregear",
+  "name": "Arc'teryx ReGEAR",
+  "group": "resale",
+  "worker": "USED",
+  "hosts": [
+    "resale.arcteryx.com"
+  ],
+  "home": "https://www.resale.arcteryx.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "used",
+  "retrieval": [
+    "http"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "partial",
+      "note": "Public collection files, 1 to 2 requests for each garment: 43 tees, 8 polos, 9 shirts, 29 knitwear, 95 jackets, 75 trousers, 47 shorts on 2026-12-16. Size, color and stock on every piece. The currency is taken to be USD and was not seen on any page of the shop. Insulated jackets have a collection that was not read.",
+      "checkedAt": "2026-12-16"
+    },
+    "import": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
+      "checkedAt": null
+    }
+  },
+  "notes": [
+    "Arc'teryx's own second-hand shop. The same size in two states is shown once, at its lower price.",
+    "The brand calls tees shirts. Tee or shirt is decided from the name and the description, and what neither settles is left out, as are tanks and bibs."
+  ]
+}

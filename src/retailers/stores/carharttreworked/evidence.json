@@ -1,0 +1,18 @@
+{
+ "checks": [
+  {
+   "url": "https://reworked.carhartt.com/",
+   "at": "2026-12-17T04:17:26.117Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "shirt": 160,
+    "knitwear": 140,
+    "jacket": 196,
+    "trousers": 89,
+    "jeans": 37,
+    "shorts": 24
+   }
+  }
+ ]
+}

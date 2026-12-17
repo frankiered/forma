@@ -1,0 +1,49 @@
+{
+  "id": "inanyc",
+  "name": "INA NYC",
+  "group": "resale",
+  "worker": "USED",
+  "hosts": [
+    "inanyc.com"
+  ],
+  "home": "https://inanyc.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "used",
+  "retrieval": [
+    "http"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "partial",
+      "note": "One collection holds everything for men, 1 request for each garment: 26 jackets, 12 knitwear, 3 shirts, 3 trousers, 1 tee, 1 polo, and no jeans or shorts on 2026-12-16. A small shop. One price, size and currency was compared with its own page and agrees.",
+      "checkedAt": "2026-12-16"
+    },
+    "import": {
+      "status": "verified",
+      "note": "Product file and page read once: title, maker, price in USD, size, color, condition, two pictures. Checked on a leather jacket.",
+      "checkedAt": "2026-12-16"
+    },
+    "sizes": {
+      "status": "verified",
+      "note": "One size for each piece, from the option or from the text.",
+      "checkedAt": "2026-12-16"
+    },
+    "availability": {
+      "status": "verified",
+      "note": "In stock was read from the product file. No sold piece was opened.",
+      "checkedAt": "2026-12-16"
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "The one page that was opened gives no measurements.",
+      "checkedAt": null
+    }
+  },
+  "notes": [
+    "The condition is the shop's own rating from 1 to 5, written in words. Its 1 means new or like new, so even that counts as used.",
+    "The garment comes from the title, because one tag covers shirts and sweaters. Suits are left out.",
+    "Where the text names no color, the plain color from the tags is taken."
+  ]
+}

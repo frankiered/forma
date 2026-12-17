@@ -1,0 +1,51 @@
+{
+ "checks": [
+  {
+   "url": "https://inanyc.com/products/1022-617",
+   "at": "2026-12-17T04:17:52.620Z",
+   "method": "http",
+   "ok": true,
+   "title": "Tom Ford Leather Moto Jacket",
+   "brand": "Tom Ford",
+   "category": "jacket",
+   "composition": "",
+   "hemType": "unknown",
+   "condition": "used",
+   "colours": [
+    "Black"
+   ],
+   "sizes": [
+    "52"
+   ],
+   "prices": [
+    2200
+   ],
+   "currency": "USD",
+   "stockKnown": true,
+   "measurements": [],
+   "bodyChartSizes": [],
+   "images": 2,
+   "notes": [
+    "The shop gives the condition as Gently worn, excellent.",
+    "INA NYC sells single used items. The measurements below, if any, are the shop's own words for this item."
+   ],
+   "rejected": []
+  },
+  {
+   "url": "https://inanyc.com/",
+   "at": "2026-12-17T04:17:21.279Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 1,
+    "polo": 1,
+    "shirt": 3,
+    "knitwear": 12,
+    "jacket": 26,
+    "trousers": 3,
+    "jeans": 0,
+    "shorts": 0
+   }
+  }
+ ]
+}

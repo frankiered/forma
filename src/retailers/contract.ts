@@ -26,9 +26,13 @@ export interface ListedPiece {
   /** One picture for each color, spelled as in `variants`, so that someone who asks for black does not see beige. */
   pictures?: { colour: string; imageUrl: string }[];
   currency: string;
+  /** Only where the list says so. Otherwise what the store sells counts, and a store that sells both leaves it unknown. */
+  condition?: 'new' | 'used';
   composition?: string;
   /** Words about the piece, for searching and for the cut and the hem. */
   text?: string;
+  /** The garment's own numbers for each size, for the few stores whose list has them. The first row names the columns, and `about` is what the store says about how it measures. */
+  chart?: { rows: string[][]; about: string };
   /** Without sizes in the list: one entry for each color, or a single one, with an empty size. */
   variants: { colour: string; size: string; length?: string; price: number | null; availability: Availability }[];
 }
@@ -37,6 +41,21 @@ export interface StoreLists {
   categories: CategoryId[];
   /** `missed` says that a part could not be read, so that nothing is taken off the shelf for it. What `net` refuses is noticed without it. */
   read(net: Net, category: CategoryId, missed?: (why: string) => void): Promise<ListedPiece[]>;
+}
+
+/** What one section of a store had loaded while it was open in an ordinary browser window. */
+export interface SectionSeen { url: string; html: string; answers: { url: string; text: string }[] }
+/**
+ * For a store that shows its lists to a person's browser and not to a server. The reader at home (`home/`) opens each section in a window
+ * that anyone can see, scrolls through it, and hands over what the page itself loaded. Nothing more is asked of the store.
+ */
+export interface WindowLists {
+  /** The store's own section pages for each garment. */
+  sections: Partial<Record<CategoryId, string[]>>;
+  /** Which of the page's own answers hold its pieces. */
+  holds(url: URL): boolean;
+  /** Throws when a section did not hold what it should. */
+  read(seen: SectionSeen, category: CategoryId): ListedPiece[];
 }
 
 /**
@@ -57,6 +76,8 @@ export interface StoreAdapter {
   chosen?(url: URL, product: ParsedProduct): { colour: string; size: string } | null;
   /** The store's own lists of men's clothes, by garment. */
   lists?: StoreLists;
+  /** The same for a store that only opens in a real browser. Its record has to allow `browser`. */
+  windowLists?: WindowLists;
   /** Address that opens this exact color and size at the shop, only when that was seen to work. */
   selectUrl?(url: string, choice: { colour: string; size: string }): string | null;
 }

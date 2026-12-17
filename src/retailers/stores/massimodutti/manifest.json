@@ -11,13 +11,14 @@
   "currency": "USD",
   "condition": "new",
   "retrieval": [
+    "browser",
     "page"
   ],
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "blocked",
-      "note": "The shop refuses ordinary requests, so no search or listing is read.",
+      "status": "partial",
+      "note": "The shop refuses ordinary requests. Its sections for men are read once a day in an ordinary Chrome window on the owner’s computer, from what the pages themselves load: colors, sizes, prices, stock and most garment measurements.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -42,6 +43,7 @@
     }
   },
   "notes": [
-    "Retrieval is the open page only. Do not contact the shop again from the server."
+    "The owner asked for this shop to be read in a real browser. A window that anyone can see opens the pages a person would, slowly. If the shop asks whether a person is there, the reading stops until the owner answers.",
+    "The server never contacts the shop."
   ]
 }

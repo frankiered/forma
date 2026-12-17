@@ -1,0 +1,49 @@
+{
+  "id": "carharttreworked",
+  "name": "Carhartt Reworked",
+  "group": "resale",
+  "worker": "USED",
+  "hosts": [
+    "reworked.carhartt.com"
+  ],
+  "home": "https://reworked.carhartt.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "mixed",
+  "retrieval": [
+    "http"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "verified",
+      "note": "Public collection files, 1 to 3 requests for each garment: 160 shirts, 140 knitwear, 196 jackets, 89 trousers, 37 jeans, 24 shorts on 2026-12-16. No tees or polos: no collection for them was read. Price in USD, size, stock and picture on every piece; 28 have no color. 2 styles were compared with the shop's home page and their prices agree.",
+      "checkedAt": "2026-12-16"
+    },
+    "import": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
+      "checkedAt": null
+    }
+  },
+  "notes": [
+    "Carhartt's own second-hand shop. The same size in two states is shown once, at its lower price.",
+    "Factory Seconds are new pieces with a flaw, so no condition is given for them.",
+    "A dungaree is filed under trousers, and under jeans when it is made of denim. Bibs and coveralls are left out."
+  ]
+}

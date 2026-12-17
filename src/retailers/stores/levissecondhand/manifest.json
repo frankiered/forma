@@ -1,0 +1,48 @@
+{
+  "id": "levissecondhand",
+  "name": "Levi's SecondHand",
+  "group": "resale",
+  "worker": "USED",
+  "hosts": [
+    "secondhand.levi.com"
+  ],
+  "home": "https://secondhand.levi.com",
+  "country": "US",
+  "currency": "USD",
+  "condition": "used",
+  "retrieval": [
+    "http"
+  ],
+  "searchUrl": null,
+  "capabilities": {
+    "discovery": {
+      "status": "verified",
+      "note": "Public collection files, 2 to 3 requests for each garment: 72 jeans, 22 jackets, 36 shorts on 2026-12-16. It sells no other garment of the eight that was found. The jeans are read to their first 300 products, and most of those are for women. Price in USD, size, stock and picture on every piece. 20 prices were compared with the shop's home page and all agree.",
+      "checkedAt": "2026-12-16"
+    },
+    "import": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only.",
+      "checkedAt": null
+    },
+    "sizes": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "availability": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. Sizes and stock in the lists are real.",
+      "checkedAt": null
+    },
+    "measurements": {
+      "status": "untested",
+      "note": "No product page of this shop was opened, so this is proven with invented pages only. One product stands for many pieces, so its text holds no measurements of a single one.",
+      "checkedAt": null
+    }
+  },
+  "notes": [
+    "Levi's own second-hand shop. One product is a style in one color, with a size and a state for each piece that came back. The same size in two states is shown once, at its lower price.",
+    "Older pieces are tagged for men and women both. They are left out unless the title says men."
+  ]
+}

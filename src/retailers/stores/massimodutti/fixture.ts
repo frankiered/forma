@@ -11,3 +11,24 @@ export const massimoFixture = (guide = '', button = 'ADD SIZE S TO BAG') => `<ht
     { '@type': 'Product', color: 'BLACK', size: ['S', 'M'], offers: { priceCurrency: 'USD', price: 69.9, availability: 'https://schema.org/OutOfStock' } },
   ],
 })}</head><body><h1>Demo pique polo shirt</h1><div>Ref. 0123/456</div><button>${button}</button><p>Polo shirt made of cotton piqué.</p>${guide}</body></html>`;
+
+type Size = [name: string, stock: 'SHOW' | 'SOLD_OUT' | 'COMING_SOON', numbers?: Record<string, number>];
+/** One piece of a section, as the page loads it. It carries every color and size, and for most sizes the numbers of the size guide. Prices are in cents. */
+export const massimoPiece = (name: string, colours: [name: string, sizes: Size[]][], { id = '00123456', price = '6990', section = 'MEN', type = 'Clothing' } = {}) => ({
+  id: 7, type: 'BundleBean', name, sectionNameEN: section, productType: type, productUrl: `${name.toLowerCase().replace(/\W+/g, '-')}-l${id}`, mainColorid: '0', isBuyable: true,
+  bundleProductSummaries: [{
+    id: 8, name, productUrl: `${name.toLowerCase().replace(/\W+/g, '-')}-l${id}`,
+    detail: {
+      longDescription: 'An invented piece. Straight hem.', composition: [{ part: '1', composition: [{ name: 'cotton', percentage: '95' }, { name: 'elastane', percentage: '5' }] }],
+      colors: colours.map(([colour, sizes], i) => ({
+        id: String(i), name: colour, sizes: sizes.map(([size, visibilityValue, numbers]) => ({
+          name: size, price, isBuyable: true, visibilityValue, ...(numbers ? { skuDimensions: Object.entries(numbers).map(([dimensionName, value]) => ({ dimensionName, value })) } : {}),
+        })),
+      })),
+      xmedia: colours.map((_, i) => ({ path: `/${i}`, colorCode: String(i), xmediaItems: [{ medias: ['r1', 'o1', 'o6'].map((originalName) => ({ extraInfo: { originalName, deliveryUrl: `https://static.massimodutti.net/assets/${id}-${i}-${originalName}.jpg?ts=1` } })) }] })),
+    },
+  }],
+});
+export const massimoSection = (products: unknown[], { currency = 'USD', url = 'https://www.massimodutti.com/us/men/t-shirts-n1369' } = {}) => ({
+  url, html: `<html><script>{"currencyCode":"${currency}"}</script></html>`, answers: [{ url: 'https://www.massimodutti.com/itxrest/3/catalog/store/1/2/productsArray?languageId=-1', text: JSON.stringify({ products }) }],
+});

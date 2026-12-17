@@ -26,9 +26,10 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const loose = (name: string) => name.split(/[^\p{L}\d]+/u).filter(Boolean).map(escape).join(String.raw`(?:\s{0,2}(?:&|and)\s{0,2}|[\s.'’-]{0,3})`);
 const pattern = (names: string[]) => new RegExp(`(?<![\\p{L}\\d'’])(?:${[...new Set(names.map(loose))].sort((a, b) => b.length - a.length).join('|')})(?:\\.com)?(?![\\p{L}\\d])`, 'giu');
 
+/** The address also spells a store's name, except for the shops of used clothes: `secondhand.levi.com` would make an everyday word or a brand mean that one shop. */
 export const storeNames = (stores: StoreManifest[]): StoreName[] => stores.map((m) => ({
   id: m.id, brand: BRAND[m.id] ?? m.name, many: m.group === 'multibrand' || m.group === 'resale', condition: m.condition,
-  spelled: pattern([m.name, ...(ALIASES[m.id] ?? []), ...m.hosts.map((h) => h.split('.').sort((a, b) => b.length - a.length)[0]!)]), ...(EVERYDAY[m.id] ? { exact: EVERYDAY[m.id] } : {}),
+  spelled: pattern([m.name, ...(ALIASES[m.id] ?? []), ...(m.worker === 'USED' ? [] : m.hosts.map((h) => h.split('.').sort((a, b) => b.length - a.length)[0]!))]), ...(EVERYDAY[m.id] ? { exact: EVERYDAY[m.id] } : {}),
 }));
 export const brandName = (brand: string): StoreName => ({ id: null, brand, many: false, condition: 'new', spelled: pattern([brand]) });
 

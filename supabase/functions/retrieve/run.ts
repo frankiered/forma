@@ -16,10 +16,11 @@ const REFRESHED_AT_ONCE = 6;
 /** No new list is begun after this, so that the last ones end and the next request goes out before the platform's 150 s are over. */
 const REFRESH_MS = 70_000;
 /**
- * Functions that call each other share 30 calls in 60 seconds, counted over the whole chain. A garment needs one for each store, up to 26, and one
- * to hand on. So every garment gets a minute of its own. Nobody waits for the round.
+ * Functions that call each other share 30 calls in 60 seconds, counted over the whole chain. A garment needs one for each store and one to hand on.
+ * So every garment gets a minute of its own, and two where more stores have it than fit in one. Nobody waits for the round.
  */
 const TURN_MS = 62_000;
+export const MOST_A_TURN = 27;
 /** Reading takes up to a third of a second and 70 MB of memory for each megabyte, and a function has 2 s and 256 MB. A page of 3 MB fits, one of 6 MB does not. See docs/operations/limits.md. */
 const PAGE_BYTES = 4_000_000;
 const SEARCH_BYTES = 4_000_000;
@@ -120,7 +121,7 @@ export async function refresh(garments: CategoryId[], catalog: Catalog, o: { par
     waiting = storesWithLists(garment).filter((s) => !recent.includes(s));
     const total = waiting.length;
     const work = async (): Promise<void> => {
-      while (!passed) {
+      while (!passed && tried < MOST_A_TURN) {
         const store = waiting.shift();
         if (!store) return;
         tried++;

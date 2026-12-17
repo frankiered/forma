@@ -1,0 +1,15 @@
+{
+ "checks": [
+  {
+   "url": "https://secondhand.levi.com/",
+   "at": "2026-12-17T04:17:23.847Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "jeans": 72,
+    "jacket": 22,
+    "shorts": 36
+   }
+  }
+ ]
+}

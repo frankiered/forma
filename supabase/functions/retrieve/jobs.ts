@@ -19,6 +19,8 @@ export interface Catalog {
 /** The functions in supabase/migrations/20261216000300_jobs.sql. Nothing else of the database can be reached from here. */
 export interface Queue {
   claim(id: string): Promise<Job | null>;
+  /** The next page that only a real browser may open. For the reader at home. */
+  claimForBrowser(): Promise<Job | null>;
   /** False when the work should stop. */
   beat(job: Job, message?: string): Promise<boolean>;
   /** Keeps what a search has found so far. False when the work should stop. */
@@ -63,6 +65,7 @@ export function createQueue(base: string, key: string, request: typeof fetch = (
 
   const queue: Queue & Catalog = {
     claim: (id) => once('claim_job', { p_job: id, p_worker: WORKER, p_lease_seconds: LEASE_SECONDS }),
+    claimForBrowser: () => once('claim_browser_job', { p_worker: 'home', p_lease_seconds: LEASE_SECONDS }),
     beat: (job, message) => once('heartbeat_job', { ...held(job), p_message: message ?? null, p_lease_seconds: LEASE_SECONDS }),
     async progress(job, result, message) {
       if (without.has(job)) return queue.beat(job, message);

@@ -1,12 +1,85 @@
 import * as cheerio from 'cheerio';
-import type { StoreAdapter } from '@/retailers/contract';
+import type { ListedPiece, StoreAdapter, WindowLists } from '@/retailers/contract';
 import { assemble, onHost, sizesOf, visibleText, withoutQuery } from '@/retailers/shared';
 import { parseChart } from '@/server/import/chart';
 import { plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
+import { answersOf, garmentOf } from '@/retailers/window';
+
+interface Size { name?: string; price?: string; isBuyable?: boolean; visibilityValue?: string; skuDimensions?: { dimensionName?: string; value?: number }[] }
+interface Bundle {
+  sectionNameEN?: string; familyNameEN?: string; productType?: string; name?: string; productUrl?: string;
+  bundleProductSummaries?: { name?: string; productUrl?: string; detail?: {
+    longDescription?: string; composition?: { composition?: { name?: string; percentage?: string }[] }[];
+    colors?: { id?: string; name?: string; sizes?: Size[] }[];
+    xmedia?: { path?: string; xmediaItems?: { medias?: { extraInfo?: { originalName?: string; deliveryUrl?: string } }[] }[] }[];
+  } }[];
+}
+type Detail = NonNullable<NonNullable<Bundle['bundleProductSummaries']>[number]['detail']>;
+const section = (path: string) => `https://www.massimodutti.com/us/men/${path}`;
+/** What the shop writes under every size guide. Its chest is the way round, not the width. */
+const ABOUT = 'Garment measurements. The contours have been calculated by measuring the garment flat and multiplying each measurement by two.';
+
+/** The numbers of the size guide, as they stand in the list. A size whose colors were measured differently is left out, because one number for both would be wrong. */
+function chartOf(colours: NonNullable<Detail['colors']>): ListedPiece['chart'] {
+  const sizes = new Map<string, Map<string, number>>();
+  const unsure = new Set<string>();
+  for (const s of colours.flatMap((c) => c.sizes ?? [])) {
+    const size = plain(s.name, 20);
+    const numbers = new Map((s.skuDimensions ?? []).flatMap((d): [string, number][] => (d.dimensionName && typeof d.value === 'number' && d.value > 0 ? [[plain(d.dimensionName, 60), d.value]] : [])));
+    if (!size) continue;
+    const before = sizes.get(size) ?? new Map<string, number>();
+    if ([...numbers].some(([k, v]) => before.has(k) && before.get(k) !== v)) unsure.add(size);
+    sizes.set(size, new Map([...before, ...numbers]));
+  }
+  const sure = [...sizes].filter(([size, numbers]) => numbers.size && !unsure.has(size));
+  const columns = [...new Set(sure.flatMap(([, n]) => [...n.keys()]))];
+  if (!columns.length) return undefined;
+  return { rows: [['Size', ...columns.map((c) => c[0]! + c.slice(1).toLowerCase())], ...sure.map(([size, n]) => [size, ...columns.map((c) => (n.has(c) ? `${n.get(c)} cm` : ''))])], about: ABOUT };
+}
+function pictureOf(detail: Detail, id: string): string {
+  const medias = detail.xmedia?.find((m) => m.path === `/${id}`)?.xmediaItems?.flatMap((i) => i.medias ?? []) ?? [];
+  // o1 is the garment alone, the picture of the shop's own grid. r1 is a swatch of the fabric.
+  const best = medias.find((m) => m.extraInfo?.originalName === 'o1') ?? medias.find((m) => m.extraInfo?.originalName !== 'r1');
+  const url = best?.extraInfo?.deliveryUrl ?? '';
+  return url.startsWith('https://static.massimodutti.net/') ? `${url}${url.includes('?') ? '&' : '?'}w=800&f=auto` : '';
+}
+
+/** A section loads its pieces in portions while it is scrolled, with every color, size, price and most of the size guide. */
+const windowLists: WindowLists = {
+  sections: {
+    tshirt: [section('t-shirts-n1369')], polo: [section('polos-n1407')], shirt: [section('shirts-n1356'), section('overshirts/overshirts-n4949')], knitwear: [section('jumpers-n1384'), section('cardigans-n1370')],
+    jacket: [section('jackets-n1372'), section('coats-n1344'), section('jackets/leather-n1375')], trousers: [section('trousers-n1399')], jeans: [section('trousers/jeans-n1405')], shorts: [section('trousers/shorts-n1401')],
+  },
+  holds: (url) => url.hostname === 'www.massimodutti.com' && /^\/itxrest\/\d+\/catalog\/store\/\d+\/\d+\/productsArray$/.test(url.pathname),
+  read(seen, category) {
+    const pieces = new Map<string, ListedPiece>();
+    for (const b of answersOf<{ products?: Bundle[] }>(windowLists, seen).flatMap((a) => a.products ?? [])) {
+      const inner = b.bundleProductSummaries?.[0];
+      const detail = inner?.detail;
+      const title = plain(b.name || inner?.name);
+      const path = b.productUrl || inner?.productUrl || '';
+      if (b.sectionNameEN !== 'MEN' || b.productType !== 'Clothing' || !title || !detail || !/^[\w-]+-l\d+$/.test(path) || garmentOf(title, plain(b.familyNameEN), category) !== category) continue;
+      const url = `https://www.massimodutti.com/us/${path}`;
+      if (pieces.has(url)) continue;
+      const colours = (detail.colors ?? []).map((c) => ({ ...c, name: titleCase(plain(c.name, 80)) }));
+      const variants = colours.flatMap((c) => (c.sizes ?? []).map((s) => ({
+        colour: c.name, size: plain(s.name, 20), price: Number(s.price) > 0 ? Number(s.price) / 100 : null,
+        availability: s.visibilityValue === 'SHOW' && s.isBuyable ? 'in_stock' as const : s.visibilityValue === 'SOLD_OUT' || s.visibilityValue === 'COMING_SOON' ? 'out_of_stock' as const : 'unknown' as const,
+      })));
+      if (!variants.length) continue;
+      const pictures = colours.flatMap((c) => { const imageUrl = pictureOf(detail, c.id ?? ''); return imageUrl ? [{ colour: c.name, imageUrl }] : []; });
+      const parts = detail.composition ?? [];
+      const composition = (parts.length === 1 ? parts[0]!.composition ?? [] : []).map((x) => `${plain(x.percentage, 6)}% ${plain(x.name, 40).toLowerCase()}`).join(', ');
+      const chart = chartOf(colours);
+      pieces.set(url, { url, title, brand: 'Massimo Dutti', category, imageUrl: pictures[0]?.imageUrl ?? null, pictures, currency: 'USD', condition: 'new', composition, text: plain(detail.longDescription, 600), ...(chart ? { chart } : {}), variants });
+    }
+    return [...pieces.values()];
+  },
+};
 
 const massimoDutti: StoreAdapter = {
-  id: 'massimodutti', label: 'Massimo Dutti', matches: onHost('massimodutti.com'), canonical: withoutQuery,
+  id: 'massimodutti', label: 'Massimo Dutti', matches: onHost('massimodutti.com'), canonical: withoutQuery, windowLists,
   browser: {
     ready: 'script[type="application/ld+json"]', openPanel: 'size-guide-drawer-wrapper button', panel: '.size-guide-table__row', centimetres: 'equivalence button:has-text("cm")', sizeButtons: '.size-guide-sizes [role="radio"]',
   },
