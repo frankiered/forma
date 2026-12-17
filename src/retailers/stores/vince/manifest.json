@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the men's T-shirts and polos listing. It is a listing, not a search for the words: robots.txt closes the search page. Gave 3 links on 2026-12-16.",
+      "note": "Men's listings by garment, 1 to 3 requests each: 18 tees, 22 polos, 52 shirts, 59 knitwear, 43 jackets, 52 trousers, 2 jeans, 18 shorts on 2026-12-16. Price, color and picture, one piece for each color. The lists do not name sizes, stock or fabric. Each list shows up to 30 pieces, and robots.txt closes the pages after the first and the search.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -43,6 +43,7 @@
   },
   "notes": [
     "Salesforce Commerce Cloud. Search and refinement query strings are disallowed by robots.txt.",
-    "Evidence: linen-crew-neck-t-shirt-M92259596AOPTICWHITE."
+    "Evidence: linen-crew-neck-t-shirt-M92259596AOPTICWHITE.",
+    "Style numbers begin with M, with I for the suits, and with COH for the jeans by Citizens of Humanity, which keep their own brand."
   ]
 }

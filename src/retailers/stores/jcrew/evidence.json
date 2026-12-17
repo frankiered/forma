@@ -2,6 +2,22 @@
  "checks": [
   {
    "url": "https://www.jcrew.com/",
+   "at": "2026-12-17T02:29:07.098Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 3,
+    "polo": 4,
+    "shirt": 43,
+    "knitwear": 35,
+    "jacket": 93,
+    "trousers": 52,
+    "jeans": 34,
+    "shorts": 9
+   }
+  },
+  {
+   "url": "https://www.jcrew.com/",
    "at": "2026-12-16T20:39:01.369Z",
    "method": "http",
    "query": "cotton t-shirt",

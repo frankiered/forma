@@ -78,6 +78,8 @@ private struct HitCell: View {
                     Quiet([hit.store?.name ?? hit.brand, Words.money(hit.priceFrom, hit.currency)].joined(separator: ", "))
                     if let verdict = hit.verdict {
                         Text(sized(verdict)).font(.footnote.weight(.medium)).foregroundStyle(verdict.color)
+                    } else if let size = hit.closestSize {
+                        Quiet(hit.sizesInStock.isEmpty || hit.sizesInStock.contains(size) ? "Start with \(size)" : "\(size) is sold out")
                     }
                 }
                 .contentShape(Rectangle())

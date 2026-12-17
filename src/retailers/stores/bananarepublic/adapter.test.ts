@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
 import { empty, listing, page } from './fixture';
@@ -47,10 +46,33 @@ describe('Banana Republic', () => {
     expect(p.title).toBe('');
     expect(p.variants).toEqual([]);
   });
-  test('discover reads one listing and returns each style once', async () => {
-    const net = fakeNet({ [`${b}/browse/men/t-shirts?cid=80117`]: listing });
-    const found = await adapter.discover!(net, parseRequest('tee'));
-    expect(found.map((c) => c.url)).toEqual([address, `${b}/browse/product.do?pid=900003002`]);
-    expect(net.calls).toHaveLength(1);
+  const men = `${b}/browse/men`;
+  const tees = [`${men}/t-shirts?cid=80117`, `${men}/t-shirts/long-sleeve-t-shirts?cid=80117&style=5439`, `${men}/t-shirts/crew-neck-t-shirts?cid=80117&style=3018745`];
+  test('lists tees with price, color, stock and picture, one piece for each style number, and leaves out polos and suits', async () => {
+    const net = fakeNet({ [tees[0]!]: listing(), [tees[2]!]: listing() });
+    const pieces = await adapter.lists!.read(net, 'tshirt');
+    expect(pieces.map((p) => [p.title, p.url])).toEqual([
+      ['Sample Soft T-Shirt', address], ['Sample Soft T-Shirt', `${b}/browse/product.do?pid=900007002`], ['Sample Henley', `${b}/browse/product.do?pid=900003002`],
+    ]);
+    expect(pieces[0]).toMatchObject({ brand: 'Banana Republic', category: 'tshirt', currency: 'USD', imageUrl: 'https://content.gapinc.com/b/0001/001/011/cn2.png?width=491' });
+    expect(pieces[0]!.variants).toEqual([{ colour: 'Navy Blue', size: '', price: 50, availability: 'in_stock' }, { colour: 'Optic White', size: '', price: 39.99, availability: 'out_of_stock' }]);
+    expect(pieces[0]!.pictures).toEqual([{ colour: 'Navy Blue', imageUrl: 'https://content.gapinc.com/b/0001/001/011/cn2.png?width=491' }, { colour: 'Optic White', imageUrl: 'https://content.gapinc.com/b/0001/001/001/cn2.png?width=491' }]);
+    expect(pieces[1]!.variants[0]!.colour).toBe('Forest "Deep" Green');
+    expect(pieces[1]!.pictures).toBeUndefined();
+    expect(pieces[2]!.variants).toEqual([{ colour: 'Black', size: '', price: null, availability: 'unknown' }]);
+    expect(pieces.every((p) => adapter.canonical(new URL(p.url)) === p.url)).toBe(true);
+    // The second list is gone here, and the third was still read.
+    expect(net.calls).toEqual(tees);
+  });
+  test('gives nothing for an unexpected page or for another market', async () => {
+    const all = (text: string) => fakeNet(Object.fromEntries(tees.map((u) => [u, text])));
+    expect(await adapter.lists!.read(all(empty), 'tshirt')).toEqual([]);
+    expect(await adapter.lists!.read(all(listing('ca')), 'tshirt')).toEqual([]);
+  });
+  test('asks nothing more after a refusal, and says so when nothing was read', async () => {
+    const calls: string[] = [];
+    const net: Net = { get: async (url) => { calls.push(url); throw new FetchProblem('blocked', 'No'); } };
+    await expect(adapter.lists!.read(net, 'tshirt')).rejects.toThrow('No');
+    expect(calls).toHaveLength(1);
   });
 });

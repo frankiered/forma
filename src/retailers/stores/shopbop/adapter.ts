@@ -1,15 +1,23 @@
 import * as cheerio from 'cheerio';
-import type { StoreAdapter } from '@/retailers/contract';
+import type { CategoryId } from '@/domain/categories';
+import type { ListedPiece, StoreAdapter } from '@/retailers/contract';
 import { assemble, onHost, rowsOf, visibleText } from '@/retailers/shared';
 import { parseChart } from '@/server/import/chart';
-import { plain } from '@/server/import/facts';
+import { NOT_A_GARMENT, categoryFrom, plain, titleCase } from '@/server/import/facts';
 import { linkedProduct } from '@/server/import/jsonld';
 import type { ParsedVariant } from '@/server/import/types';
+import { FetchProblem } from '@/server/net/problem';
 
 interface Hydrated { colors?: { name?: string; inStock?: boolean; sizeSins?: string[] }[]; sizes?: { name?: string; sizeSins?: string[] }[] }
+interface Listed {
+  shortDescription?: string; designerName?: string; productDetailUrl?: string; gender?: string;
+  colors?: { name?: string; inStock?: boolean; sizeSins?: string[]; archivedSizeSins?: string[]; colorPrice?: { price?: string }; imagesWithMetadata?: { src?: string }[] }[];
+  sizes?: { name?: string; sizeSins?: string[] }[];
+}
+interface Listing { products: { product?: Listed }[] }
 
 /** The page hands its own state to the browser as one JSON object. Read it as data and never run it. */
-function hydration(html: string): Hydrated | null {
+function stateOf(html: string): unknown {
   const start = html.indexOf('__shopbop_sca_hydrate__=');
   if (start < 0) return null;
   const from = html.indexOf('{', start);
@@ -20,18 +28,68 @@ function hydration(html: string): Hydrated | null {
     if (c === '"') inString = true;
     else if (c === '{') depth++;
     else if (c === '}' && --depth === 0) {
-      try { return find(JSON.parse(html.slice(from, i + 1))); } catch { return null; }
+      try { return JSON.parse(html.slice(from, i + 1)); } catch { return null; }
     }
   }
   return null;
 }
-const find = (node: unknown): Hydrated | null => {
+const find = <T>(node: unknown, is: (n: Record<string, unknown>) => boolean): T | null => {
   if (typeof node !== 'object' || node === null) return null;
   const n = node as Record<string, unknown>;
-  if (Array.isArray(n.colors) && Array.isArray(n.sizes)) return n as Hydrated;
-  for (const v of Object.values(n)) { const hit = find(v); if (hit) return hit; }
+  if (is(n)) return n as T;
+  for (const v of Object.values(n)) { const hit = find<T>(v, is); if (hit) return hit; }
   return null;
 };
+
+const home = 'https://www.shopbop.com';
+const imageHost = 'https://m.media-amazon.com/images/G/01/Shopbop/p';
+/** The men's listings. Each page holds up to 100 pieces. A mixed list holds other garments too, so there only a name that says what it is counts. */
+const LISTS: Partial<Record<CategoryId, { own?: string[]; mixed?: string[] }>> = {
+  tshirt: { own: ['/men-clothing-shirts-polos/br/v=1/19211.htm', '/men-clothing-shirts-polos/br/v=1/19211.htm?offset=100'] },
+  polo: { mixed: ['/men-clothing-shirts-polos/br/v=1/19211.htm', '/men-clothing-shirts-polos/br/v=1/19211.htm?offset=100'] },
+  shirt: { own: ['/men-clothing-shirts/br/v=1/19207.htm', '/men-clothing-shirts/br/v=1/19207.htm?offset=100'] },
+  knitwear: { own: ['/men-clothing-sweaters/br/v=1/19214.htm', '/men-clothing-sweatshirts/br/v=1/19215.htm'] },
+  jacket: { own: ['/men-clothing-outerwear/br/v=1/19209.htm'], mixed: ['/men-clothing-suits-blazers/br/v=1/19213.htm'] },
+  trousers: { own: ['/men-clothing-pants/br/v=1/19210.htm', '/men-clothing-pants/br/v=1/19210.htm?offset=100'] },
+  jeans: { own: ['/men-clothing-jeans/br/v=1/19208.htm', '/men-clothing-jeans/br/v=1/19208.htm?offset=100'] },
+  shorts: { own: ['/men-clothing-shorts/br/v=1/19212.htm', '/men-clothing-shorts/br/v=1/19212.htm?offset=100'] },
+};
+const MOST_LISTED = 150;
+const MOST_PICTURES = 20;
+
+/** Waist and leg in one name, such as 32X34, are a size and a length. */
+const sized = (name: string) => { const m = /^(\d{2})\s?x\s?(\d{2})$/i.exec(name); return m ? { size: m[1]!, length: m[2]! } : { size: name }; };
+
+function pieces(html: string, category: CategoryId, own: boolean): ListedPiece[] {
+  const state = stateOf(html);
+  const listing = find<Listing>(state, (n) => Array.isArray(n.products) && 'totalResults' in n);
+  const currency = plain(find<{ currency?: string }>(state, (n) => typeof n.currency === 'string' && 'localeOfOrigin' in n)?.currency, 3);
+  return (listing?.products ?? []).flatMap(({ product: p }): ListedPiece[] => {
+    const title = plain(p?.shortDescription);
+    const path = /^\/[^?#]+\/vp\/v=1\/\d+\.htm/.exec(p?.productDetailUrl ?? '')?.[0];
+    const kind = categoryFrom(title);
+    // The men's side only, with what it sells to everyone.
+    if (!p || !title || !path || !/^(MENS|UNISEX)$/.test(p.gender ?? '') || (kind ? kind !== category : !own || NOT_A_GARMENT.test(title))) return [];
+    const names = new Map((p.sizes ?? []).flatMap((s) => (s.sizeSins ?? []).map((sin) => [sin, plain(s.name, 20)] as const)));
+    const variants = (p.colors ?? []).flatMap((c) => {
+      const price = currency === 'USD' ? Number(/^\$([\d,]+(?:\.\d{2})?)$/.exec(c.colorPrice?.price ?? '')?.[1]?.replace(/,/g, '')) || null : null;
+      const sizes = (c.sizeSins ?? []).filter((sin) => names.get(sin));
+      // Stock is told for the color. Sizes that the shop has put away are gone.
+      const gone = (sin: string) => c.inStock === false || !!c.archivedSizeSins?.includes(sin);
+      return (sizes.length ? sizes : ['']).map((sin) => ({
+        colour: titleCase(plain(c.name, 80)), ...sized(names.get(sin) ?? ''), price, availability: gone(sin) ? 'out_of_stock' as const : !sin && c.inStock ? 'in_stock' as const : 'unknown' as const,
+      }));
+    });
+    const pictures = (p.colors ?? []).flatMap((c) => {
+      const src = c.imagesWithMetadata?.find((i) => /^\/[\w/.-]+\.jpg$/.test(i.src ?? ''))?.src;
+      return src ? [{ colour: titleCase(plain(c.name, 80)), imageUrl: `${imageHost}${src.replace(/\.jpg$/, '._QL90_UX564_.jpg')}` }] : [];
+    });
+    return [{
+      url: `${home}${path}`, title, brand: plain(p.designerName, 80), category, currency, variants: variants.slice(0, 120),
+      imageUrl: pictures[0]?.imageUrl ?? null, ...(pictures.length > 1 ? { pictures: pictures.slice(0, MOST_PICTURES) } : {}),
+    }];
+  });
+}
 
 const shopbop: StoreAdapter = {
   id: 'shopbop', label: 'Shopbop', matches: onHost('shopbop.com'),
@@ -44,7 +102,7 @@ const shopbop: StoreAdapter = {
     const html = sources[0]?.text ?? '';
     const $ = cheerio.load(html);
     const linked = linkedProduct($, url);
-    const state = hydration(html);
+    const state = find<Hydrated>(stateOf(html), (n) => Array.isArray(n.colors) && Array.isArray(n.sizes));
     const lines = visibleText($).split('\n');
     const afterLabel = (label: RegExp) => { const i = lines.findIndex((l) => label.test(l)); return i >= 0 ? plain(lines[i + 1] ?? '', 60) : ''; };
     const names = new Map((state?.sizes ?? []).flatMap((s) => (s.sizeSins ?? []).map((sin) => [sin, plain(s.name, 20)] as const)));
@@ -64,6 +122,28 @@ const shopbop: StoreAdapter = {
       retailer: 'shopbop', url, title: linked?.name ?? '', brand, variants, fetchedAt, imageUrl: linked?.image ?? null, fitText: linked?.description.slice(0, 400) ?? '',
       reference: /\/vp\/v=1\/(\d+)\.htm/.exec(url)?.[1] ?? '', styleCode: afterLabel(/^Style #$/) || undefined, composition: shell,
     }, text, charts);
+  },
+  lists: {
+    categories: Object.keys(LISTS) as CategoryId[],
+    async read(net, category) {
+      const found = new Map<string, ListedPiece>();
+      const { own = [], mixed = [] } = LISTS[category] ?? {};
+      let problem: unknown;
+      let answered = false;
+      for (const at of [...own, ...mixed]) {
+        try {
+          const page = await net.get(`${home}${at}`);
+          answered = true;
+          for (const p of pieces(page.text, category, own.includes(at))) if (!found.has(p.url) && found.size < MOST_LISTED) found.set(p.url, p);
+        } catch (error) {
+          problem ??= error;
+          // A list that was renamed leaves the others. After any other problem, above all a refusal, nothing more is asked.
+          if (!(error instanceof FetchProblem) || error.code !== 'not_found') break;
+        }
+      }
+      if (problem && !answered) throw problem;
+      return [...found.values()];
+    },
   },
 };
 

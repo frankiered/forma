@@ -1,6 +1,22 @@
 {
  "checks": [
   {
+   "url": "https://www.shopbop.com/",
+   "at": "2026-12-17T02:29:20.632Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 145,
+    "polo": 46,
+    "shirt": 150,
+    "knitwear": 150,
+    "jacket": 141,
+    "trousers": 150,
+    "jeans": 150,
+    "shorts": 150
+   }
+  },
+  {
    "url": "https://www.shopbop.com/crew-neck-pima-cotton-jersey/vp/v=1/1559335016.htm",
    "at": "2026-12-16T20:49:08.758Z",
    "method": "http",

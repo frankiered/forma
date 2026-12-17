@@ -21,4 +21,16 @@ const linked = {
 export const page = `<html><body><script type="application/ld+json">${JSON.stringify(linked)}</script>
 ${chunk(`7:{"other":{"style_id":"900002","sections":[${JSON.stringify(details(['100% polyester.']))}],"universal_style_id":"000900002"},"mine":{"style_id":"900001","sections":[${JSON.stringify(details(['100% cotton.', 'Machine wash.']))}],"universal_style_id":"000900001"},"customer_choices":${JSON.stringify(names)},"size_dimension1_list":[{"dimension":"S"}],"customer_choices":${JSON.stringify(stock)}}`)}</body></html>`;
 export const empty = '<html><body>Access denied</body></html>';
-export const listing = `<html><body><a href="/browse/product.do?pid=900001001">a</a><a href="/browse/product.do?pid=900001011">b</a><a href="/browse/product.do?pid=900003002&amp;vid=1">c</a><a href="/browse/category.do?cid=1">d</a></body></html>`;
+/** A listing joins styles that were numbered apart, and gives a price without a currency. */
+const shown = (ccId: string, colour: string, effectivePrice: string, inventoryStatus: string) =>
+  ({ ccId, ccName: 'family', ccShortDescription: colour, effectivePrice, inventoryStatus, images: [{ type: 'Z', path: '/webcontent/0001/001/001/cn1.jpg' }, { type: 'P01_PRST', path: `webcontent/0001/001/${ccId.slice(-3)}/cn2.png` }] });
+const styles = [
+  { styleId: '900001', styleName: 'Sample Soft T-Shirt', webProductType: 'mens tees', styleColors: [shown('900001011', 'Navy Blue', '50.0', 'Low'), shown('900001001', 'Optic White', '39.99', 'Out of Stock'), shown('900007002', 'Forest "Deep" Green', '50.0', 'In Stock')] },
+  { styleId: '900003', styleName: 'Sample Henley', webProductType: 'mens tees', styleColors: [shown('900003002', 'Black', '', '')] },
+  { styleId: '900004', styleName: 'Sample Soft Polo', webProductType: 'mens tees', styleColors: [shown('900004001', 'Black', '60.0', 'In Stock')] },
+  { styleId: '900005', styleName: 'Sample Suit Vest', webProductType: 'mens suits', styleColors: [shown('900005001', 'Black', '60.0', 'In Stock')] },
+];
+export const listing = (market = 'us') => {
+  const text = `9:{"market":"${market}","locale":"en_US"}\na:{"products":${JSON.stringify(styles)},"total":4}`;
+  return `<html><body>${chunk(text.slice(0, 120))}<p>between</p>${chunk(text.slice(120))}</body></html>`;
+};

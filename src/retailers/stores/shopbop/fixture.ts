@@ -22,3 +22,20 @@ export const page = (extra = '') => `<!doctype html><html><head>
 <script>window.addEventListener('DOMContentLoaded', function() { window.__shopbop_sca_hydrate__=${JSON.stringify(hydrate)}; });</script></head>
 <body><h1>Test Crew Tee</h1><div><div>Acme Basics Size Guide</div>${table}</div>
 <ul><li>Fabric: Soft cotton jersey</li><li>Shell: 100% cotton</li><li>Machine wash</li></ul><div>Style #</div><div>ACMEX1234</div>${extra}</body></html>`;
+
+/** A listing carries the same kind of data for many products, with the stock of each color and the sizes that are gone. */
+const listed = (shortDescription: string, id: number, over: Record<string, unknown> = {}) => ({ colorSin: '1', product: {
+  shortDescription, designerName: 'Acme &amp; Sons', gender: 'MENS', productDetailUrl: `/test-acme/vp/v=1/${id}.htm?ref=list`,
+  colors: [
+    { name: 'INK', inStock: true, colorPrice: { price: '$1,058.50' }, sizeSins: ['s1', 's2'], archivedSizeSins: ['s2'], imagesWithMetadata: [{ src: '/prod/products/acme/test_2-0.jpg' }] },
+    { name: 'Chalk', inStock: false, colorPrice: { price: '$40.00' }, sizeSins: ['s1'], archivedSizeSins: [], imagesWithMetadata: [{ src: '/prod/products/acme/chalk_2-0.jpg' }] },
+  ],
+  sizes: [{ name: 'S', sizeSins: ['s1'] }, { name: '32X34', sizeSins: ['s2'] }], ...over,
+} });
+export const listing = (currency = 'USD') => {
+  const state = { requestContext: { currency, localeOfOrigin: 'en-US' }, list: { totalResults: 6, nextOffset: 100, products: [
+    listed('Test Crew Tee', 1500000001), listed('Test "Slub" Henley', 1500000002, { gender: 'UNISEX', sizes: [], colors: [{ name: 'Ink', inStock: true, colorPrice: { price: '$58.00' } }] }),
+    listed('Test Polo', 1500000003), listed('Test Other Tee', 1500000004, { gender: 'WOMENS' }), listed('Test Boxer Briefs', 1500000005), listed('Test Tee Elsewhere', 1500000006, { productDetailUrl: 'https://evil.example/vp/v=1/1.htm' }),
+  ] } };
+  return `<html><script>window.addEventListener('DOMContentLoaded', function() { window.__shopbop_sca_hydrate__=${JSON.stringify(state)}; });</script></html>`;
+};

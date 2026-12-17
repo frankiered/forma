@@ -2,6 +2,22 @@
  "checks": [
   {
    "url": "https://bananarepublic.gap.com/",
+   "at": "2026-12-17T02:29:03.012Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 21,
+    "polo": 22,
+    "shirt": 21,
+    "knitwear": 22,
+    "jacket": 48,
+    "trousers": 41,
+    "jeans": 18,
+    "shorts": 17
+   }
+  },
+  {
+   "url": "https://bananarepublic.gap.com/",
    "at": "2026-12-16T20:39:05.045Z",
    "method": "http",
    "query": "cotton t-shirt",

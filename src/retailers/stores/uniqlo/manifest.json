@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "blocked",
-      "note": "robots.txt disallows search?q= and filtered lists. The product sitemap lists addresses without names, so it cannot answer a request.",
+      "note": "The men's category page refused automated reading (403) on 2026-12-16, so nothing more was asked. robots.txt disallows search?q= and filtered lists. The product sitemap lists addresses without names, so it cannot answer a request.",
       "checkedAt": "2026-12-16"
     },
     "import": {

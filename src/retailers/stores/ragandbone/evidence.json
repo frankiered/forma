@@ -1,6 +1,21 @@
 {
  "checks": [
   {
+   "url": "https://www.rag-bone.com/",
+   "at": "2026-12-17T02:29:10.485Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 34,
+    "polo": 14,
+    "shirt": 39,
+    "knitwear": 32,
+    "jacket": 25,
+    "trousers": 40,
+    "jeans": 31
+   }
+  },
+  {
    "url": "https://www.rag-bone.com/p/classic-slub-tee-M000T046G_100.html",
    "at": "2026-12-16T20:26:39.764Z",
    "method": "http",

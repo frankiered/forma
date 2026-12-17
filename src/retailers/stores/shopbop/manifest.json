@@ -16,8 +16,8 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "No listing with product links was found. The men's T-shirt listing that search engines know now leads to a page of designers. No search address is documented, and robots.txt closes filter and sort addresses.",
+      "status": "verified",
+      "note": "Listings of the men's side by garment, 2 requests each: 145 tees, 46 polos, 150 shirts, 150 knitwear, 141 jackets, 150 trousers, 150 jeans, 150 shorts on 2026-12-16, from the first 100 or 200 products of each list and at most 150 pieces. Maker, price, sizes, colors and picture. Stock is known only where it is gone: a sold-out color, or a size that the shop has put away. Fabric is not named. robots.txt closes filter and sort addresses.",
       "checkedAt": "2026-12-16"
     },
     "import": {

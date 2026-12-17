@@ -26,7 +26,7 @@ export const errorBody = z.object({
 
 // Account ----------------------------------------------------------------------
 export const me = z.object({ id, email: z.string(), role: z.enum(['owner', 'member']), empty: z.boolean() });
-export const tokens = z.object({ accessToken: z.string(), refreshToken: z.string(), expiresAt: z.number(), me });
+export const tokens = z.object({ accessToken: z.string(), refreshToken: z.string(), /** Seconds since 1970. */ expiresAt: z.number(), me });
 export const preferences = preferencesSchema.extend({ version: z.number().int().nonnegative() });
 
 // Wardrobe ---------------------------------------------------------------------

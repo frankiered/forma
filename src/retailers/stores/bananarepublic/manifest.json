@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the men's T-shirts listing, one link per style and without names. It is a listing, not a search for the words: robots.txt closes the search page. Gave 12 links on 2026-12-16.",
+      "note": "Men's listings by garment, 3 requests each: 21 tees, 22 polos, 21 shirts, 22 knitwear, 48 jackets, 41 trousers, 18 jeans, 17 shorts on 2026-12-16. Price, stock and picture for each color. The lists do not name sizes or fabric. Each page gives the first 30 colors and loads the rest with a script from another host, so the lists are a part of what the shop sells. robots.txt closes the search page.",
       "checkedAt": "2026-12-16"
     },
     "import": {

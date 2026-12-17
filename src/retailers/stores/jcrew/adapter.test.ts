@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { parseRequest } from '@/server/search/query';
 import { FetchProblem, type Net } from '@/server/net/problem';
 import adapter from './adapter';
-import { empty, listing, page } from './fixture';
+import { empty, fitsPage, hollow, listing, page } from './fixture';
 
 const b = 'https://www.jcrew.com';
 const at = '2026-01-02T00:00:00.000Z';
@@ -43,10 +42,41 @@ describe('J.Crew', () => {
     expect(p.title).toBe('');
     expect(p.variants).toEqual([]);
   });
-  test('discover reads one listing and keeps men\'s tees only, once each', async () => {
-    const net = fakeNet({ [`${b}/plp/mens/categories/clothing/tshirts-and-polos`]: listing });
-    const found = await adapter.discover!(net, parseRequest('tee'));
-    expect(found.map((c) => c.url)).toEqual([address, `${b}/p/mens/categories/clothing/tshirts-and-polos/t-shirts/sample-pocket-tee/XX303`]);
-    expect(net.calls).toHaveLength(1);
+  test('a page for several fits gives the fit of its own address, and nothing for an address it does not name', () => {
+    const read = (slug: string) => {
+      const url = `${b}/m/mens/categories/clothing/tshirts-and-polos/t-shirts/${slug}/MP001`;
+      return adapter.parse([{ url, text: fitsPage, kind: 'page' }], url, at);
+    };
+    expect(read('slim-sample-tee').title).toBe('Slim Sample Tee');
+    expect(read('sample-tee').title).toBe('Sample Tee');
+    expect(read('other-tee')).toMatchObject({ title: '', variants: [] });
+  });
+  const tees = `${b}/plp/mens/categories/clothing/tshirts-and-polos?Npge=1&Nrpp=120`;
+  const fresh = `${b}/plp/mens/features/new-arrivals?Npge=1&Nrpp=120`;
+  test('lists tees with price, stock by color and picture, joins the tiles of one piece, and leaves out other garments', async () => {
+    const net = fakeNet({ [tees]: listing(), [fresh]: listing() });
+    const pieces = await adapter.lists!.read(net, 'tshirt');
+    expect(pieces.map((p) => p.title)).toEqual(['Sample tee & friends', 'Sample cotton henley']);
+    expect(pieces[0]).toMatchObject({
+      url: `${b}/p/mens/categories/clothing/tshirts-and-polos/t-shirts/xx101/XX101`, brand: 'J.Crew', category: 'tshirt', currency: 'USD', text: 'Classic fit', imageUrl: `${b}/s7-img-facade/XX101_WT0002_m?wid=420&hei=420`,
+    });
+    expect(pieces[0]!.variants).toEqual([{ colour: 'White', size: '', price: 36.5, availability: 'in_stock' }, { colour: 'Deep Navy', size: '', price: 36.5, availability: 'out_of_stock' }]);
+    expect(pieces[0]!.pictures).toEqual([{ colour: 'White', imageUrl: `${b}/s7-img-facade/XX101_WT0002_m?wid=420&hei=420` }, { colour: 'Deep Navy', imageUrl: `${b}/s7-img-facade/XX101_NA6445_m?wid=420&hei=420` }]);
+    expect(pieces[1]!.pictures).toBeUndefined();
+    // "Select colors" cost less, and the page does not say which.
+    expect(pieces[1]!.variants).toEqual([{ colour: 'White', size: '', price: null, availability: 'unknown' }]);
+    expect(pieces.every((p) => adapter.canonical(new URL(p.url)) === p.url)).toBe(true);
+    expect(net.calls).toEqual([tees, fresh]);
+  });
+  test('takes the second source when the shop sends the first list without its products', async () => {
+    expect(await adapter.lists!.read(fakeNet({ [tees]: hollow, [fresh]: listing() }), 'tshirt')).toHaveLength(2);
+  });
+  test('gives nothing for an unexpected page or for prices in another currency', async () => {
+    for (const text of [empty, page, hollow, listing('standard_cad')]) expect(await adapter.lists!.read(fakeNet({ [tees]: text }), 'tshirt')).toEqual([]);
+  });
+  test('keeps what the first list gave when the second is refused, and says so when nothing was read', async () => {
+    const net: Net = { get: async (url, o) => { if (url !== tees) throw new FetchProblem('blocked', 'No'); return fakeNet({ [tees]: listing() }).get(url, o); } };
+    expect((await adapter.lists!.read(net, 'polo')).map((p) => p.title)).toEqual(['Sample polo shirt']);
+    await expect(adapter.lists!.read(net, 'jeans')).rejects.toThrow('No');
   });
 });

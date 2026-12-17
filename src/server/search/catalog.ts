@@ -38,7 +38,7 @@ export const MOST = 400;
 export async function fromCatalog(db: Db, q: ShoppingQuery, stores: string[]): Promise<Known[]> {
   const rows = await db.query<Stored>(
     `select url, store, words, piece, seen_at, page, page_at from shops.pieces
-     where garment = $1 and store = any($2) and ($3::text is null or colours = '' or colours ~* $3) and ($4::numeric is null or price is null or currency <> $5 or price <= $4)
+     where garment = $1 and store = any($2) and seen_at > now() - interval '14 days' and ($3::text is null or colours = '' or colours ~* $3) and ($4::numeric is null or price is null or currency <> $5 or price <= $4)
      order by (select count(*) from unnest($6::text[]) w where position(' ' || w in ' ' || words) > 0) desc, place, store limit ${MOST}`,
     [q.category, stores, q.colours.length ? q.colours.map(patternOf).join('|') : null, q.maxPrice, q.currency, [...askedWords(q).telling, ...askedWords(q).nice]],
   );

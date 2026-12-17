@@ -17,7 +17,7 @@
   "capabilities": {
     "discovery": {
       "status": "verified",
-      "note": "One request to the men's tees and polos listing, T-shirt links only. It is a listing, not a search for the words: the shop's search is closed to automated readers. Gave 4 links on 2026-12-16.",
+      "note": "Men's listings by garment, 1 or 2 requests each: 43 shirts, 35 knitwear, 93 jackets, 52 trousers, 34 jeans, 9 shorts on 2026-12-16. Color, picture and fit, and stock by color on most. The price is left out where only \"select colors\" cost less, because the list does not say which. The lists do not name sizes or fabric. The shop sends some lists without their products: the sweaters on every try, so knitwear comes from the sweatshirts and the cashmere shop, and the tees and polos at times. Those gave 15 tees and 14 polos when the list was full, and 3 and 4 from the second source when it was not. robots.txt closes the search.",
       "checkedAt": "2026-12-16"
     },
     "import": {
@@ -43,6 +43,7 @@
   },
   "notes": [
     "Slim and Tall fits of a style are separate pages and separate addresses.",
-    "Images are not read."
+    "The pictures come from the lists. Those of the product page are not read.",
+    "A page for several fits (its code begins with M) holds each fit under its own address. Some of these pages come without product data, and then only the list's facts are known."
   ]
 }

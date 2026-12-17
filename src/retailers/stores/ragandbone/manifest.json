@@ -16,9 +16,9 @@
   "searchUrl": null,
   "capabilities": {
     "discovery": {
-      "status": "untested",
-      "note": "Shop search is disallowed by robots.txt and no men's T-shirt listing address was checked.",
-      "checkedAt": null
+      "status": "verified",
+      "note": "Men's listings by garment, 1 or 2 requests each: 34 tees, 14 polos, 39 shirts, 32 knitwear, 25 jackets, 40 trousers, 31 jeans on 2026-12-16. Price, color and picture, one piece for each color. The lists do not name sizes, stock or fabric. The pages are heavy (about 70 KB a piece), so at most 40 pieces are asked for. The men's menu has no shorts. robots.txt closes the search.",
+      "checkedAt": "2026-12-16"
     },
     "import": {
       "status": "verified",

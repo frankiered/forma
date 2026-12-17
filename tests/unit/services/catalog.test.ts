@@ -65,6 +65,23 @@ describe('the shared shelf', () => {
   });
 });
 
+describe('a store that suddenly lists far less', () => {
+  const count = async () => (await database.admin.query<{ n: number }>('select count(*)::int as n from shops.pieces'))[0]!.n;
+  test('keeps what was known for a week, and then lets it go', async () => {
+    await keep('jcrew', 'trousers', Array.from({ length: 30 }, (_, i) => piece(`Pant ${i}`)));
+    await keep('jcrew', 'trousers', [piece('Pant 1'), piece('New Pant')]);
+    expect(await count()).toBe(31);
+    await database.admin.query("update shops.pieces set seen_at = now() - interval '8 days'");
+    await keep('jcrew', 'trousers', [piece('Pant 1'), piece('New Pant')]);
+    expect(await count()).toBe(2);
+  });
+  test('while an ordinary change of range counts at once', async () => {
+    await keep('jcrew', 'trousers', Array.from({ length: 30 }, (_, i) => piece(`Pant ${i}`)));
+    await keep('jcrew', 'trousers', Array.from({ length: 12 }, (_, i) => piece(`Pant ${i}`)));
+    expect(await count()).toBe(12);
+  });
+});
+
 describe('a search', () => {
   test('answers at once from what is known, with price, sizes and stock, and asks nobody', async () => {
     await keep('jamesperse', 'trousers', [piece('Navy Field Pant'), piece('Olive Field Pant', colour('Olive')), piece('Cotton Jacket', { category: 'jacket' })]);
@@ -139,6 +156,12 @@ describe('a search', () => {
     const picture = async (words: string) => (await search(words)).live[0]!.imageUrl;
     expect(await picture('black pants')).toBe('https://cdn.example/black.jpg');
     expect(await picture('pants')).toBe('https://cdn.example/khaki.jpg');
+  });
+  test('forgets what no store has listed for two weeks', async () => {
+    await keep('jamesperse', 'trousers', [piece('Old Pant'), piece('New Pant')]);
+    await allFresh('trousers');
+    await database.admin.query("update shops.pieces set seen_at = now() - interval '15 days' where url like '%old-pant'");
+    expect(titles(await search('pants'))).toEqual(['New Pant']);
   });
   test('a rare fabric counts as much as a kind of garment, and a common one does not', async () => {
     const knit = (title: string, over: Partial<ListedPiece> = {}) => piece(title, { category: 'knitwear', ...over });

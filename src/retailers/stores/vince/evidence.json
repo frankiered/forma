@@ -2,6 +2,22 @@
  "checks": [
   {
    "url": "https://www.vince.com/",
+   "at": "2026-12-17T02:29:17.253Z",
+   "method": "http",
+   "ok": true,
+   "listed": {
+    "tshirt": 18,
+    "polo": 22,
+    "shirt": 52,
+    "knitwear": 59,
+    "jacket": 43,
+    "trousers": 52,
+    "jeans": 2,
+    "shorts": 18
+   }
+  },
+  {
+   "url": "https://www.vince.com/",
    "at": "2026-12-16T20:38:51.162Z",
    "method": "http",
    "query": "cotton t-shirt",
